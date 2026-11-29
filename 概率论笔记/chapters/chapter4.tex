@@ -845,3 +845,564 @@ L\geq\int_\Omega X\,d\mu.
 
 原函数列因非负且单调，在每点都有扩展实值极限 $Z=\lim_{n\to\infty}X_n$，且 $Z$ 可测。由假设，$Z=X,\ \mathrm{a.e.}$，所以 $\displaystyle\int_\Omega Z\,d\mu=\int_\Omega X\,d\mu$。这给出定理中间的等号。
 \end{proof}
+
+\begin{mytheorem}{Fatou 引理}{fatou-lemma}
+设 $\{X_n\}$ 为测度空间 $(\Omega,\mathcal F,\mu)$ 上的非负可测函数列，允许取 $+\infty$，则
+\[
+\int_\Omega\liminf_{n\to\infty}X_n\,d\mu
+\leq\liminf_{n\to\infty}\int_\Omega X_n\,d\mu.
+\]
+\end{mytheorem}
+
+% 材料省略证明；以下用尾部下确界和已经证明的 Levi 定理补证。
+\begin{proof}
+令 $Y_n=\inf_{k\geq n}X_k$，则 $Y_n$ 非负可测，且
+\[
+Y_n\uparrow\liminf_{n\to\infty}X_n.
+\]
+对每个 $k\geq n$，都有 $Y_n\leq X_k$，所以
+\[
+\int_\Omega Y_n\,d\mu
+\leq\inf_{k\geq n}\int_\Omega X_k\,d\mu.
+\]
+对左侧应用 Levi 定理，右侧按数列下极限的定义取极限，得到
+\[
+\int_\Omega\liminf_{n\to\infty}X_n\,d\mu
+=\lim_{n\to\infty}\int_\Omega Y_n\,d\mu
+\leq\liminf_{n\to\infty}\int_\Omega X_n\,d\mu.
+\]
+\end{proof}
+
+\begin{mytheorem}{Lebesgue 控制收敛定理}{dominated-convergence}
+设 $X_n$（$n\geq1$）和 $X$ 为测度空间 $(\Omega,\mathcal F,\mu)$ 上的实值可测函数，且 $X_n\xrightarrow{\mathrm{a.e.}}X$。若存在非负可积实值函数 $Y$，使每个 $n$ 均满足
+\[
+|X_n|\leq Y,\qquad\mathrm{a.e.},
+\]
+则 $X_n,X$ 都可积，且
+\[
+\lim_{n\to\infty}\int_\Omega X_n\,d\mu
+=\int_\Omega\lim_{n\to\infty}X_n\,d\mu
+=\int_\Omega X\,d\mu.
+\]
+中间的极限函数在例外零测集上定义为 $X$。
+\end{mytheorem}
+
+% 材料省略证明；以下分别对 Y+X_n、Y-X_n 应用 Fatou 引理补证。
+\begin{proof}
+将收敛条件及所有不等式条件的例外零测集取可数并，仍为零测集。在这个并集上将 $X_n,X,Y$ 同时改为 $0$，不改变各积分；以下可以设 $X_n\to X$ 和 $|X_n|\leq Y$ 均处处成立。
+
+取极限得 $|X|\leq Y$。因此
+\[
+\int_\Omega|X_n|\,d\mu\leq\int_\Omega Y\,d\mu<+\infty,\qquad
+\int_\Omega|X|\,d\mu\leq\int_\Omega Y\,d\mu<+\infty,
+\]
+故所有 $X_n$ 和 $X$ 都可积。函数 $Y+X_n$、$Y-X_n$ 均非负，对它们分别应用 Fatou 引理及可积函数积分的线性，得
+\[
+\int_\Omega Y\,d\mu+\int_\Omega X\,d\mu
+\leq\int_\Omega Y\,d\mu+\liminf_{n\to\infty}\int_\Omega X_n\,d\mu,
+\]
+\[
+\int_\Omega Y\,d\mu-\int_\Omega X\,d\mu
+\leq\int_\Omega Y\,d\mu-\limsup_{n\to\infty}\int_\Omega X_n\,d\mu.
+\]
+这里 $\displaystyle\left|\int_\Omega X_n\,d\mu\right|\leq\int_\Omega Y\,d\mu$，所以所涉及的数列上下极限均有限。消去有限值 $\displaystyle\int_\Omega Y\,d\mu$，得到
+\[
+\int_\Omega X\,d\mu
+\leq\liminf_{n\to\infty}\int_\Omega X_n\,d\mu
+\leq\limsup_{n\to\infty}\int_\Omega X_n\,d\mu
+\leq\int_\Omega X\,d\mu.
+\]
+故这些量相等，即得结论。
+\end{proof}
+
+\begin{mycorollary}{有界控制收敛定理}{bounded-convergence}
+设 $\mu(\Omega)<+\infty$，$X_n,X$ 为实值可测函数，$X_n\xrightarrow{\mathrm{a.e.}}X$。若存在常数 $M\geq0$，使每个 $n$ 均有 $|X_n|\leq M,\ \mathrm{a.e.}$，则 $X_n,X$ 都可积，且
+\[
+\lim_{n\to\infty}\int_\Omega X_n\,d\mu=\int_\Omega X\,d\mu.
+\]
+\end{mycorollary}
+
+\begin{proof}
+取控制函数 $Y=M$，则
+\[
+\int_\Omega Y\,d\mu=M\mu(\Omega)<+\infty.
+\]
+应用控制收敛定理即可。
+\end{proof}
+
+\subsection*{Lebesgue 积分与分布积分}
+
+\begin{example}[Lebesgue 测度下的积分]
+在 $(\mathbb R^d,\mathcal B(\mathbb R^d))$ 上，Lebesgue 测度 $\mu_L$ 满足
+\[
+\mu_L\bigl((a_1,b_1]\times\cdots\times(a_d,b_d]\bigr)
+=\prod_{i=1}^d(b_i-a_i),\qquad a_i<b_i.
+\]
+当 $d=1$ 时，这就是区间的长度；高维时给出通常的面积和体积。Borel 可测函数 $g$ 关于该测度的积分称为 \textbf{Lebesgue 积分}。在积分存在时，简记为
+\[
+\int_{\mathbb R^d}g(x)\,dx
+:=\int_{\mathbb R^d}g(x)\,\mu_L(dx).
+\]
+其中 $x=(x_1,\ldots,x_d)$，$dx$ 也写作 $dx_1\cdots dx_d$；$d=1$ 时即为 $\displaystyle\int_{\mathbb R}g(x)\,dx$。
+
+在有界矩形 $Q$ 上，若 $g$ 为 Borel 可测且黎曼可积，则它也 Lebesgue 可积，且两种积分相等。
+
+% 补足有界矩形上两种积分一致的夹逼说明；不将条件收敛的反常积分混同于可积性。
+\begin{proof}
+黎曼可积函数在 $Q$ 上有界。设 $|g|\leq M$，则
+\[
+\int_Q|g|\,d\mu_L\leq M\mu_L(Q)<+\infty.
+\]
+对 $Q$ 的任意矩形划分，取各小块上函数值的下确界、上确界构成下阶梯函数 $s$ 和上阶梯函数 $t$；分块边界为零测集，不影响积分。于是
+\[
+\int_Q s\,d\mu_L\leq\int_Q g\,d\mu_L\leq\int_Q t\,d\mu_L.
+\]
+两端分别是黎曼下和与上和。由黎曼可积性，可以选择划分使两者之差任意小，且它们夹住同一黎曼积分，所以中间的 Lebesgue 积分等于黎曼积分。
+\end{proof}
+连续型随机变量密度公式中的积分均按 Lebesgue 积分理解。
+\end{example}
+
+\begin{example}[随机变量及随机向量的分布测度]
+设 $\boldsymbol X:\Omega\to\mathbb R^d$ 为概率空间 $(\Omega,\mathcal F,P)$ 上的随机向量。对 $B\in\mathcal B(\mathbb R^d)$，定义
+\[
+\mu_{\boldsymbol X}(B)=P(\boldsymbol X\in B).
+\]
+这给出 $(\mathbb R^d,\mathcal B(\mathbb R^d))$ 上的概率测度，称为 $\boldsymbol X$ 的\textbf{分布测度}，也称其概率分布。
+
+% 材料中的“可以验证”在此展开；同一证明同时适用于一维和多维。
+\begin{proof}
+由于 $\boldsymbol X$ 可测，各个原像事件均属于 $\mathcal F$，故定义有意义。又有
+\[
+\mu_{\boldsymbol X}(\varnothing)=0,\qquad
+\mu_{\boldsymbol X}(\mathbb R^d)=1.
+\]
+若 $B_1,B_2,\ldots$ 为两两不交的 Borel 集，其原像事件也两两不交，因此
+\begin{align*}
+\mu_{\boldsymbol X}\left(\bigcup_{n=1}^{\infty}B_n\right)
+&=P\left(\bigcup_{n=1}^{\infty}\{\boldsymbol X\in B_n\}\right)\\
+&=\sum_{n=1}^{\infty}P(\boldsymbol X\in B_n)
+=\sum_{n=1}^{\infty}\mu_{\boldsymbol X}(B_n).
+\end{align*}
+所以 $\mu_{\boldsymbol X}$ 是概率测度。
+\end{proof}
+对 Borel 函数 $g:\mathbb R^d\to\mathbb R$，关于分布测度的积分
+\[
+\int_{\mathbb R^d}g(x)\,\mu_{\boldsymbol X}(dx)
+\]
+也称为 \textbf{Lebesgue--Stieltjes 积分}。$d=1$ 时记为 $\displaystyle\int_{\mathbb R}g(x)\,\mu_X(dx)$；多维时也可写作 $\mu_{\boldsymbol X}(dx_1,\ldots,dx_d)$。
+\end{example}
+
+\begin{proposition}{独立变量的乘积分解}{independent-product-integral}
+设 $X_1,\ldots,X_d$ 相互独立，$\boldsymbol X=(X_1,\ldots,X_d)$。若每个 Borel 函数 $g_i:\mathbb R\to\mathbb R$ 关于边缘分布 $\mu_{X_i}$ 可积，则 $\prod_{i=1}^d g_i(x_i)$ 关于联合分布 $\mu_{\boldsymbol X}$ 可积，且
+\[
+\int_{\mathbb R^d}\prod_{i=1}^d g_i(x_i)\,\mu_{\boldsymbol X}(dx)
+=\prod_{i=1}^d\left(\int_{\mathbb R}g_i(x_i)\,\mu_{X_i}(dx_i)\right).
+\]
+\end{proposition}
+
+\begin{proof}
+记 $\mu=\mu_{\boldsymbol X}$、$\mu_i=\mu_{X_i}$。由独立性，对所有 $B_i\in\mathcal B(\mathbb R)$，
+\[
+\mu(B_1\times\cdots\times B_d)=\prod_{i=1}^d\mu_i(B_i).
+\]
+
+先设每个 $g_i$ 为非负简单函数，写成
+\[
+g_i(x_i)=\sum_{j=1}^{N_i}a_{ij}I_{A_{ij}}(x_i),\qquad a_{ij}\geq0,
+\]
+其中每组 $\{A_{ij}\}_{j=1}^{N_i}$ 为 $\mathbb R$ 的有限可测划分。乘积是以矩形为划分的非负简单函数，因此
+\begin{align*}
+\int_{\mathbb R^d}\prod_{i=1}^d g_i(x_i)\,\mu(dx)
+&=\sum_{j_1=1}^{N_1}\cdots\sum_{j_d=1}^{N_d}
+ \left(\prod_{i=1}^d a_{i j_i}\right)
+ \mu(A_{1j_1}\times\cdots\times A_{dj_d})\\
+&=\sum_{j_1=1}^{N_1}\cdots\sum_{j_d=1}^{N_d}
+ \prod_{i=1}^d\bigl(a_{i j_i}\mu_i(A_{i j_i})\bigr)\\
+&=\prod_{i=1}^d\left(\sum_{j=1}^{N_i}a_{ij}\mu_i(A_{ij})\right)
+=\prod_{i=1}^d\int_{\mathbb R}g_i\,d\mu_i.
+\end{align*}
+
+再设每个 $g_i$ 非负且可积，取非负简单函数 $g_{i,n}\uparrow g_i$。它们的乘积也单调趋于 $\prod_i g_i$。由 Levi 定理及前一步，
+\begin{align*}
+\int_{\mathbb R^d}\prod_{i=1}^d g_i\,d\mu
+&=\lim_{n\to\infty}\int_{\mathbb R^d}\prod_{i=1}^d g_{i,n}\,d\mu\\
+&=\lim_{n\to\infty}\prod_{i=1}^d\int_{\mathbb R}g_{i,n}\,d\mu_i
+=\prod_{i=1}^d\int_{\mathbb R}g_i\,d\mu_i.
+\end{align*}
+最后一步中各边缘积分均有限，所以有限个因子的极限可以相乘。
+
+最后考虑一般可积的 $g_i$。令 $H=\prod_i g_i$；对每个符号选择 $\varepsilon=(\varepsilon_1,\ldots,\varepsilon_d)\in\{+,-\}^d$，定义
+\[
+H_\varepsilon(x)=\prod_{i=1}^d g_i^{\varepsilon_i}(x_i),
+\]
+并用 $\nu(\varepsilon)$ 表示负号个数。每个因子的正、负部均可积，故由非负情形，$H_\varepsilon$ 的积分有限。逐点有
+\[
+H^+=\sum_{\nu(\varepsilon)\text{ 为偶数}}H_\varepsilon,\qquad
+H^-=\sum_{\nu(\varepsilon)\text{ 为奇数}}H_\varepsilon.
+\]
+因为当所有因子非零时只有与实际符号对应的一项非零；若有因子为零，则所有项均为零。这说明两个正负部的积分均有限，故 $H$ 可积。利用积分线性及有限乘积展开，
+\begin{align*}
+\int_{\mathbb R^d}H\,d\mu
+&=\sum_{\varepsilon\in\{+,-\}^d}
+ (-1)^{\nu(\varepsilon)}
+ \prod_{i=1}^d\int_{\mathbb R}g_i^{\varepsilon_i}\,d\mu_i\\
+&=\prod_{i=1}^d
+ \left(\int_{\mathbb R}g_i^+\,d\mu_i-\int_{\mathbb R}g_i^-\,d\mu_i\right)\\
+&=\prod_{i=1}^d\int_{\mathbb R}g_i\,d\mu_i.
+\end{align*}
+\end{proof}
+
+\begin{proposition}{离散分布下的积分}{discrete-distribution-integral}
+设 $X$ 为离散型随机变量，不同的可能取值为 $x_i$，概率为 $p_i=P(X=x_i)$，求和遍历全部可能取值。若 $g$ 为非负实值 Borel 函数，则
+\[
+\int_{\mathbb R}g(x)\,\mu_X(dx)=\sum_i g(x_i)p_i,
+\]
+两侧允许为 $+\infty$。对实值 Borel 函数 $g$，它关于 $\mu_X$ 可积当且仅当
+\[
+\sum_i|g(x_i)|p_i<+\infty,
+\]
+此时同样有上述求和公式。
+\end{proposition}
+
+\begin{proof}
+先设 $g\geq0$。令 $A=\{x_i\}$，则 $\mu_X(A^c)=0$。取
+\[
+g_n(x)=\sum_{i=1}^n g(x_i)I_{\{x_i\}}(x).
+\]
+对有限个取值的情形，超过取值总数后保持此和不变。每个 $g_n$ 是非负简单函数，且 $g_n\uparrow g$ 在 $A$ 上成立，故为 $\mu_X$-几乎处处收敛。由 Levi 定理，
+\[
+\int_{\mathbb R}g\,d\mu_X
+=\lim_{n\to\infty}\sum_{i=1}^n g(x_i)\mu_X(\{x_i\})
+=\sum_i g(x_i)p_i.
+\]
+对一般 $g$，分别应用于 $g^+,g^-$，得到
+\[
+\int_{\mathbb R}g^\pm\,d\mu_X=\sum_i g^\pm(x_i)p_i,\qquad
+\int_{\mathbb R}|g|\,d\mu_X=\sum_i|g(x_i)|p_i.
+\]
+这就给出可积性判别。可积时两个非负级数均有限，可以相减，得
+\[
+\int_{\mathbb R}g\,d\mu_X
+=\sum_i g^+(x_i)p_i-\sum_i g^-(x_i)p_i
+=\sum_i g(x_i)p_i.
+\]
+\end{proof}
+
+\begin{proposition}{连续分布下的积分}{continuous-distribution-integral}
+设 $X$ 的密度为非负实值 Borel 函数 $f$。对非负实值 Borel 函数 $g$，
+\[
+\int_{\mathbb R}g(x)\,\mu_X(dx)=\int_{\mathbb R}g(x)f(x)\,dx,
+\]
+两侧允许为 $+\infty$。对实值 Borel 函数 $g$，它关于 $\mu_X$ 可积当且仅当
+\[
+\int_{\mathbb R}|g(x)|f(x)\,dx<+\infty,
+\]
+此时同样有上述密度积分公式。
+\end{proposition}
+
+\begin{proof}
+先设 $g=\sum_{i=1}^N a_iI_{A_i}$ 为非负简单函数。由密度定义，
+\begin{align*}
+\int_{\mathbb R}g\,d\mu_X
+&=\sum_{i=1}^N a_iP(X\in A_i)
+=\sum_{i=1}^N a_i\int_{A_i}f(x)\,dx\\
+&=\int_{\mathbb R}\sum_{i=1}^N a_iI_{A_i}(x)f(x)\,dx
+=\int_{\mathbb R}g(x)f(x)\,dx.
+\end{align*}
+若 $g$ 为非负 Borel 函数，取非负简单函数 $g_n\uparrow g$，则 $g_nf\uparrow gf$。在两种测度下分别应用 Levi 定理，
+\begin{align*}
+\int_{\mathbb R}g\,d\mu_X
+&=\lim_{n\to\infty}\int_{\mathbb R}g_n\,d\mu_X\\
+&=\lim_{n\to\infty}\int_{\mathbb R}g_nf\,dx
+=\int_{\mathbb R}gf\,dx.
+\end{align*}
+对一般 $g$，对其正部、负部及绝对值分别应用非负情形，得到
+\[
+\int_{\mathbb R}g^\pm\,d\mu_X=\int_{\mathbb R}g^\pm f\,dx,\qquad
+\int_{\mathbb R}|g|\,d\mu_X=\int_{\mathbb R}|g|f\,dx.
+\]
+后一个等式给出可积性判别；可积时将前两个有限积分相减，得到
+\[
+\int_{\mathbb R}g\,d\mu_X
+=\int_{\mathbb R}g^+f\,dx-\int_{\mathbb R}g^-f\,dx
+=\int_{\mathbb R}gf\,dx.
+\]
+\end{proof}
+
+\section{数学期望}
+
+\subsection*{数学期望的定义}
+
+\begin{mydefinition}{数学期望}{expectation}
+设 $X$ 为概率空间 $(\Omega,\mathcal F,P)$ 上的实值随机变量。若 $X$ 关于 $P$ 的积分存在，则称 $X$ 的\textbf{数学期望}存在，定义
+\[
+EX:=\int_\Omega X\,dP,
+\]
+也称为 $X$ 的\textbf{期望}或\textbf{均值}。
+\end{mydefinition}
+
+\textbf{注：}\quad 非负随机变量的期望总在 $[0,+\infty]$ 中有定义。对一般实值随机变量，
+\[
+EX=EX^+-EX^-,
+\]
+其存在条件是 $EX^+$、$EX^-$ 至少有一个有限。期望存在时可以取实数、$+\infty$ 或 $-\infty$；期望为有限实数当且仅当 $X$ 可积，也当且仅当 $E|X|<+\infty$。
+
+\begin{mytheorem}{随机变量函数的期望}{expectation-distribution-formula}
+设 $X$ 为实值随机变量，分布测度为 $\mu_X$，$g:\mathbb R\to\mathbb R$ 为 Borel 函数。则 $Eg(X)$ 存在当且仅当 $\displaystyle\int_{\mathbb R}g(x)\,\mu_X(dx)$ 存在，此时
+\[
+Eg(X)=\int_{\mathbb R}g(x)\,\mu_X(dx).
+\]
+特别地，$EX$ 存在时，
+\[
+EX=\int_{\mathbb R}x\,\mu_X(dx).
+\]
+\end{mytheorem}
+
+\begin{proof}
+先说明 $g(X)$ 可测：对 Borel 集 $B$，有
+\[
+\{g(X)\in B\}=\{X\in g^{-1}(B)\}\in\mathcal F.
+\]
+若 $g=\sum_{i=1}^N a_iI_{B_i}$ 为非负简单函数，则
+\[
+g(X)=\sum_{i=1}^N a_iI_{\{X\in B_i\}}.
+\]
+因为 $\{B_i\}$ 为 $\mathbb R$ 的有限可测划分，原像事件 $\{X\in B_i\}$ 两两不交且并为 $\Omega$，所以 $g(X)$ 也是非负简单函数。因此
+\begin{align*}
+Eg(X)
+&=\sum_{i=1}^N a_iP(X\in B_i)\\
+&=\sum_{i=1}^N a_i\mu_X(B_i)
+=\int_{\mathbb R}g\,d\mu_X.
+\end{align*}
+若 $g$ 非负，取非负简单函数 $g_n\uparrow g$，则 $g_n(X)\uparrow g(X)$。由 Levi 定理及简单函数情形，
+\[
+Eg(X)=\lim_{n\to\infty}Eg_n(X)
+=\lim_{n\to\infty}\int_{\mathbb R}g_n\,d\mu_X
+=\int_{\mathbb R}g\,d\mu_X.
+\]
+对一般实值 $g$，有 $(g(X))^\pm=g^\pm(X)$，故
+\[
+E(g(X))^+=\int_{\mathbb R}g^+\,d\mu_X,\qquad
+E(g(X))^-=\int_{\mathbb R}g^-\,d\mu_X.
+\]
+左侧至少有一个有限当且仅当右侧至少有一个有限，因而两种积分同时存在。存在时相减，得到
+\[
+Eg(X)
+=\int_{\mathbb R}g^+\,d\mu_X-\int_{\mathbb R}g^-\,d\mu_X
+=\int_{\mathbb R}g\,d\mu_X.
+\]
+令 $g(x)=x$，即得最后一个公式。
+\end{proof}
+
+\begin{mycorollary}{离散型随机变量的期望公式}{discrete-expectation}
+设 $X$ 的不同可能取值为 $x_i$，$p_i=P(X=x_i)$。
+\begin{enumerate}
+\item $X$ 可积当且仅当 $\sum_i|x_i|p_i<+\infty$，此时
+\[
+EX=\sum_i x_ip_i=\sum_i x_iP(X=x_i).
+\]
+\item 对 Borel 函数 $g:\mathbb R\to\mathbb R$，$g(X)$ 可积当且仅当 $\sum_i|g(x_i)|p_i<+\infty$，此时
+\[
+Eg(X)=\sum_i g(x_i)p_i=\sum_i g(x_i)P(X=x_i).
+\]
+\end{enumerate}
+\end{mycorollary}
+
+\begin{proof}
+\begin{enumerate}
+\item 对恒等函数 $g(x)=x$ 应用分布积分公式和离散分布的积分判别，得到 $E|X|=\sum_i|x_i|p_i$ 及所述期望公式。
+\item 对非负函数 $|g|$ 应用分布积分公式，得 $E|g(X)|=\sum_i|g(x_i)|p_i$，所以有限性等价于 $g(X)$ 可积。可积时再对 $g$ 应用公式，得到所述结论。
+\end{enumerate}
+\end{proof}
+
+\textbf{注：}\quad $EX=\sum_i x_ip_i$ 表明期望是按概率加权的平均值。函数期望公式也称为\textbf{佚名统计学家公式}：求 $Eg(X)$ 时可以直接使用 $X$ 的分布，无须先求 $g(X)$ 的分布。
+
+\begin{mycorollary}{连续型随机变量的期望公式}{continuous-expectation}
+设 $X$ 的密度为 $f$。
+\begin{enumerate}
+\item $X$ 可积当且仅当 $\displaystyle\int_{\mathbb R}|x|f(x)\,dx<+\infty$，此时
+\[
+EX=\int_{\mathbb R}xf(x)\,dx.
+\]
+\item 对 Borel 函数 $g:\mathbb R\to\mathbb R$，$g(X)$ 可积当且仅当 $\displaystyle\int_{\mathbb R}|g(x)|f(x)\,dx<+\infty$，此时
+\[
+Eg(X)=\int_{\mathbb R}g(x)f(x)\,dx.
+\]
+\end{enumerate}
+\end{mycorollary}
+
+\begin{proof}
+\begin{enumerate}
+\item 对 $|x|$ 使用分布积分公式及连续分布的积分公式，得 $E|X|=\displaystyle\int_{\mathbb R}|x|f(x)\,dx$。该值有限当且仅当 $X$ 可积；可积时再计算 $EX$。
+\item 对 $|g|$ 使用同样的两个公式，得 $E|g(X)|=\displaystyle\int_{\mathbb R}|g(x)|f(x)\,dx$。该值有限当且仅当 $g(X)$ 可积；可积时对 $g$ 使用积分公式即得结论。
+\end{enumerate}
+\end{proof}
+
+\textbf{注：}\quad 对非负 $g$，上述求和或密度积分公式也适用，结果可以为 $+\infty$。对一般实值 $g$，若正负部中只有一个积分有限，公式按正负部之差理解；不能用条件收敛的级数或反常积分代替绝对可积性判别。
+
+\subsection*{常见分布的期望与计算例}
+
+\begin{example}[示性函数的期望]
+对 $A\in\mathcal F$，示性函数 $I_A$ 只取 $0,1$，故
+\[
+EI_A=1\cdot P(A)+0\cdot P(A^c)=P(A).
+\]
+\end{example}
+
+\begin{example}[Bernoulli 分布的期望]
+若 $X\sim B(1,p)$，$0\leq p\leq1$，则
+\[
+EX=1\cdot p+0\cdot(1-p)=p.
+\]
+\end{example}
+
+\begin{example}[Poisson 分布的期望]
+若 $X\sim P(\lambda)$，$\lambda>0$，则 $EX=\lambda$。
+\begin{proof}
+$X$ 非负，利用其分布列并将求和指标平移，
+\begin{align*}
+EX
+&=\sum_{k=0}^{\infty}k\frac{\lambda^k}{k!}e^{-\lambda}\\
+&=\lambda e^{-\lambda}\sum_{k=1}^{\infty}
+ \frac{\lambda^{k-1}}{(k-1)!}\\
+&=\lambda e^{-\lambda}e^\lambda=\lambda.
+\end{align*}
+所得值有限，所以 $X$ 可积。
+\end{proof}
+\end{example}
+
+\begin{example}[分组混合检验]
+人群中每个人患病的概率为 $p$，彼此独立。将 $k$ 人的样本混合检验一次，若为阴性则全组不再检验；若为阳性，则对这 $k$ 人各单独检验一次。假定混合检验和个体检验均准确。求每人分摊的平均检验次数，并判断何时比逐人检验节省。
+
+\begin{proof}
+对一个完整的 $k$ 人组，全组无人患病的概率为 $(1-p)^k$。令 $T$ 为本组每人分摊的检验次数，则
+\[
+\begin{array}{c|cc}
+T&1/k&1+1/k\\ \hline
+P&(1-p)^k&1-(1-p)^k
+\end{array}
+\]
+因此
+\begin{align*}
+ET
+&=\frac1k(1-p)^k
+ +\left(1+\frac1k\right)\bigl[1-(1-p)^k\bigr]\\
+&=1-(1-p)^k+\frac1k.
+\end{align*}
+若 $k$ 整除总人数 $N$，则总检验次数的期望为 $N\,ET$；不足一组时，余组按其实际人数计算。因此完整分组相较于逐人检验节省的条件为
+\[
+ET<1
+\quad\Longleftrightarrow\quad
+(1-p)^k>\frac1k.
+\]
+当 $p=0.1$ 时，部分整数 $k$ 的结果为
+\[
+\begin{array}{c|rrrrrrr}
+k&2&3&4&5&10&30&34\\ \hline
+ET&0.690&0.604&0.594&0.610&0.751&0.991&1.0016
+\end{array}
+\]
+对 $2\leq k\leq9$ 逐一计算，最小值在 $k=4$；对 $k\geq10$，
+\[
+ET=1-0.9^k+\frac1k\geq1-0.9^{10}>0.5939.
+\]
+而 $k=4$ 时 $ET=0.5939$，所以在完整分组可实现的条件下，四人一组使该人均期望最小，相较逐人检验平均减少约 $40.6\%$。
+\end{proof}
+\end{example}
+
+\begin{example}[均匀分布的期望]
+若 $X\sim U(a,b)$，$a<b$，则 $X$ 有界，因而可积，且
+\[
+EX=\int_a^b\frac{x}{b-a}\,dx
+=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}{2}.
+\]
+\end{example}
+
+\begin{example}[Gamma 分布与指数分布的期望]
+若 $X\sim\Gamma(\alpha,\lambda)$，$\alpha,\lambda>0$，其中 $\lambda$ 为率参数，则
+\[
+EX=\frac{\alpha}{\lambda}.
+\]
+特别地，$X\sim\operatorname{Exp}(\lambda)$ 时，$EX=1/\lambda$。
+\begin{proof}
+由密度公式，作换元 $u=\lambda x$，
+\begin{align*}
+EX
+&=\frac{\lambda^\alpha}{\Gamma(\alpha)}
+ \int_0^\infty x^\alpha e^{-\lambda x}\,dx\\
+&=\frac{1}{\lambda\Gamma(\alpha)}
+ \int_0^\infty u^\alpha e^{-u}\,du\\
+&=\frac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}
+=\frac{\alpha}{\lambda}.
+\end{align*}
+非负变量的期望有限，即说明其可积。指数分布是 $\alpha=1$ 的情形。
+\end{proof}
+\end{example}
+
+\begin{example}[Beta 分布的期望]
+若 $X\sim\operatorname{Beta}(a,b)$，$a,b>0$，则
+\[
+EX=\frac{a}{a+b}.
+\]
+\begin{proof}
+$0<X<1$ 以概率 $1$ 成立，所以可积。由密度及 Beta--Gamma 关系，
+\begin{align*}
+EX
+&=\frac{1}{B(a,b)}\int_0^1 x^a(1-x)^{b-1}\,dx\\
+&=\frac{B(a+1,b)}{B(a,b)}\\
+&=\frac{\Gamma(a+1)\Gamma(b)}{\Gamma(a+b+1)}
+ \frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+=\frac{a}{a+b}.
+\end{align*}
+\end{proof}
+\end{example}
+
+\begin{example}[随机折断棍子后包含固定点的长度]
+一根长为 $1$ 的棍子在 $U\sim U(0,1)$ 处断开，固定点 $a\in[0,1]$。求包含该点的一段棍子的长度 $Y$ 的期望。
+\begin{proof}
+若断点在 $a$ 左侧，则所求为右段，长度 $1-U$；若在 $a$ 右侧，则所求为左段，长度 $U$。断点恰为 $a$ 的概率为 $0$，此时任取一段不影响期望。可令
+\[
+Y=g(U)=
+\begin{cases}
+1-U,&0<U\leq a,\\
+U,&a<U<1.
+\end{cases}
+\]
+由函数期望公式直接积分，
+\begin{align*}
+EY
+&=\int_0^a(1-u)\,du+\int_a^1u\,du\\
+&=a-\frac{a^2}{2}+\frac{1-a^2}{2}\\
+&=\frac12+a-a^2
+=\frac34-\left(a-\frac12\right)^2.
+\end{align*}
+所以固定点在中点 $a=1/2$ 时，期望长度达到最大值 $3/4$。
+\end{proof}
+\end{example}
+
+\begin{mytheorem}{随机向量函数的期望}{vector-expectation-formula}
+设 $\boldsymbol X=(X_1,\ldots,X_d)$ 为随机向量，分布测度为 $\mu_{\boldsymbol X}$，$g:\mathbb R^d\to\mathbb R$ 为 Borel 函数。则 $Eg(\boldsymbol X)$ 存在当且仅当 $\displaystyle\int_{\mathbb R^d}g(x)\,\mu_{\boldsymbol X}(dx)$ 存在，此时
+\[
+Eg(\boldsymbol X)
+=\int_{\mathbb R^d}g(x)\,\mu_{\boldsymbol X}(dx).
+\]
+\end{mytheorem}
+
+% 多维结论只给出陈述；沿用一维的简单函数、单调逼近、正负部分解路线补证。
+\begin{proof}
+若 $g=\sum_{i=1}^N a_iI_{B_i}$ 为非负简单函数，$B_i\in\mathcal B(\mathbb R^d)$ 构成有限划分，则其原像事件 $\{\boldsymbol X\in B_i\}$ 也构成 $\Omega$ 的有限可测划分，故
+\[
+Eg(\boldsymbol X)
+=\sum_{i=1}^N a_iP(\boldsymbol X\in B_i)
+=\sum_{i=1}^N a_i\mu_{\boldsymbol X}(B_i)
+=\int_{\mathbb R^d}g\,d\mu_{\boldsymbol X}.
+\]
+若 $g$ 非负，取非负简单函数 $g_n\uparrow g$，则 $g_n(\boldsymbol X)\uparrow g(\boldsymbol X)$。在概率空间与分布空间上分别应用 Levi 定理，
+\[
+Eg(\boldsymbol X)
+=\lim_{n\to\infty}Eg_n(\boldsymbol X)
+=\lim_{n\to\infty}\int_{\mathbb R^d}g_n\,d\mu_{\boldsymbol X}
+=\int_{\mathbb R^d}g\,d\mu_{\boldsymbol X}.
+\]
+最后，对一般实值 $g$，分别对 $g^+,g^-$ 应用非负情形。由于 $(g(\boldsymbol X))^\pm=g^\pm(\boldsymbol X)$，得到两边正部积分相同、负部积分相同，因而存在性等价；存在时将二者相减，即得结论。
+\end{proof}
