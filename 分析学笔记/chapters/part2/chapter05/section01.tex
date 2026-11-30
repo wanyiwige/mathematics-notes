@@ -242,7 +242,7 @@ C_-=C_+=-\pi\ln2.
 \end{solution}
 
 \subsection*{含两个参变量的情形}
-% 按用户要求补充双参数结论、计算步骤与例题，不附定理证明。
+% 按用户要求补充双参数结论与例题，不附定理证明。
 设 $a<b$、$c<d$、$e<g$，记
 \[
 D=[c,d]\times[e,g],\qquad
@@ -259,17 +259,6 @@ I(y,z)=\int_a^b f(x,y,z)\,\dd x.
 \]
 这里取的是两个参变量同时变化时的联合极限。
 \end{theorem}
-
-\textbf{计算步骤：}
-\begin{enumerate}
-\item 确定参变量趋近的点 $(y_0,z_0)$，在定义域内取该点的一个闭矩形邻域；若是给定闭矩形的边界点，则只考虑矩形内的趋近。
-\item 检查 $f(x,y,z)$ 在整个 $[a,b]\times D$ 上连续。若有分母、对数或根式，应同时检查它们在这个集合上是否有定义。
-\item 将 $(y_0,z_0)$ 代入被积函数，再对 $x$ 积分：
-\[
-\lim_{(y,z)\to(y_0,z_0)}\int_a^b f(x,y,z)\,\dd x
-=\int_a^b f(x,y_0,z_0)\,\dd x.
-\]
-\end{enumerate}
 
 \begin{example}\label{ex:p2c5-two-parameter-limit}
 设
@@ -304,12 +293,25 @@ I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x.
 在这个长方体上，三个积分的次序可以任意交换。
 \end{theorem}
 
-\textbf{计算步骤：}
-\begin{enumerate}
-\item 写清 $x,y,z$ 的积分范围，检查 $f$ 在相应闭长方体上连续。
-\item 将 $\displaystyle\iint_D I(y,z)\,\dd y\dd z$ 展开为关于 $x,y,z$ 的三重累次积分。
-\item 比较各个变量的积分难度，选择便于计算的次序，逐次积分。每一步只对当前积分变量积分，其余变量视为常数。
-\end{enumerate}
+\textbf{对两个变量积分，保留一个变量：}
+在同样的连续性条件下，可以分别定义
+\begin{align*}
+K(x)&=\int_e^g\int_c^d f(x,y,z)\,\dd y\dd z,
+&&x\in[a,b],\\
+L(y)&=\int_a^b\int_e^g f(x,y,z)\,\dd z\dd x,
+&&y\in[c,d],\\
+H(z)&=\int_a^b\int_c^d f(x,y,z)\,\dd y\dd x,
+&&z\in[e,g].
+\end{align*}
+这里 $K$ 对 $y,z$ 积分，结果只依赖于 $x$；$L$ 对 $x,z$ 积分，结果只依赖于 $y$；$H$ 对 $x,y$ 积分，结果只依赖于 $z$。每个二重积分的次序都可以交换，而且 $K,L,H$ 分别在对应的闭区间上连续。
+
+若关于所保留变量的偏导数存在且在闭长方体上连续，还可以对这个变量求导，分别有
+\begin{align*}
+K'(x)&=\int_e^g\int_c^d f_x(x,y,z)\,\dd y\dd z,\\
+L'(y)&=\int_a^b\int_e^g f_y(x,y,z)\,\dd z\dd x,\\
+H'(z)&=\int_a^b\int_c^d f_z(x,y,z)\,\dd y\dd x.
+\end{align*}
+每个公式只要求其右端所涉及的相应偏导数连续；区间端点处取相应的单侧导数。
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{example}
@@ -317,24 +319,28 @@ I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x.
 \[
 I(y,z)=\int_0^1 xz e^{xy}\,\dd x.
 \]
-计算 $\displaystyle J=\int_0^1\int_0^1 I(y,z)\,\dd y\dd z$。
+先计算 $\displaystyle H(z)=\int_0^1 I(y,z)\,\dd y$，再计算 $\displaystyle J=\int_0^1 H(z)\,\dd z$。
 \end{example}
 \end{minipage}\par
 \begin{solution}
-函数 $xz e^{xy}$ 在 $[0,1]^3$ 上连续，可以交换积分次序。先对 $y$ 积分，得到
+函数 $xz e^{xy}$ 在 $[0,1]^3$ 上连续。先固定 $z$，交换 $x,y$ 的积分次序。由于
 \[
 \int_0^1 x e^{xy}\,\dd y
-=\left.e^{xy}\right|_{y=0}^{y=1}=e^x-1.
+=\left.e^{xy}\right|_{y=0}^{y=1}=e^x-1,
 \]
-该等式在 $x=0$ 时两端也都为零。因此
+且该等式在 $x=0$ 时两端也都为零，所以
 \begin{align*}
-J
-&=\int_0^1\int_0^1\left[\int_0^1 xz e^{xy}\,\dd x\right]\,\dd y\dd z\\
-&=\int_0^1\int_0^1 z\left[\int_0^1 x e^{xy}\,\dd y\right]\,\dd z\dd x\\
-&=\int_0^1\int_0^1 z(e^x-1)\,\dd z\dd x\\
-&=\frac12\int_0^1(e^x-1)\,\dd x\\
-&=\frac12\left[e^x-x\right]_0^1=\frac{e-2}2.
+H(z)
+&=\int_0^1\left[\int_0^1 xz e^{xy}\,\dd x\right]\,\dd y\\
+&=\int_0^1 z\left[\int_0^1 x e^{xy}\,\dd y\right]\,\dd x\\
+&=z\int_0^1(e^x-1)\,\dd x\\
+&=z\left[e^x-x\right]_0^1=(e-2)z.
 \end{align*}
+对 $x,y$ 两个变量积分后，得到的是关于 $z$ 的函数 $H(z)=(e-2)z$。再对 $z$ 积分，得到
+\[
+J=\int_0^1 H(z)\,\dd z
+=(e-2)\int_0^1 z\,\dd z=\frac{e-2}2.
+\]
 \end{solution}
 
 \subsubsection*{积分号下求导与变限积分}
@@ -367,17 +373,6 @@ F_z(y,z)
 \end{align*}
 积分上下限次序相反时，仍按定向积分理解。
 \end{theorem}
-
-\textbf{计算步骤：}
-\begin{enumerate}
-\item 分别求 $f_y,f_z$，并检查 $f,f_y,f_z$ 的连续性。求关于 $y$ 的偏导数时固定 $z$，求关于 $z$ 的偏导数时固定 $y$。
-\item 若上下限为常数，直接把相应偏导数移入积分号。
-\item 若上下限也依赖于 $(y,z)$，分别求 $\alpha_y,\beta_y,\alpha_z,\beta_z$，再按“被积函数求偏导后的积分，加上上限项，减去下限项”计算。
-\item 若参变量又依赖于 $t$，最后使用复合函数求导法则。例如，$J(t)=F(y(t),z(t))$ 时，
-\[
-J'(t)=F_y(y(t),z(t))y'(t)+F_z(y(t),z(t))z'(t).
-\]
-\end{enumerate}
 
 \begin{example}
 对例~\ref{ex:p2c5-two-parameter-limit} 中的函数
