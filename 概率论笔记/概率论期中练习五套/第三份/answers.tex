@@ -1,0 +1,311 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:3:1}
+\paragraph{题目}
+设 $(\Omega,\mathscr F,P)$ 为概率空间，$A_n\in\mathscr F$。\begin{enumerate}\item 什么叫递增事件列与递减事件列？分别如何定义其极限事件？\item 写出概率的下连续性与上连续性公式，并说明各自要求的单调方向。\end{enumerate}
+\sourceinfo{考点：单调事件列与概率连续性；难度：基础。来源：notes01.tex，第1.2节，定义“事件序列的极限”、定理“概率的连续性”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 若 $A_n\subseteq A_{n+1}$ 对所有 $n\geq1$ 成立，则称为递增事件列，其极限为 $A=\bigcup\limits_{n=1}^{\infty}A_n$。若 $A_{n+1}\subseteq A_n$ 对所有 $n\geq1$ 成立，则称为递减事件列，其极限为 $A=\bigcap\limits_{n=1}^{\infty}A_n$。\item 对递增事件列，下连续性为\[P\left(\bigcup_{n=1}^{\infty}A_n\right)=\lim_{n\to\infty}P(A_n).\]对递减事件列，上连续性为\[P\left(\bigcap_{n=1}^{\infty}A_n\right)=\lim_{n\to\infty}P(A_n).\]这些结论针对概率空间中的事件列；不能把任意非单调事件列直接代入上述公式。\end{enumerate}
+\end{proof}
+\subsection*{第2题}\label{q:3:2}
+\paragraph{题目}
+\begin{enumerate}\item 分别举出概率为 $0$ 但不是空集、概率为 $1$ 但不是全集的事件，须说明所用的概率模型。\item 说明必然事件、不可能事件与满概率事件、零概率事件的区别。\end{enumerate}
+\sourceinfo{考点：零概率与满概率事件；难度：基础。来源：notes01.tex，第1.1节定义“事件”、第1.2节定义“概率与概率空间”、例“可列个零概率事件的并”；单点示例由 notes02.tex 第2.3节均匀分布计算规则给出。}
+\begin{proof}[解答]
+\begin{enumerate}\item 在 $\Omega=(0,1)$ 上取均匀概率，令 $U(\omega)=\omega$。事件 $A=\{U=1/2\}=\{1/2\}$ 非空，但 $P(A)=0$。事件 $B=\Omega\setminus\{1/2\}$ 不是全集，但 $P(B)=1-P(A)=1$。\item 不可能事件是 $\varnothing$，必然事件是 $\Omega$，分别有概率 $0$ 和 $1$。零概率事件只要求 $P(A)=0$，满概率事件只要求 $P(A)=1$，均不限定事件必须是哪一个集合。因此\[A=\varnothing\Longrightarrow P(A)=0,\qquad A=\Omega\Longrightarrow P(A)=1,\]而两个逆命题均被第(1)问的例子否定。\end{enumerate}
+\end{proof}
+\subsection*{第3题}\label{q:3:3}
+\paragraph{题目}
+设 $F(x)=P(X\leq x)$。\begin{enumerate}\item 列出分布函数的单调性、两端极限与连续性要求。\item 定义 $F(a^-)$，写出 $P(X=a)$。\item 对 $a<b$，分别用 $F$ 表示 $P(a<X\leq b)$、$P(a\leq X\leq b)$ 和 $P(a<X<b)$。\end{enumerate}
+\sourceinfo{考点：分布函数与端点概率；难度：基础。来源：notes02.tex，第2.1节，定义“分布函数”、定理“分布函数的基本性质”、例“含跳跃的分布函数”。}
+\begin{proof}[解答]
+\begin{enumerate}\item $F$ 单调不减，且\[\lim_{x\to-\infty}F(x)=0,\qquad \lim_{x\to+\infty}F(x)=1.\]它在每一点右连续：$F(a)=\lim\limits_{x\downarrow a}F(x)$，但未必左连续。\item 左极限记为 $F(a^-)=\lim\limits_{x\uparrow a}F(x)$，点概率为\[P(X=a)=F(a)-F(a^-).\]因此跳跃的高度正是该点的概率。\item 按区间端点是否计入，有\begin{align*}P(a<X\leq b)&=F(b)-F(a),\\P(a\leq X\leq b)&=F(b)-F(a^-),\\P(a<X<b)&=F(b^-)-F(a).\end{align*}\end{enumerate}
+\end{proof}
+\subsection*{第4题}\label{q:3:4}
+\paragraph{题目}
+设 $X\sim N(\mu,\sigma^2)$。\begin{enumerate}\item 写出参数条件、密度及标准化随机变量。\item 令 $\Phi$ 为标准正态分布函数，写出它的对称公式，并用 $\Phi$ 表示 $P(a<X\leq b)$（$a<b$）和 $P(|X-\mu|\leq c\sigma)$（$c\geq0$）。\end{enumerate}
+\sourceinfo{考点：正态分布与标准化；难度：基础。来源：notes02.tex，第2.3节，定义“正态分布”、命题“标准正态分布的对称公式”、推论“正态分布的标准化”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 参数满足 $\mu\in\mathbb R$、$\sigma>0$；记号中的第二个参数是 $\sigma^2$，标准化时除以其正平方根 $\sigma$。密度为\[f_X(x)=\frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\quad x\in\mathbb R.\]标准化结果为\[Z=\frac{X-\mu}{\sigma}\sim N(0,1).\]\item 对所有 $t\in\mathbb R$，$\Phi(-t)=1-\Phi(t)$。所求公式为\begin{align*}P(a<X\leq b)&=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right),\\P(|X-\mu|\leq c\sigma)&=\Phi(c)-\Phi(-c)=2\Phi(c)-1.\end{align*}正态分布的单点概率为零，故这些区间端点开闭不影响概率。\end{enumerate}
+\end{proof}
+\subsection*{第5题}\label{q:3:5}
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 独立同分布，公共分布函数为 $F$，$n\geq2$。\begin{enumerate}\item 定义次序统计量 $X_{(1)},\ldots,X_{(n)}$，并指出样本最小值、最大值和极差。\item 写出 $X_{(1)}$ 与 $X_{(n)}$ 的分布函数；这些公式是否必须假设公共分布有密度？\end{enumerate}
+\sourceinfo{考点：次序统计量与极值；难度：基础。来源：notes03.tex，第3.4节，定义“次序统计量”、定理“单个次序统计量的密度”、例“样本极差的分布”；极值CDF直接对应独立样本的交事件与补事件公式。}
+\begin{proof}[解答]
+\begin{enumerate}\item 对每个样本点，将 $X_1,\ldots,X_n$ 的取值按从小到大排列，重复值保留，得到\[X_{(1)}\leq\cdots\leq X_{(n)}.\]由此定义的随机变量称为次序统计量；其中\[m=X_{(1)}=\min_{1\leq i\leq n}X_i,\quad M=X_{(n)}=\max_{1\leq i\leq n}X_i,\quad R=M-m\]分别为最小值、最大值和极差。\item 对任意 $x\in\mathbb R$，\begin{align*}F_M(x)&=P(M\leq x)=[F(x)]^n,\\F_m(x)&=P(m\leq x)=1-[1-F(x)]^n.\end{align*}这里必须有题设的独立同分布条件，但不要求存在密度，离散分布也可使用。\end{enumerate}
+\end{proof}
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:3:6}
+\paragraph{题目}
+一串钥匙可能落在左口袋或右口袋。设 $L$ 表示“钥匙在左口袋”，$R$ 表示“钥匙在右口袋”，且
+\[
+P(L)=0.4,\qquad P(R)=0.4,\qquad R\subseteq L^{\mathrm c}.
+\]
+检查左口袋后发现没有钥匙，即已知 $L^{\mathrm c}$ 发生。求此时钥匙在右口袋的条件概率 $P(R\mid L^{\mathrm c})$。
+\sourceinfo{考点：条件概率与包含关系；难度：基础。来源：原复习册第1章例题“寻找钥匙”}
+\begin{proof}[解答]
+由 $R\subseteq L^{\mathrm c}$，有 $R\cap L^{\mathrm c}=R$，因此
+\[
+P(R\mid L^{\mathrm c})
+=\frac{P(R\cap L^{\mathrm c})}{P(L^{\mathrm c})}
+=\frac{P(R)}{1-P(L)}
+=\frac{0.4}{0.6}
+=\frac23.
+\]
+\end{proof}
+\subsection*{第7题}\label{q:3:7}
+\paragraph{题目}
+某项血液化验对患者有 $95\%$ 的概率检出阳性，对健康人有 $1\%$ 的概率出现伪阳性，患者占总人口的 $0.5\%$。记 $A$ 为患病，$B$ 为第一次阳性，$B_2$ 为第二次阳性。
+\begin{enumerate}
+\item 若一次化验呈阳性，求此人确实患病的条件概率 $P(A\mid B)$。
+\item 再次接受同样化验，假设两次化验在给定患病状态后条件独立，即
+\[P(B_2\mid A\cap B)=P(B_2\mid A)=0.95,\qquad P(B_2\mid A^{\mathrm c}\cap B)=P(B_2\mid A^{\mathrm c})=0.01.\]
+求连续两次呈阳性后的患病概率 $P(A\mid B\cap B_2)$。
+\end{enumerate}
+\sourceinfo{考点：重复检测与贝叶斯公式；难度：中等。来源：原复习册第1章例题“血液化验与重复检测”}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 设 $A$ 表示“此人患病”，$B$ 表示“第一次化验呈阳性”。则
+\[
+P(A)=0.005,
+\qquad
+P(B\mid A)=0.95,
+\qquad
+P(B\mid A^{\mathrm c})=0.01.
+\]
+由贝叶斯公式，
+\[
+\begin{aligned}
+P(A\mid B)
+&=\frac{P(A)P(B\mid A)}
+{P(A)P(B\mid A)+P(A^{\mathrm c})P(B\mid A^{\mathrm c})}\\
+&=\frac{0.005\times0.95}
+{0.005\times0.95+(1-0.005)\times0.01}\\
+&\approx0.323.
+\end{aligned}
+\]
+因此，即使检验对患者的阳性检出率很高，一次阳性结果所对应的患病概率也只有约 $32.3\%$。原因在于患病率很低，健康人数量很大，伪阳性在全部阳性结果中占据了不可忽略的比例。
+\item 由题设的条件独立性，连续两次呈阳性后，
+\[
+\begin{aligned}
+P(A\mid B\cap B_2)
+&=\frac{P(A)P(B\mid A)P(B_2\mid A)}
+{P(A)P(B\mid A)P(B_2\mid A)
++P(A^{\mathrm c})P(B\mid A^{\mathrm c})P(B_2\mid A^{\mathrm c})}\\
+&=\frac{0.005\times0.95^2}
+{0.005\times0.95^2+0.995\times0.01^2}\\
+&\approx0.978.
+\end{aligned}
+\]
+连续两次阳性使后验患病概率提高到约 $97.8\%$。
+\end{enumerate}
+\end{proof}
+\subsection*{第8题}\label{q:3:8}
+\paragraph{题目}
+只考虑有雨、无雨两种天气。已知今天天气时，明天天气保持不变的条件概率为$p$，$0<p<1$，改变的条件概率为$1-p$。设第一天无雨，求第$n$天也无雨的概率，$n\geq1$。
+\sourceinfo{考点：全概率公式与天气递推；难度：中等。来源：原复习册第3周，作业第5题：两种天气的递推}
+\begin{proof}[解答]
+记$q_n=P(\text{第$n$天无雨})$，则$q_1=1$。按题给的一步转移概率与全概率公式，
+\begin{align*}
+q_{n+1}&=pq_n+(1-p)(1-q_n)\\
+&=(2p-1)q_n+1-p.
+\end{align*}
+因此
+\[q_{n+1}-\frac12=(2p-1)\left(q_n-\frac12\right).\]
+迭代$n-1$次得到
+\[q_n-\frac12=(2p-1)^{n-1}\left(q_1-\frac12\right)=\frac12(2p-1)^{n-1}.\]
+所以
+\[q_n=\frac{1+(2p-1)^{n-1}}2.\]
+$n=1$时将零次幂按1处理，结果为1；$p=1/2$时$n\geq2$的结果为$1/2$。
+\end{proof}
+\subsection*{第9题}\label{q:3:9}
+\paragraph{题目}
+设某仪器在一定时间内发射的粒子总数 $\xi\sim\mathcal P(\lambda)$。给定 $\xi=n$ 时，每个粒子以相同概率 $p$ 被捕捉记录，且各粒子的捕捉结果相互独立，其中 $0<p<1$。记捕捉到的粒子总数为 $\eta$，求 $\eta$ 的分布列，并指出它服从什么常用分布。
+\sourceinfo{考点：泊松分布的独立稀释；难度：中等。来源：原复习册第2章例题“泊松粒子数的独立捕捉”}
+\begin{proof}[解答]
+令 $q=1-p$。给定 $\xi=n$ 时，$\eta$ 的条件分布为 $B(n,p)$。对任意非负整数 $k$，由全概率公式，
+\[
+\begin{aligned}
+P(\eta=k)
+&=\sum_{n=k}^{\infty}P(\xi=n)P(\eta=k\mid\xi=n)\\
+&=\sum_{n=k}^{\infty}\frac{\lambda^n}{n!}e^{-\lambda}
+\binom nk p^kq^{n-k}\\
+&=\frac{e^{-\lambda}(\lambda p)^k}{k!}
+\sum_{n=k}^{\infty}\frac{(\lambda q)^{n-k}}{(n-k)!}\\
+&=\frac{e^{-\lambda}(\lambda p)^k}{k!}
+\sum_{j=0}^{\infty}\frac{(\lambda q)^j}{j!}\\
+&=\frac{(\lambda p)^k}{k!}e^{-\lambda}e^{\lambda q}
+=\frac{(\lambda p)^k}{k!}e^{-\lambda p}.
+\end{aligned}
+\]
+其中换元 $j=n-k$，所以 $\eta\sim\mathcal P(\lambda p)$。
+\end{proof}
+\subsection*{第10题}\label{q:3:10}
+\paragraph{题目}
+一个加油站每周补给一次油。如果它每周的销售量（单位：千升）为随机变量 $X$，且 $X$ 的密度为
+\[
+f(x)=\begin{cases}0.05(1-x/100)^4,&0\leq x\leq100,\\0,&\text{其他。}\end{cases}
+\]
+设 $a$ 表示储油罐的最大储油量（单位：千升）。问 $a$ 至少取多大整数，才能把一周内缺油的概率控制到 $0.01$ 以下？
+\sourceinfo{考点：尾概率与容量阈值；难度：基础。来源：原复习册第7周，作业第3题：储油量}
+\begin{proof}[解答]
+每周开始时储满油，缺油事件为 $\{X>a\}$。当 $0\leq a\leq100$ 时，令 $u=1-x/100$，得到
+\begin{align*}
+\P(X>a)
+&=\int_a^{100}0.05(1-x/100)^4\,dx\\
+&=5\int_0^{1-a/100}u^4\,du
+=(1-a/100)^5.
+\end{align*}
+因此要求
+\[
+(1-a/100)^5<0.01
+\quad\Longleftrightarrow\quad
+a>100(1-0.01^{1/5})\approx60.1893.
+\]
+满足条件的最小整数为 $61$。其中 $a=60$ 时缺油概率为 $0.4^5=0.01024>0.01$，而 $a=61$ 时为 $0.39^5\approx0.00902<0.01$。
+\end{proof}
+\subsection*{第11题}\label{q:3:11}
+\paragraph{题目}
+设 $X\sim N(12,4)$。若 $\P(X>c)=0.1$，求 $c$（结果保留2位小数）。
+\sourceinfo{考点：正态分位点；难度：基础。来源：原复习册第9周，作业第4题：正态分位点}
+\begin{proof}[解答]
+由标准化，
+\[
+0.1=\P\left(\frac{X-12}{2}>\frac{c-12}{2}\right)
+=1-\Phi\left(\frac{c-12}{2}\right).
+\]
+因此 $(c-12)/2=\Phi^{-1}(0.9)\approx1.28155157$，即
+\[
+c=12+2\Phi^{-1}(0.9)\approx14.56310313.
+\]
+\end{proof}
+\subsection*{第12题}\label{q:3:12}
+\paragraph{题目}
+已知 $X$ 的分布列为
+\[
+\begin{array}{c|ccccc}
+X&-2&-1&0&1&2\\ \hline
+P&0.2&0.1&0.1&0.3&0.3
+\end{array},
+\]
+求 $Y=X^2+X$ 的分布列。
+\sourceinfo{考点：离散随机变量函数的分布；难度：基础。来源：原复习册第2章例题“离散型随机变量的多项式变换”}
+\begin{proof}[解答]
+逐项计算并保留原来的概率：
+\[
+\begin{array}{c|ccccc}
+X&-2&-1&0&1&2\\ \hline
+Y=X^2+X&2&0&0&2&6\\
+P&0.2&0.1&0.1&0.3&0.3
+\end{array}.
+\]
+$Y=0$ 对应 $X=-1,0$，$Y=2$ 对应 $X=-2,1$，$Y=6$ 对应 $X=2$。合并后得到
+\[
+\begin{array}{c|ccc}
+Y&0&2&6\\ \hline
+P&0.2&0.5&0.3
+\end{array}.
+\]
+三个概率之和为 $1$。
+\end{proof}
+\subsection*{第13题}\label{q:3:13}
+\paragraph{题目}
+设 $X\sim P(\lambda_1)$、$Y\sim P(\lambda_2)$ 相互独立，$\lambda_1,\lambda_2>0$，求给定 $X+Y=n$ 时 $X$ 的分布，$n$ 为非负整数。
+\sourceinfo{考点：泊松变量给定和的条件分布；难度：中等。来源：原复习册第3章例题“给定独立泊松变量的和”}
+\begin{proof}[解答]
+泊松可加性给出 $X+Y\sim P(\lambda_1+\lambda_2)$，故该条件事件具有正概率。对 $0\leq k\leq n$，
+\begin{align*}
+P(X=k\mid X+Y=n)
+&=\frac{P(X=k,Y=n-k)}{P(X+Y=n)}\\
+&=\frac{\dfrac{\lambda_1^k}{k!}e^{-\lambda_1}
+ \dfrac{\lambda_2^{n-k}}{(n-k)!}e^{-\lambda_2}}
+ {\dfrac{(\lambda_1+\lambda_2)^n}{n!}e^{-(\lambda_1+\lambda_2)}}\\
+&=\binom nk\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+ \left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\end{align*}
+其他 $k$ 的条件概率为 $0$。所以条件分布为
+\[
+X\mid(X+Y=n)\sim B\left(n,\frac{\lambda_1}{\lambda_1+\lambda_2}\right).
+\]
+当 $n=0$ 时，条件下 $X=0$ 的概率为 $1$。
+\end{proof}
+\subsection*{第14题}\label{q:3:14}
+\paragraph{题目}
+设 $(X,Y)$ 有联合密度函数
+\[
+f(x,y)=Ax^{-3}y^{-2},\qquad 1<x,\quad x^{-1}<y<x,
+\]
+区域外为 $0$。（1）求 $A$；（2）求边缘密度 $f_X(x),f_Y(y)$；（3）求 $P(1<X<2)$、$P(\frac12<Y<2)$。
+\sourceinfo{考点：无界曲边区域与边缘密度；难度：提高。来源：原复习册第10周，作业第4题：双曲线之间的联合密度}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 对固定 $x>1$，
+\[
+\int_{1/x}^xy^{-2}dy=x-\frac1x.
+\]
+于是
+\[
+1=A\int_1^\infty(x^{-2}-x^{-4})\,dx=A\left(1-\frac13\right),
+\qquad A=\frac32.
+\]
+\item 由上一计算，
+\[
+f_X(x)=\begin{cases}\frac32(x^{-2}-x^{-4}),&x>1,\\0,&\text{其他}.\end{cases}
+\]
+固定 $y>0$，若 $0<y<1$，则 $x>1/y$；若 $y\geq1$，则 $x>y$。设 $L=\max(y,1/y)$，有
+\[
+f_Y(y)=\frac32y^{-2}\int_L^\infty x^{-3}dx=\frac34y^{-2}L^{-2}.
+\]
+因此可取
+\[
+f_Y(y)=\begin{cases}\frac34,&0<y<1,\\\frac3{4y^4},&y\geq1,\\0,&y\leq0.\end{cases}
+\]
+\item 使用边缘密度，
+\begin{align*}
+P(1<X<2)&=\frac32\int_1^2(x^{-2}-x^{-4})dx
+=\left[-\frac3{2x}+\frac1{2x^3}\right]_1^2=\frac5{16},\\
+P\left(\frac12<Y<2\right)
+&=\int_{1/2}^1\frac34dy+\int_1^2\frac3{4y^4}dy
+=\frac38+\frac14\left(1-\frac18\right)=\frac{19}{32}.
+\end{align*}
+\end{enumerate}
+\end{proof}
+\subsection*{第15题}\label{q:3:15}
+\paragraph{题目}
+某机器里有五台发动机，寿命独立同分布，密度为 $f(t)=te^{-t}$，$t>0$，其他处为 $0$。只要五台发动机中至少有三台正常工作，机器就能正常工作。求机器正常工作时间的密度。提示：机器寿命可以表示为某个次序统计量。
+\sourceinfo{考点：系统寿命与次序统计量；难度：中等。来源：原复习册第12周，作业第5题：五台发动机组成的机器寿命}
+\begin{proof}[解答]
+记五台发动机寿命为 $T_1,\ldots,T_5$，按递增顺序排列为 $T_{(1)}<\cdots<T_{(5)}$；等值情况概率为 $0$。
+前两台失效后仍有三台工作；第三台失效后只剩两台工作。因此机器寿命为 $T=T_{(3)}$。
+
+单台发动机的分布函数为
+\[
+F(t)=\int_0^t se^{-s}ds=1-(1+t)e^{-t},\qquad t>0.
+\]
+单个次序统计量密度公式给出
+\begin{align*}
+f_T(t)
+&=\frac{5!}{(3-1)!(5-3)!}[F(t)]^{3-1}[1-F(t)]^{5-3}f(t)\\
+&=30[1-(1+t)e^{-t}]^2[(1+t)e^{-t}]^2te^{-t}\\
+&=30t(1+t)^2e^{-3t}[1-(1+t)e^{-t}]^2,\qquad t>0.
+\end{align*}
+$t\leq0$ 时密度取 $0$。
+\end{proof}
+\clearpage\section*{答案速查}
+\begin{enumerate}[label=\arabic*.]
+\item 递增取并、下连续；递减取交、上连续。两种情形均有极限事件的概率等于概率的极限。
+\item $\varnothing\Rightarrow$ 零概率，$\Omega\Rightarrow$ 满概率；逆向一般不成立。连续均匀模型中的单点非空而概率为零。
+\item CDF 右连续；跳高为 $P(X=a)$。右端闭用 $F(b)$、开用 $F(b^-)$；左端闭减 $F(a^-)$、开减 $F(a)$。
+\item $N(\mu,\sigma^2)$ 标准化用 $(X-\mu)/\sigma$；$\Phi(-t)=1-\Phi(t)$；中心 $c\sigma$ 区间概率为 $2\Phi(c)-1$。
+\item 排序后首项最小、末项最大；极差为末减首。独立同分布时 $F_M=F^n$，$F_m=1-(1-F)^n$，不要求密度。
+\item $P(R\mid L^{\mathrm c})=2/3$。
+\item （1）$P(A\mid B)=95/294\approx0.3231$；（2）$P(A\mid B\cap B_2)=9025/9224\approx0.9784$。
+\item $P(\text{第}n\text{天无雨})=[1+(2p-1)^{n-1}]/2$，$n\geq1$，零次幂按$1$处理。
+\item $\eta\sim\mathcal P(\lambda p)$，即$P(\eta=k)=e^{-\lambda p}(\lambda p)^k/k!$，$k=0,1,\ldots$。
+\item 最小整数储油量为$61$千升；临界条件为$a>100(1-0.01^{1/5})\approx60.1893$。
+\item $c=12+2\Phi^{-1}(0.9)\approx14.56$。
+\item $P(Y=0)=0.2$，$P(Y=2)=0.5$，$P(Y=6)=0.3$，其他取值概率为$0$。
+\item $X\mid(X+Y=n)\sim B(n,\lambda_1/(\lambda_1+\lambda_2))$；即$P(X=k\mid X+Y=n)=\binom nk\dfrac{\lambda_1^k\lambda_2^{n-k}}{(\lambda_1+\lambda_2)^n}$（$k=0,\ldots,n$），其他处为$0$。
+\item （1）$A=3/2$；（2）$f_X(x)=\frac32(x^{-2}-x^{-4})$（$x>1$），其他处为$0$；$f_Y(y)=\begin{cases}3/4,&0<y<1,\\3/(4y^4),&y\geq1,\\0,&y\leq0;\end{cases}$（3）$P(1<X<2)=5/16$，$P(1/2<Y<2)=19/32$。
+\item 机器寿命为$T_{(3)}$，密度为$f_T(t)=30t(1+t)^2e^{-3t}[1-(1+t)e^{-t}]^2$（$t>0$），$t\leq0$时为$0$。
+\end{enumerate}

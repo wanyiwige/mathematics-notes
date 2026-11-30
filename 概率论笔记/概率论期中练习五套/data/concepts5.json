@@ -1,0 +1,44 @@
+{
+  "5": [
+    {
+      "question": "写出事件 $A$ 的示性函数 $I_A$ 的定义，并用 $I_A,I_B$ 表示补事件、交事件和并事件的示性函数。无需证明。",
+      "solution": "设 $A$ 是概率空间 $(\\Omega,\\mathscr F,P)$ 中的事件。其示性函数为\n\\[\nI_A(\\omega)=\\begin{cases}1,&\\omega\\in A,\\\\0,&\\omega\\notin A.\\end{cases}\n\\]\n对任意 $\\omega\\in\\Omega$，有\n\\[\nI_{A^c}=1-I_A,\\qquad I_{A\\cap B}=I_AI_B,\\qquad I_{A\\cup B}=I_A+I_B-I_AI_B.\n\\]\n这些都是逐点成立的函数等式。",
+      "summary": "$I_A=1$于$A$上、$0$于$A^c$上；$I_{A^c}=1-I_A$，$I_{AB}=I_AI_B$，$I_{A\\cup B}=I_A+I_B-I_AI_B$。",
+      "source": "原复习册第2.1节例题“示性函数”及第5周作业第3题。",
+      "topic": "示性函数及事件运算",
+      "difficulty": "基础"
+    },
+    {
+      "question": "按复习册的参数顺序，写出 $\\Gamma(\\alpha,\\lambda)$ 分布和 $\\operatorname{Beta}(a,b)$ 分布的密度、参数范围和取值范围。说明 $\\Gamma$ 分布第二参数的含义。",
+      "solution": "对 $\\alpha>0,\\lambda>0$，$\\Gamma(\\alpha,\\lambda)$ 的密度为\n\\[\nf(x)=\\begin{cases}\\dfrac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x},&x>0,\\\\0,&x\\leq0.\\end{cases}\n\\]\n$\\alpha$是形状参数，$\\lambda$是率参数，不能按尺度参数代入。\n对 $a>0,b>0$，$\\operatorname{Beta}(a,b)$ 的密度为\n\\[\ng(x)=\\begin{cases}\\dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)},&0<x<1,\\\\0,&\\text{其他}.\\end{cases}\n\\]\n其中\n\\[\n\\Gamma(\\alpha)=\\int_0^\\infty t^{\\alpha-1}e^{-t}\\,dt,\\qquad\nB(a,b)=\\int_0^1t^{a-1}(1-t)^{b-1}\\,dt\n=\\frac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)}.\n\\]",
+      "summary": "$\\Gamma(\\alpha,\\lambda)$：$\\lambda^\\alpha x^{\\alpha-1}e^{-\\lambda x}/\\Gamma(\\alpha)$，$x>0$，第二参数为率；Beta：$x^{a-1}(1-x)^{b-1}/B(a,b)$，$0<x<1$；所有参数均为正。",
+      "source": "原复习册第2.3节定义“Gamma函数与Gamma分布”“贝塔函数与贝塔分布”。",
+      "topic": "Gamma、Beta分布的定义与参数",
+      "difficulty": "基础"
+    },
+    {
+      "question": "举反例说明“两个随机变量同分布就一定相互独立”不成立。再举例说明“相互独立就一定同分布”也不成立。给出必要的概率说明即可。",
+      "solution": "第一个反例：设 $Z$ 以各 $1/2$ 的概率取 $0,1$，令 $X=Z,Y=Z$。两者同分布，但\n\\[\nP(X=1,Y=1)=\\frac12\\ne\\frac14=P(X=1)P(Y=1),\n\\]\n所以不独立。\n第二个反例：令 $X\\equiv0,Y\\equiv1$。两者的分布不同。对任意博雷尔集合 $A,B$，对应事件都是全集或空集，故\n\\[\nP(X\\in A,Y\\in B)=I_{\\{0\\in A\\}}I_{\\{1\\in B\\}}\n=P(X\\in A)P(Y\\in B).\n\\]\n所以两者相互独立。“独立同分布”要求独立性和分布相同同时成立，二者互不蕴含。",
+      "summary": "同分布不独立：$X=Y=Z$，$P(Z=0)=P(Z=1)=1/2$；独立不同分布：$X\\equiv0,Y\\equiv1$。",
+      "source": "原复习册第3.2节“随机变量的相互独立”“独立同分布”定义及分布分解判据。",
+      "topic": "同分布与独立性的反例",
+      "difficulty": "基础"
+    },
+    {
+      "question": "什么是两个密度的卷积？若 $X,Y$ 相互独立，密度分别为 $f_X,f_Y$，写出 $X+Y$ 的密度公式，并说明独立性在该公式中起什么作用。无需证明。",
+      "solution": "两个密度的卷积定义为\n\\[\n(f_X*f_Y)(z)=\\int_{-\\infty}^{\\infty}f_X(x)f_Y(z-x)\\,dx.\n\\]\n当 $X,Y$ 独立时，其和 $Z=X+Y$ 的密度可取为\n\\[\nf_Z(z)=(f_X*f_Y)(z).\n\\]\n独立性使联合密度分解为 $f_{X,Y}(x,y)=f_X(x)f_Y(y)$。一般有联合密度但不独立时，应使用\n\\[\nf_Z(z)=\\int_{-\\infty}^{\\infty}f_{X,Y}(x,z-x)\\,dx,\n\\]\n不能擅自将联合密度替换为边缘密度的乘积。",
+      "summary": "$f_{X+Y}(z)=\\displaystyle\\int_{\\mathbb R}f_X(x)f_Y(z-x)\\,dx$（独立时）；不独立时积分中须用$f_{X,Y}(x,z-x)$。",
+      "source": "原复习册第3.2节定理“独立随机变量求和的卷积公式”及第3.5节例题“引入辅助变量求和的密度”。",
+      "topic": "卷积及独立性条件",
+      "difficulty": "基础"
+    },
+    {
+      "question": "写出二维变量变换求联合密度的公式，说明所需的一一性、可微性和雅可比条件。若变换有有限个一一分支，应如何合并各分支的密度？无需证明。",
+      "solution": "设 $(X,Y)$ 的密度为 $f$，在开区域 $D$ 上取值的概率为 $1$。设变换 $g:D\\to E$ 是开集之间的一一连续可微映射，且正向雅可比行列式处处非零。记逆映射为 $h=(h_1,h_2)$。则 $(U,V)=g(X,Y)$ 的密度可取为\n\\[\np(u,v)=\\begin{cases}\nf(h_1(u,v),h_2(u,v))\\left|\\dfrac{\\partial(h_1,h_2)}{\\partial(u,v)}\\right|,&(u,v)\\in E,\\\\\n0,&(u,v)\\notin E.\n\\end{cases}\n\\]\n这里必须取逆雅可比的绝对值，并且将原密度在逆点处取值。\n若原区域除零概率边界外分成有限个互不相交的一一分支 $D_j$，相应像为 $E_j$，逆映射为 $h_j$，则同一个像点可能有多个原像，各分支贡献相加：\n\\[\np(u,v)=\\sum_j f(h_j(u,v))|\\det Dh_j(u,v)|I_{E_j}(u,v).\n\\]\n每个分支仍须满足相应的可微及非零雅可比条件。",
+      "summary": "一一可微、雅可比非零、原区域全概率；$p=f\\circ h\\,|\\det Dh|$，像外为0；多分支对所有有效原像的贡献求和。",
+      "source": "原复习册第3.5节定理“二维一一变换的密度公式”及第12周作业第6题的两个逆分支。",
+      "topic": "二维换元与雅可比",
+      "difficulty": "基础"
+    }
+  ]
+}

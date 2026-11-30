@@ -1,0 +1,97 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:2:1}
+\begin{enumerate}
+\item 古典概型的两个基本条件是什么？写出事件概率公式。
+\item 几何概型要求样本空间及取样规律满足什么条件？写出事件概率公式，并说明为什么不能只根据“随机选取”就使用体积比。
+\end{enumerate}
+\medskip
+\subsection*{第2题}\label{q:2:2}
+\begin{enumerate}
+\item 对 $n\geq2$ 个事件，分别写出两两独立和相互独立的定义，并说明二者的蕴含关系。
+\item 两个事件互斥与独立分别表示什么？当两个事件的概率均为正时，它们能否既互斥又独立？
+\end{enumerate}
+\medskip
+\subsection*{第3题}\label{q:2:3}
+\begin{enumerate}
+\item 写出二项分布 $B(n,p)$ 的参数条件、取值范围及分布列，并说明其伯努利试验意义。
+\item 写出几何分布 $G(p)$ 的参数条件、取值范围及分布列。按本笔记的约定，它记录首次成功的试验次数还是成功前的失败次数？
+\end{enumerate}
+\medskip
+\subsection*{第4题}\label{q:2:4}
+\begin{enumerate}
+\item 写出均匀分布 $U(a,b)$ 和指数分布 $\operatorname{Exp}(\lambda)$ 的参数条件与概率密度。
+\item 写出指数分布的无记忆性公式，说明参数及条件事件的要求和该公式的意义。
+\end{enumerate}
+\medskip
+\subsection*{第5题}\label{q:2:5}
+举出三个事件两两独立但不相互独立的反例。应明确给出试验和三个事件，并计算必要的单事件概率、两事件交概率及三事件交概率来核验。
+\medskip
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:2:6}
+某玻璃器皿第一次落下时摔坏的概率为0.3。若第一次落下没有摔坏，则第二次落下摔坏的条件概率为0.6；若前两次落下都没有摔坏，则第三次落下摔坏的条件概率为0.9。求该玻璃器皿三次落下都没有摔坏的概率。
+\medskip
+\subsection*{第7题}\label{q:2:7}
+在有 $n$ 人参加的晚会上，每人带来一顶各不相同的帽子。离场时，每人从随机混放的帽子中无放回地抽取一顶，所有分配方式等可能。求：
+\begin{enumerate}
+\item 至少有一人抽到自己帽子的概率。
+\item 当 $n\to\infty$ 时，至少有一人抽到自己帽子与无人抽到自己帽子的概率极限。
+\end{enumerate}
+\medskip
+\subsection*{第8题}\label{q:2:8}
+子试验 $1$ 为掷一枚均匀骰子，$\Omega_1=\{1,2,3,4,5,6\}$；子试验 $2$ 为从红、白、蓝三个球中等概率取一个，$\Omega_2=\{\text{红},\text{白},\text{蓝}\}$。两个子试验相互独立。
+\begin{enumerate}
+\item 求每个联合结果 $(i,c)\in\Omega_1\times\Omega_2$ 的概率。
+\item 对任意 $A\subseteq\Omega_1$、$B\subseteq\Omega_2$，验证 $P(A\times B)=P_1(A)P_2(B)$。
+\end{enumerate}
+\medskip
+\subsection*{第9题}\label{q:2:9}
+有 $r$ 种不同优惠券，每次收集一张，每一种被收集到的概率均为 $1/r$，各次收集相互独立。设 $T$ 为首次收集齐全部 $r$ 种优惠券时累计收集的张数，求 $P(T=n)$。
+\medskip
+\subsection*{第10题}\label{q:2:10}
+设随机变量$X$的分布函数为
+\[
+F(t)=\begin{cases}
+0,&t<-2,\\
+\dfrac15,&-2\leq t<-1,\\
+Bt+A,&-1\leq t<0,\\
+1-\dfrac12e^{-t},&t\geq0,
+\end{cases}
+\]
+其中$A$和$B$是未知常数，并且$\P(X=-1)=1/5$，$\P(X=0)=0$。
+\begin{enumerate}
+\item 求常数$A$和$B$。
+\item 求概率$\P(-1\leq X\leq-1/2)$。
+\end{enumerate}
+\medskip
+\subsection*{第11题}\label{q:2:11}
+从早上7点开始，每隔15分钟都有一趟列车开往A地，而从7:05开始，每隔15分钟有一趟列车开往B地。
+\begin{enumerate}
+\item 如果某位乘客在7点到8点之间到达车站的时间服从均匀分布。他到达车站以后，无论下一趟进站的列车是开往A地还是开往B地的，他立刻上那一列车。那么他乘上开往A地的列车的概率是多大？
+\item 如果该乘客在早上7:10到8:10之间到达车站的时间服从均匀分布，请回答(a)中相同的问题。
+\end{enumerate}
+\medskip
+\subsection*{第12题}\label{q:2:12}
+某类电子管的寿命 $X$（单位：小时）具有密度
+\[
+f(x)=
+\begin{cases}
+\dfrac{100}{x^2},&x>100,\\[0.4em]
+0,&x\leq100.
+\end{cases}
+\]
+现有 $5$ 个具有相同寿命分布且相互独立的电子管，求 $150$ 小时内恰有 $2$ 个原装电子管因寿命耗尽需要更换的概率。
+\medskip
+\subsection*{第13题}\label{q:2:13}
+设联合密度在 $x^2\leq y\leq x$ 内为 $6$，其余为 $0$。
+\begin{enumerate}
+\item 求边缘密度 $f_X,f_Y$。
+
+\item 求 $P(-1<X\leq1/2)$。
+\end{enumerate}
+\medskip
+\subsection*{第14题}\label{q:2:14}
+甲的保龄球得分近似服从 $N(170,20^2)$，乙的得分近似服从 $N(160,15^2)$。甲、乙每人玩一局，得分相互独立。求以下事件的近似概率，保留4位小数：（1）甲得分高一些；（2）两人总得分超过 $350$。提示：正态分布的线性性。
+\medskip
+\subsection*{第15题}\label{q:2:15}
+设 $X_1,\ldots,X_n$ 独立同分布于参数为 $\lambda$ 的指数分布。求极差 $R=X_{(n)}-X_{(1)}$ 的密度函数。
+\medskip

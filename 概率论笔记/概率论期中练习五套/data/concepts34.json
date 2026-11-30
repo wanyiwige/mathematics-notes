@@ -1,0 +1,86 @@
+{
+  "3": [
+    {
+      "question": "设 $(\\Omega,\\mathscr F,P)$ 为概率空间，$A_n\\in\\mathscr F$。\\begin{enumerate}\\item 什么叫递增事件列与递减事件列？分别如何定义其极限事件？\\item 写出概率的下连续性与上连续性公式，并说明各自要求的单调方向。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 若 $A_n\\subseteq A_{n+1}$ 对所有 $n\\geq1$ 成立，则称为递增事件列，其极限为 $A=\\bigcup\\limits_{n=1}^{\\infty}A_n$。若 $A_{n+1}\\subseteq A_n$ 对所有 $n\\geq1$ 成立，则称为递减事件列，其极限为 $A=\\bigcap\\limits_{n=1}^{\\infty}A_n$。\\item 对递增事件列，下连续性为\\[P\\left(\\bigcup_{n=1}^{\\infty}A_n\\right)=\\lim_{n\\to\\infty}P(A_n).\\]对递减事件列，上连续性为\\[P\\left(\\bigcap_{n=1}^{\\infty}A_n\\right)=\\lim_{n\\to\\infty}P(A_n).\\]这些结论针对概率空间中的事件列；不能把任意非单调事件列直接代入上述公式。\\end{enumerate}",
+      "summary": "递增取并、下连续；递减取交、上连续。两种情形均有极限事件的概率等于概率的极限。",
+      "source": "notes01.tex，第1.2节，定义“事件序列的极限”、定理“概率的连续性”。",
+      "topic": "单调事件列与概率连续性",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\\item 分别举出概率为 $0$ 但不是空集、概率为 $1$ 但不是全集的事件，须说明所用的概率模型。\\item 说明必然事件、不可能事件与满概率事件、零概率事件的区别。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 在 $\\Omega=(0,1)$ 上取均匀概率，令 $U(\\omega)=\\omega$。事件 $A=\\{U=1/2\\}=\\{1/2\\}$ 非空，但 $P(A)=0$。事件 $B=\\Omega\\setminus\\{1/2\\}$ 不是全集，但 $P(B)=1-P(A)=1$。\\item 不可能事件是 $\\varnothing$，必然事件是 $\\Omega$，分别有概率 $0$ 和 $1$。零概率事件只要求 $P(A)=0$，满概率事件只要求 $P(A)=1$，均不限定事件必须是哪一个集合。因此\\[A=\\varnothing\\Longrightarrow P(A)=0,\\qquad A=\\Omega\\Longrightarrow P(A)=1,\\]而两个逆命题均被第(1)问的例子否定。\\end{enumerate}",
+      "summary": "$\\varnothing\\Rightarrow$ 零概率，$\\Omega\\Rightarrow$ 满概率；逆向一般不成立。连续均匀模型中的单点非空而概率为零。",
+      "source": "notes01.tex，第1.1节定义“事件”、第1.2节定义“概率与概率空间”、例“可列个零概率事件的并”；单点示例由 notes02.tex 第2.3节均匀分布计算规则给出。",
+      "topic": "零概率与满概率事件",
+      "difficulty": "基础"
+    },
+    {
+      "question": "设 $F(x)=P(X\\leq x)$。\\begin{enumerate}\\item 列出分布函数的单调性、两端极限与连续性要求。\\item 定义 $F(a^-)$，写出 $P(X=a)$。\\item 对 $a<b$，分别用 $F$ 表示 $P(a<X\\leq b)$、$P(a\\leq X\\leq b)$ 和 $P(a<X<b)$。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item $F$ 单调不减，且\\[\\lim_{x\\to-\\infty}F(x)=0,\\qquad \\lim_{x\\to+\\infty}F(x)=1.\\]它在每一点右连续：$F(a)=\\lim\\limits_{x\\downarrow a}F(x)$，但未必左连续。\\item 左极限记为 $F(a^-)=\\lim\\limits_{x\\uparrow a}F(x)$，点概率为\\[P(X=a)=F(a)-F(a^-).\\]因此跳跃的高度正是该点的概率。\\item 按区间端点是否计入，有\\begin{align*}P(a<X\\leq b)&=F(b)-F(a),\\\\P(a\\leq X\\leq b)&=F(b)-F(a^-),\\\\P(a<X<b)&=F(b^-)-F(a).\\end{align*}\\end{enumerate}",
+      "summary": "CDF 右连续；跳高为 $P(X=a)$。右端闭用 $F(b)$、开用 $F(b^-)$；左端闭减 $F(a^-)$、开减 $F(a)$。",
+      "source": "notes02.tex，第2.1节，定义“分布函数”、定理“分布函数的基本性质”、例“含跳跃的分布函数”。",
+      "topic": "分布函数与端点概率",
+      "difficulty": "基础"
+    },
+    {
+      "question": "设 $X\\sim N(\\mu,\\sigma^2)$。\\begin{enumerate}\\item 写出参数条件、密度及标准化随机变量。\\item 令 $\\Phi$ 为标准正态分布函数，写出它的对称公式，并用 $\\Phi$ 表示 $P(a<X\\leq b)$（$a<b$）和 $P(|X-\\mu|\\leq c\\sigma)$（$c\\geq0$）。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 参数满足 $\\mu\\in\\mathbb R$、$\\sigma>0$；记号中的第二个参数是 $\\sigma^2$，标准化时除以其正平方根 $\\sigma$。密度为\\[f_X(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right),\\quad x\\in\\mathbb R.\\]标准化结果为\\[Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1).\\]\\item 对所有 $t\\in\\mathbb R$，$\\Phi(-t)=1-\\Phi(t)$。所求公式为\\begin{align*}P(a<X\\leq b)&=\\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right)-\\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right),\\\\P(|X-\\mu|\\leq c\\sigma)&=\\Phi(c)-\\Phi(-c)=2\\Phi(c)-1.\\end{align*}正态分布的单点概率为零，故这些区间端点开闭不影响概率。\\end{enumerate}",
+      "summary": "$N(\\mu,\\sigma^2)$ 标准化用 $(X-\\mu)/\\sigma$；$\\Phi(-t)=1-\\Phi(t)$；中心 $c\\sigma$ 区间概率为 $2\\Phi(c)-1$。",
+      "source": "notes02.tex，第2.3节，定义“正态分布”、命题“标准正态分布的对称公式”、推论“正态分布的标准化”。",
+      "topic": "正态分布与标准化",
+      "difficulty": "基础"
+    },
+    {
+      "question": "设 $X_1,\\ldots,X_n$ 独立同分布，公共分布函数为 $F$，$n\\geq2$。\\begin{enumerate}\\item 定义次序统计量 $X_{(1)},\\ldots,X_{(n)}$，并指出样本最小值、最大值和极差。\\item 写出 $X_{(1)}$ 与 $X_{(n)}$ 的分布函数；这些公式是否必须假设公共分布有密度？\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 对每个样本点，将 $X_1,\\ldots,X_n$ 的取值按从小到大排列，重复值保留，得到\\[X_{(1)}\\leq\\cdots\\leq X_{(n)}.\\]由此定义的随机变量称为次序统计量；其中\\[m=X_{(1)}=\\min_{1\\leq i\\leq n}X_i,\\quad M=X_{(n)}=\\max_{1\\leq i\\leq n}X_i,\\quad R=M-m\\]分别为最小值、最大值和极差。\\item 对任意 $x\\in\\mathbb R$，\\begin{align*}F_M(x)&=P(M\\leq x)=[F(x)]^n,\\\\F_m(x)&=P(m\\leq x)=1-[1-F(x)]^n.\\end{align*}这里必须有题设的独立同分布条件，但不要求存在密度，离散分布也可使用。\\end{enumerate}",
+      "summary": "排序后首项最小、末项最大；极差为末减首。独立同分布时 $F_M=F^n$，$F_m=1-(1-F)^n$，不要求密度。",
+      "source": "notes03.tex，第3.4节，定义“次序统计量”、定理“单个次序统计量的密度”、例“样本极差的分布”；极值CDF直接对应独立样本的交事件与补事件公式。",
+      "topic": "次序统计量与极值",
+      "difficulty": "基础"
+    }
+  ],
+  "4": [
+    {
+      "question": "设 $\\Omega$ 为非空集合，$\\mathscr F$ 为 $\\Omega$ 的一些子集组成的集合类。\\begin{enumerate}\\item $\\mathscr F$ 成为 $\\sigma$-代数须满足哪三个条件？什么是可测空间？\\item 写出 $\\varnothing\\in\\mathscr F$ 及对可数交封闭这两个结论；仅对有限并封闭是否足以代替对可数并封闭？\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 三个条件为：$\\Omega\\in\\mathscr F$；$A\\in\\mathscr F$ 时 $A^c=\\Omega\\setminus A\\in\\mathscr F$；任意 $A_n\\in\\mathscr F$（$n\\geq1$）都满足\\[\\bigcup_{n=1}^{\\infty}A_n\\in\\mathscr F.\\]此时 $\\mathscr F$ 称为 $\\Omega$ 上的 $\\sigma$-代数，也称 $\\sigma$-域或事件域；二元组 $(\\Omega,\\mathscr F)$ 称为可测空间，$\\mathscr F$ 中的集合称为可测集。\\item 有\\[\\varnothing=\\Omega^c\\in\\mathscr F,\\qquad \\bigcap_{n=1}^{\\infty}A_n=\\left(\\bigcup_{n=1}^{\\infty}A_n^c\\right)^c\\in\\mathscr F.\\]仅有有限并封闭一般不够，可数并封闭是定义中的要求。\\end{enumerate}",
+      "summary": "$\\sigma$-代数包含全集，对补和可数并封闭；从而包含空集并对可数交封闭。$(\\Omega,\\mathscr F)$ 为可测空间。",
+      "source": "notes01.tex，第1.2节，定义“$\\sigma$-域与可测空间”。",
+      "topic": "sigma代数与可测空间",
+      "difficulty": "基础"
+    },
+    {
+      "question": "进行 $n$ 次伯努利试验，$n\\geq1$ 为整数。\\begin{enumerate}\\item 什么是伯努利试验与独立重复试验？\\item 若各次试验相互独立且每次成功概率均为 $p\\in(0,1)$，写出成功总次数 $S_n$ 的分布、取值范围及至少成功一次的概率。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 伯努利试验只有成功与失败两个结果。独立重复试验要求各次子试验相互独立且同分布；在本题中，即每次使用相同的成功概率 $p$，并且任意若干次指定结果同时出现的概率等于各自概率的乘积。\\item 令 $I_i$ 在第 $i$ 次成功时为 $1$、失败时为 $0$，则 $S_n=\\sum_{i=1}^n I_i$。有\\[S_n\\sim B(n,p),\\qquad P(S_n=k)=\\binom nk p^k(1-p)^{n-k},\\quad k=0,1,\\ldots,n.\\]其余取值概率为零；至少成功一次的概率为\\[P(S_n\\geq1)=1-(1-p)^n.\\]\\end{enumerate}",
+      "summary": "独立且成功率相同的 $n$ 次伯努利试验：成功数服从 $B(n,p)$；至少一次成功用 $1-(1-p)^n$。",
+      "source": "notes01.tex，第1.4节，定义“独立试验、伯努利试验与独立重复试验”；notes02.tex，第2.2节，定义“二项分布”。",
+      "topic": "独立重复试验与成功次数",
+      "difficulty": "基础"
+    },
+    {
+      "question": "随机变量 $X$ 服从泊松分布 $\\mathcal P(\\lambda)$。\\begin{enumerate}\\item 写出参数条件、取值范围及分布列。\\item 对整数 $m\\geq1$，写出 $P(X=0)$、$P(X\\geq1)$ 和 $P(X\\geq m)$ 的公式；$X$ 能否取负数或非整数值？\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 参数条件为 $\\lambda>0$，$X$ 取值于非负整数 $0,1,2,\\ldots$，分布列为\\[P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\qquad k=0,1,2,\\ldots.\\]\\item 对整数 $m\\geq1$，\\begin{align*}P(X=0)&=e^{-\\lambda},\\\\P(X\\geq1)&=1-e^{-\\lambda},\\\\P(X\\geq m)&=1-e^{-\\lambda}\\sum_{k=0}^{m-1}\\frac{\\lambda^k}{k!}.\\end{align*}$X$ 落在负数或非整数值处的概率均为零，且 $P(X\\in\\{0,1,2,\\ldots\\})=1$。\\end{enumerate}",
+      "summary": "泊松分布：$\\lambda>0$，支持为非负整数；$p_k=e^{-\\lambda}\\lambda^k/k!$，右尾常用补事件求。",
+      "source": "notes02.tex，第2.2节，定义“泊松分布”、例“一页上至少有一处印刷错误”。",
+      "topic": "泊松分布",
+      "difficulty": "基础"
+    },
+    {
+      "question": "设连续型随机变量 $X$ 的密度为 $f_X$，令 $Y=g(X)$。\\begin{enumerate}\\item 在 $g$ 严格单调且有连续可微反函数 $h$ 的情况下，写出 $Y$ 的密度公式并说明其适用范围。\\item 若 $g$ 只在若干互不相交的区间 $I_i$ 上分别严格单调，写出多分支公式及所需条件，并说明没有反函数分支贡献时密度如何取值。\\end{enumerate}",
+      "solution": "\\begin{enumerate}\\item 假设 $P(X\\in I)=1$，$g$ 在开区间 $I$ 上连续、严格单调，像 $J=g(I)$ 为开区间，反函数 $h:J\\to I$ 连续可微，则可取\\[f_Y(y)=\\begin{cases}f_X(h(y))|h'(y)|,&y\\in J,\\\\0,&y\\notin J.\\end{cases}\\]绝对值不能因 $g$ 递减而省略。\\item 设 $g$ 为博雷尔函数，即任意博雷尔集在 $g$ 下的原像仍为博雷尔集；有有限或可数个互不相交的开区间 $I_i$，满足 $P(X\\in\\bigcup_i I_i)=1$。在各 $I_i$ 上 $g$ 连续、严格单调，且 $J_i=g(I_i)$ 为开区间、反函数 $h_i:J_i\\to I_i$ 连续可微，则\\[f_Y(y)=\\sum_{\\{i:y\\in J_i\\}}f_X(h_i(y))|h_i'(y)|.\\]须把所有满足 $y\\in J_i$ 的分支贡献相加；没有分支贡献时取 $0$。密度仅需几乎处处成立，零测异常点处可另赋有限值。\\end{enumerate}",
+      "summary": "单调变换：$f_Y=f_X(h)|h'|$；多分支按有效像区间逐支求和。分支覆盖 $X$ 的满概率取值区域，逆分支连续可微。",
+      "source": "notes02.tex，第2.4节，定理“分支反函数的密度变换公式”。",
+      "topic": "一维密度变换与分支条件",
+      "difficulty": "基础"
+    },
+    {
+      "question": "举出随机变量 $X,Y$，使二者分别都是一维连续型随机变量，而随机向量 $(X,Y)$ 没有二维联合密度。说明两个边缘分布以及联合分布所集中的集合，并简要解释该集合为什么排除二维联合密度的存在。",
+      "solution": "取 $X\\sim U(0,1)$，令 $Y=X$。则 $X,Y$ 都服从 $U(0,1)$，分别为一维连续型随机变量。\\par 随机向量 $(X,Y)$ 以概率 $1$ 落在线段\\[L=\\{(x,x):0<x<1\\}\\]上，而 $L$ 的二维面积为 $0$。若有二维联合密度 $f$，则\\[P((X,Y)\\in L)=\\iint_L f(x,y)\\,\\mathrm dx\\,\\mathrm dy=0,\\]与实际概率为 $1$ 矛盾。故分别具有一维密度不能保证存在二维联合密度。",
+      "summary": "反例：$X\\sim U(0,1)$、$Y=X$。边缘均连续型，但联合概率集中在面积为零的对角线段上。",
+      "source": "notes03.tex，第3.1节，例“各分量连续型不保证向量连续型”。",
+      "topic": "连续边缘不保证联合密度存在",
+      "difficulty": "基础"
+    }
+  ]
+}

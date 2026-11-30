@@ -1,0 +1,72 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:3:1}
+设 $(\Omega,\mathscr F,P)$ 为概率空间，$A_n\in\mathscr F$。\begin{enumerate}\item 什么叫递增事件列与递减事件列？分别如何定义其极限事件？\item 写出概率的下连续性与上连续性公式，并说明各自要求的单调方向。\end{enumerate}
+\medskip
+\subsection*{第2题}\label{q:3:2}
+\begin{enumerate}\item 分别举出概率为 $0$ 但不是空集、概率为 $1$ 但不是全集的事件，须说明所用的概率模型。\item 说明必然事件、不可能事件与满概率事件、零概率事件的区别。\end{enumerate}
+\medskip
+\subsection*{第3题}\label{q:3:3}
+设 $F(x)=P(X\leq x)$。\begin{enumerate}\item 列出分布函数的单调性、两端极限与连续性要求。\item 定义 $F(a^-)$，写出 $P(X=a)$。\item 对 $a<b$，分别用 $F$ 表示 $P(a<X\leq b)$、$P(a\leq X\leq b)$ 和 $P(a<X<b)$。\end{enumerate}
+\medskip
+\subsection*{第4题}\label{q:3:4}
+设 $X\sim N(\mu,\sigma^2)$。\begin{enumerate}\item 写出参数条件、密度及标准化随机变量。\item 令 $\Phi$ 为标准正态分布函数，写出它的对称公式，并用 $\Phi$ 表示 $P(a<X\leq b)$（$a<b$）和 $P(|X-\mu|\leq c\sigma)$（$c\geq0$）。\end{enumerate}
+\medskip
+\subsection*{第5题}\label{q:3:5}
+设 $X_1,\ldots,X_n$ 独立同分布，公共分布函数为 $F$，$n\geq2$。\begin{enumerate}\item 定义次序统计量 $X_{(1)},\ldots,X_{(n)}$，并指出样本最小值、最大值和极差。\item 写出 $X_{(1)}$ 与 $X_{(n)}$ 的分布函数；这些公式是否必须假设公共分布有密度？\end{enumerate}
+\medskip
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:3:6}
+一串钥匙可能落在左口袋或右口袋。设 $L$ 表示“钥匙在左口袋”，$R$ 表示“钥匙在右口袋”，且
+\[
+P(L)=0.4,\qquad P(R)=0.4,\qquad R\subseteq L^{\mathrm c}.
+\]
+检查左口袋后发现没有钥匙，即已知 $L^{\mathrm c}$ 发生。求此时钥匙在右口袋的条件概率 $P(R\mid L^{\mathrm c})$。
+\medskip
+\subsection*{第7题}\label{q:3:7}
+某项血液化验对患者有 $95\%$ 的概率检出阳性，对健康人有 $1\%$ 的概率出现伪阳性，患者占总人口的 $0.5\%$。记 $A$ 为患病，$B$ 为第一次阳性，$B_2$ 为第二次阳性。
+\begin{enumerate}
+\item 若一次化验呈阳性，求此人确实患病的条件概率 $P(A\mid B)$。
+\item 再次接受同样化验，假设两次化验在给定患病状态后条件独立，即
+\[P(B_2\mid A\cap B)=P(B_2\mid A)=0.95,\qquad P(B_2\mid A^{\mathrm c}\cap B)=P(B_2\mid A^{\mathrm c})=0.01.\]
+求连续两次呈阳性后的患病概率 $P(A\mid B\cap B_2)$。
+\end{enumerate}
+\medskip
+\subsection*{第8题}\label{q:3:8}
+只考虑有雨、无雨两种天气。已知今天天气时，明天天气保持不变的条件概率为$p$，$0<p<1$，改变的条件概率为$1-p$。设第一天无雨，求第$n$天也无雨的概率，$n\geq1$。
+\medskip
+\subsection*{第9题}\label{q:3:9}
+设某仪器在一定时间内发射的粒子总数 $\xi\sim\mathcal P(\lambda)$。给定 $\xi=n$ 时，每个粒子以相同概率 $p$ 被捕捉记录，且各粒子的捕捉结果相互独立，其中 $0<p<1$。记捕捉到的粒子总数为 $\eta$，求 $\eta$ 的分布列，并指出它服从什么常用分布。
+\medskip
+\subsection*{第10题}\label{q:3:10}
+一个加油站每周补给一次油。如果它每周的销售量（单位：千升）为随机变量 $X$，且 $X$ 的密度为
+\[
+f(x)=\begin{cases}0.05(1-x/100)^4,&0\leq x\leq100,\\0,&\text{其他。}\end{cases}
+\]
+设 $a$ 表示储油罐的最大储油量（单位：千升）。问 $a$ 至少取多大整数，才能把一周内缺油的概率控制到 $0.01$ 以下？
+\medskip
+\subsection*{第11题}\label{q:3:11}
+设 $X\sim N(12,4)$。若 $\P(X>c)=0.1$，求 $c$（结果保留2位小数）。
+\medskip
+\subsection*{第12题}\label{q:3:12}
+已知 $X$ 的分布列为
+\[
+\begin{array}{c|ccccc}
+X&-2&-1&0&1&2\\ \hline
+P&0.2&0.1&0.1&0.3&0.3
+\end{array},
+\]
+求 $Y=X^2+X$ 的分布列。
+\medskip
+\subsection*{第13题}\label{q:3:13}
+设 $X\sim P(\lambda_1)$、$Y\sim P(\lambda_2)$ 相互独立，$\lambda_1,\lambda_2>0$，求给定 $X+Y=n$ 时 $X$ 的分布，$n$ 为非负整数。
+\medskip
+\subsection*{第14题}\label{q:3:14}
+设 $(X,Y)$ 有联合密度函数
+\[
+f(x,y)=Ax^{-3}y^{-2},\qquad 1<x,\quad x^{-1}<y<x,
+\]
+区域外为 $0$。（1）求 $A$；（2）求边缘密度 $f_X(x),f_Y(y)$；（3）求 $P(1<X<2)$、$P(\frac12<Y<2)$。
+\medskip
+\subsection*{第15题}\label{q:3:15}
+某机器里有五台发动机，寿命独立同分布，密度为 $f(t)=te^{-t}$，$t>0$，其他处为 $0$。只要五台发动机中至少有三台正常工作，机器就能正常工作。求机器正常工作时间的密度。提示：机器寿命可以表示为某个次序统计量。
+\medskip

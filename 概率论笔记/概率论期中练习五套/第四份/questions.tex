@@ -1,0 +1,65 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:4:1}
+设 $\Omega$ 为非空集合，$\mathscr F$ 为 $\Omega$ 的一些子集组成的集合类。\begin{enumerate}\item $\mathscr F$ 成为 $\sigma$-代数须满足哪三个条件？什么是可测空间？\item 写出 $\varnothing\in\mathscr F$ 及对可数交封闭这两个结论；仅对有限并封闭是否足以代替对可数并封闭？\end{enumerate}
+\medskip
+\subsection*{第2题}\label{q:4:2}
+进行 $n$ 次伯努利试验，$n\geq1$ 为整数。\begin{enumerate}\item 什么是伯努利试验与独立重复试验？\item 若各次试验相互独立且每次成功概率均为 $p\in(0,1)$，写出成功总次数 $S_n$ 的分布、取值范围及至少成功一次的概率。\end{enumerate}
+\medskip
+\subsection*{第3题}\label{q:4:3}
+随机变量 $X$ 服从泊松分布 $\mathcal P(\lambda)$。\begin{enumerate}\item 写出参数条件、取值范围及分布列。\item 对整数 $m\geq1$，写出 $P(X=0)$、$P(X\geq1)$ 和 $P(X\geq m)$ 的公式；$X$ 能否取负数或非整数值？\end{enumerate}
+\medskip
+\subsection*{第4题}\label{q:4:4}
+设连续型随机变量 $X$ 的密度为 $f_X$，令 $Y=g(X)$。\begin{enumerate}\item 在 $g$ 严格单调且有连续可微反函数 $h$ 的情况下，写出 $Y$ 的密度公式并说明其适用范围。\item 若 $g$ 只在若干互不相交的区间 $I_i$ 上分别严格单调，写出多分支公式及所需条件，并说明没有反函数分支贡献时密度如何取值。\end{enumerate}
+\medskip
+\subsection*{第5题}\label{q:4:5}
+举出随机变量 $X,Y$，使二者分别都是一维连续型随机变量，而随机向量 $(X,Y)$ 没有二维联合密度。说明两个边缘分布以及联合分布所集中的集合，并简要解释该集合为什么排除二维联合密度的存在。
+\medskip
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:4:6}
+汽车以相同概率位于三扇门中的任意一扇门后；三扇门后分别藏有一辆汽车和两只山羊。参赛者先选择第 $1$ 扇门；主持人知道汽车的位置，随后一定在第 $2,3$ 扇门中打开一扇藏有山羊的门。若两扇门都可打开，主持人以相同概率选择其中一扇。已知主持人打开了第 $3$ 扇门，求不换门与换门的获胜概率，并判断是否应改选第 $2$ 扇门。
+\medskip
+\subsection*{第7题}\label{q:4:7}
+进行独立重复试验。每次试验中，互斥事件 $A,B$ 发生的概率分别为 $p_A,p_B$，并设 $p_A+p_B>0$。求 $A$ 先于 $B$ 发生的概率，分别用按首次出现时刻求和和按第一次试验分类两种方法计算。
+\medskip
+\subsection*{第8题}\label{q:4:8}
+有$n$对夫妇随机地坐成一排，求没有任何妻子坐在她丈夫身边的概率。
+\medskip
+\subsection*{第9题}\label{q:4:9}
+设连续型随机变量 $X$ 的密度函数为
+\[
+f(x)=\begin{cases}Cxe^{-x/2},&x>0,\\0,&\text{其他。}\end{cases}
+\]
+求常数 $C$，求概率 $\P(-1<X\leq1)$。
+\medskip
+\subsection*{第10题}\label{q:4:10}
+设 $X\sim N(\mu,\sigma^2)$，求 $P(|X-\mu|<3\sigma)$。
+\medskip
+\subsection*{第11题}\label{q:4:11}
+设 $X\sim U(0,1)$，令 $Y=-\lambda^{-1}\ln X$，$\lambda>0$。求 $Y$ 的密度函数并判断 $Y$ 服从什么常用分布。
+\medskip
+\subsection*{第12题}\label{q:4:12}
+设商场从开门时刻 $0$ 起，在 $[0,t]$ 内的到达人数满足
+\[
+N(t)\sim\mathcal P(\lambda t),\qquad t>0,\quad\lambda>0.
+\]
+令 $S_n$ 为第 $n$ 位顾客的到达时刻，$n\geq1$。求 $S_n$ 的分布函数与密度，并指出它服从什么常用分布。
+\medskip
+\subsection*{第13题}\label{q:4:13}
+设 $G=\{(x,y):x^2+y^2\leq R^2\}$，$R>0$，且 $(X,Y)\sim U(G)$。
+\begin{enumerate}
+\item 求 $P(|X|\leq R/2)$。
+
+\item 令 $D=\sqrt{X^2+Y^2}$，求 $D$ 的分布函数。
+\end{enumerate}
+\medskip
+\subsection*{第14题}\label{q:4:14}
+从数集 $\{1,2,3,4,5\}$ 中等可能地选一个数 $X$；给定 $X=x$ 后，再从集合 $\{1,2,\ldots,x\}$ 中等可能地选一个数 $Y$。
+\begin{enumerate}
+\item 求 $X,Y$ 的联合分布列。
+\item 在 $Y=i$ 的条件下求 $X$ 的条件分布列，$i=1,\ldots,5$。
+\item 判断 $X,Y$ 是否独立，并说明理由。
+\end{enumerate}
+\medskip
+\subsection*{第15题}\label{q:4:15}
+设 $X,Y$ 独立同分布于标准正态分布 $N(0,1)$。令 $U=X^2+Y^2$、$V=X/Y$。求 $(U,V)$ 的联合密度和边缘密度，并判断 $U,V$ 是否相互独立。
+\medskip

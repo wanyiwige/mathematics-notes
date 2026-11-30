@@ -1,0 +1,302 @@
+{
+  "ex:w01-t2": {
+    "summary": "$P=13/30$。",
+    "topic": "古典概型与排列计数",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c1:e9": {
+    "summary": "$P(\\max=k)=[k^n-(k-1)^n]/N^n$，$k=1,\\ldots,N$。",
+    "topic": "最大值与累积概率",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c1:e22": {
+    "summary": "按$B_1,B_2,B_3$排列，三个阶段的后验概率向量依次为$\\dfrac{(\\beta_1,1,1)}{\\beta_1+2}$、$\\dfrac{(\\beta_1,\\beta_2,1)}{\\beta_1+\\beta_2+1}$、$\\dfrac{(\\beta_1,\\beta_2,\\beta_3)}{\\beta_1+\\beta_2+\\beta_3}$。",
+    "topic": "多阶段贝叶斯更新",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w06-h1": {
+    "summary": "$F(t)=\\begin{cases}0,&t<2,\\\\3/10,&2\\leq t<3,\\\\7/10,&3\\leq t<4,\\\\1,&t\\geq4.\\end{cases}$",
+    "topic": "离散次序统计量与分布函数",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e10": {
+    "summary": "（1）$k=1/8$；（2）$P(1<X\\leq3)=7/16$；（3）$F(t)=\\begin{cases}0,&t<0,\\\\t/8,&0\\leq t<2,\\\\t^2/16,&2\\leq t<4,\\\\1,&t\\geq4.\\end{cases}$",
+    "topic": "分段密度与分布函数",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w09-h2": {
+    "summary": "（1）$0.7977$；（2）$0.6827$；（3）$0.8413$。",
+    "topic": "正态分布标准化",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e23": {
+    "summary": "$f_Y(y)=\\begin{cases}5/8,&0<y<1,\\\\1/8,&1<y<4,\\\\0,&\\text{其他}.\\end{cases}$",
+    "topic": "非单调变换与多分支密度",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w10-h2": {
+    "summary": "（1）$a=0.4,b=0.1$；（2）$P(X=0)=0.8,P(X=1)=0.2$，$P(Y=0)=P(Y=1)=0.5$；（3）$X,Y$相互独立。",
+    "topic": "联合分布参数与独立性",
+    "difficulty": "中等",
+    "category": "计算与判断"
+  },
+  "ex:w11-h7": {
+    "summary": "（1）对$0<x<1$，$f_{Y\\mid X}(y\\mid x)=\\begin{cases}2y/(1-x^2),&x<y<1,\\\\0,&\\text{其他};\\end{cases}$（2）条件概率为$5/12$。",
+    "topic": "条件密度与条件概率",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c3:e10": {
+    "summary": "$f_{X+Y}(z)=\\begin{cases}z,&0<z\\leq1,\\\\2-z,&1<z<2,\\\\0,&\\text{其他}.\\end{cases}$",
+    "topic": "均匀变量之和与卷积",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w03-h4": {
+    "summary": "$P=0.028$。",
+    "topic": "条件概率乘法公式",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c1:e10": {
+    "summary": "（1）$P(\\text{至少一人配对})=\\displaystyle\\sum_{r=1}^n(-1)^{r+1}/r!$；（2）至少一人与无人配对的概率极限分别为$1-e^{-1}$、$e^{-1}$。",
+    "topic": "配对问题与容斥公式",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c1:e31": {
+    "summary": "（1）$P(\\{(i,c)\\})=1/18$；（2）$P(A\\times B)=n(A)n(B)/18=[n(A)/6][n(B)/3]=P_1(A)P_2(B)$。",
+    "topic": "独立试验与乘积概率",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e4": {
+    "summary": "$r\\geq2$时，$P(T=n)=\\begin{cases}\\displaystyle\\sum_{k=1}^{r-1}(-1)^{k+1}\\binom rk[(1-k/r)^{n-1}-(1-k/r)^n],&n\\geq r,\\\\0,&n<r.\\end{cases}$当$r=1$时，$P(T=1)=1$，其他$n$处为$0$。",
+    "topic": "集券问题与容斥分布",
+    "difficulty": "提高",
+    "category": "计算"
+  },
+  "ex:w06-h4": {
+    "summary": "（1）$A=1/2,B=1/10$；（2）$P(-1\\leq X\\leq-1/2)=1/4$。",
+    "topic": "分布函数跳跃与参数",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w08-h4": {
+    "summary": "（1）$2/3$；（2）$2/3$。",
+    "topic": "均匀到达与几何概率",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e11": {
+    "summary": "$\\binom52(1/3)^2(2/3)^3=80/243$。",
+    "topic": "寿命概率与二项分布",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c3:e5": {
+    "summary": "（1）$f_X(x)=6(x-x^2)$（$0<x<1$），$f_Y(y)=6(\\sqrt y-y)$（$0<y<1$），各自区间外均为$0$；（2）$P(-1<X\\leq1/2)=1/2$。",
+    "topic": "曲边区域与边缘密度",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w11-h4": {
+    "summary": "（1）$P(\\text{甲得分较高})=0.6554$；（2）$P(\\text{总分}>350)=0.2119$。",
+    "topic": "独立正态变量的线性组合",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w12-h4": {
+    "summary": "$n\\geq2$时，$f_R(r)=\\begin{cases}(n-1)\\lambda e^{-\\lambda r}(1-e^{-\\lambda r})^{n-2},&r>0,\\\\0,&r\\leq0.\\end{cases}$若$n=1$，则$P(R=0)=1$，不存在通常的概率密度。",
+    "topic": "指数样本极差与次序统计量",
+    "difficulty": "提高",
+    "category": "计算"
+  },
+  "note:c1:e15": {
+    "summary": "$P(R\\mid L^{\\mathrm c})=2/3$。",
+    "topic": "条件概率与包含关系",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c1:e21": {
+    "summary": "（1）$P(A\\mid B)=95/294\\approx0.3231$；（2）$P(A\\mid B\\cap B_2)=9025/9224\\approx0.9784$。",
+    "topic": "重复检测与贝叶斯公式",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w03-h5": {
+    "summary": "$P(\\text{第}n\\text{天无雨})=[1+(2p-1)^{n-1}]/2$，$n\\geq1$，零次幂按$1$处理。",
+    "topic": "全概率公式与天气递推",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c2:e7": {
+    "summary": "$\\eta\\sim\\mathcal P(\\lambda p)$，即$P(\\eta=k)=e^{-\\lambda p}(\\lambda p)^k/k!$，$k=0,1,\\ldots$。",
+    "topic": "泊松分布的独立稀释",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w07-h3": {
+    "summary": "最小整数储油量为$61$千升；临界条件为$a>100(1-0.01^{1/5})\\approx60.1893$。",
+    "topic": "尾概率与容量阈值",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w09-h4": {
+    "summary": "$c=12+2\\Phi^{-1}(0.9)\\approx14.56$。",
+    "topic": "正态分位点",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e20": {
+    "summary": "$P(Y=0)=0.2$，$P(Y=2)=0.5$，$P(Y=6)=0.3$，其他取值概率为$0$。",
+    "topic": "离散随机变量函数的分布",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c3:e11": {
+    "summary": "$X\\mid(X+Y=n)\\sim B(n,\\lambda_1/(\\lambda_1+\\lambda_2))$；即$P(X=k\\mid X+Y=n)=\\binom nk\\dfrac{\\lambda_1^k\\lambda_2^{n-k}}{(\\lambda_1+\\lambda_2)^n}$（$k=0,\\ldots,n$），其他处为$0$。",
+    "topic": "泊松变量给定和的条件分布",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w10-h4": {
+    "summary": "（1）$A=3/2$；（2）$f_X(x)=\\frac32(x^{-2}-x^{-4})$（$x>1$），其他处为$0$；$f_Y(y)=\\begin{cases}3/4,&0<y<1,\\\\3/(4y^4),&y\\geq1,\\\\0,&y\\leq0;\\end{cases}$（3）$P(1<X<2)=5/16$，$P(1/2<Y<2)=19/32$。",
+    "topic": "无界曲边区域与边缘密度",
+    "difficulty": "提高",
+    "category": "计算"
+  },
+  "ex:w12-h5": {
+    "summary": "机器寿命为$T_{(3)}$，密度为$f_T(t)=30t(1+t)^2e^{-3t}[1-(1+t)e^{-t}]^2$（$t>0$），$t\\leq0$时为$0$。",
+    "topic": "系统寿命与次序统计量",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c1:e20": {
+    "summary": "不换门的获胜概率为$1/3$，换到第$2$扇门的获胜概率为$2/3$，应换门。",
+    "topic": "三门问题与贝叶斯公式",
+    "difficulty": "基础",
+    "category": "计算与判断"
+  },
+  "note:c1:e29": {
+    "summary": "按时刻求和得$\\displaystyle\\sum_{n=1}^{\\infty}(1-p_A-p_B)^{n-1}p_A=\\dfrac{p_A}{p_A+p_B}$；按首轮分类得$x=p_A+(1-p_A-p_B)x$，亦得$x=\\dfrac{p_A}{p_A+p_B}$。",
+    "topic": "竞争事件的首次发生",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w03-h2": {
+    "summary": "$P=\\displaystyle\\sum_{r=0}^n(-1)^r\\binom nr\\dfrac{2^r(2n-r)!}{(2n)!}$。",
+    "topic": "夫妻相邻与容斥公式",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w07-h4": {
+    "summary": "$C=1/4$，$P(-1<X\\leq1)=1-\\frac32e^{-1/2}$。",
+    "topic": "密度归一化与区间积分",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "note:c2:e18": {
+    "summary": "$P(|X-\\mu|<3\\sigma)=2\\Phi(3)-1\\approx0.9973002$。",
+    "topic": "正态分布三倍标准差区间",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w09-h6": {
+    "summary": "$f_Y(y)=\\begin{cases}\\lambda e^{-\\lambda y},&y>0,\\\\0,&y\\leq0.\\end{cases}$故$Y\\sim\\operatorname{Exp}(\\lambda)$，$\\lambda$为率参数。",
+    "topic": "均匀变量的对数变换",
+    "difficulty": "基础",
+    "category": "计算与判断"
+  },
+  "note:c2:e16": {
+    "summary": "$S_n\\sim\\Gamma(n,\\lambda)$（率参数$\\lambda$）；$f_{S_n}(t)=\\lambda^nt^{n-1}e^{-\\lambda t}/(n-1)!$（$t>0$），$t\\leq0$时为$0$。分布函数为\\[F_{S_n}(t)=\\begin{cases}0,&t\\leq0,\\\\1-e^{-\\lambda t}\\displaystyle\\sum_{k=0}^{n-1}\\frac{(\\lambda t)^k}{k!},&t>0.\\end{cases}\\]",
+    "topic": "泊松计数与到达时刻分布",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c3:e4": {
+    "summary": "（1）$P(|X|\\leq R/2)=1/3+\\sqrt3/(2\\pi)$；（2）$F_D(t)=\\begin{cases}0,&t<0,\\\\t^2/R^2,&0\\leq t<R,\\\\1,&t\\geq R.\\end{cases}$",
+    "topic": "圆盘均匀分布与面积概率",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w11-h6": {
+    "summary": "按题给集合$\\{1,\\ldots,X\\}$：（a）$P(X=k,Y=j)=1/(5k)$（整数$1\\leq j\\leq k\\leq5$），其他处为$0$；（b）$P(X=k\\mid Y=i)=\\dfrac{1/k}{\\sum_{r=i}^5 1/r}$（$k=i,\\ldots,5$），其他处为$0$；（c）$X,Y$不独立。",
+    "topic": "逐次选数与条件分布",
+    "difficulty": "中等",
+    "category": "计算与判断"
+  },
+  "ex:w12-h6": {
+    "summary": "$f_{U,V}(u,v)=\\dfrac{e^{-u/2}}{2\\pi(1+v^2)}$（$u>0,v\\in\\mathbb R$），其他处为$0$；$f_U(u)=\\frac12e^{-u/2}$（$u>0$），$u\\leq0$时为$0$；$f_V(v)=\\dfrac1{\\pi(1+v^2)}$（$v\\in\\mathbb R$）；$U,V$相互独立。",
+    "topic": "多分支二维变换与独立性",
+    "difficulty": "提高",
+    "category": "计算与判断"
+  },
+  "ex:w01-t5": {
+    "summary": "记$M=m+n$。（1）$p_1=\\dfrac{m(m-1)+n(n-1)}{M(M-1)}$；（2）$p_2=\\dfrac{m^2+n^2}{M^2}$；（3）$p_2-p_1=\\dfrac{2mn}{M^2(M-1)}>0$。",
+    "topic": "放回与不放回抽样比较",
+    "difficulty": "基础",
+    "category": "计算与判断"
+  },
+  "note:c1:e24": {
+    "summary": "（1）$P(A_1\\cap B_1)=1/4=P(A_1)P(B_1)$，不互斥、相互独立；（2）$P(A_2\\cap B_2)=1/12\\ne1/10=P(A_2)P(B_2)$，不互斥、不独立。",
+    "topic": "独立与互斥的区分",
+    "difficulty": "基础",
+    "category": "计算与判断"
+  },
+  "note:c1:e19": {
+    "summary": "（1）$P(B)=0.26$；（2）$P(A\\mid B)=6/13\\approx0.4615$。",
+    "topic": "全概率与贝叶斯公式",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w06-h3": {
+    "summary": "（1）$P(X=0),P(X=1),P(X=3),P(X=4)$依次为$1/10,1/5,7/60,1/12$，四点总概率为$1/2\\ne1$；（2）$P(0<X<1),P(1<X<3),P(3<X<4)$依次为$1/10,2/5,0$。",
+    "topic": "混合分布的原子与区间概率",
+    "difficulty": "中等",
+    "category": "计算与判断"
+  },
+  "note:c2:e12": {
+    "summary": "$f_X(x)=\\begin{cases}2x,&0<x<1,\\\\0,&\\text{其他}.\\end{cases}$",
+    "topic": "由分布函数求密度",
+    "difficulty": "基础",
+    "category": "计算"
+  },
+  "ex:w09-h3": {
+    "summary": "（1）$P(X<200000)\\approx0.3150$；（2）$P(280000<X<320000)\\approx0.1363$；所用参数为$\\mu=250000$，$\\sigma=70000/\\Phi^{-1}(0.75)\\approx103782.1553$。",
+    "topic": "由正态分位点确定参数",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "note:c2:e24": {
+    "summary": "$f_Y(y)=\\begin{cases}\\dfrac1{\\pi\\sqrt{1-y^2}},&-1<y<1,\\\\0,&\\text{其他}.\\end{cases}$",
+    "topic": "周期函数变换与多分支密度",
+    "difficulty": "中等",
+    "category": "计算"
+  },
+  "ex:w11-h3": {
+    "summary": "（1）$P(N=n)=p_0^{n-1}(1-p_0)$（$n=1,2,\\ldots$）；（2）$P(X=j)=p_j/(1-p_0)$（$j=1,\\ldots,k$）；（3）$P(N=n,X=j)=p_0^{n-1}p_j=P(N=n)P(X=j)$，故$N,X$独立。",
+    "topic": "几何等待时间与结果独立性",
+    "difficulty": "中等",
+    "category": "计算与判断"
+  },
+  "ex:w12-h3": {
+    "summary": "在$0<z<1$上，（1）$f_{Y-X}(z)=\\frac32(1-z^2)$；（2）$f_{XY}(z)=3(1-\\sqrt z)$；（3）$f_{X/Y}(z)=1$。三个密度各自在区间外均为$0$。",
+    "topic": "二维变量的差积商变换",
+    "difficulty": "提高",
+    "category": "计算"
+  },
+  "note:c3:e19": {
+    "summary": "在$u>0,0<v<1$上，$f_{U,V}(u,v)=\\dfrac{\\lambda^{\\alpha+\\beta}u^{\\alpha+\\beta-1}e^{-\\lambda u}v^{\\alpha-1}(1-v)^{\\beta-1}}{\\Gamma(\\alpha)\\Gamma(\\beta)}$，区域外为$0$；$f_U(u)=\\dfrac{\\lambda^{\\alpha+\\beta}u^{\\alpha+\\beta-1}e^{-\\lambda u}}{\\Gamma(\\alpha+\\beta)}$（$u>0$），其他处为$0$；$f_V(v)=\\dfrac{v^{\\alpha-1}(1-v)^{\\beta-1}}{B(\\alpha,\\beta)}$（$0<v<1$），其他处为$0$；$U\\sim\\Gamma(\\alpha+\\beta,\\lambda)$（率参数$\\lambda$），$V\\sim\\operatorname{Beta}(\\alpha,\\beta)$，二者独立。",
+    "topic": "Gamma和比例变换与Beta分布",
+    "difficulty": "提高",
+    "category": "计算与判断"
+  }
+}

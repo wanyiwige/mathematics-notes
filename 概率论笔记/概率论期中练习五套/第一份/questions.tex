@@ -1,0 +1,111 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:1:1}
+\begin{enumerate}
+\item 什么是样本点、样本空间和事件？事件发生如何用集合语言表示？
+\item 什么是事件域？概率空间 $(\Omega,\mathscr F,P)$ 中的概率 $P$ 应满足哪三条公理？
+\end{enumerate}
+\medskip
+\subsection*{第2题}\label{q:1:2}
+\begin{enumerate}
+\item 写出条件概率 $P(A\mid B)$ 的定义及适用条件。
+\item 写出全概率公式、贝叶斯公式，并分别说明对完备事件组和条件事件的要求。
+\end{enumerate}
+\medskip
+\subsection*{第3题}\label{q:1:3}
+\begin{enumerate}
+\item 概率空间上的实值映射 $X$ 满足什么条件才能称为随机变量？其中 $\mathscr B(\mathbb R)$ 表示什么？
+\item 写出 $X$ 的分布函数的定义，说明其自变量及取值的概率意义。
+\end{enumerate}
+\medskip
+\subsection*{第4题}\label{q:1:4}
+\begin{enumerate}
+\item 什么是连续型随机变量及其概率密度？密度满足哪些非负性和归一化条件？
+\item 密度值 $f(x_0)$ 是否等于 $P(X=x_0)$？怎样用密度表示区间概率和分布函数？
+\end{enumerate}
+\medskip
+\subsection*{第5题}\label{q:1:5}
+构造两个不同的二维离散型联合分布，使两者的两个边缘分布都满足
+\[
+P(X=0)=P(X=1)=P(Y=0)=P(Y=1)=\frac12.
+\]
+分别列出联合分布表并核对边缘分布，说明边缘分布能否唯一确定联合分布。
+\medskip
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:1:6}
+从$0,1,2,3,4,5$中任取4个数排成一行。求恰好构成四位偶数的概率。
+\medskip
+\subsection*{第7题}\label{q:1:7}
+某城市有编号为 $1,2,\ldots,N$ 的 $N$ 部卡车。独立记录遇到的 $n$ 辆卡车的编号，允许重复，且每次记录到各编号的概率均为 $1/N$。求记录到的最大编号为 $k$（$1\leq k\leq N$）的概率。
+\medskip
+\subsection*{第8题}\label{q:1:8}
+一架飞机失踪，并且等可能地落在第 $1,2,3$ 号区域。设 $B_i$ 表示“飞机落在第 $i$ 个区域”，$A_i$ 表示“搜索第 $i$ 个区域后没有找到飞机”，并设
+\[
+P(A_i\mid B_i)=\beta_i,
+\qquad 0<\beta_i<1,
+\qquad i=1,2,3.
+\]
+若飞机不在被搜索的区域，则在那里搜索必然找不到飞机。
+
+\begin{enumerate}
+\item 只搜索第 $1$ 号区域且未找到飞机，求 $P(B_i\mid A_1)$（$i=1,2,3$）。
+\item 随后搜索第 $2$ 号区域仍未找到飞机，求 $P(B_i\mid A_1\cap A_2)$（$i=1,2,3$）。
+\item 最后搜索第 $3$ 号区域仍未找到飞机，求 $P(B_i\mid A_1\cap A_2\cap A_3)$（$i=1,2,3$）。
+\end{enumerate}
+\medskip
+\subsection*{第9题}\label{q:1:9}
+不透明的口袋中有5个球，编号为1、2、3、4、5号。现从袋中不放回任取3个球。设$X$表示取出的3个球中编号居中的号码，求随机变量$X$的分布函数$F(t)$。
+\medskip
+\subsection*{第10题}\label{q:1:10}
+设 $X$ 的概率密度为
+\[
+f(x)=
+\begin{cases}
+\dfrac18,&0<x<2,\\[0.4em]
+kx,&2\leq x<4,\\
+0,&\text{其他}.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求参数 $k$。
+\item 求 $P(1<X\leq3)$。
+\item 求分布函数 $F$。
+\end{enumerate}
+\medskip
+\subsection*{第11题}\label{q:1:11}
+设 $X\sim N(10,36)$，求以下概率（可以利用软件、计算器等，结果保留4位小数）：
+\begin{enumerate}
+\item $\P(X>5)$；
+\item $\P(4\leq X\leq16)$；
+\item $\P(X<16)$。
+\end{enumerate}
+\medskip
+\subsection*{第12题}\label{q:1:12}
+设随机变量 $X$ 的密度为
+\[
+f_X(x)=
+\begin{cases}
+\dfrac14|x|,&-2\leq x<0,\\
+x,&0\leq x\leq1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+求 $Y=X^2$ 的密度。
+\medskip
+\subsection*{第13题}\label{q:1:13}
+已知 $(X,Y)$ 的联合分布列如下，其中 $a,b$ 是常数，事件 $\{X=1\}$ 和 $\{X+Y=1\}$ 相互独立。
+\[
+\begin{array}{c|cc}
+X\backslash Y&0&1\\\hline
+0&0.4&a\\
+1&b&0.1
+\end{array}
+\]
+（1）求 $a,b$；（2）求 $(X,Y)$ 的边缘分布列；（3）判断 $X$ 和 $Y$ 是否相互独立。
+\medskip
+\subsection*{第14题}\label{q:1:14}
+设 $(X,Y)$ 的联合密度为 $f(x,y)=3y$，$0<x<y<1$，区域外为 $0$。
+（1）已知 $X=x$（$0<x<1$）时，求 $f_{Y\mid X}(y\mid x)$；（2）求 $P(\frac13<Y<\frac34\mid X=\frac12)$。
+\medskip
+\subsection*{第15题}\label{q:1:15}
+设 $X,Y$ 独立同分布于 $U(0,1)$。求 $X+Y$ 的密度。
+\medskip

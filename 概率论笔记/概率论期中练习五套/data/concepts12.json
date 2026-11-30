@@ -1,0 +1,86 @@
+{
+  "1": [
+    {
+      "question": "\\begin{enumerate}\n\\item 什么是样本点、样本空间和事件？事件发生如何用集合语言表示？\n\\item 什么是事件域？概率空间 $(\\Omega,\\mathscr F,P)$ 中的概率 $P$ 应满足哪三条公理？\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item 随机试验的一个可能结果称为样本点，记为 $\\omega$；所有可能结果组成的非空集合称为样本空间，记为 $\\Omega$。事件由样本空间的子集表示；在给定概率空间中，只把事件域 $\\mathscr F$ 中的集合称为事件。对事件 $A$，试验结果满足 $\\omega\\in A$ 时，称 $A$ 发生。\n\\item 事件域 $\\mathscr F$ 是 $\\Omega$ 上的一个 $\\sigma$-域：$\\Omega\\in\\mathscr F$；若 $A\\in\\mathscr F$，则 $A^c\\in\\mathscr F$；若 $A_n\\in\\mathscr F$（$n\\geq1$），则 $\\bigcup_{n=1}^{\\infty}A_n\\in\\mathscr F$。\n\n定义在 $\\mathscr F$ 上的概率满足非负性、规范性和可列可加性，即\n\\[\nP(A)\\geq0\\quad(A\\in\\mathscr F),\\qquad P(\\Omega)=1,\n\\]\n且当事件 $A_n$ 两两互斥时，\n\\[\nP\\left(\\bigcup_{n=1}^{\\infty}A_n\\right)=\\sum_{n=1}^{\\infty}P(A_n).\n\\]\n三元组 $(\\Omega,\\mathscr F,P)$ 称为概率空间。\n\\end{enumerate}",
+      "summary": "样本点为结果，样本空间为全部结果的集合，事件为事件域中的集合；概率满足非负性、规范性、可列可加性。",
+      "source": "复习册第一章第1.1节定义“样本点与样本空间”“事件”，第1.2节定义“$\\sigma$-域与可测空间”“概率与概率空间”。",
+      "topic": "样本空间、事件域与概率公理",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 写出条件概率 $P(A\\mid B)$ 的定义及适用条件。\n\\item 写出全概率公式、贝叶斯公式，并分别说明对完备事件组和条件事件的要求。\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item 在概率空间 $(\\Omega,\\mathscr F,P)$ 中，若 $A,B\\in\\mathscr F$ 且 $P(B)>0$，则\n\\[\nP(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}.\n\\]\n\\item 设 $A_1,A_2,\\ldots\\in\\mathscr F$ 构成完备事件组，即两两互斥且 $\\bigcup_{i=1}^{\\infty}A_i=\\Omega$，并且每个 $P(A_i)>0$。对任意 $B\\in\\mathscr F$，全概率公式为\n\\[\nP(B)=\\sum_{i=1}^{\\infty}P(A_i)P(B\\mid A_i).\n\\]\n若进一步有 $P(B)>0$，则贝叶斯公式为\n\\[\nP(A_i\\mid B)=\\frac{P(A_i)P(B\\mid A_i)}{\\displaystyle\\sum_{k=1}^{\\infty}P(A_k)P(B\\mid A_k)}.\n\\]\n完备事件组只有有限个事件时，使用相应的有限求和。全概率公式不要求 $P(B)>0$；贝叶斯公式中作为条件的 $B$ 必须具有正概率。\n\\end{enumerate}",
+      "summary": "$P(A\\mid B)=P(A\\cap B)/P(B)$，要求 $P(B)>0$；全概率按正概率完备事件组求和，贝叶斯公式还要求条件事件正概率。",
+      "source": "复习册第一章第1.3节定义“条件概率”，定理“全概率公式”“贝叶斯公式”。",
+      "topic": "条件概率、全概率与贝叶斯公式",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 概率空间上的实值映射 $X$ 满足什么条件才能称为随机变量？其中 $\\mathscr B(\\mathbb R)$ 表示什么？\n\\item 写出 $X$ 的分布函数的定义，说明其自变量及取值的概率意义。\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item $\\mathscr B(\\mathbb R)$ 是由实数轴上的开集生成的最小 $\\sigma$-域，称为博雷尔 $\\sigma$-域。给定概率空间 $(\\Omega,\\mathscr F,P)$，映射 $X:\\Omega\\to\\mathbb R$ 若满足：对任意 $B\\in\\mathscr B(\\mathbb R)$，都有\n\\[\nX^{-1}(B)=\\{\\omega\\in\\Omega:X(\\omega)\\in B\\}\\in\\mathscr F,\n\\]\n则称 $X$ 为随机变量。这个条件保证所讨论的取值事件属于事件域，可以赋予概率。\n\\item $X$ 的分布函数定义为\n\\[\nF_X(t)=P(X\\leq t),\\qquad t\\in\\mathbb R.\n\\]\n自变量 $t$ 是实数阈值，$F_X(t)$ 是随机变量 $X$ 取值不超过 $t$ 的概率。\n\\end{enumerate}",
+      "summary": "随机变量是可测实值映射；$F_X(t)=P(X\\leq t)$，$t\\in\\mathbb R$。",
+      "source": "复习册第一章第1.2节定义“Borel $\\sigma$-域”；第二章第2.1节定义“随机变量”“分布函数”。",
+      "topic": "随机变量与分布函数",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 什么是连续型随机变量及其概率密度？密度满足哪些非负性和归一化条件？\n\\item 密度值 $f(x_0)$ 是否等于 $P(X=x_0)$？怎样用密度表示区间概率和分布函数？\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item 若存在非负可测函数 $f:\\mathbb R\\to[0,\\infty)$，使任意博雷尔集 $B$ 都满足\n\\[\nP(X\\in B)=\\int_B f(x)\\,dx,\n\\]\n则称 $X$ 为连续型随机变量，$f$ 为其概率密度。密度满足\n\\[\nf(x)\\geq0,\\qquad \\int_{-\\infty}^{+\\infty}f(x)\\,dx=1.\n\\]\n\\item 密度点值不是单点概率。对任意 $x_0\\in\\mathbb R$，有 $P(X=x_0)=0$，而 $f(x_0)$ 可以为正，也可以大于 $1$。概率由密度的积分给出。对 $a<b$，\n\\[\nP(a<X\\leq b)=\\int_a^b f(x)\\,dx,\\qquad\nF_X(t)=\\int_{-\\infty}^{t}f(x)\\,dx.\n\\]\n因为单点概率为零，区间端点取开或闭不改变该区间的概率。\n\\end{enumerate}",
+      "summary": "连续型概率由非负归一化密度积分给出；$P(X=x_0)=0$，密度点值可以超过 $1$。",
+      "source": "复习册第二章第2.3节定义“连续型随机变量与概率密度”，命题“概率密度的基本性质”及该节密度与分布函数的关系。",
+      "topic": "连续型随机变量、密度与点概率",
+      "difficulty": "基础"
+    },
+    {
+      "question": "构造两个不同的二维离散型联合分布，使两者的两个边缘分布都满足\n\\[\nP(X=0)=P(X=1)=P(Y=0)=P(Y=1)=\\frac12.\n\\]\n分别列出联合分布表并核对边缘分布，说明边缘分布能否唯一确定联合分布。",
+      "solution": "第一种联合分布只在 $(0,0)$ 与 $(1,1)$ 处取正概率：\n\\[\n\\begin{array}{c|cc|c}\nX\\backslash Y&0&1&P(X=x)\\\\\\hline\n0&\\frac12&0&\\frac12\\\\\n1&0&\\frac12&\\frac12\\\\\\hline\nP(Y=y)&\\frac12&\\frac12&1\n\\end{array}\n\\]\n第二种联合分布只在 $(0,1)$ 与 $(1,0)$ 处取正概率：\n\\[\n\\begin{array}{c|cc|c}\nX\\backslash Y&0&1&P(X=x)\\\\\\hline\n0&0&\\frac12&\\frac12\\\\\n1&\\frac12&0&\\frac12\\\\\\hline\nP(Y=y)&\\frac12&\\frac12&1\n\\end{array}\n\\]\n两表中的概率均非负且总和为 $1$，因此都是联合分布列。对每一行求和得到 $X$ 的边缘分布，对每一列求和得到 $Y$ 的边缘分布；两表的行和、列和都为 $1/2$。\n\n但第一种分布满足 $P(X=0,Y=0)=1/2$，第二种满足 $P(X=0,Y=0)=0$，所以联合分布不同。边缘分布不能唯一确定联合分布。",
+      "summary": "对角两格各 $1/2$ 与反对角两格各 $1/2$ 的联合分布具有相同边缘分布，故边缘不能唯一确定联合。",
+      "source": "依据复习册第三章第3.1节定义“离散型随机向量与联合分布列”“边缘分布列”、命题“由联合分布列求边缘分布列”构造。",
+      "topic": "同边缘而不同联合分布的构造",
+      "difficulty": "基础"
+    }
+  ],
+  "2": [
+    {
+      "question": "\\begin{enumerate}\n\\item 古典概型的两个基本条件是什么？写出事件概率公式。\n\\item 几何概型要求样本空间及取样规律满足什么条件？写出事件概率公式，并说明为什么不能只根据“随机选取”就使用体积比。\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item 样本空间 $\\Omega$ 只含有限个样本点，且每个样本点出现的概率相等。若 $n(A)$ 为事件 $A$ 中样本点的个数，则\n\\[\nP(A)=\\frac{n(A)}{n(\\Omega)}.\n\\]\n\\item 样本空间 $\\Omega\\subseteq\\mathbb R^d$ 具有体积，且 $0<m(\\Omega)<+\\infty$；取样规律按体积均匀，即事件概率与其体积成正比。对具有体积的事件 $A\\subseteq\\Omega$，\n\\[\nP(A)=\\frac{m(A)}{m(\\Omega)}.\n\\]\n这里 $m$ 在一维、二维、三维分别表示长度、面积、体积。“随机选取”本身没有规定取样分布，必须有按体积均匀这一条件才能使用上述比值；等体积区域才具有相等概率。\n\\end{enumerate}",
+      "summary": "古典概型：有限、样本点等可能，概率为个数比；几何概型：有限正体积、按体积均匀，概率为体积比。",
+      "source": "复习册第一章第1.1节定义“古典概率模型”“几何概率模型”。",
+      "topic": "古典概型与几何概型的条件",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 对 $n\\geq2$ 个事件，分别写出两两独立和相互独立的定义，并说明二者的蕴含关系。\n\\item 两个事件互斥与独立分别表示什么？当两个事件的概率均为正时，它们能否既互斥又独立？\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item $A_1,\\ldots,A_n$ 两两独立是指任意 $i\\ne j$ 都有\n\\[\nP(A_i\\cap A_j)=P(A_i)P(A_j).\n\\]\n相互独立是指对每个 $k\\in\\{2,\\ldots,n\\}$ 及任意不同指标 $1\\leq i_1<\\cdots<i_k\\leq n$，都有\n\\[\nP\\left(\\bigcap_{r=1}^{k}A_{i_r}\\right)=\\prod_{r=1}^{k}P(A_{i_r}).\n\\]\n相互独立蕴含两两独立；当 $n\\geq3$ 时，两两独立一般不能推出相互独立。$n=2$ 时二者相同。\n\\item 互斥指 $A\\cap B=\\varnothing$，即两事件不能同时发生；独立指 $P(A\\cap B)=P(A)P(B)$。若 $P(A)>0$、$P(B)>0$ 且互斥，则交事件概率为 $0$，而概率乘积为正，故不能独立。\n\\end{enumerate}",
+      "summary": "两两独立只检验两事件；相互独立检验任意至少两个事件的交概率。相互独立推出两两独立，反向一般不成立；正概率互斥事件不独立。",
+      "source": "复习册第一章第1.1节“互斥（互不相容）事件”，第1.4节定义“两个事件的独立性”“两两独立与相互独立”。",
+      "topic": "独立性与互斥",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 写出二项分布 $B(n,p)$ 的参数条件、取值范围及分布列，并说明其伯努利试验意义。\n\\item 写出几何分布 $G(p)$ 的参数条件、取值范围及分布列。按本笔记的约定，它记录首次成功的试验次数还是成功前的失败次数？\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item $n$ 为正整数，$0<p<1$。$X\\sim B(n,p)$ 的取值为 $0,1,\\ldots,n$，其分布列为\n\\[\nP(X=k)=\\binom nk p^k(1-p)^{n-k},\\qquad k=0,1,\\ldots,n.\n\\]\n它表示 $n$ 次相互独立、每次成功概率均为 $p$ 的伯努利试验中的成功次数。\n\\item $0<p<1$。$X\\sim G(p)$ 的取值为正整数，其分布列为\n\\[\nP(X=k)=(1-p)^{k-1}p,\\qquad k=1,2,\\ldots.\n\\]\n它记录独立重复伯努利试验中首次成功时累计进行的试验次数，包含成功的那一次，最小值为 $1$。首次成功前的失败次数为 $X-1$，不是本笔记定义的 $X$。\n\\end{enumerate}",
+      "summary": "$B(n,p)$：$k=0,\\ldots,n$，$\\binom nkp^k(1-p)^{n-k}$；$G(p)$：$k\\geq1$，$(1-p)^{k-1}p$，记录首次成功的试验次数。",
+      "source": "复习册第一章第1.4节定义“独立试验、伯努利试验与独立重复试验”；第二章第2.2节定义“二项分布”“几何分布”。",
+      "topic": "二项分布与几何分布",
+      "difficulty": "基础"
+    },
+    {
+      "question": "\\begin{enumerate}\n\\item 写出均匀分布 $U(a,b)$ 和指数分布 $\\operatorname{Exp}(\\lambda)$ 的参数条件与概率密度。\n\\item 写出指数分布的无记忆性公式，说明参数及条件事件的要求和该公式的意义。\n\\end{enumerate}",
+      "solution": "\\begin{enumerate}\n\\item 均匀分布要求 $a<b$，其密度可取为\n\\[\nf(x)=\\begin{cases}\\dfrac1{b-a},&a<x<b,\\\\0,&\\text{其他}.\\end{cases}\n\\]\n指数分布要求 $\\lambda>0$，采用率参数约定，其密度可取为\n\\[\nf(x)=\\begin{cases}\\lambda e^{-\\lambda x},&x\\geq0,\\\\0,&x<0.\\end{cases}\n\\]\n\\item 若 $X\\sim\\operatorname{Exp}(\\lambda)$，则对任意 $s,t>0$，\n\\[\nP(X>s+t\\mid X>s)=P(X>t)=e^{-\\lambda t}.\n\\]\n条件事件满足 $P(X>s)=e^{-\\lambda s}>0$。其意义是：已等待 $s$ 单位时间仍未发生时，再等待超过 $t$ 单位时间的条件概率，与从开始等待超过 $t$ 单位时间的概率相同。\n\n原笔记的刻画条件为：$X$ 是非负连续型随机变量，且每个 $s>0$ 都满足 $P(X>s)>0$；在这些条件下，上述无记忆性等价于 $X$ 服从某个率参数为正的指数分布。\n\\end{enumerate}",
+      "summary": "$U(a,b)$ 密度在 $(a,b)$ 上为 $1/(b-a)$；$\\operatorname{Exp}(\\lambda)$ 密度为 $\\lambda e^{-\\lambda x}$（$x\\geq0$），且 $P(X>s+t\\mid X>s)=P(X>t)$。",
+      "source": "复习册第二章第2.3节定义“均匀分布”“指数分布”，命题“指数分布的分布函数与尾概率”，定理“指数分布的无记忆性”。",
+      "topic": "均匀分布、指数分布与无记忆性",
+      "difficulty": "基础"
+    },
+    {
+      "question": "举出三个事件两两独立但不相互独立的反例。应明确给出试验和三个事件，并计算必要的单事件概率、两事件交概率及三事件交概率来核验。",
+      "solution": "袋中有四个球：一个只涂白色，一个只涂蓝色，一个只涂红色，另一个同时涂有白、蓝、红三色。等可能地取出一个球。令 $A,B,C$ 分别表示取出的球涂有白色、蓝色、红色。\n\n每个事件恰含两个等可能样本点，因而\n\\[\nP(A)=P(B)=P(C)=\\frac12.\n\\]\n任意两种颜色同时出现时，只能取到三色球，所以\n\\begin{align*}\nP(A\\cap B)&=\\frac14=P(A)P(B),\\\\\nP(A\\cap C)&=\\frac14=P(A)P(C),\\\\\nP(B\\cap C)&=\\frac14=P(B)P(C).\n\\end{align*}\n因此 $A,B,C$ 两两独立。但三个事件同时发生也只对应三色球，故\n\\[\nP(A\\cap B\\cap C)=\\frac14\\ne\\frac18=P(A)P(B)P(C).\n\\]\n三事件的交概率不满足相互独立的要求，所以它们不相互独立。",
+      "summary": "四球为白、蓝、红、三色；各事件概率 $1/2$，两两交概率 $1/4$，三者交概率 $1/4\\ne1/8$。",
+      "source": "复习册第一章第1.4节例题“三色球模型”（标签 note:c1:e26），定义“两两独立与相互独立”。",
+      "topic": "两两独立不推出相互独立的反例",
+      "difficulty": "基础"
+    }
+  ]
+}

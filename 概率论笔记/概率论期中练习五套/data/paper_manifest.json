@@ -1,0 +1,752 @@
+[
+  {
+    "paper": 1,
+    "number": 1,
+    "category": "概念、举例与反例",
+    "topic": "样本空间、事件域与概率公理",
+    "source_key": null,
+    "source": "复习册第一章第1.1节定义“样本点与样本空间”“事件”，第1.2节定义“$\\sigma$-域与可测空间”“概率与概率空间”。",
+    "question": "\\begin{enumerate}\n\\item 什么是样本点、样本空间和事件？事件发生如何用集合语言表示？\n\\item 什么是事件域？概率空间 $(\\Omega,\\mathscr F,P)$ 中的概率 $P$ 应满足哪三条公理？\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 2,
+    "category": "概念、举例与反例",
+    "topic": "条件概率、全概率与贝叶斯公式",
+    "source_key": null,
+    "source": "复习册第一章第1.3节定义“条件概率”，定理“全概率公式”“贝叶斯公式”。",
+    "question": "\\begin{enumerate}\n\\item 写出条件概率 $P(A\\mid B)$ 的定义及适用条件。\n\\item 写出全概率公式、贝叶斯公式，并分别说明对完备事件组和条件事件的要求。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 3,
+    "category": "概念、举例与反例",
+    "topic": "随机变量与分布函数",
+    "source_key": null,
+    "source": "复习册第一章第1.2节定义“Borel $\\sigma$-域”；第二章第2.1节定义“随机变量”“分布函数”。",
+    "question": "\\begin{enumerate}\n\\item 概率空间上的实值映射 $X$ 满足什么条件才能称为随机变量？其中 $\\mathscr B(\\mathbb R)$ 表示什么？\n\\item 写出 $X$ 的分布函数的定义，说明其自变量及取值的概率意义。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 4,
+    "category": "概念、举例与反例",
+    "topic": "连续型随机变量、密度与点概率",
+    "source_key": null,
+    "source": "复习册第二章第2.3节定义“连续型随机变量与概率密度”，命题“概率密度的基本性质”及该节密度与分布函数的关系。",
+    "question": "\\begin{enumerate}\n\\item 什么是连续型随机变量及其概率密度？密度满足哪些非负性和归一化条件？\n\\item 密度值 $f(x_0)$ 是否等于 $P(X=x_0)$？怎样用密度表示区间概率和分布函数？\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 5,
+    "category": "概念、举例与反例",
+    "topic": "同边缘而不同联合分布的构造",
+    "source_key": null,
+    "source": "依据复习册第三章第3.1节定义“离散型随机向量与联合分布列”“边缘分布列”、命题“由联合分布列求边缘分布列”构造。",
+    "question": "构造两个不同的二维离散型联合分布，使两者的两个边缘分布都满足\n\\[\nP(X=0)=P(X=1)=P(Y=0)=P(Y=1)=\\frac12.\n\\]\n分别列出联合分布表并核对边缘分布，说明边缘分布能否唯一确定联合分布。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 6,
+    "category": "计算",
+    "topic": "古典概型与排列计数",
+    "source_key": "ex:w01-t2",
+    "source": "原复习册第1周，教材第10页第2题",
+    "question": "从$0,1,2,3,4,5$中任取4个数排成一行。求恰好构成四位偶数的概率。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 7,
+    "category": "计算",
+    "topic": "最大值与累积概率",
+    "source_key": "note:c1:e9",
+    "source": "原复习册第1章例题“最大号码问题”",
+    "question": "某城市有编号为 $1,2,\\ldots,N$ 的 $N$ 部卡车。独立记录遇到的 $n$ 辆卡车的编号，允许重复，且每次记录到各编号的概率均为 $1/N$。求记录到的最大编号为 $k$（$1\\leq k\\leq N$）的概率。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 8,
+    "category": "计算",
+    "topic": "多阶段贝叶斯更新",
+    "source_key": "note:c1:e22",
+    "source": "原复习册第1章例题“飞机失事搜索”",
+    "question": "一架飞机失踪，并且等可能地落在第 $1,2,3$ 号区域。设 $B_i$ 表示“飞机落在第 $i$ 个区域”，$A_i$ 表示“搜索第 $i$ 个区域后没有找到飞机”，并设\n\\[\nP(A_i\\mid B_i)=\\beta_i,\n\\qquad 0<\\beta_i<1,\n\\qquad i=1,2,3.\n\\]\n若飞机不在被搜索的区域，则在那里搜索必然找不到飞机。\n\n\\begin{enumerate}\n\\item 只搜索第 $1$ 号区域且未找到飞机，求 $P(B_i\\mid A_1)$（$i=1,2,3$）。\n\\item 随后搜索第 $2$ 号区域仍未找到飞机，求 $P(B_i\\mid A_1\\cap A_2)$（$i=1,2,3$）。\n\\item 最后搜索第 $3$ 号区域仍未找到飞机，求 $P(B_i\\mid A_1\\cap A_2\\cap A_3)$（$i=1,2,3$）。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 9,
+    "category": "计算",
+    "topic": "离散次序统计量与分布函数",
+    "source_key": "ex:w06-h1",
+    "source": "原复习册第6周，作业第1题：取出号码的中间值",
+    "question": "不透明的口袋中有5个球，编号为1、2、3、4、5号。现从袋中不放回任取3个球。设$X$表示取出的3个球中编号居中的号码，求随机变量$X$的分布函数$F(t)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 10,
+    "category": "计算",
+    "topic": "分段密度与分布函数",
+    "source_key": "note:c2:e10",
+    "source": "原复习册第2章例题“分段密度的参数、区间概率与分布函数”",
+    "question": "设 $X$ 的概率密度为\n\\[\nf(x)=\n\\begin{cases}\n\\dfrac18,&0<x<2,\\\\[0.4em]\nkx,&2\\leq x<4,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n\\begin{enumerate}\n\\item 求参数 $k$。\n\\item 求 $P(1<X\\leq3)$。\n\\item 求分布函数 $F$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 11,
+    "category": "计算",
+    "topic": "正态分布标准化",
+    "source_key": "ex:w09-h2",
+    "source": "原复习册第9周，作业第2题：正态分布的区间概率",
+    "question": "设 $X\\sim N(10,36)$，求以下概率（可以利用软件、计算器等，结果保留4位小数）：\n\\begin{enumerate}\n\\item $\\P(X>5)$；\n\\item $\\P(4\\leq X\\leq16)$；\n\\item $\\P(X<16)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 12,
+    "category": "计算",
+    "topic": "非单调变换与多分支密度",
+    "source_key": "note:c2:e23",
+    "source": "原复习册第2章例题“平方变换与不同分支的取值范围”",
+    "question": "设随机变量 $X$ 的密度为\n\\[\nf_X(x)=\n\\begin{cases}\n\\dfrac14|x|,&-2\\leq x<0,\\\\\nx,&0\\leq x\\leq1,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n求 $Y=X^2$ 的密度。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 13,
+    "category": "计算与判断",
+    "topic": "联合分布参数与独立性",
+    "source_key": "ex:w10-h2",
+    "source": "原复习册第10周，作业第2题：由事件独立性确定联合分布",
+    "question": "已知 $(X,Y)$ 的联合分布列如下，其中 $a,b$ 是常数，事件 $\\{X=1\\}$ 和 $\\{X+Y=1\\}$ 相互独立。\n\\[\n\\begin{array}{c|cc}\nX\\backslash Y&0&1\\\\\\hline\n0&0.4&a\\\\\n1&b&0.1\n\\end{array}\n\\]\n（1）求 $a,b$；（2）求 $(X,Y)$ 的边缘分布列；（3）判断 $X$ 和 $Y$ 是否相互独立。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 14,
+    "category": "计算",
+    "topic": "条件密度与条件概率",
+    "source_key": "ex:w11-h7",
+    "source": "原复习册第11周，作业第7题：三角形区域上的条件密度",
+    "question": "设 $(X,Y)$ 的联合密度为 $f(x,y)=3y$，$0<x<y<1$，区域外为 $0$。\n（1）已知 $X=x$（$0<x<1$）时，求 $f_{Y\\mid X}(y\\mid x)$；（2）求 $P(\\frac13<Y<\\frac34\\mid X=\\frac12)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 1,
+    "number": 15,
+    "category": "计算",
+    "topic": "均匀变量之和与卷积",
+    "source_key": "note:c3:e10",
+    "source": "原复习册第3章例题“两个独立均匀变量之和”",
+    "question": "设 $X,Y$ 独立同分布于 $U(0,1)$。求 $X+Y$ 的密度。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 1,
+    "category": "概念、举例与反例",
+    "topic": "古典概型与几何概型的条件",
+    "source_key": null,
+    "source": "复习册第一章第1.1节定义“古典概率模型”“几何概率模型”。",
+    "question": "\\begin{enumerate}\n\\item 古典概型的两个基本条件是什么？写出事件概率公式。\n\\item 几何概型要求样本空间及取样规律满足什么条件？写出事件概率公式，并说明为什么不能只根据“随机选取”就使用体积比。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 2,
+    "category": "概念、举例与反例",
+    "topic": "独立性与互斥",
+    "source_key": null,
+    "source": "复习册第一章第1.1节“互斥（互不相容）事件”，第1.4节定义“两个事件的独立性”“两两独立与相互独立”。",
+    "question": "\\begin{enumerate}\n\\item 对 $n\\geq2$ 个事件，分别写出两两独立和相互独立的定义，并说明二者的蕴含关系。\n\\item 两个事件互斥与独立分别表示什么？当两个事件的概率均为正时，它们能否既互斥又独立？\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 3,
+    "category": "概念、举例与反例",
+    "topic": "二项分布与几何分布",
+    "source_key": null,
+    "source": "复习册第一章第1.4节定义“独立试验、伯努利试验与独立重复试验”；第二章第2.2节定义“二项分布”“几何分布”。",
+    "question": "\\begin{enumerate}\n\\item 写出二项分布 $B(n,p)$ 的参数条件、取值范围及分布列，并说明其伯努利试验意义。\n\\item 写出几何分布 $G(p)$ 的参数条件、取值范围及分布列。按本笔记的约定，它记录首次成功的试验次数还是成功前的失败次数？\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 4,
+    "category": "概念、举例与反例",
+    "topic": "均匀分布、指数分布与无记忆性",
+    "source_key": null,
+    "source": "复习册第二章第2.3节定义“均匀分布”“指数分布”，命题“指数分布的分布函数与尾概率”，定理“指数分布的无记忆性”。",
+    "question": "\\begin{enumerate}\n\\item 写出均匀分布 $U(a,b)$ 和指数分布 $\\operatorname{Exp}(\\lambda)$ 的参数条件与概率密度。\n\\item 写出指数分布的无记忆性公式，说明参数及条件事件的要求和该公式的意义。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 5,
+    "category": "概念、举例与反例",
+    "topic": "两两独立不推出相互独立的反例",
+    "source_key": null,
+    "source": "复习册第一章第1.4节例题“三色球模型”（标签 note:c1:e26），定义“两两独立与相互独立”。",
+    "question": "举出三个事件两两独立但不相互独立的反例。应明确给出试验和三个事件，并计算必要的单事件概率、两事件交概率及三事件交概率来核验。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 6,
+    "category": "计算",
+    "topic": "条件概率乘法公式",
+    "source_key": "ex:w03-h4",
+    "source": "原复习册第3周，作业第4题：玻璃器皿连续三次未摔坏",
+    "question": "某玻璃器皿第一次落下时摔坏的概率为0.3。若第一次落下没有摔坏，则第二次落下摔坏的条件概率为0.6；若前两次落下都没有摔坏，则第三次落下摔坏的条件概率为0.9。求该玻璃器皿三次落下都没有摔坏的概率。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 7,
+    "category": "计算",
+    "topic": "配对问题与容斥公式",
+    "source_key": "note:c1:e10",
+    "source": "原复习册第1章例题“配对问题”",
+    "question": "在有 $n$ 人参加的晚会上，每人带来一顶各不相同的帽子。离场时，每人从随机混放的帽子中无放回地抽取一顶，所有分配方式等可能。求：\n\\begin{enumerate}\n\\item 至少有一人抽到自己帽子的概率。\n\\item 当 $n\\to\\infty$ 时，至少有一人抽到自己帽子与无人抽到自己帽子的概率极限。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 8,
+    "category": "计算",
+    "topic": "独立试验与乘积概率",
+    "source_key": "note:c1:e31",
+    "source": "原复习册第1章例题“掷骰子与独立取球”",
+    "question": "子试验 $1$ 为掷一枚均匀骰子，$\\Omega_1=\\{1,2,3,4,5,6\\}$；子试验 $2$ 为从红、白、蓝三个球中等概率取一个，$\\Omega_2=\\{\\text{红},\\text{白},\\text{蓝}\\}$。两个子试验相互独立。\n\\begin{enumerate}\n\\item 求每个联合结果 $(i,c)\\in\\Omega_1\\times\\Omega_2$ 的概率。\n\\item 对任意 $A\\subseteq\\Omega_1$、$B\\subseteq\\Omega_2$，验证 $P(A\\times B)=P_1(A)P_2(B)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 9,
+    "category": "计算",
+    "topic": "集券问题与容斥分布",
+    "source_key": "note:c2:e4",
+    "source": "原复习册第2章例题“收集齐优惠券所需的张数”",
+    "question": "有 $r$ 种不同优惠券，每次收集一张，每一种被收集到的概率均为 $1/r$，各次收集相互独立。设 $T$ 为首次收集齐全部 $r$ 种优惠券时累计收集的张数，求 $P(T=n)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 10,
+    "category": "计算",
+    "topic": "分布函数跳跃与参数",
+    "source_key": "ex:w06-h4",
+    "source": "原复习册第6周，作业第4题：由单点概率确定分布函数参数",
+    "question": "设随机变量$X$的分布函数为\n\\[\nF(t)=\\begin{cases}\n0,&t<-2,\\\\\n\\dfrac15,&-2\\leq t<-1,\\\\\nBt+A,&-1\\leq t<0,\\\\\n1-\\dfrac12e^{-t},&t\\geq0,\n\\end{cases}\n\\]\n其中$A$和$B$是未知常数，并且$\\P(X=-1)=1/5$，$\\P(X=0)=0$。\n\\begin{enumerate}\n\\item 求常数$A$和$B$。\n\\item 求概率$\\P(-1\\leq X\\leq-1/2)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 11,
+    "category": "计算",
+    "topic": "均匀到达与几何概率",
+    "source_key": "ex:w08-h4",
+    "source": "原复习册第8周，作业第4题：先到列车的方向",
+    "question": "从早上7点开始，每隔15分钟都有一趟列车开往A地，而从7:05开始，每隔15分钟有一趟列车开往B地。\n\\begin{enumerate}\n\\item 如果某位乘客在7点到8点之间到达车站的时间服从均匀分布。他到达车站以后，无论下一趟进站的列车是开往A地还是开往B地的，他立刻上那一列车。那么他乘上开往A地的列车的概率是多大？\n\\item 如果该乘客在早上7:10到8:10之间到达车站的时间服从均匀分布，请回答(a)中相同的问题。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 12,
+    "category": "计算",
+    "topic": "寿命概率与二项分布",
+    "source_key": "note:c2:e11",
+    "source": "原复习册第2章例题“五个电子管中恰有两个需要更换”",
+    "question": "某类电子管的寿命 $X$（单位：小时）具有密度\n\\[\nf(x)=\n\\begin{cases}\n\\dfrac{100}{x^2},&x>100,\\\\[0.4em]\n0,&x\\leq100.\n\\end{cases}\n\\]\n现有 $5$ 个具有相同寿命分布且相互独立的电子管，求 $150$ 小时内恰有 $2$ 个原装电子管因寿命耗尽需要更换的概率。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 13,
+    "category": "计算",
+    "topic": "曲边区域与边缘密度",
+    "source_key": "note:c3:e5",
+    "source": "原复习册第3章例题“固定坐标求积分上下限”",
+    "question": "设联合密度在 $x^2\\leq y\\leq x$ 内为 $6$，其余为 $0$。\n\\begin{enumerate}\n\\item 求边缘密度 $f_X,f_Y$。\n\n\\item 求 $P(-1<X\\leq1/2)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 14,
+    "category": "计算",
+    "topic": "独立正态变量的线性组合",
+    "source_key": "ex:w11-h4",
+    "source": "原复习册第11周，作业第4题：保龄球得分",
+    "question": "甲的保龄球得分近似服从 $N(170,20^2)$，乙的得分近似服从 $N(160,15^2)$。甲、乙每人玩一局，得分相互独立。求以下事件的近似概率，保留4位小数：（1）甲得分高一些；（2）两人总得分超过 $350$。提示：正态分布的线性性。",
+    "wording_edit": null
+  },
+  {
+    "paper": 2,
+    "number": 15,
+    "category": "计算",
+    "topic": "指数样本极差与次序统计量",
+    "source_key": "ex:w12-h4",
+    "source": "原复习册第12周，作业第4题：指数样本的极差",
+    "question": "设 $X_1,\\ldots,X_n$ 独立同分布于参数为 $\\lambda$ 的指数分布。求极差 $R=X_{(n)}-X_{(1)}$ 的密度函数。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 1,
+    "category": "概念、举例与反例",
+    "topic": "单调事件列与概率连续性",
+    "source_key": null,
+    "source": "notes01.tex，第1.2节，定义“事件序列的极限”、定理“概率的连续性”。",
+    "question": "设 $(\\Omega,\\mathscr F,P)$ 为概率空间，$A_n\\in\\mathscr F$。\\begin{enumerate}\\item 什么叫递增事件列与递减事件列？分别如何定义其极限事件？\\item 写出概率的下连续性与上连续性公式，并说明各自要求的单调方向。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 2,
+    "category": "概念、举例与反例",
+    "topic": "零概率与满概率事件",
+    "source_key": null,
+    "source": "notes01.tex，第1.1节定义“事件”、第1.2节定义“概率与概率空间”、例“可列个零概率事件的并”；单点示例由 notes02.tex 第2.3节均匀分布计算规则给出。",
+    "question": "\\begin{enumerate}\\item 分别举出概率为 $0$ 但不是空集、概率为 $1$ 但不是全集的事件，须说明所用的概率模型。\\item 说明必然事件、不可能事件与满概率事件、零概率事件的区别。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 3,
+    "category": "概念、举例与反例",
+    "topic": "分布函数与端点概率",
+    "source_key": null,
+    "source": "notes02.tex，第2.1节，定义“分布函数”、定理“分布函数的基本性质”、例“含跳跃的分布函数”。",
+    "question": "设 $F(x)=P(X\\leq x)$。\\begin{enumerate}\\item 列出分布函数的单调性、两端极限与连续性要求。\\item 定义 $F(a^-)$，写出 $P(X=a)$。\\item 对 $a<b$，分别用 $F$ 表示 $P(a<X\\leq b)$、$P(a\\leq X\\leq b)$ 和 $P(a<X<b)$。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 4,
+    "category": "概念、举例与反例",
+    "topic": "正态分布与标准化",
+    "source_key": null,
+    "source": "notes02.tex，第2.3节，定义“正态分布”、命题“标准正态分布的对称公式”、推论“正态分布的标准化”。",
+    "question": "设 $X\\sim N(\\mu,\\sigma^2)$。\\begin{enumerate}\\item 写出参数条件、密度及标准化随机变量。\\item 令 $\\Phi$ 为标准正态分布函数，写出它的对称公式，并用 $\\Phi$ 表示 $P(a<X\\leq b)$（$a<b$）和 $P(|X-\\mu|\\leq c\\sigma)$（$c\\geq0$）。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 5,
+    "category": "概念、举例与反例",
+    "topic": "次序统计量与极值",
+    "source_key": null,
+    "source": "notes03.tex，第3.4节，定义“次序统计量”、定理“单个次序统计量的密度”、例“样本极差的分布”；极值CDF直接对应独立样本的交事件与补事件公式。",
+    "question": "设 $X_1,\\ldots,X_n$ 独立同分布，公共分布函数为 $F$，$n\\geq2$。\\begin{enumerate}\\item 定义次序统计量 $X_{(1)},\\ldots,X_{(n)}$，并指出样本最小值、最大值和极差。\\item 写出 $X_{(1)}$ 与 $X_{(n)}$ 的分布函数；这些公式是否必须假设公共分布有密度？\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 6,
+    "category": "计算",
+    "topic": "条件概率与包含关系",
+    "source_key": "note:c1:e15",
+    "source": "原复习册第1章例题“寻找钥匙”",
+    "question": "一串钥匙可能落在左口袋或右口袋。设 $L$ 表示“钥匙在左口袋”，$R$ 表示“钥匙在右口袋”，且\n\\[\nP(L)=0.4,\\qquad P(R)=0.4,\\qquad R\\subseteq L^{\\mathrm c}.\n\\]\n检查左口袋后发现没有钥匙，即已知 $L^{\\mathrm c}$ 发生。求此时钥匙在右口袋的条件概率 $P(R\\mid L^{\\mathrm c})$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 7,
+    "category": "计算",
+    "topic": "重复检测与贝叶斯公式",
+    "source_key": "note:c1:e21",
+    "source": "原复习册第1章例题“血液化验与重复检测”",
+    "question": "某项血液化验对患者有 $95\\%$ 的概率检出阳性，对健康人有 $1\\%$ 的概率出现伪阳性，患者占总人口的 $0.5\\%$。记 $A$ 为患病，$B$ 为第一次阳性，$B_2$ 为第二次阳性。\n\\begin{enumerate}\n\\item 若一次化验呈阳性，求此人确实患病的条件概率 $P(A\\mid B)$。\n\\item 再次接受同样化验，假设两次化验在给定患病状态后条件独立，即\n\\[P(B_2\\mid A\\cap B)=P(B_2\\mid A)=0.95,\\qquad P(B_2\\mid A^{\\mathrm c}\\cap B)=P(B_2\\mid A^{\\mathrm c})=0.01.\\]\n求连续两次呈阳性后的患病概率 $P(A\\mid B\\cap B_2)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 8,
+    "category": "计算",
+    "topic": "全概率公式与天气递推",
+    "source_key": "ex:w03-h5",
+    "source": "原复习册第3周，作业第5题：两种天气的递推",
+    "question": "只考虑有雨、无雨两种天气。已知今天天气时，明天天气保持不变的条件概率为$p$，$0<p<1$，改变的条件概率为$1-p$。设第一天无雨，求第$n$天也无雨的概率，$n\\geq1$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 9,
+    "category": "计算",
+    "topic": "泊松分布的独立稀释",
+    "source_key": "note:c2:e7",
+    "source": "原复习册第2章例题“泊松粒子数的独立捕捉”",
+    "question": "设某仪器在一定时间内发射的粒子总数 $\\xi\\sim\\mathcal P(\\lambda)$。给定 $\\xi=n$ 时，每个粒子以相同概率 $p$ 被捕捉记录，且各粒子的捕捉结果相互独立，其中 $0<p<1$。记捕捉到的粒子总数为 $\\eta$，求 $\\eta$ 的分布列，并指出它服从什么常用分布。",
+    "wording_edit": "将给出结论的分布证明改为求分布，保持模型和参数不变。"
+  },
+  {
+    "paper": 3,
+    "number": 10,
+    "category": "计算",
+    "topic": "尾概率与容量阈值",
+    "source_key": "ex:w07-h3",
+    "source": "原复习册第7周，作业第3题：储油量",
+    "question": "一个加油站每周补给一次油。如果它每周的销售量（单位：千升）为随机变量 $X$，且 $X$ 的密度为\n\\[\nf(x)=\\begin{cases}0.05(1-x/100)^4,&0\\leq x\\leq100,\\\\0,&\\text{其他。}\\end{cases}\n\\]\n设 $a$ 表示储油罐的最大储油量（单位：千升）。问 $a$ 至少取多大整数，才能把一周内缺油的概率控制到 $0.01$ 以下？",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 11,
+    "category": "计算",
+    "topic": "正态分位点",
+    "source_key": "ex:w09-h4",
+    "source": "原复习册第9周，作业第4题：正态分位点",
+    "question": "设 $X\\sim N(12,4)$。若 $\\P(X>c)=0.1$，求 $c$（结果保留2位小数）。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 12,
+    "category": "计算",
+    "topic": "离散随机变量函数的分布",
+    "source_key": "note:c2:e20",
+    "source": "原复习册第2章例题“离散型随机变量的多项式变换”",
+    "question": "已知 $X$ 的分布列为\n\\[\n\\begin{array}{c|ccccc}\nX&-2&-1&0&1&2\\\\ \\hline\nP&0.2&0.1&0.1&0.3&0.3\n\\end{array},\n\\]\n求 $Y=X^2+X$ 的分布列。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 13,
+    "category": "计算",
+    "topic": "泊松变量给定和的条件分布",
+    "source_key": "note:c3:e11",
+    "source": "原复习册第3章例题“给定独立泊松变量的和”",
+    "question": "设 $X\\sim P(\\lambda_1)$、$Y\\sim P(\\lambda_2)$ 相互独立，$\\lambda_1,\\lambda_2>0$，求给定 $X+Y=n$ 时 $X$ 的分布，$n$ 为非负整数。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 14,
+    "category": "计算",
+    "topic": "无界曲边区域与边缘密度",
+    "source_key": "ex:w10-h4",
+    "source": "原复习册第10周，作业第4题：双曲线之间的联合密度",
+    "question": "设 $(X,Y)$ 有联合密度函数\n\\[\nf(x,y)=Ax^{-3}y^{-2},\\qquad 1<x,\\quad x^{-1}<y<x,\n\\]\n区域外为 $0$。（1）求 $A$；（2）求边缘密度 $f_X(x),f_Y(y)$；（3）求 $P(1<X<2)$、$P(\\frac12<Y<2)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 3,
+    "number": 15,
+    "category": "计算",
+    "topic": "系统寿命与次序统计量",
+    "source_key": "ex:w12-h5",
+    "source": "原复习册第12周，作业第5题：五台发动机组成的机器寿命",
+    "question": "某机器里有五台发动机，寿命独立同分布，密度为 $f(t)=te^{-t}$，$t>0$，其他处为 $0$。只要五台发动机中至少有三台正常工作，机器就能正常工作。求机器正常工作时间的密度。提示：机器寿命可以表示为某个次序统计量。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 1,
+    "category": "概念、举例与反例",
+    "topic": "sigma代数与可测空间",
+    "source_key": null,
+    "source": "notes01.tex，第1.2节，定义“$\\sigma$-域与可测空间”。",
+    "question": "设 $\\Omega$ 为非空集合，$\\mathscr F$ 为 $\\Omega$ 的一些子集组成的集合类。\\begin{enumerate}\\item $\\mathscr F$ 成为 $\\sigma$-代数须满足哪三个条件？什么是可测空间？\\item 写出 $\\varnothing\\in\\mathscr F$ 及对可数交封闭这两个结论；仅对有限并封闭是否足以代替对可数并封闭？\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 2,
+    "category": "概念、举例与反例",
+    "topic": "独立重复试验与成功次数",
+    "source_key": null,
+    "source": "notes01.tex，第1.4节，定义“独立试验、伯努利试验与独立重复试验”；notes02.tex，第2.2节，定义“二项分布”。",
+    "question": "进行 $n$ 次伯努利试验，$n\\geq1$ 为整数。\\begin{enumerate}\\item 什么是伯努利试验与独立重复试验？\\item 若各次试验相互独立且每次成功概率均为 $p\\in(0,1)$，写出成功总次数 $S_n$ 的分布、取值范围及至少成功一次的概率。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 3,
+    "category": "概念、举例与反例",
+    "topic": "泊松分布",
+    "source_key": null,
+    "source": "notes02.tex，第2.2节，定义“泊松分布”、例“一页上至少有一处印刷错误”。",
+    "question": "随机变量 $X$ 服从泊松分布 $\\mathcal P(\\lambda)$。\\begin{enumerate}\\item 写出参数条件、取值范围及分布列。\\item 对整数 $m\\geq1$，写出 $P(X=0)$、$P(X\\geq1)$ 和 $P(X\\geq m)$ 的公式；$X$ 能否取负数或非整数值？\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 4,
+    "category": "概念、举例与反例",
+    "topic": "一维密度变换与分支条件",
+    "source_key": null,
+    "source": "notes02.tex，第2.4节，定理“分支反函数的密度变换公式”。",
+    "question": "设连续型随机变量 $X$ 的密度为 $f_X$，令 $Y=g(X)$。\\begin{enumerate}\\item 在 $g$ 严格单调且有连续可微反函数 $h$ 的情况下，写出 $Y$ 的密度公式并说明其适用范围。\\item 若 $g$ 只在若干互不相交的区间 $I_i$ 上分别严格单调，写出多分支公式及所需条件，并说明没有反函数分支贡献时密度如何取值。\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 5,
+    "category": "概念、举例与反例",
+    "topic": "连续边缘不保证联合密度存在",
+    "source_key": null,
+    "source": "notes03.tex，第3.1节，例“各分量连续型不保证向量连续型”。",
+    "question": "举出随机变量 $X,Y$，使二者分别都是一维连续型随机变量，而随机向量 $(X,Y)$ 没有二维联合密度。说明两个边缘分布以及联合分布所集中的集合，并简要解释该集合为什么排除二维联合密度的存在。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 6,
+    "category": "计算与判断",
+    "topic": "三门问题与贝叶斯公式",
+    "source_key": "note:c1:e20",
+    "source": "原复习册第1章例题“Monty Hall 问题”",
+    "question": "汽车以相同概率位于三扇门中的任意一扇门后；三扇门后分别藏有一辆汽车和两只山羊。参赛者先选择第 $1$ 扇门；主持人知道汽车的位置，随后一定在第 $2,3$ 扇门中打开一扇藏有山羊的门。若两扇门都可打开，主持人以相同概率选择其中一扇。已知主持人打开了第 $3$ 扇门，求不换门与换门的获胜概率，并判断是否应改选第 $2$ 扇门。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 7,
+    "category": "计算",
+    "topic": "竞争事件的首次发生",
+    "source_key": "note:c1:e29",
+    "source": "原复习册第1章例题“事件 $A$ 先于事件 $B$ 发生”",
+    "question": "进行独立重复试验。每次试验中，互斥事件 $A,B$ 发生的概率分别为 $p_A,p_B$，并设 $p_A+p_B>0$。求 $A$ 先于 $B$ 发生的概率，分别用按首次出现时刻求和和按第一次试验分类两种方法计算。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 8,
+    "category": "计算",
+    "topic": "夫妻相邻与容斥公式",
+    "source_key": "ex:w03-h2",
+    "source": "原复习册第3周，作业第2题：一排夫妻均不相邻",
+    "question": "有$n$对夫妇随机地坐成一排，求没有任何妻子坐在她丈夫身边的概率。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 9,
+    "category": "计算",
+    "topic": "密度归一化与区间积分",
+    "source_key": "ex:w07-h4",
+    "source": "原复习册第7周，作业第4题：由归一化求密度参数",
+    "question": "设连续型随机变量 $X$ 的密度函数为\n\\[\nf(x)=\\begin{cases}Cxe^{-x/2},&x>0,\\\\0,&\\text{其他。}\\end{cases}\n\\]\n求常数 $C$，求概率 $\\P(-1<X\\leq1)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 10,
+    "category": "计算",
+    "topic": "正态分布三倍标准差区间",
+    "source_key": "note:c2:e18",
+    "source": "原复习册第2章例题“三倍尺度区间的概率”",
+    "question": "设 $X\\sim N(\\mu,\\sigma^2)$，求 $P(|X-\\mu|<3\\sigma)$。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 11,
+    "category": "计算与判断",
+    "topic": "均匀变量的对数变换",
+    "source_key": "ex:w09-h6",
+    "source": "原复习册第9周，作业第6题：由均匀分布构造指数分布",
+    "question": "设 $X\\sim U(0,1)$，令 $Y=-\\lambda^{-1}\\ln X$，$\\lambda>0$。求 $Y$ 的密度函数并判断 $Y$ 服从什么常用分布。",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 12,
+    "category": "计算",
+    "topic": "泊松计数与到达时刻分布",
+    "source_key": "note:c2:e16",
+    "source": "原复习册第2章例题“第 $n$ 位顾客的到达时刻”",
+    "question": "设商场从开门时刻 $0$ 起，在 $[0,t]$ 内的到达人数满足\n\\[\nN(t)\\sim\\mathcal P(\\lambda t),\\qquad t>0,\\quad\\lambda>0.\n\\]\n令 $S_n$ 为第 $n$ 位顾客的到达时刻，$n\\geq1$。求 $S_n$ 的分布函数与密度，并指出它服从什么常用分布。",
+    "wording_edit": "同一模型按计算题提问，不在题面预告Gamma结论。"
+  },
+  {
+    "paper": 4,
+    "number": 13,
+    "category": "计算",
+    "topic": "圆盘均匀分布与面积概率",
+    "source_key": "note:c3:e4",
+    "source": "原复习册第3章例题“圆盘上的均匀分布”",
+    "question": "设 $G=\\{(x,y):x^2+y^2\\leq R^2\\}$，$R>0$，且 $(X,Y)\\sim U(G)$。\n\\begin{enumerate}\n\\item 求 $P(|X|\\leq R/2)$。\n\n\\item 令 $D=\\sqrt{X^2+Y^2}$，求 $D$ 的分布函数。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 4,
+    "number": 14,
+    "category": "计算与判断",
+    "topic": "逐次选数与条件分布",
+    "source_key": "ex:w11-h6",
+    "source": "原复习册第11周，作业第6题：逐次选数的条件分布",
+    "question": "从数集 $\\{1,2,3,4,5\\}$ 中等可能地选一个数 $X$；给定 $X=x$ 后，再从集合 $\\{1,2,\\ldots,x\\}$ 中等可能地选一个数 $Y$。\n\\begin{enumerate}\n\\item 求 $X,Y$ 的联合分布列。\n\\item 在 $Y=i$ 的条件下求 $X$ 的条件分布列，$i=1,\\ldots,5$。\n\\item 判断 $X,Y$ 是否独立，并说明理由。\n\\end{enumerate}",
+    "wording_edit": "沿用原解明确采用的允许Y=X的集合，消除原题“比X小”的措辞冲突。"
+  },
+  {
+    "paper": 4,
+    "number": 15,
+    "category": "计算与判断",
+    "topic": "多分支二维变换与独立性",
+    "source_key": "ex:w12-h6",
+    "source": "原复习册第12周，作业第6题：平方和与比值的联合分布",
+    "question": "设 $X,Y$ 独立同分布于标准正态分布 $N(0,1)$。令 $U=X^2+Y^2$、$V=X/Y$。求 $(U,V)$ 的联合密度和边缘密度，并判断 $U,V$ 是否相互独立。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 1,
+    "category": "概念、举例与反例",
+    "topic": "示性函数及事件运算",
+    "source_key": null,
+    "source": "原复习册第2.1节例题“示性函数”及第5周作业第3题。",
+    "question": "写出事件 $A$ 的示性函数 $I_A$ 的定义，并用 $I_A,I_B$ 表示补事件、交事件和并事件的示性函数。无需证明。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 2,
+    "category": "概念、举例与反例",
+    "topic": "Gamma、Beta分布的定义与参数",
+    "source_key": null,
+    "source": "原复习册第2.3节定义“Gamma函数与Gamma分布”“贝塔函数与贝塔分布”。",
+    "question": "按复习册的参数顺序，写出 $\\Gamma(\\alpha,\\lambda)$ 分布和 $\\operatorname{Beta}(a,b)$ 分布的密度、参数范围和取值范围。说明 $\\Gamma$ 分布第二参数的含义。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 3,
+    "category": "概念、举例与反例",
+    "topic": "同分布与独立性的反例",
+    "source_key": null,
+    "source": "原复习册第3.2节“随机变量的相互独立”“独立同分布”定义及分布分解判据。",
+    "question": "举反例说明“两个随机变量同分布就一定相互独立”不成立。再举例说明“相互独立就一定同分布”也不成立。给出必要的概率说明即可。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 4,
+    "category": "概念、举例与反例",
+    "topic": "卷积及独立性条件",
+    "source_key": null,
+    "source": "原复习册第3.2节定理“独立随机变量求和的卷积公式”及第3.5节例题“引入辅助变量求和的密度”。",
+    "question": "什么是两个密度的卷积？若 $X,Y$ 相互独立，密度分别为 $f_X,f_Y$，写出 $X+Y$ 的密度公式，并说明独立性在该公式中起什么作用。无需证明。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 5,
+    "category": "概念、举例与反例",
+    "topic": "二维换元与雅可比",
+    "source_key": null,
+    "source": "原复习册第3.5节定理“二维一一变换的密度公式”及第12周作业第6题的两个逆分支。",
+    "question": "写出二维变量变换求联合密度的公式，说明所需的一一性、可微性和雅可比条件。若变换有有限个一一分支，应如何合并各分支的密度？无需证明。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 6,
+    "category": "计算与判断",
+    "topic": "放回与不放回抽样比较",
+    "source_key": "ex:w01-t5",
+    "source": "原复习册第1周，教材第10页第5题",
+    "question": "袋子里有$m$个白球，$n$个黑球（$m,n\\geq1$）。\n\\begin{enumerate}[label=(\\arabic*)]\n\\item 从袋中随机取两个球，求两球同色的概率；\n\\item 从袋中随机取一个球，记录颜色后放回，从中再取一球，求两次取的球同色的概率；\n\\item 计算(2)与(1)所得概率之差，并比较两者大小。\n\\end{enumerate}",
+    "wording_edit": "把代数不等式验证改为计算概率差，不改变问题内容。"
+  },
+  {
+    "paper": 5,
+    "number": 7,
+    "category": "计算与判断",
+    "topic": "独立与互斥的区分",
+    "source_key": "note:c1:e24",
+    "source": "原复习册第1章例题“独立与互斥的区别”",
+    "question": "向区间 $[0,1]$ 内均匀随机投入一个粒子，以下区间表示粒子落入其中的事件。分别判断每对事件是否互斥、是否相互独立：\n\\begin{enumerate}\n\\item \\[\nA_1=\\left[0,\\frac12\\right],\n\\qquad\nB_1=\\left[\\frac14,\\frac34\\right].\n\\]\n\\item \\[\nA_2=\\left[\\frac15,\\frac13\\right],\n\\qquad\nB_2=\\left[\\frac14,1\\right].\n\\]\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 8,
+    "category": "计算",
+    "topic": "全概率与贝叶斯公式",
+    "source_key": "note:c1:e19",
+    "source": "原复习册第1章例题“保险事故原因”",
+    "question": "设 $A$ 表示“事故较容易发生”，$B$ 表示“发生事故”。已知\n\\[\nP(A)=0.3,\n\\qquad\nP(B\\mid A)=0.4,\n\\qquad\nP(B\\mid A^{\\mathrm c})=0.2.\n\\]\n求：\n\\begin{enumerate}\n\\item 发生事故的概率 $P(B)$。\n\\item 已发生事故时，属于事故较容易发生这一情形的条件概率 $P(A\\mid B)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 9,
+    "category": "计算与判断",
+    "topic": "混合分布的原子与区间概率",
+    "source_key": "ex:w06-h3",
+    "source": "原复习册第6周，作业第3题：分段分布函数的跳跃与连续部分",
+    "question": "设随机变量$X$的分布函数为\n\\[\nF(t)=\\begin{cases}\n0,&t<0,\\\\\n\\dfrac1{10}(t+1),&0\\leq t<1,\\\\\n\\dfrac15(t+1),&1\\leq t<3,\\\\\n\\dfrac{11}{12},&3\\leq t<4,\\\\\n1,&t\\geq4.\n\\end{cases}\n\\]\n\\begin{enumerate}\n\\item 求概率$\\P(X=i)$，$i=0,1,3,4$，并判断概率$\\P(\\{X=0\\}\\cup\\{X=1\\}\\cup\\{X=3\\}\\cup\\{X=4\\})$是否等于1。\n\\item 求概率$\\P(0<X<1),\\P(1<X<3),\\P(3<X<4)$。\n\\end{enumerate}",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 10,
+    "category": "计算",
+    "topic": "由分布函数求密度",
+    "source_key": "note:c2:e12",
+    "source": "原复习册第2章例题“由分布函数求密度”",
+    "question": "设连续型随机变量 $X$ 的分布函数为\n\\[\nF(t)=\n\\begin{cases}\n0,&t<0,\\\\\nt^2,&0\\leq t<1,\\\\\n1,&t\\geq1.\n\\end{cases}\n\\]\n求 $X$ 的概率密度函数。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 11,
+    "category": "计算",
+    "topic": "由正态分位点确定参数",
+    "source_key": "ex:w09-h3",
+    "source": "原复习册第9周，作业第3题：由分位点确定收入分布",
+    "question": "设某领域的物理学家的年收入近似服从正态分布。已知该群物理学家中年收入低于180000元的占25\\%，而高于320000元的占25\\%。\n\\begin{enumerate}\n\\item 近似求年收入少于200000元的概率。（结果保留4位小数）\n\\item 近似求年收入介于280000元和320000元之间的概率。（结果保留4位小数）\n\\end{enumerate}",
+    "wording_edit": "修正中文笔误，不改数值条件。"
+  },
+  {
+    "paper": 5,
+    "number": 12,
+    "category": "计算",
+    "topic": "周期函数变换与多分支密度",
+    "source_key": "note:c2:e24",
+    "source": "原复习册第2章例题“均匀随机变量的余弦变换”",
+    "question": "设 $X\\sim U(0,6\\pi)$，求 $Y=\\cos X$ 的密度。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 13,
+    "category": "计算与判断",
+    "topic": "几何等待时间与结果独立性",
+    "source_key": "ex:w11-h3",
+    "source": "原复习册第11周，作业第3题：首次非零结果与等待次数",
+    "question": "考虑独立重复试验，每次可能结果为 $0,1,\\ldots,k$，第 $i$ 个结果出现的概率为 $p_i$，其中 $0<p_i<1$，$\\sum_{i=0}^kp_i=1$。\n令 $N$ 为首次出现非 $0$ 结果时所需的试验次数，$X$ 为这次出现的具体结果，$X\\in\\{1,\\ldots,k\\}$。\n（1）求 $N$ 的分布列；（2）求 $X$ 的分布列；（3）判断 $X$ 与 $N$ 是否独立，并说明理由。",
+    "wording_edit": "用联合分布计算检验独立性，不在题面直接给结论。"
+  },
+  {
+    "paper": 5,
+    "number": 14,
+    "category": "计算",
+    "topic": "二维变量的差积商变换",
+    "source_key": "ex:w12-h3",
+    "source": "原复习册第12周，作业第3题：差、积、商的密度",
+    "question": "设 $(X,Y)$ 的联合密度为 $f(x,y)=3y$，$0<x<y<1$，区域外为 $0$。\n（1）求 $Y-X$ 的密度；（2）求 $XY$ 的密度；（3）求 $X/Y$ 的密度。",
+    "wording_edit": null
+  },
+  {
+    "paper": 5,
+    "number": 15,
+    "category": "计算与判断",
+    "topic": "Gamma和比例变换与Beta分布",
+    "source_key": "note:c3:e19",
+    "source": "原复习册第3章例题“独立 Gamma 变量的和与比例”",
+    "question": "设 $X\\sim\\Gamma(\\alpha,\\lambda)$、$Y\\sim\\Gamma(\\beta,\\lambda)$ 相互独立，$\\alpha,\\beta,\\lambda>0$，$\\lambda$ 为公共率参数。令\n\\[\nU=X+Y,\\qquad V=\\frac{X}{X+Y}.\n\\]\n因 $X,Y>0$ 以概率 $1$ 成立，该变换在全概率区域上有定义。\n\\begin{enumerate}\n\\item 求 $(U,V)$ 的联合密度。\n\n\\item 求 $U,V$ 的边缘密度并指出其分布。\n\n\\item 判断 $U,V$ 是否独立。\n\\end{enumerate}",
+    "wording_edit": null
+  }
+]

@@ -1,0 +1,339 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:4:1}
+\paragraph{题目}
+设 $\Omega$ 为非空集合，$\mathscr F$ 为 $\Omega$ 的一些子集组成的集合类。\begin{enumerate}\item $\mathscr F$ 成为 $\sigma$-代数须满足哪三个条件？什么是可测空间？\item 写出 $\varnothing\in\mathscr F$ 及对可数交封闭这两个结论；仅对有限并封闭是否足以代替对可数并封闭？\end{enumerate}
+\sourceinfo{考点：sigma代数与可测空间；难度：基础。来源：notes01.tex，第1.2节，定义“$\sigma$-域与可测空间”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 三个条件为：$\Omega\in\mathscr F$；$A\in\mathscr F$ 时 $A^c=\Omega\setminus A\in\mathscr F$；任意 $A_n\in\mathscr F$（$n\geq1$）都满足\[\bigcup_{n=1}^{\infty}A_n\in\mathscr F.\]此时 $\mathscr F$ 称为 $\Omega$ 上的 $\sigma$-代数，也称 $\sigma$-域或事件域；二元组 $(\Omega,\mathscr F)$ 称为可测空间，$\mathscr F$ 中的集合称为可测集。\item 有\[\varnothing=\Omega^c\in\mathscr F,\qquad \bigcap_{n=1}^{\infty}A_n=\left(\bigcup_{n=1}^{\infty}A_n^c\right)^c\in\mathscr F.\]仅有有限并封闭一般不够，可数并封闭是定义中的要求。\end{enumerate}
+\end{proof}
+\subsection*{第2题}\label{q:4:2}
+\paragraph{题目}
+进行 $n$ 次伯努利试验，$n\geq1$ 为整数。\begin{enumerate}\item 什么是伯努利试验与独立重复试验？\item 若各次试验相互独立且每次成功概率均为 $p\in(0,1)$，写出成功总次数 $S_n$ 的分布、取值范围及至少成功一次的概率。\end{enumerate}
+\sourceinfo{考点：独立重复试验与成功次数；难度：基础。来源：notes01.tex，第1.4节，定义“独立试验、伯努利试验与独立重复试验”；notes02.tex，第2.2节，定义“二项分布”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 伯努利试验只有成功与失败两个结果。独立重复试验要求各次子试验相互独立且同分布；在本题中，即每次使用相同的成功概率 $p$，并且任意若干次指定结果同时出现的概率等于各自概率的乘积。\item 令 $I_i$ 在第 $i$ 次成功时为 $1$、失败时为 $0$，则 $S_n=\sum_{i=1}^n I_i$。有\[S_n\sim B(n,p),\qquad P(S_n=k)=\binom nk p^k(1-p)^{n-k},\quad k=0,1,\ldots,n.\]其余取值概率为零；至少成功一次的概率为\[P(S_n\geq1)=1-(1-p)^n.\]\end{enumerate}
+\end{proof}
+\subsection*{第3题}\label{q:4:3}
+\paragraph{题目}
+随机变量 $X$ 服从泊松分布 $\mathcal P(\lambda)$。\begin{enumerate}\item 写出参数条件、取值范围及分布列。\item 对整数 $m\geq1$，写出 $P(X=0)$、$P(X\geq1)$ 和 $P(X\geq m)$ 的公式；$X$ 能否取负数或非整数值？\end{enumerate}
+\sourceinfo{考点：泊松分布；难度：基础。来源：notes02.tex，第2.2节，定义“泊松分布”、例“一页上至少有一处印刷错误”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 参数条件为 $\lambda>0$，$X$ 取值于非负整数 $0,1,2,\ldots$，分布列为\[P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\ldots.\]\item 对整数 $m\geq1$，\begin{align*}P(X=0)&=e^{-\lambda},\\P(X\geq1)&=1-e^{-\lambda},\\P(X\geq m)&=1-e^{-\lambda}\sum_{k=0}^{m-1}\frac{\lambda^k}{k!}.\end{align*}$X$ 落在负数或非整数值处的概率均为零，且 $P(X\in\{0,1,2,\ldots\})=1$。\end{enumerate}
+\end{proof}
+\subsection*{第4题}\label{q:4:4}
+\paragraph{题目}
+设连续型随机变量 $X$ 的密度为 $f_X$，令 $Y=g(X)$。\begin{enumerate}\item 在 $g$ 严格单调且有连续可微反函数 $h$ 的情况下，写出 $Y$ 的密度公式并说明其适用范围。\item 若 $g$ 只在若干互不相交的区间 $I_i$ 上分别严格单调，写出多分支公式及所需条件，并说明没有反函数分支贡献时密度如何取值。\end{enumerate}
+\sourceinfo{考点：一维密度变换与分支条件；难度：基础。来源：notes02.tex，第2.4节，定理“分支反函数的密度变换公式”。}
+\begin{proof}[解答]
+\begin{enumerate}\item 假设 $P(X\in I)=1$，$g$ 在开区间 $I$ 上连续、严格单调，像 $J=g(I)$ 为开区间，反函数 $h:J\to I$ 连续可微，则可取\[f_Y(y)=\begin{cases}f_X(h(y))|h'(y)|,&y\in J,\\0,&y\notin J.\end{cases}\]绝对值不能因 $g$ 递减而省略。\item 设 $g$ 为博雷尔函数，即任意博雷尔集在 $g$ 下的原像仍为博雷尔集；有有限或可数个互不相交的开区间 $I_i$，满足 $P(X\in\bigcup_i I_i)=1$。在各 $I_i$ 上 $g$ 连续、严格单调，且 $J_i=g(I_i)$ 为开区间、反函数 $h_i:J_i\to I_i$ 连续可微，则\[f_Y(y)=\sum_{\{i:y\in J_i\}}f_X(h_i(y))|h_i'(y)|.\]须把所有满足 $y\in J_i$ 的分支贡献相加；没有分支贡献时取 $0$。密度仅需几乎处处成立，零测异常点处可另赋有限值。\end{enumerate}
+\end{proof}
+\subsection*{第5题}\label{q:4:5}
+\paragraph{题目}
+举出随机变量 $X,Y$，使二者分别都是一维连续型随机变量，而随机向量 $(X,Y)$ 没有二维联合密度。说明两个边缘分布以及联合分布所集中的集合，并简要解释该集合为什么排除二维联合密度的存在。
+\sourceinfo{考点：连续边缘不保证联合密度存在；难度：基础。来源：notes03.tex，第3.1节，例“各分量连续型不保证向量连续型”。}
+\begin{proof}[解答]
+取 $X\sim U(0,1)$，令 $Y=X$。则 $X,Y$ 都服从 $U(0,1)$，分别为一维连续型随机变量。\par 随机向量 $(X,Y)$ 以概率 $1$ 落在线段\[L=\{(x,x):0<x<1\}\]上，而 $L$ 的二维面积为 $0$。若有二维联合密度 $f$，则\[P((X,Y)\in L)=\iint_L f(x,y)\,\mathrm dx\,\mathrm dy=0,\]与实际概率为 $1$ 矛盾。故分别具有一维密度不能保证存在二维联合密度。
+\end{proof}
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:4:6}
+\paragraph{题目}
+汽车以相同概率位于三扇门中的任意一扇门后；三扇门后分别藏有一辆汽车和两只山羊。参赛者先选择第 $1$ 扇门；主持人知道汽车的位置，随后一定在第 $2,3$ 扇门中打开一扇藏有山羊的门。若两扇门都可打开，主持人以相同概率选择其中一扇。已知主持人打开了第 $3$ 扇门，求不换门与换门的获胜概率，并判断是否应改选第 $2$ 扇门。
+\sourceinfo{考点：三门问题与贝叶斯公式；难度：基础。来源：原复习册第1章例题“Monty Hall 问题”}
+\begin{proof}[解答]
+令 $A_i$ 表示“汽车在第 $i$ 扇门后”，$B$ 表示“主持人打开第 $3$ 扇门”。则
+\[
+P(A_1)=P(A_2)=P(A_3)=\frac13,
+\]
+且
+\[
+P(B\mid A_1)=\frac12,
+\qquad
+P(B\mid A_2)=1,
+\qquad
+P(B\mid A_3)=0.
+\]
+因此
+\[
+P(B)=\frac13\cdot\frac12+\frac13\cdot1+\frac13\cdot0=\frac12.
+\]
+由贝叶斯公式，
+\[
+P(A_1\mid B)=\frac13,
+\qquad
+P(A_2\mid B)=\frac23.
+\]
+所以改选第 $2$ 扇门的获胜概率为 $2/3$，应当换门。
+\end{proof}
+\subsection*{第7题}\label{q:4:7}
+\paragraph{题目}
+进行独立重复试验。每次试验中，互斥事件 $A,B$ 发生的概率分别为 $p_A,p_B$，并设 $p_A+p_B>0$。求 $A$ 先于 $B$ 发生的概率，分别用按首次出现时刻求和和按第一次试验分类两种方法计算。
+\sourceinfo{考点：竞争事件的首次发生；难度：中等。来源：原复习册第1章例题“事件 $A$ 先于事件 $B$ 发生”}
+\begin{proof}[解答]
+$A$ 首次出现且早于 $B$ 发生在第 $n$ 次，当且仅当前 $n-1$ 次二者均未发生，第 $n$ 次发生 $A$。这些事件两两互斥，故
+
+\[
+\begin{aligned}
+P(A\text{ 先于 }B\text{ 发生})
+&=\sum_{n=1}^{\infty}(1-p_A-p_B)^{n-1}p_A\\
+&=\frac{p_A}{p_A+p_B}.
+\end{aligned}
+\]
+也可以令所求概率为 $x$。按第一次试验分类，
+\[
+x=p_A+(1-p_A-p_B)x,
+\]
+解得同一结果。
+\end{proof}
+\subsection*{第8题}\label{q:4:8}
+\paragraph{题目}
+有$n$对夫妇随机地坐成一排，求没有任何妻子坐在她丈夫身边的概率。
+\sourceinfo{考点：夫妻相邻与容斥公式；难度：中等。来源：原复习册第3周，作业第2题：一排夫妻均不相邻}
+\begin{proof}[解答]
+总排法为$(2n)!$，并且各排法等可能。指定$i_1,\ldots,i_r$这$r$对夫妻相邻时，捆绑后共有$2n-r$个对象，各对内部有两种次序，所以
+\[P(A_{i_1}\cap\cdots\cap A_{i_r})=\frac{2^r(2n-r)!}{(2n)!}.\]
+这样的$r$对可以从$n$对中选出$\binom nr$种。由容斥公式，至少一对夫妻相邻的概率为
+\[P\left(\bigcup_{i=1}^nA_i\right)
+=\sum_{r=1}^n(-1)^{r+1}\binom nr\frac{2^r(2n-r)!}{(2n)!}.\]
+取补，并把常数1记为$r=0$项，所求概率为
+\[\boxed{\sum_{r=0}^n(-1)^r\binom nr\frac{2^r(2n-r)!}{(2n)!}}.\]
+\end{proof}
+\subsection*{第9题}\label{q:4:9}
+\paragraph{题目}
+设连续型随机变量 $X$ 的密度函数为
+\[
+f(x)=\begin{cases}Cxe^{-x/2},&x>0,\\0,&\text{其他。}\end{cases}
+\]
+求常数 $C$，求概率 $\P(-1<X\leq1)$。
+\sourceinfo{考点：密度归一化与区间积分；难度：基础。来源：原复习册第7周，作业第4题：由归一化求密度参数}
+\begin{proof}[解答]
+由分部积分，
+\[
+\int_0^{\infty}xe^{-x/2}\,dx
+=\left[-2xe^{-x/2}-4e^{-x/2}\right]_0^{\infty}=4.
+\]
+因此 $4C=1$，即 $C=1/4$。因为 $X>0$ 几乎必然，
+\begin{align*}
+\P(-1<X\leq1)
+&=\frac14\int_0^1xe^{-x/2}\,dx\\
+&=\frac14\left[-2xe^{-x/2}-4e^{-x/2}\right]_0^1
+=1-\frac32e^{-1/2}.
+\end{align*}
+\end{proof}
+\subsection*{第10题}\label{q:4:10}
+\paragraph{题目}
+设 $X\sim N(\mu,\sigma^2)$，求 $P(|X-\mu|<3\sigma)$。
+\sourceinfo{考点：正态分布三倍标准差区间；难度：基础。来源：原复习册第2章例题“三倍尺度区间的概率”}
+\begin{proof}[解答]
+\[
+\begin{aligned}
+P(|X-\mu|<3\sigma)
+&=P\left(-3<\frac{X-\mu}{\sigma}<3\right)\\
+&=\Phi(3)-\Phi(-3)\\
+&=2\Phi(3)-1\approx0.9973002.
+\end{aligned}
+\]
+若先取 $\Phi(3)\approx0.9987$，再计算得到 $0.9974$，这是粗查表近似；较精细的概率约为 $99.73\%$。
+
+\textbf{注：}\quad 这称为 $3\sigma$ 原则，可用于理解质量控制中的异常提示。但区间外仍有约 $0.27\%$ 的概率，并非概率为 $0$；一次观测落在区间外，不能单凭这一点就断言随机变量不服从该正态分布。
+\end{proof}
+\subsection*{第11题}\label{q:4:11}
+\paragraph{题目}
+设 $X\sim U(0,1)$，令 $Y=-\lambda^{-1}\ln X$，$\lambda>0$。求 $Y$ 的密度函数并判断 $Y$ 服从什么常用分布。
+\sourceinfo{考点：均匀变量的对数变换；难度：基础。来源：原复习册第9周，作业第6题：由均匀分布构造指数分布}
+\begin{proof}[解答]
+因为 $0<X<1$ 几乎必然，$Y>0$ 几乎必然。对 $y<0$，$F_Y(y)=0$；对 $y\geq0$，
+\begin{align*}
+F_Y(y)
+&=\P\left(-\frac1\lambda\ln X\leq y\right)\\
+&=\P(X\geq e^{-\lambda y})
+=1-e^{-\lambda y}.
+\end{align*}
+在各开区间求导，得到一个密度版本
+\[
+f_Y(y)=\begin{cases}\lambda e^{-\lambda y},&y>0,\\0,&y\leq0.\end{cases}
+\]
+这与参数为 $\lambda$ 的指数密度一致。
+\end{proof}
+\subsection*{第12题}\label{q:4:12}
+\paragraph{题目}
+设商场从开门时刻 $0$ 起，在 $[0,t]$ 内的到达人数满足
+\[
+N(t)\sim\mathcal P(\lambda t),\qquad t>0,\quad\lambda>0.
+\]
+令 $S_n$ 为第 $n$ 位顾客的到达时刻，$n\geq1$。求 $S_n$ 的分布函数与密度，并指出它服从什么常用分布。
+\sourceinfo{考点：泊松计数与到达时刻分布；难度：中等。来源：原复习册第2章例题“第 $n$ 位顾客的到达时刻”}
+\begin{proof}[解答]
+先求分布函数，再求导。对 $t>0$，
+\[
+\{S_n\leq t\}=\{N(t)\geq n\}.
+\]
+所以
+\[
+\begin{aligned}
+F_{S_n}(t)
+&=P(N(t)\geq n)\\
+&=1-P(N(t)\leq n-1)\\
+&=1-e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}.
+\end{aligned}
+\]
+$t\leq0$ 时取 $F_{S_n}(t)=0$，与右侧在 $0$ 处的极限一致。
+
+对 $t>0$ 求导，将乘积的两部分分别列出：
+\[
+\begin{aligned}
+f_{S_n}(t)
+&=e^{-\lambda t}\sum_{k=0}^{n-1}
+\frac{\lambda^{k+1}t^k}{k!}
+-e^{-\lambda t}\sum_{k=1}^{n-1}
+\frac{\lambda^kt^{k-1}}{(k-1)!}\\
+&=e^{-\lambda t}\left[
+\sum_{k=0}^{n-1}\frac{\lambda^{k+1}t^k}{k!}
+-\sum_{j=0}^{n-2}\frac{\lambda^{j+1}t^j}{j!}
+\right]\\
+&=\frac{\lambda^nt^{n-1}}{(n-1)!}e^{-\lambda t}\\
+&=\frac{(\lambda t)^{n-1}}{\Gamma(n)}
+\lambda e^{-\lambda t}.
+\end{aligned}
+\]
+前两式中两个求和的共有项逐项抵消；$n=1$ 时第二个求和为空和，按 $0$ 处理。取 $t\leq0$ 时密度为 $0$，便得到 Gamma 密度，故
+\[
+S_n\sim\Gamma(n,\lambda).
+\]
+特别地，$S_1\sim\Gamma(1,\lambda)=\operatorname{Exp}(\lambda)$，与第一位顾客的结果一致。
+\end{proof}
+\subsection*{第13题}\label{q:4:13}
+\paragraph{题目}
+设 $G=\{(x,y):x^2+y^2\leq R^2\}$，$R>0$，且 $(X,Y)\sim U(G)$。
+\begin{enumerate}
+\item 求 $P(|X|\leq R/2)$。
+
+\item 令 $D=\sqrt{X^2+Y^2}$，求 $D$ 的分布函数。
+\end{enumerate}
+\sourceinfo{考点：圆盘均匀分布与面积概率；难度：中等。来源：原复习册第3章例题“圆盘上的均匀分布”}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 联合密度在圆盘内为 $1/(\pi R^2)$，外部为 $0$。利用关于两轴的对称性，
+\[
+P(|X|\leq R/2)=\frac4{\pi R^2}\int_0^{R/2}\sqrt{R^2-x^2}\,dx.
+\]
+取 $x=R\sin\theta$，则 $dx=R\cos\theta\,d\theta$，上下限为 $0,\pi/6$，于是
+\begin{align*}
+P(|X|\leq R/2)
+&=\frac4\pi\int_0^{\pi/6}\cos^2\theta\,d\theta\\
+&=\frac4\pi\left[\frac\theta2+\frac{\sin2\theta}4\right]_0^{\pi/6}\\
+&=\frac13+\frac{\sqrt3}{2\pi}.
+\end{align*}
+
+\item $t<0$ 时事件为空，$t\geq R$ 时覆盖整个圆盘。$0\leq t<R$ 时，事件对应半径为 $t$ 的同心圆盘，其面积与原圆盘面积之比为 $t^2/R^2$。所以
+\[
+F_D(t)=
+\begin{cases}
+0,&t<0,\\
+t^2/R^2,&0\leq t<R,\\
+1,&t\geq R.
+\end{cases}
+\]
+它在 $0,R$ 两端连续。
+\end{enumerate}
+\end{proof}
+\subsection*{第14题}\label{q:4:14}
+\paragraph{题目}
+从数集 $\{1,2,3,4,5\}$ 中等可能地选一个数 $X$；给定 $X=x$ 后，再从集合 $\{1,2,\ldots,x\}$ 中等可能地选一个数 $Y$。
+\begin{enumerate}
+\item 求 $X,Y$ 的联合分布列。
+\item 在 $Y=i$ 的条件下求 $X$ 的条件分布列，$i=1,\ldots,5$。
+\item 判断 $X,Y$ 是否独立，并说明理由。
+\end{enumerate}
+\sourceinfo{考点：逐次选数与条件分布；难度：中等。来源：原复习册第11周，作业第6题：逐次选数的条件分布}
+\begin{proof}[解答]
+\begin{enumerate}[label=(\alph*)]
+\item 对整数 $1\leq j\leq k\leq5$，
+\[
+P(X=k,Y=j)=P(X=k)P(Y=j\mid X=k)=\frac1{5k}.
+\]
+其他取值对概率为 $0$，所以联合分布表为
+\[
+\begin{array}{c|ccccc}
+X\backslash Y&1&2&3&4&5\\\hline
+1&1/5&0&0&0&0\\
+2&1/10&1/10&0&0&0\\
+3&1/15&1/15&1/15&0&0\\
+4&1/20&1/20&1/20&1/20&0\\
+5&1/25&1/25&1/25&1/25&1/25
+\end{array}
+\]
+\item 对 $i=1,\ldots,5$，
+\[
+P(Y=i)=\frac15\sum_{r=i}^5\frac1r>0.
+\]
+因此
+\[
+P(X=k\mid Y=i)=
+\begin{cases}
+\dfrac{1/k}{\sum_{r=i}^5 1/r},& k=i,i+1,\ldots,5,\\
+0,&\text{其他}.
+\end{cases}
+\]
+若将各个条件分布按 $k=1,\ldots,5$ 排列，可写成
+\[
+\begin{array}{c|ccccc}
+i&k=1&k=2&k=3&k=4&k=5\\\hline
+1&60/137&30/137&20/137&15/137&12/137\\
+2&0&30/77&20/77&15/77&12/77\\
+3&0&0&20/47&15/47&12/47\\
+4&0&0&0&5/9&4/9\\
+5&0&0&0&0&1
+\end{array}
+\]
+\item $P(X=1)=1/5$、$P(Y=5)=1/25$，但 $P(X=1,Y=5)=0$。联合概率不等于边缘概率的乘积，故不独立。
+\end{enumerate}
+\end{proof}
+\subsection*{第15题}\label{q:4:15}
+\paragraph{题目}
+设 $X,Y$ 独立同分布于标准正态分布 $N(0,1)$。令 $U=X^2+Y^2$、$V=X/Y$。求 $(U,V)$ 的联合密度和边缘密度，并判断 $U,V$ 是否相互独立。
+\sourceinfo{考点：多分支二维变换与独立性；难度：提高。来源：原复习册第12周，作业第6题：平方和与比值的联合分布}
+\begin{proof}[解答]
+$P(Y=0)=0$，所以 $V$ 在 $Y=0$ 上任意定义不改变分布。对 $u>0,v\in\R$，逆变换有两个分支：
+\[
+y_\pm=\pm\sqrt{\frac{u}{1+v^2}},\qquad x_\pm=vy_\pm.
+\]
+两个分支分别对应 $y>0$ 与 $y<0$，各自是一一变换。正向雅可比为
+\[
+\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}2x&2y\\1/y&-x/y^2\end{vmatrix}
+=-2\frac{x^2+y^2}{y^2}=-2(1+v^2),
+\]
+所以每一分支的逆雅可比绝对值为 $1/[2(1+v^2)]$。
+
+原联合密度为 $(2\pi)^{-1}e^{-(x^2+y^2)/2}$。两个分支对变换后密度的贡献相同，故
+\begin{align*}
+f_{U,V}(u,v)
+&=2\cdot\frac1{2\pi}e^{-u/2}\frac1{2(1+v^2)}\\
+&=\frac{e^{-u/2}}{2\pi(1+v^2)},\qquad u>0,\ v\in\R.
+\end{align*}
+$u\leq0$ 时密度取 $0$。分别积分得到
+\[
+f_U(u)=\frac12e^{-u/2}I_{\{u>0\}},\qquad
+f_V(v)=\frac1{\pi(1+v^2)},\quad v\in\R,
+\]
+其中使用了 $\int_{\mathbb R}(1+v^2)^{-1}dv=\pi$ 与 $\int_0^\infty e^{-u/2}du=2$。
+联合密度等于上述两个边缘密度的乘积，故 $U,V$ 相互独立。
+\end{proof}
+\clearpage\section*{答案速查}
+\begin{enumerate}[label=\arabic*.]
+\item $\sigma$-代数包含全集，对补和可数并封闭；从而包含空集并对可数交封闭。$(\Omega,\mathscr F)$ 为可测空间。
+\item 独立且成功率相同的 $n$ 次伯努利试验：成功数服从 $B(n,p)$；至少一次成功用 $1-(1-p)^n$。
+\item 泊松分布：$\lambda>0$，支持为非负整数；$p_k=e^{-\lambda}\lambda^k/k!$，右尾常用补事件求。
+\item 单调变换：$f_Y=f_X(h)|h'|$；多分支按有效像区间逐支求和。分支覆盖 $X$ 的满概率取值区域，逆分支连续可微。
+\item 反例：$X\sim U(0,1)$、$Y=X$。边缘均连续型，但联合概率集中在面积为零的对角线段上。
+\item 不换门的获胜概率为$1/3$，换到第$2$扇门的获胜概率为$2/3$，应换门。
+\item 按时刻求和得$\displaystyle\sum_{n=1}^{\infty}(1-p_A-p_B)^{n-1}p_A=\dfrac{p_A}{p_A+p_B}$；按首轮分类得$x=p_A+(1-p_A-p_B)x$，亦得$x=\dfrac{p_A}{p_A+p_B}$。
+\item $P=\displaystyle\sum_{r=0}^n(-1)^r\binom nr\dfrac{2^r(2n-r)!}{(2n)!}$。
+\item $C=1/4$，$P(-1<X\leq1)=1-\frac32e^{-1/2}$。
+\item $P(|X-\mu|<3\sigma)=2\Phi(3)-1\approx0.9973002$。
+\item $f_Y(y)=\begin{cases}\lambda e^{-\lambda y},&y>0,\\0,&y\leq0.\end{cases}$故$Y\sim\operatorname{Exp}(\lambda)$，$\lambda$为率参数。
+\item $S_n\sim\Gamma(n,\lambda)$（率参数$\lambda$）；$f_{S_n}(t)=\lambda^nt^{n-1}e^{-\lambda t}/(n-1)!$（$t>0$），$t\leq0$时为$0$。分布函数为\[F_{S_n}(t)=\begin{cases}0,&t\leq0,\\1-e^{-\lambda t}\displaystyle\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!},&t>0.\end{cases}\]
+\item （1）$P(|X|\leq R/2)=1/3+\sqrt3/(2\pi)$；（2）$F_D(t)=\begin{cases}0,&t<0,\\t^2/R^2,&0\leq t<R,\\1,&t\geq R.\end{cases}$
+\item 按题给集合$\{1,\ldots,X\}$：（a）$P(X=k,Y=j)=1/(5k)$（整数$1\leq j\leq k\leq5$），其他处为$0$；（b）$P(X=k\mid Y=i)=\dfrac{1/k}{\sum_{r=i}^5 1/r}$（$k=i,\ldots,5$），其他处为$0$；（c）$X,Y$不独立。
+\item $f_{U,V}(u,v)=\dfrac{e^{-u/2}}{2\pi(1+v^2)}$（$u>0,v\in\mathbb R$），其他处为$0$；$f_U(u)=\frac12e^{-u/2}$（$u>0$），$u\leq0$时为$0$；$f_V(v)=\dfrac1{\pi(1+v^2)}$（$v\in\mathbb R$）；$U,V$相互独立。
+\end{enumerate}

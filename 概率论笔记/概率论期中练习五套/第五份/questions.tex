@@ -1,0 +1,116 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:5:1}
+写出事件 $A$ 的示性函数 $I_A$ 的定义，并用 $I_A,I_B$ 表示补事件、交事件和并事件的示性函数。无需证明。
+\medskip
+\subsection*{第2题}\label{q:5:2}
+按复习册的参数顺序，写出 $\Gamma(\alpha,\lambda)$ 分布和 $\operatorname{Beta}(a,b)$ 分布的密度、参数范围和取值范围。说明 $\Gamma$ 分布第二参数的含义。
+\medskip
+\subsection*{第3题}\label{q:5:3}
+举反例说明“两个随机变量同分布就一定相互独立”不成立。再举例说明“相互独立就一定同分布”也不成立。给出必要的概率说明即可。
+\medskip
+\subsection*{第4题}\label{q:5:4}
+什么是两个密度的卷积？若 $X,Y$ 相互独立，密度分别为 $f_X,f_Y$，写出 $X+Y$ 的密度公式，并说明独立性在该公式中起什么作用。无需证明。
+\medskip
+\subsection*{第5题}\label{q:5:5}
+写出二维变量变换求联合密度的公式，说明所需的一一性、可微性和雅可比条件。若变换有有限个一一分支，应如何合并各分支的密度？无需证明。
+\medskip
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:5:6}
+袋子里有$m$个白球，$n$个黑球（$m,n\geq1$）。
+\begin{enumerate}[label=(\arabic*)]
+\item 从袋中随机取两个球，求两球同色的概率；
+\item 从袋中随机取一个球，记录颜色后放回，从中再取一球，求两次取的球同色的概率；
+\item 计算(2)与(1)所得概率之差，并比较两者大小。
+\end{enumerate}
+\medskip
+\subsection*{第7题}\label{q:5:7}
+向区间 $[0,1]$ 内均匀随机投入一个粒子，以下区间表示粒子落入其中的事件。分别判断每对事件是否互斥、是否相互独立：
+\begin{enumerate}
+\item \[
+A_1=\left[0,\frac12\right],
+\qquad
+B_1=\left[\frac14,\frac34\right].
+\]
+\item \[
+A_2=\left[\frac15,\frac13\right],
+\qquad
+B_2=\left[\frac14,1\right].
+\]
+\end{enumerate}
+\medskip
+\subsection*{第8题}\label{q:5:8}
+设 $A$ 表示“事故较容易发生”，$B$ 表示“发生事故”。已知
+\[
+P(A)=0.3,
+\qquad
+P(B\mid A)=0.4,
+\qquad
+P(B\mid A^{\mathrm c})=0.2.
+\]
+求：
+\begin{enumerate}
+\item 发生事故的概率 $P(B)$。
+\item 已发生事故时，属于事故较容易发生这一情形的条件概率 $P(A\mid B)$。
+\end{enumerate}
+\medskip
+\subsection*{第9题}\label{q:5:9}
+设随机变量$X$的分布函数为
+\[
+F(t)=\begin{cases}
+0,&t<0,\\
+\dfrac1{10}(t+1),&0\leq t<1,\\
+\dfrac15(t+1),&1\leq t<3,\\
+\dfrac{11}{12},&3\leq t<4,\\
+1,&t\geq4.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求概率$\P(X=i)$，$i=0,1,3,4$，并判断概率$\P(\{X=0\}\cup\{X=1\}\cup\{X=3\}\cup\{X=4\})$是否等于1。
+\item 求概率$\P(0<X<1),\P(1<X<3),\P(3<X<4)$。
+\end{enumerate}
+\medskip
+\subsection*{第10题}\label{q:5:10}
+设连续型随机变量 $X$ 的分布函数为
+\[
+F(t)=
+\begin{cases}
+0,&t<0,\\
+t^2,&0\leq t<1,\\
+1,&t\geq1.
+\end{cases}
+\]
+求 $X$ 的概率密度函数。
+\medskip
+\subsection*{第11题}\label{q:5:11}
+设某领域的物理学家的年收入近似服从正态分布。已知该群物理学家中年收入低于180000元的占25\%，而高于320000元的占25\%。
+\begin{enumerate}
+\item 近似求年收入少于200000元的概率。（结果保留4位小数）
+\item 近似求年收入介于280000元和320000元之间的概率。（结果保留4位小数）
+\end{enumerate}
+\medskip
+\subsection*{第12题}\label{q:5:12}
+设 $X\sim U(0,6\pi)$，求 $Y=\cos X$ 的密度。
+\medskip
+\subsection*{第13题}\label{q:5:13}
+考虑独立重复试验，每次可能结果为 $0,1,\ldots,k$，第 $i$ 个结果出现的概率为 $p_i$，其中 $0<p_i<1$，$\sum_{i=0}^kp_i=1$。
+令 $N$ 为首次出现非 $0$ 结果时所需的试验次数，$X$ 为这次出现的具体结果，$X\in\{1,\ldots,k\}$。
+（1）求 $N$ 的分布列；（2）求 $X$ 的分布列；（3）判断 $X$ 与 $N$ 是否独立，并说明理由。
+\medskip
+\subsection*{第14题}\label{q:5:14}
+设 $(X,Y)$ 的联合密度为 $f(x,y)=3y$，$0<x<y<1$，区域外为 $0$。
+（1）求 $Y-X$ 的密度；（2）求 $XY$ 的密度；（3）求 $X/Y$ 的密度。
+\medskip
+\subsection*{第15题}\label{q:5:15}
+设 $X\sim\Gamma(\alpha,\lambda)$、$Y\sim\Gamma(\beta,\lambda)$ 相互独立，$\alpha,\beta,\lambda>0$，$\lambda$ 为公共率参数。令
+\[
+U=X+Y,\qquad V=\frac{X}{X+Y}.
+\]
+因 $X,Y>0$ 以概率 $1$ 成立，该变换在全概率区域上有定义。
+\begin{enumerate}
+\item 求 $(U,V)$ 的联合密度。
+
+\item 求 $U,V$ 的边缘密度并指出其分布。
+
+\item 判断 $U,V$ 是否独立。
+\end{enumerate}
+\medskip

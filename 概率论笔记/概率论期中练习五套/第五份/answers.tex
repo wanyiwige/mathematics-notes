@@ -1,0 +1,490 @@
+\section*{一、概念与举例题（5题）}
+\subsection*{第1题}\label{q:5:1}
+\paragraph{题目}
+写出事件 $A$ 的示性函数 $I_A$ 的定义，并用 $I_A,I_B$ 表示补事件、交事件和并事件的示性函数。无需证明。
+\sourceinfo{考点：示性函数及事件运算；难度：基础。来源：原复习册第2.1节例题“示性函数”及第5周作业第3题。}
+\begin{proof}[解答]
+设 $A$ 是概率空间 $(\Omega,\mathscr F,P)$ 中的事件。其示性函数为
+\[
+I_A(\omega)=\begin{cases}1,&\omega\in A,\\0,&\omega\notin A.\end{cases}
+\]
+对任意 $\omega\in\Omega$，有
+\[
+I_{A^c}=1-I_A,\qquad I_{A\cap B}=I_AI_B,\qquad I_{A\cup B}=I_A+I_B-I_AI_B.
+\]
+这些都是逐点成立的函数等式。
+\end{proof}
+\subsection*{第2题}\label{q:5:2}
+\paragraph{题目}
+按复习册的参数顺序，写出 $\Gamma(\alpha,\lambda)$ 分布和 $\operatorname{Beta}(a,b)$ 分布的密度、参数范围和取值范围。说明 $\Gamma$ 分布第二参数的含义。
+\sourceinfo{考点：Gamma、Beta分布的定义与参数；难度：基础。来源：原复习册第2.3节定义“Gamma函数与Gamma分布”“贝塔函数与贝塔分布”。}
+\begin{proof}[解答]
+对 $\alpha>0,\lambda>0$，$\Gamma(\alpha,\lambda)$ 的密度为
+\[
+f(x)=\begin{cases}\dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},&x>0,\\0,&x\leq0.\end{cases}
+\]
+$\alpha$是形状参数，$\lambda$是率参数，不能按尺度参数代入。
+对 $a>0,b>0$，$\operatorname{Beta}(a,b)$ 的密度为
+\[
+g(x)=\begin{cases}\dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)},&0<x<1,\\0,&\text{其他}.\end{cases}
+\]
+其中
+\[
+\Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}\,dt,\qquad
+B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}\,dt
+=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
+\]
+\end{proof}
+\subsection*{第3题}\label{q:5:3}
+\paragraph{题目}
+举反例说明“两个随机变量同分布就一定相互独立”不成立。再举例说明“相互独立就一定同分布”也不成立。给出必要的概率说明即可。
+\sourceinfo{考点：同分布与独立性的反例；难度：基础。来源：原复习册第3.2节“随机变量的相互独立”“独立同分布”定义及分布分解判据。}
+\begin{proof}[解答]
+第一个反例：设 $Z$ 以各 $1/2$ 的概率取 $0,1$，令 $X=Z,Y=Z$。两者同分布，但
+\[
+P(X=1,Y=1)=\frac12\ne\frac14=P(X=1)P(Y=1),
+\]
+所以不独立。
+第二个反例：令 $X\equiv0,Y\equiv1$。两者的分布不同。对任意博雷尔集合 $A,B$，对应事件都是全集或空集，故
+\[
+P(X\in A,Y\in B)=I_{\{0\in A\}}I_{\{1\in B\}}
+=P(X\in A)P(Y\in B).
+\]
+所以两者相互独立。“独立同分布”要求独立性和分布相同同时成立，二者互不蕴含。
+\end{proof}
+\subsection*{第4题}\label{q:5:4}
+\paragraph{题目}
+什么是两个密度的卷积？若 $X,Y$ 相互独立，密度分别为 $f_X,f_Y$，写出 $X+Y$ 的密度公式，并说明独立性在该公式中起什么作用。无需证明。
+\sourceinfo{考点：卷积及独立性条件；难度：基础。来源：原复习册第3.2节定理“独立随机变量求和的卷积公式”及第3.5节例题“引入辅助变量求和的密度”。}
+\begin{proof}[解答]
+两个密度的卷积定义为
+\[
+(f_X*f_Y)(z)=\int_{-\infty}^{\infty}f_X(x)f_Y(z-x)\,dx.
+\]
+当 $X,Y$ 独立时，其和 $Z=X+Y$ 的密度可取为
+\[
+f_Z(z)=(f_X*f_Y)(z).
+\]
+独立性使联合密度分解为 $f_{X,Y}(x,y)=f_X(x)f_Y(y)$。一般有联合密度但不独立时，应使用
+\[
+f_Z(z)=\int_{-\infty}^{\infty}f_{X,Y}(x,z-x)\,dx,
+\]
+不能擅自将联合密度替换为边缘密度的乘积。
+\end{proof}
+\subsection*{第5题}\label{q:5:5}
+\paragraph{题目}
+写出二维变量变换求联合密度的公式，说明所需的一一性、可微性和雅可比条件。若变换有有限个一一分支，应如何合并各分支的密度？无需证明。
+\sourceinfo{考点：二维换元与雅可比；难度：基础。来源：原复习册第3.5节定理“二维一一变换的密度公式”及第12周作业第6题的两个逆分支。}
+\begin{proof}[解答]
+设 $(X,Y)$ 的密度为 $f$，在开区域 $D$ 上取值的概率为 $1$。设变换 $g:D\to E$ 是开集之间的一一连续可微映射，且正向雅可比行列式处处非零。记逆映射为 $h=(h_1,h_2)$。则 $(U,V)=g(X,Y)$ 的密度可取为
+\[
+p(u,v)=\begin{cases}
+f(h_1(u,v),h_2(u,v))\left|\dfrac{\partial(h_1,h_2)}{\partial(u,v)}\right|,&(u,v)\in E,\\
+0,&(u,v)\notin E.
+\end{cases}
+\]
+这里必须取逆雅可比的绝对值，并且将原密度在逆点处取值。
+若原区域除零概率边界外分成有限个互不相交的一一分支 $D_j$，相应像为 $E_j$，逆映射为 $h_j$，则同一个像点可能有多个原像，各分支贡献相加：
+\[
+p(u,v)=\sum_j f(h_j(u,v))|\det Dh_j(u,v)|I_{E_j}(u,v).
+\]
+每个分支仍须满足相应的可微及非零雅可比条件。
+\end{proof}
+\section*{二、计算与应用题（10题）}
+\subsection*{第6题}\label{q:5:6}
+\paragraph{题目}
+袋子里有$m$个白球，$n$个黑球（$m,n\geq1$）。
+\begin{enumerate}[label=(\arabic*)]
+\item 从袋中随机取两个球，求两球同色的概率；
+\item 从袋中随机取一个球，记录颜色后放回，从中再取一球，求两次取的球同色的概率；
+\item 计算(2)与(1)所得概率之差，并比较两者大小。
+\end{enumerate}
+\sourceinfo{考点：放回与不放回抽样比较；难度：基础。来源：原复习册第1周，教材第10页第5题}
+\begin{proof}[解答]
+记$M=m+n\geq2$。
+\begin{enumerate}[label=(\arabic*)]
+\item 不放回时，所有两球组合等可能，故
+\[p_1=\frac{\binom m2+\binom n2}{\binom M2}=\frac{m(m-1)+n(n-1)}{M(M-1)}.\]
+当$m=1$或$n=1$时，相应组合数取0。
+\item 放回后各次独立，故
+\[p_2=\left(\frac mM\right)^2+\left(\frac nM\right)^2=\frac{m^2+n^2}{M^2}.\]
+\item 用$m^2+n^2=M^2-2mn$化简，得
+\begin{align*}
+p_2-p_1&=\frac{(m^2+n^2)(M-1)-M(m^2+n^2-M)}{M^2(M-1)}\\
+&=\frac{M^2-m^2-n^2}{M^2(M-1)}=\frac{2mn}{M^2(M-1)}>0.
+\end{align*}
+分母为正，且$m,n\geq1$，所以严格大于。
+\end{enumerate}
+\end{proof}
+\subsection*{第7题}\label{q:5:7}
+\paragraph{题目}
+向区间 $[0,1]$ 内均匀随机投入一个粒子，以下区间表示粒子落入其中的事件。分别判断每对事件是否互斥、是否相互独立：
+\begin{enumerate}
+\item \[
+A_1=\left[0,\frac12\right],
+\qquad
+B_1=\left[\frac14,\frac34\right].
+\]
+\item \[
+A_2=\left[\frac15,\frac13\right],
+\qquad
+B_2=\left[\frac14,1\right].
+\]
+\end{enumerate}
+\sourceinfo{考点：独立与互斥的区分；难度：基础。来源：原复习册第1章例题“独立与互斥的区别”}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 有
+\[
+A_1\cap B_1=\left[\frac14,\frac12\right],
+\]
+并且
+\[
+P(A_1)=\frac12,
+\qquad
+P(B_1)=\frac12,
+\qquad
+P(A_1\cap B_1)=\frac14=P(A_1)P(B_1).
+\]
+所以 $A_1$ 与 $B_1$ 不互斥，但相互独立。
+\item 有
+\[
+A_2\cap B_2=\left[\frac14,\frac13\right],
+\]
+且
+\[
+P(A_2)=\frac{2}{15},
+\qquad
+P(B_2)=\frac34,
+\qquad
+P(A_2\cap B_2)=\frac1{12}\ne\frac1{10}=P(A_2)P(B_2).
+\]
+所以 $A_2$ 与 $B_2$ 既不互斥，也不相互独立。
+\end{enumerate}
+\end{proof}
+\subsection*{第8题}\label{q:5:8}
+\paragraph{题目}
+设 $A$ 表示“事故较容易发生”，$B$ 表示“发生事故”。已知
+\[
+P(A)=0.3,
+\qquad
+P(B\mid A)=0.4,
+\qquad
+P(B\mid A^{\mathrm c})=0.2.
+\]
+求：
+\begin{enumerate}
+\item 发生事故的概率 $P(B)$。
+\item 已发生事故时，属于事故较容易发生这一情形的条件概率 $P(A\mid B)$。
+\end{enumerate}
+\sourceinfo{考点：全概率与贝叶斯公式；难度：基础。来源：原复习册第1章例题“保险事故原因”}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 由全概率公式，
+\[
+P(B)=0.3\times0.4+0.7\times0.2=0.26.
+\]
+\item 再由贝叶斯公式，
+\[
+P(A\mid B)
+=\frac{0.3\times0.4}{0.26}
+=\frac6{13}
+\approx0.4615.
+\]
+\end{enumerate}
+\end{proof}
+\subsection*{第9题}\label{q:5:9}
+\paragraph{题目}
+设随机变量$X$的分布函数为
+\[
+F(t)=\begin{cases}
+0,&t<0,\\
+\dfrac1{10}(t+1),&0\leq t<1,\\
+\dfrac15(t+1),&1\leq t<3,\\
+\dfrac{11}{12},&3\leq t<4,\\
+1,&t\geq4.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求概率$\P(X=i)$，$i=0,1,3,4$，并判断概率$\P(\{X=0\}\cup\{X=1\}\cup\{X=3\}\cup\{X=4\})$是否等于1。
+\item 求概率$\P(0<X<1),\P(1<X<3),\P(3<X<4)$。
+\end{enumerate}
+\sourceinfo{考点：混合分布的原子与区间概率；难度：中等。来源：原复习册第6周，作业第3题：分段分布函数的跳跃与连续部分}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 根据每段的端点值和左极限，
+\begin{align*}
+\P(X=0)&=F(0)-F(0^-)=\frac1{10}-0=\frac1{10},\\
+\P(X=1)&=F(1)-F(1^-)=\frac25-\frac15=\frac15,\\
+\P(X=3)&=F(3)-F(3^-)=\frac{11}{12}-\frac45=\frac7{60},\\
+\P(X=4)&=F(4)-F(4^-)=1-\frac{11}{12}=\frac1{12}.
+\end{align*}
+这四个事件两两互斥，故其并的概率为
+\[
+\frac1{10}+\frac15+\frac7{60}+\frac1{12}=\frac12\ne1.
+\]
+因此，$X$并不以概率1只取这四个值，不能仅看分段的断点就把它当作四点离散分布。
+\item 由开区间公式，
+\begin{align*}
+\P(0<X<1)&=F(1^-)-F(0)=\frac15-\frac1{10}=\frac1{10},\\
+\P(1<X<3)&=F(3^-)-F(1)=\frac45-\frac25=\frac25,\\
+\P(3<X<4)&=F(4^-)-F(3)=\frac{11}{12}-\frac{11}{12}=0.
+\end{align*}
+三个开区间的概率之和为$1/2$，与四个单点的总概率相加为1，与全部分布相符。
+\end{enumerate}
+\end{proof}
+\subsection*{第10题}\label{q:5:10}
+\paragraph{题目}
+设连续型随机变量 $X$ 的分布函数为
+\[
+F(t)=
+\begin{cases}
+0,&t<0,\\
+t^2,&0\leq t<1,\\
+1,&t\geq1.
+\end{cases}
+\]
+求 $X$ 的概率密度函数。
+\sourceinfo{考点：由分布函数求密度；难度：基础。来源：原复习册第2章例题“由分布函数求密度”}
+\begin{proof}[解答]
+在各个开区间上求导，可选择一个密度版本为
+\[
+f(x)=
+\begin{cases}
+2x,&0<x<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+因为 $F$ 在 $1$ 处不可微，$f(1)=0$ 是选定的密度值，不是该点的导数；零测集上的取值可以另作非负指定。并且
+\[
+\int_0^1 2x\,dx=1,
+\]
+将此密度从 $-\infty$ 积分到 $t$，恰好还原上面的 $F(t)$。
+
+\textbf{注：}\quad 可简写为“$f(x)=2x,\ 0<x<1$，其余处为 $0$”；不能把区间外的零值条件省略成对所有实数都有 $f(x)=2x$。
+\end{proof}
+\subsection*{第11题}\label{q:5:11}
+\paragraph{题目}
+设某领域的物理学家的年收入近似服从正态分布。已知该群物理学家中年收入低于180000元的占25\%，而高于320000元的占25\%。
+\begin{enumerate}
+\item 近似求年收入少于200000元的概率。（结果保留4位小数）
+\item 近似求年收入介于280000元和320000元之间的概率。（结果保留4位小数）
+\end{enumerate}
+\sourceinfo{考点：由正态分位点确定参数；难度：中等。来源：原复习册第9周，作业第3题：由分位点确定收入分布}
+\begin{proof}[解答]
+记年收入为 $X\sim N(\mu,\sigma^2)$，$\sigma>0$，并记
+\[
+z_{0.75}=\Phi^{-1}(0.75)\approx0.67448975.
+\]
+已知条件等价于
+\[
+\frac{180000-\mu}{\sigma}=-z_{0.75},\qquad
+\frac{320000-\mu}{\sigma}=z_{0.75}.
+\]
+两式相加得到 $\mu=250000$；相减得到
+\[
+\sigma=\frac{320000-180000}{2z_{0.75}}
+=\frac{70000}{z_{0.75}}\approx103782.1553.
+\]
+\begin{enumerate}
+\item
+\[
+\P(X<200000)=\Phi\left(\frac{-50000}{\sigma}\right)
+=\Phi\left(-\frac57z_{0.75}\right)\approx0.3150.
+\]
+\item 将题面“介入”按“介于”理解，有
+\begin{align*}
+\P(280000<X<320000)
+&=\Phi\left(\frac{70000}{\sigma}\right)
+-\Phi\left(\frac{30000}{\sigma}\right)\\
+&=0.75-\Phi\left(\frac37z_{0.75}\right)\approx0.1363.
+\end{align*}
+\end{enumerate}
+\end{proof}
+\subsection*{第12题}\label{q:5:12}
+\paragraph{题目}
+设 $X\sim U(0,6\pi)$，求 $Y=\cos X$ 的密度。
+\sourceinfo{考点：周期函数变换与多分支密度；难度：中等。来源：原复习册第2章例题“均匀随机变量的余弦变换”}
+\begin{proof}[解答]
+$Y\in[-1,1]$。对 $-1<y<1$，令 $\theta=\arccos y\in(0,\pi)$。区间 $(0,6\pi)$ 包含三个完整周期，每个周期上余弦先减后增，所以所有原像恰为六个互不相同的点
+\[
+h_{k,1}(y)=\arccos y+2k\pi,\qquad
+h_{k,2}(y)=2\pi-\arccos y+2k\pi,
+\quad k=0,1,2.
+\]
+六个反函数分支的导数绝对值均为 $1/\sqrt{1-y^2}$，原密度均为 $1/(6\pi)$，于是
+\begin{align*}
+f_Y(y)
+&=\sum_{k=0}^2
+\left[
+\frac1{6\pi\sqrt{1-y^2}}+
+\frac1{6\pi\sqrt{1-y^2}}
+\right]\\
+&=\frac1{\pi\sqrt{1-y^2}},\qquad -1<y<1.
+\end{align*}
+在 $y=\pm1$ 处，原像为有限个点，概率为零；分支导数公式在端点不适用，可将密度另取为 $0$。所以一个完整版本为
+\[
+f_Y(y)=
+\begin{cases}
+\dfrac1{\pi\sqrt{1-y^2}},&-1<y<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+虽然密度在两端附近无界，但积分收敛，并且
+\[
+\int_{-1}^1\frac{dy}{\pi\sqrt{1-y^2}}
+=\frac1\pi\left[\arcsin y\right]_{-1}^1=1.
+\]
+\end{proof}
+\subsection*{第13题}\label{q:5:13}
+\paragraph{题目}
+考虑独立重复试验，每次可能结果为 $0,1,\ldots,k$，第 $i$ 个结果出现的概率为 $p_i$，其中 $0<p_i<1$，$\sum_{i=0}^kp_i=1$。
+令 $N$ 为首次出现非 $0$ 结果时所需的试验次数，$X$ 为这次出现的具体结果，$X\in\{1,\ldots,k\}$。
+（1）求 $N$ 的分布列；（2）求 $X$ 的分布列；（3）判断 $X$ 与 $N$ 是否独立，并说明理由。
+\sourceinfo{考点：几何等待时间与结果独立性；难度：中等。来源：原复习册第11周，作业第3题：首次非零结果与等待次数}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 对 $n\geq1$，由各次试验独立，
+\[
+P(N=n)=p_0^{n-1}(1-p_0).
+\]
+一直为 $0$ 的概率是 $\lim_{n\to\infty}p_0^n=0$，故 $N$ 以概率 $1$ 为有限正整数；$N\sim G(1-p_0)$。
+\item 对 $n\geq1$、$j=1,\ldots,k$，
+\[
+P(N=n,X=j)=p_0^{n-1}p_j.
+\]
+事件 $\{N=n,X=j\}$ 对不同 $n$ 互斥，故
+\[
+P(X=j)=\sum_{n=1}^\infty p_0^{n-1}p_j=\frac{p_j}{1-p_0}.
+\]
+\item 对所有上述 $n,j$，
+\[
+P(N=n)P(X=j)=p_0^{n-1}(1-p_0)\frac{p_j}{1-p_0}
+=P(N=n,X=j).
+\]
+联合概率处处分解为边缘概率乘积，故 $N,X$ 独立。
+\end{enumerate}
+\end{proof}
+\subsection*{第14题}\label{q:5:14}
+\paragraph{题目}
+设 $(X,Y)$ 的联合密度为 $f(x,y)=3y$，$0<x<y<1$，区域外为 $0$。
+（1）求 $Y-X$ 的密度；（2）求 $XY$ 的密度；（3）求 $X/Y$ 的密度。
+\sourceinfo{考点：二维变量的差积商变换；难度：提高。来源：原复习册第12周，作业第3题：差、积、商的密度}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 令 $D=Y-X$，保留 $Y$，则逆变换为 $x=y-d$，逆雅可比绝对值为 $1$。原区域等价于 $0<d<y<1$。因此
+\[
+f_{D,Y}(d,y)=3y,\qquad0<d<y<1,
+\]
+区域外为 $0$。对 $0<d<1$，
+\[
+f_D(d)=\int_d^13y\,dy=\frac32(1-d^2),
+\]
+其余处为 $0$。
+\item 令 $Z=XY$，逆变换为 $x=z/y$，逆雅可比绝对值为 $1/y$。条件 $0<x<y<1$ 等价于 $0<z<1,\sqrt z<y<1$，故
+\[
+f_{Z,Y}(z,y)=3y\frac1y=3,\qquad0<z<1,\ \sqrt z<y<1.
+\]
+于是
+\[
+f_Z(z)=\int_{\sqrt z}^13\,dy=3(1-\sqrt z),\qquad0<z<1,
+\]
+其余处为 $0$。
+\item 令 $Q=X/Y$，逆变换为 $x=qy$，逆雅可比绝对值为 $y$。原区域等价于 $0<q<1,0<y<1$。所以
+\[
+f_{Q,Y}(q,y)=3y^2,\qquad0<q<1,\ 0<y<1,
+\]
+\[
+f_Q(q)=\int_0^13y^2dy=1,\qquad0<q<1,
+\]
+其余处为 $0$。因此 $Q\sim U(0,1)$。
+\end{enumerate}
+\end{proof}
+\subsection*{第15题}\label{q:5:15}
+\paragraph{题目}
+设 $X\sim\Gamma(\alpha,\lambda)$、$Y\sim\Gamma(\beta,\lambda)$ 相互独立，$\alpha,\beta,\lambda>0$，$\lambda$ 为公共率参数。令
+\[
+U=X+Y,\qquad V=\frac{X}{X+Y}.
+\]
+因 $X,Y>0$ 以概率 $1$ 成立，该变换在全概率区域上有定义。
+\begin{enumerate}
+\item 求 $(U,V)$ 的联合密度。
+
+\item 求 $U,V$ 的边缘密度并指出其分布。
+
+\item 判断 $U,V$ 是否独立。
+\end{enumerate}
+\sourceinfo{考点：Gamma和比例变换与Beta分布；难度：提高。来源：原复习册第3章例题“独立 Gamma 变量的和与比例”}
+\begin{proof}[解答]
+\begin{enumerate}
+\item 逆变换为
+\[
+x=uv,\qquad y=u(1-v),
+\]
+故
+\[
+\frac{\partial(x,y)}{\partial(u,v)}
+=\det\begin{pmatrix}v&u\\1-v&-u\end{pmatrix}=-u.
+\]
+原区域 $x>0,y>0$ 等价于 $u>0,0<v<1$；该区域中 $u>0$，所以逆雅可比绝对值为 $u$。
+
+由独立性，原联合密度在正象限为
+\[
+f_{X,Y}(x,y)=
+\frac{\lambda^{\alpha+\beta}}{\Gamma(\alpha)\Gamma(\beta)}
+x^{\alpha-1}y^{\beta-1}e^{-\lambda(x+y)}.
+\]
+代入逆变换并乘上 $u$：
+\begin{align*}
+f_{U,V}(u,v)
+&=\frac{\lambda^{\alpha+\beta}
+ (uv)^{\alpha-1}[u(1-v)]^{\beta-1}}
+ {\Gamma(\alpha)\Gamma(\beta)}e^{-\lambda u}\,u\\
+&=\frac{\lambda^{\alpha+\beta}
+ u^{\alpha+\beta-1}e^{-\lambda u}}
+ {\Gamma(\alpha+\beta)}
+ \frac{v^{\alpha-1}(1-v)^{\beta-1}}{B(\alpha,\beta)},
+\qquad u>0,\ 0<v<1.
+\end{align*}
+区域外取 $0$。最后一步使用
+$B(\alpha,\beta)=\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)$。
+
+\item 右侧已经分解成一个 Gamma 密度和一个 Beta 密度的乘积，两因子各自积分为 $1$。因此
+\[
+f_U(u)=
+\begin{cases}
+\displaystyle\frac{\lambda^{\alpha+\beta}}{\Gamma(\alpha+\beta)}
+u^{\alpha+\beta-1}e^{-\lambda u},&u>0,\\
+0,&\text{其他},
+\end{cases}
+\]
+\[
+f_V(v)=
+\begin{cases}
+\displaystyle\frac{v^{\alpha-1}(1-v)^{\beta-1}}{B(\alpha,\beta)},&0<v<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+所以 $U\sim\Gamma(\alpha+\beta,\lambda)$、$V\sim\operatorname{Beta}(\alpha,\beta)$。
+
+\item 由第（1）问所得联合密度等于第（2）问两个边缘密度之积，故 $U,V$ 相互独立。
+\end{enumerate}
+\end{proof}
+\clearpage\section*{答案速查}
+\begin{enumerate}[label=\arabic*.]
+\item $I_A=1$于$A$上、$0$于$A^c$上；$I_{A^c}=1-I_A$，$I_{AB}=I_AI_B$，$I_{A\cup B}=I_A+I_B-I_AI_B$。
+\item $\Gamma(\alpha,\lambda)$：$\lambda^\alpha x^{\alpha-1}e^{-\lambda x}/\Gamma(\alpha)$，$x>0$，第二参数为率；Beta：$x^{a-1}(1-x)^{b-1}/B(a,b)$，$0<x<1$；所有参数均为正。
+\item 同分布不独立：$X=Y=Z$，$P(Z=0)=P(Z=1)=1/2$；独立不同分布：$X\equiv0,Y\equiv1$。
+\item $f_{X+Y}(z)=\displaystyle\int_{\mathbb R}f_X(x)f_Y(z-x)\,dx$（独立时）；不独立时积分中须用$f_{X,Y}(x,z-x)$。
+\item 一一可微、雅可比非零、原区域全概率；$p=f\circ h\,|\det Dh|$，像外为0；多分支对所有有效原像的贡献求和。
+\item 记$M=m+n$。（1）$p_1=\dfrac{m(m-1)+n(n-1)}{M(M-1)}$；（2）$p_2=\dfrac{m^2+n^2}{M^2}$；（3）$p_2-p_1=\dfrac{2mn}{M^2(M-1)}>0$。
+\item （1）$P(A_1\cap B_1)=1/4=P(A_1)P(B_1)$，不互斥、相互独立；（2）$P(A_2\cap B_2)=1/12\ne1/10=P(A_2)P(B_2)$，不互斥、不独立。
+\item （1）$P(B)=0.26$；（2）$P(A\mid B)=6/13\approx0.4615$。
+\item （1）$P(X=0),P(X=1),P(X=3),P(X=4)$依次为$1/10,1/5,7/60,1/12$，四点总概率为$1/2\ne1$；（2）$P(0<X<1),P(1<X<3),P(3<X<4)$依次为$1/10,2/5,0$。
+\item $f_X(x)=\begin{cases}2x,&0<x<1,\\0,&\text{其他}.\end{cases}$
+\item （1）$P(X<200000)\approx0.3150$；（2）$P(280000<X<320000)\approx0.1363$；所用参数为$\mu=250000$，$\sigma=70000/\Phi^{-1}(0.75)\approx103782.1553$。
+\item $f_Y(y)=\begin{cases}\dfrac1{\pi\sqrt{1-y^2}},&-1<y<1,\\0,&\text{其他}.\end{cases}$
+\item （1）$P(N=n)=p_0^{n-1}(1-p_0)$（$n=1,2,\ldots$）；（2）$P(X=j)=p_j/(1-p_0)$（$j=1,\ldots,k$）；（3）$P(N=n,X=j)=p_0^{n-1}p_j=P(N=n)P(X=j)$，故$N,X$独立。
+\item 在$0<z<1$上，（1）$f_{Y-X}(z)=\frac32(1-z^2)$；（2）$f_{XY}(z)=3(1-\sqrt z)$；（3）$f_{X/Y}(z)=1$。三个密度各自在区间外均为$0$。
+\item 在$u>0,0<v<1$上，$f_{U,V}(u,v)=\dfrac{\lambda^{\alpha+\beta}u^{\alpha+\beta-1}e^{-\lambda u}v^{\alpha-1}(1-v)^{\beta-1}}{\Gamma(\alpha)\Gamma(\beta)}$，区域外为$0$；$f_U(u)=\dfrac{\lambda^{\alpha+\beta}u^{\alpha+\beta-1}e^{-\lambda u}}{\Gamma(\alpha+\beta)}$（$u>0$），其他处为$0$；$f_V(v)=\dfrac{v^{\alpha-1}(1-v)^{\beta-1}}{B(\alpha,\beta)}$（$0<v<1$），其他处为$0$；$U\sim\Gamma(\alpha+\beta,\lambda)$（率参数$\lambda$），$V\sim\operatorname{Beta}(\alpha,\beta)$，二者独立。
+\end{enumerate}
