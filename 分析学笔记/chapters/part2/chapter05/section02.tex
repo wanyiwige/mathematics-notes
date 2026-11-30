@@ -61,7 +61,15 @@ I(y)=\int_a^{+\infty}f(x,y)\,\dd x
 \[
 \left|\int_a^{A_n}f(x,y_n)\,\dd x-I(y_n)\right|\ge\varepsilon_0.
 \]
-事实上，若不一致收敛，可在第 $n$ 步取阈值 $A_0>\max\{a,n\}$，再选取相应的 $A_n>A_0$ 与 $y_n$，就得到这样的数列。反之，若这些数列存在，则对任何给定的阈值，总有充分大的 $n$ 使 $A_n$ 超过它，而在 $y_n$ 处的误差仍至少为 $\varepsilon_0$，所以不可能一致收敛。
+事实上，若不一致收敛，先取 $A_1>a$ 和相应的 $y_1$，使
+\[
+\left|\int_a^{A_1}f(x,y_1)\,\dd x-I(y_1)\right|\ge\varepsilon_0.
+\]
+再在阈值 $A_1+1$ 之后选取 $A_2>A_1+1$ 和相应的 $y_2$，使
+\[
+\left|\int_a^{A_2}f(x,y_2)\,\dd x-I(y_2)\right|\ge\varepsilon_0.
+\]
+如此逐次选取，得到严格递增且趋于 $+\infty$ 的数列 $A_n$ 及相应的 $y_n$，每一项的积分误差都不小于 $\varepsilon_0$。反之，若这些数列存在，则任意阈值之后仍有误差不小于 $\varepsilon_0$ 的一项，所以不一致收敛。
 
 \begin{example}
 求含参变量反常积分

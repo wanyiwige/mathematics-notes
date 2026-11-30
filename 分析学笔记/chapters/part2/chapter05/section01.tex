@@ -18,18 +18,22 @@ I(y)=\int_a^b f(x,y)\,\dd x
 在 $[c,d]$ 上连续。
 \end{proposition}
 \begin{proof}
-闭矩形 $[a,b]\times[c,d]$ 是紧集，由 Cantor 一致连续性定理，$f$ 在该矩形上一致连续。因此，对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $y_1,y_2\in[c,d]$ 且 $|y_1-y_2|<\delta$ 时，对一切 $x\in[a,b]$ 都有
+由 Cantor 一致连续性定理，$f(x,y)$ 在闭矩形 $[a,b]\times[c,d]$ 上一致连续。因此，对任意 $\varepsilon>0$，存在 $\delta>0$，使得当矩形内两点满足
 \[
-|f(x,y_1)-f(x,y_2)|<\frac{\varepsilon}{b-a}.
+\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}<\delta
 \]
-于是
+时，有
+\[
+|f(x_1,y_1)-f(x_2,y_2)|<\varepsilon.
+\]
+当 $|y_1-y_2|<\delta$ 时，对每个 $x\in[a,b]$，两点 $(x,y_1)$ 与 $(x,y_2)$ 的距离都小于 $\delta$，故
 \begin{align*}
 |I(y_1)-I(y_2)|
 &=\left|\int_a^b\bigl[f(x,y_1)-f(x,y_2)\bigr]\,\dd x\right|\\
 &\le\int_a^b|f(x,y_1)-f(x,y_2)|\,\dd x\\
-&<\frac{\varepsilon}{b-a}(b-a)=\varepsilon.
+&<\varepsilon(b-a).
 \end{align*}
-所以 $I$ 在 $[c,d]$ 上一致连续，特别地，它在 $[c,d]$ 上连续。
+由于 $b-a$ 是固定常数，而 $\varepsilon$ 可任意小，$I(y)$ 在 $[c,d]$ 上一致连续，从而在 $[c,d]$ 上连续。
 \end{proof}
 
 \begin{example}
@@ -67,7 +71,6 @@ f(x,\alpha)=\frac1{1+x^2\cos(\alpha x)}.
 &=\iint_{[a,b]\times[c,d]}f(x,y)\,\dd x\dd y\\
 &=\int_a^b\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
 \end{align*}
-这就给出了积分次序的交换。
 \end{proof}
 
 \subsection*{积分号下求导}
@@ -84,31 +87,29 @@ I'(y)=\frac{\dd}{\dd y}\int_a^b f(x,y)\,\dd x
 在区间端点处，导数理解为相应的单侧导数。
 \end{theorem}
 \begin{proof}
-固定 $y\in[c,d]$，取 $h\ne0$，使 $y+h\in[c,d]$。由积分的线性性，
+取 $\Delta y\ne0$，使 $y+\Delta y\in[c,d]$。由积分的线性性，
 \[
-\frac{I(y+h)-I(y)}h
-=\int_a^b\frac{f(x,y+h)-f(x,y)}h\,\dd x.
+\frac{I(y+\Delta y)-I(y)}{\Delta y}
+=\int_a^b\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}\,\dd x.
 \]
-对每个固定的 $x$，将 Lagrange 中值定理用于 $y$ 变量，存在 $\theta=\theta(x,h)\in(0,1)$，使
+固定 $x$，对关于 $y$ 的一元函数使用 Lagrange 中值定理，存在 $\theta=\theta(x,\Delta y)\in(0,1)$，使
 \[
-\frac{f(x,y+h)-f(x,y)}h=f_y(x,y+\theta h).
+\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
+=f_y(x,y+\theta\Delta y).
 \]
-这里的 $\theta$ 可以随 $x$ 变化。由于 $f_y$ 在闭矩形上一致连续，对任意 $\varepsilon>0$，存在 $\delta>0$，使当 $0<|h|<\delta$ 时，对所有 $x\in[a,b]$ 都有
+因而
 \[
-\left|\frac{f(x,y+h)-f(x,y)}h-f_y(x,y)\right|
-<\frac{\varepsilon}{b-a}.
+\frac{I(y+\Delta y)-I(y)}{\Delta y}
+=\int_a^b f_y(x,y+\theta\Delta y)\,\dd x.
 \]
-因此，
+由于 $f_y$ 在闭矩形上一致连续，且 $|\theta\Delta y|\le|\Delta y|$，当 $\Delta y\to0$ 时，$f_y(x,y+\theta\Delta y)$ 关于 $x\in[a,b]$ 一致趋于 $f_y(x,y)$。因此可以将极限移入积分号，得到
 \begin{align*}
-\left|\frac{I(y+h)-I(y)}h-\int_a^b f_y(x,y)\,\dd x\right|
-&\le\int_a^b\left|\frac{f(x,y+h)-f(x,y)}h-f_y(x,y)\right|\,\dd x\\
-&<\varepsilon.
+I'(y)
+&=\lim_{\Delta y\to0}\frac{I(y+\Delta y)-I(y)}{\Delta y}\\
+&=\lim_{\Delta y\to0}\int_a^b f_y(x,y+\theta\Delta y)\,\dd x\\
+&=\int_a^b f_y(x,y)\,\dd x.
 \end{align*}
-令 $h\to0$，便得
-\[
-I'(y)=\int_a^b f_y(x,y)\,\dd x.
-\]
-当 $y=c$ 或 $y=d$ 时，分别令 $h\to0^+$ 或 $h\to0^-$，同一估计给出端点处的单侧导数。
+当 $y=c$ 或 $y=d$ 时，分别取相应的单侧极限。
 \end{proof}
 
 \subsection*{变限含参变量积分的求导}
@@ -129,69 +130,59 @@ F'(y)=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x
 区间端点处仍取相应的单侧导数；积分上下限次序相反时，按定向积分理解。
 \end{theorem}
 \begin{proof}
-将差商分成积分区间变化与被积函数变化产生的三项：
+\textbf{法一.} 对差商作如下拆分：
 \begin{align*}
-\frac{F(y+h)-F(y)}h
-&=\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x\\
-&\quad-\frac1h\int_{a(y)}^{a(y+h)}f(x,y+h)\,\dd x\\
-&\quad+\int_{a(y)}^{b(y)}\frac{f(x,y+h)-f(x,y)}h\,\dd x.
+\frac{F(y+\Delta y)-F(y)}{\Delta y}
+&=\frac1{\Delta y}\left[
+\int_{a(y+\Delta y)}^{b(y+\Delta y)}f(x,y+\Delta y)\,\dd x
+-\int_{a(y)}^{b(y)}f(x,y)\,\dd x\right]\\
+&=\frac1{\Delta y}\int_{b(y)}^{b(y+\Delta y)}f(x,y+\Delta y)\,\dd x\\
+&\quad+\frac1{\Delta y}\int_{a(y+\Delta y)}^{a(y)}f(x,y+\Delta y)\,\dd x\\
+&\quad+\int_{a(y)}^{b(y)}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}\,\dd x.
 \end{align*}
-先考察上限变化对应的第一项。记 $\Delta b=b(y+h)-b(y)$。作线性换元可得
+令
 \[
-\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x
-=\frac{\Delta b}h\int_0^1 f(b(y)+t\Delta b,y+h)\,\dd t.
+G(x,y)=\int_a^x f(s,y)\,\dd s.
 \]
-该等式在 $\Delta b=0$ 时也成立。由于 $b(y)$ 可导，$\Delta b\to0$ 且 $\Delta b/h\to b'(y)$；再由 $f$ 的连续性，右侧积分趋于 $f(b(y),y)$，故
+由 Newton--Leibniz 公式，$G_x(x,y)=f(x,y)$，第一项可以写为
 \[
-\lim_{h\to0}\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x
-=f(b(y),y)b'(y).
+\frac{G(b(y+\Delta y),y+\Delta y)-G(b(y),y+\Delta y)}{\Delta y}.
 \]
-对下限变化作同样的处理，得到
+对分子关于第一个变量使用中值定理，上式等于
 \[
-\lim_{h\to0}\frac1h\int_{a(y)}^{a(y+h)}f(x,y+h)\,\dd x
-=f(a(y),y)a'(y).
+f(\xi_{\Delta y},y+\Delta y)
+\frac{b(y+\Delta y)-b(y)}{\Delta y},
 \]
-第三项的积分上下限在固定 $y$ 后不再变化。由积分号下求导定理证明中的一致估计，
+其中 $\xi_{\Delta y}$ 位于 $b(y+\Delta y)$ 与 $b(y)$ 之间；两端相等时取 $\xi_{\Delta y}=b(y)$。由 $b(y)$ 可导和 $f$ 连续，令 $\Delta y\to0$，得到第一项的极限为
 \[
-\lim_{h\to0}\int_{a(y)}^{b(y)}\frac{f(x,y+h)-f(x,y)}h\,\dd x
-=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x.
+f(b(y),y)b'(y).
 \]
-将三个极限相加，就得到所需公式。端点处采用单侧极限，论证不变。
+第二项同样由 Newton--Leibniz 公式写成
+\[
+\frac{G(a(y),y+\Delta y)-G(a(y+\Delta y),y+\Delta y)}{\Delta y},
+\]
+其极限为 $-f(a(y),y)a'(y)$。第三项由前面的积分号下求导定理，极限为 $\displaystyle\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x$。所以
+\[
+F'(y)=f(b(y),y)b'(y)-f(a(y),y)a'(y)
++\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x.
+\]
 \end{proof}
 
 \begin{proof}
-固定一点 $x_0\in[a,b]$，令
+% 图中固定分点记为 c；这里用 c_0，以区别于参数区间 [c,d] 的左端点。
+\textbf{法二.} 取固定点 $c_0\in[a,b]$，把积分拆成
 \[
-G(u,y)=\int_{x_0}^u f(x,y)\,\dd x,
-\qquad (u,y)\in[a,b]\times[c,d].
+F(y)=-\int_{c_0}^{a(y)}f(x,y)\,\dd x
++\int_{c_0}^{b(y)}f(x,y)\,\dd x.
 \]
-由 Newton--Leibniz 公式及积分号下求导定理，
-\[
-G_u(u,y)=f(u,y),\qquad G_y(u,y)=\int_{x_0}^u f_y(x,y)\,\dd x.
-\]
-这两个偏导数均连续。对第二个偏导数，若 $(u',y')\to(u,y)$，将两个积分之差分成积分上限变化和 $y$ 变化产生的两部分，有
-\begin{align*}
-|G_y(u',y')-G_y(u,y)|
-&\le M|u'-u|\\
-&\quad+(b-a)\sup_{x\in[a,b]}|f_y(x,y')-f_y(x,y)|\longrightarrow0,
-\end{align*}
-其中 $M=\max_{[a,b]\times[c,d]}|f_y|$，最后一步使用了 $f_y$ 的一致连续性。
-
-由定向积分的可加性，
-\[
-F(y)=G(b(y),y)-G(a(y),y).
-\]
-使用链式法则，得到
+将每个积分看作积分上限与参变量的二元函数，分别用 Newton--Leibniz 公式和积分号下求导公式求偏导数，再用复合函数求导法则，得
 \begin{align*}
 F'(y)
-&=G_u(b(y),y)b'(y)+G_y(b(y),y)\\
-&\quad-G_u(a(y),y)a'(y)-G_y(a(y),y)\\
-&=f(b(y),y)b'(y)-f(a(y),y)a'(y)\\
-&\quad+\int_{x_0}^{b(y)}f_y(x,y)\,\dd x-\int_{x_0}^{a(y)}f_y(x,y)\,\dd x\\
+&=-f(a(y),y)a'(y)-\int_{c_0}^{a(y)}f_y(x,y)\,\dd x\\
+&\quad+f(b(y),y)b'(y)+\int_{c_0}^{b(y)}f_y(x,y)\,\dd x\\
 &=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x
 +f(b(y),y)b'(y)-f(a(y),y)a'(y).
 \end{align*}
-若 $a(y)$ 或 $b(y)$ 取到 $[a,b]$ 的端点，上述偏导数沿允许方向取单侧值，链式法则仍由同样的一阶增量公式成立。
 \end{proof}
 
 \begin{example}
@@ -232,13 +223,14 @@ t=\tan\frac x2,\qquad
 \end{align*}
 故
 \[
-I'(\theta)=\frac\pi\theta-\frac\pi{\theta\sqrt{1-\theta^2}}
-=\frac{\dd}{\dd\theta}\left[\pi\ln\left(1+\sqrt{1-\theta^2}\right)\right].
+I'(\theta)=\frac\pi\theta-\frac\pi{\theta\sqrt{1-\theta^2}}.
 \]
-因此，在 $(-1,0)$ 与 $(0,1)$ 上分别有
-\[
-I(\theta)=\pi\ln\left(1+\sqrt{1-\theta^2}\right)+C_\pm.
-\]
+因此，对 $\theta$ 积分，在 $(-1,0)$ 与 $(0,1)$ 上分别有
+\begin{align*}
+I(\theta)
+&=\int\left(\frac\pi\theta-\frac\pi{\theta\sqrt{1-\theta^2}}\right)\,\dd\theta\\
+&=\pi\ln\left(1+\sqrt{1-\theta^2}\right)+C_\pm.
+\end{align*}
 由连续性命题，$I$ 在 $\theta=0$ 处连续，且 $I(0)=0$。分别令 $\theta\to0^-$ 与 $\theta\to0^+$，得到
 \[
 C_-=C_+=-\pi\ln2.
