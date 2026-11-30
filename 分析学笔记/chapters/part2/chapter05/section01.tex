@@ -1,0 +1,250 @@
+% !TEX root = ../../../main.tex
+% 第二部分第五章第一节：含参变量的常义积分
+% 来源：用户提供的“数学题解题过程/Page1.png”。
+\section{含参变量的常义积分}
+
+设 $a<b$，$c<d$，$f(x,y)$ 在闭矩形 $[a,b]\times[c,d]$ 上连续。对于每个固定的 $y\in[c,d]$，积分
+\[
+I(y)=\int_a^b f(x,y)\,\dd x
+\]
+都存在，因而确定了一个以 $y$ 为自变量的函数。这里 $x$ 是积分变量，$y$ 是参变量。
+
+\subsection*{连续性}
+\begin{proposition}
+若 $f(x,y)$ 在 $[a,b]\times[c,d]$ 上连续，则函数
+\[
+I(y)=\int_a^b f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上连续。
+\end{proposition}
+\begin{proof}
+闭矩形 $[a,b]\times[c,d]$ 是紧集，由 Cantor 一致连续性定理，$f$ 在该矩形上一致连续。因此，对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $y_1,y_2\in[c,d]$ 且 $|y_1-y_2|<\delta$ 时，对一切 $x\in[a,b]$ 都有
+\[
+|f(x,y_1)-f(x,y_2)|<\frac{\varepsilon}{b-a}.
+\]
+于是
+\begin{align*}
+|I(y_1)-I(y_2)|
+&=\left|\int_a^b\bigl[f(x,y_1)-f(x,y_2)\bigr]\,\dd x\right|\\
+&\le\int_a^b|f(x,y_1)-f(x,y_2)|\,\dd x\\
+&<\frac{\varepsilon}{b-a}(b-a)=\varepsilon.
+\end{align*}
+所以 $I$ 在 $[c,d]$ 上一致连续，特别地，它在 $[c,d]$ 上连续。
+\end{proof}
+
+\begin{example}
+求极限
+\[
+\lim_{\alpha\to0}\int_0^1\frac{\dd x}{1+x^2\cos(\alpha x)}.
+\]
+\end{example}
+\begin{solution}
+设
+\[
+f(x,\alpha)=\frac1{1+x^2\cos(\alpha x)}.
+\]
+在 $[0,1]\times[-1,1]$ 上有 $|\alpha x|\le1$，因而 $\cos(\alpha x)\ge\cos1>0$，分母不为零。因此 $f$ 在该闭矩形上连续，含参变量积分在 $\alpha=0$ 处连续，故
+\begin{align*}
+\lim_{\alpha\to0}\int_0^1\frac{\dd x}{1+x^2\cos(\alpha x)}
+&=\int_0^1\frac{\dd x}{1+x^2}\\
+&=\left.\arctan x\right|_0^1=\frac\pi4.
+\end{align*}
+\end{solution}
+
+\subsection*{积分号下积分}
+\begin{proposition}
+若 $f(x,y)$ 在 $[a,b]\times[c,d]$ 上连续，则 $I(y)$ 在 $[c,d]$ 上可积，且
+\[
+\int_c^d I(y)\,\dd y
+=\int_c^d\left[\int_a^b f(x,y)\,\dd x\right]\,\dd y
+=\int_a^b\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
+\]
+\end{proposition}
+\begin{proof}
+由前一命题，$I$ 在闭区间 $[c,d]$ 上连续，因而可积。又因为 $f$ 在闭矩形上连续，它在该矩形上的二重积分存在。由重积分的累次积分公式，
+\begin{align*}
+\int_c^d\left[\int_a^b f(x,y)\,\dd x\right]\,\dd y
+&=\iint_{[a,b]\times[c,d]}f(x,y)\,\dd x\dd y\\
+&=\int_a^b\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
+\end{align*}
+这就给出了积分次序的交换。
+\end{proof}
+
+\subsection*{积分号下求导}
+\begin{theorem}
+设 $f(x,y)$ 与 $f_y(x,y)$ 都在闭矩形 $[a,b]\times[c,d]$ 上连续，则
+\[
+I(y)=\int_a^b f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上可导，且
+\[
+I'(y)=\frac{\dd}{\dd y}\int_a^b f(x,y)\,\dd x
+=\int_a^b f_y(x,y)\,\dd x.
+\]
+在区间端点处，导数理解为相应的单侧导数。
+\end{theorem}
+\begin{proof}
+固定 $y\in[c,d]$，取 $h\ne0$，使 $y+h\in[c,d]$。由积分的线性性，
+\[
+\frac{I(y+h)-I(y)}h
+=\int_a^b\frac{f(x,y+h)-f(x,y)}h\,\dd x.
+\]
+对每个固定的 $x$，将 Lagrange 中值定理用于 $y$ 变量，存在 $\theta=\theta(x,h)\in(0,1)$，使
+\[
+\frac{f(x,y+h)-f(x,y)}h=f_y(x,y+\theta h).
+\]
+这里的 $\theta$ 可以随 $x$ 变化。由于 $f_y$ 在闭矩形上一致连续，对任意 $\varepsilon>0$，存在 $\delta>0$，使当 $0<|h|<\delta$ 时，对所有 $x\in[a,b]$ 都有
+\[
+\left|\frac{f(x,y+h)-f(x,y)}h-f_y(x,y)\right|
+<\frac{\varepsilon}{b-a}.
+\]
+因此，
+\begin{align*}
+\left|\frac{I(y+h)-I(y)}h-\int_a^b f_y(x,y)\,\dd x\right|
+&\le\int_a^b\left|\frac{f(x,y+h)-f(x,y)}h-f_y(x,y)\right|\,\dd x\\
+&<\varepsilon.
+\end{align*}
+令 $h\to0$，便得
+\[
+I'(y)=\int_a^b f_y(x,y)\,\dd x.
+\]
+当 $y=c$ 或 $y=d$ 时，分别令 $h\to0^+$ 或 $h\to0^-$，同一估计给出端点处的单侧导数。
+\end{proof}
+
+\subsection*{变限含参变量积分的求导}
+\begin{theorem}
+设 $f(x,y)$ 与 $f_y(x,y)$ 都在闭矩形 $[a,b]\times[c,d]$ 上连续，$a(y),b(y)$ 在 $[c,d]$ 上可导，并且
+\[
+a\le a(y)\le b,\qquad a\le b(y)\le b.
+\]
+则函数
+\[
+F(y)=\int_{a(y)}^{b(y)}f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上可导，且
+\[
+F'(y)=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x
++f(b(y),y)b'(y)-f(a(y),y)a'(y).
+\]
+区间端点处仍取相应的单侧导数；积分上下限次序相反时，按定向积分理解。
+\end{theorem}
+\begin{proof}
+将差商分成积分区间变化与被积函数变化产生的三项：
+\begin{align*}
+\frac{F(y+h)-F(y)}h
+&=\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x\\
+&\quad-\frac1h\int_{a(y)}^{a(y+h)}f(x,y+h)\,\dd x\\
+&\quad+\int_{a(y)}^{b(y)}\frac{f(x,y+h)-f(x,y)}h\,\dd x.
+\end{align*}
+先考察上限变化对应的第一项。记 $\Delta b=b(y+h)-b(y)$。作线性换元可得
+\[
+\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x
+=\frac{\Delta b}h\int_0^1 f(b(y)+t\Delta b,y+h)\,\dd t.
+\]
+该等式在 $\Delta b=0$ 时也成立。由于 $b(y)$ 可导，$\Delta b\to0$ 且 $\Delta b/h\to b'(y)$；再由 $f$ 的连续性，右侧积分趋于 $f(b(y),y)$，故
+\[
+\lim_{h\to0}\frac1h\int_{b(y)}^{b(y+h)}f(x,y+h)\,\dd x
+=f(b(y),y)b'(y).
+\]
+对下限变化作同样的处理，得到
+\[
+\lim_{h\to0}\frac1h\int_{a(y)}^{a(y+h)}f(x,y+h)\,\dd x
+=f(a(y),y)a'(y).
+\]
+第三项的积分上下限在固定 $y$ 后不再变化。由积分号下求导定理证明中的一致估计，
+\[
+\lim_{h\to0}\int_{a(y)}^{b(y)}\frac{f(x,y+h)-f(x,y)}h\,\dd x
+=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x.
+\]
+将三个极限相加，就得到所需公式。端点处采用单侧极限，论证不变。
+\end{proof}
+
+\begin{proof}
+固定一点 $x_0\in[a,b]$，令
+\[
+G(u,y)=\int_{x_0}^u f(x,y)\,\dd x,
+\qquad (u,y)\in[a,b]\times[c,d].
+\]
+由 Newton--Leibniz 公式及积分号下求导定理，
+\[
+G_u(u,y)=f(u,y),\qquad G_y(u,y)=\int_{x_0}^u f_y(x,y)\,\dd x.
+\]
+这两个偏导数均连续。对第二个偏导数，若 $(u',y')\to(u,y)$，将两个积分之差分成积分上限变化和 $y$ 变化产生的两部分，有
+\begin{align*}
+|G_y(u',y')-G_y(u,y)|
+&\le M|u'-u|\\
+&\quad+(b-a)\sup_{x\in[a,b]}|f_y(x,y')-f_y(x,y)|\longrightarrow0,
+\end{align*}
+其中 $M=\max_{[a,b]\times[c,d]}|f_y|$，最后一步使用了 $f_y$ 的一致连续性。
+
+由定向积分的可加性，
+\[
+F(y)=G(b(y),y)-G(a(y),y).
+\]
+使用链式法则，得到
+\begin{align*}
+F'(y)
+&=G_u(b(y),y)b'(y)+G_y(b(y),y)\\
+&\quad-G_u(a(y),y)a'(y)-G_y(a(y),y)\\
+&=f(b(y),y)b'(y)-f(a(y),y)a'(y)\\
+&\quad+\int_{x_0}^{b(y)}f_y(x,y)\,\dd x-\int_{x_0}^{a(y)}f_y(x,y)\,\dd x\\
+&=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x
++f(b(y),y)b'(y)-f(a(y),y)a'(y).
+\end{align*}
+若 $a(y)$ 或 $b(y)$ 取到 $[a,b]$ 的端点，上述偏导数沿允许方向取单侧值，链式法则仍由同样的一阶增量公式成立。
+\end{proof}
+
+\begin{example}
+计算
+\[
+I(\theta)=\int_0^\pi\ln(1+\theta\cos x)\,\dd x,
+\qquad |\theta|<1.
+\]
+\end{example}
+\begin{solution}
+固定任意 $\theta\in(-1,1)$，取 $|\theta|<\alpha<1$。在 $[0,\pi]\times[-\alpha,\alpha]$ 上，
+\[
+1+\theta\cos x\ge1-\alpha>0.
+\]
+所以 $\ln(1+\theta\cos x)$ 及其关于 $\theta$ 的偏导数都连续。由积分号下求导定理，
+\[
+I'(\theta)=\int_0^\pi\frac{\cos x}{1+\theta\cos x}\,\dd x.
+\]
+当 $\theta\ne0$ 时，将被积函数拆开，得
+\begin{align*}
+I'(\theta)
+&=\frac1\theta\int_0^\pi\left(1-\frac1{1+\theta\cos x}\right)\,\dd x\\
+&=\frac\pi\theta-\frac1\theta\int_0^\pi\frac{\dd x}{1+\theta\cos x}.
+\end{align*}
+对于后一积分，作万能代换
+\[
+t=\tan\frac x2,\qquad
+\cos x=\frac{1-t^2}{1+t^2},\qquad
+\dd x=\frac2{1+t^2}\,\dd t.
+\]
+当 $x$ 从 $0$ 趋于 $\pi$ 时，$t$ 从 $0$ 趋于 $+\infty$。由于 $1\pm\theta>0$，
+\begin{align*}
+\int_0^\pi\frac{\dd x}{1+\theta\cos x}
+&=2\int_0^{+\infty}\frac{\dd t}{(1+\theta)+(1-\theta)t^2}\\
+&=\frac2{\sqrt{1-\theta^2}}
+\left.\arctan\left(t\sqrt{\frac{1-\theta}{1+\theta}}\right)\right|_0^{+\infty}\\
+&=\frac\pi{\sqrt{1-\theta^2}}.
+\end{align*}
+故
+\[
+I'(\theta)=\frac\pi\theta-\frac\pi{\theta\sqrt{1-\theta^2}}
+=\frac{\dd}{\dd\theta}\left[\pi\ln\left(1+\sqrt{1-\theta^2}\right)\right].
+\]
+因此，在 $(-1,0)$ 与 $(0,1)$ 上分别有
+\[
+I(\theta)=\pi\ln\left(1+\sqrt{1-\theta^2}\right)+C_\pm.
+\]
+由连续性命题，$I$ 在 $\theta=0$ 处连续，且 $I(0)=0$。分别令 $\theta\to0^-$ 与 $\theta\to0^+$，得到
+\[
+C_-=C_+=-\pi\ln2.
+\]
+所以对于所有 $|\theta|<1$，都有
+\[
+\boxed{I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}2.}
+\]
+\end{solution}

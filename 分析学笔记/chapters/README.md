@@ -191,6 +191,13 @@
 
 - 4.1 第一类曲线积分 — [section01.tex](part2/chapter04/section01.tex)
 
+## 第二部分：多变量分析学 / chapter5：含参变量积分
+
+章入口：[chapter5.tex](part2/chapter5.tex)
+
+- 5.1 含参变量的常义积分 — [section01.tex](part2/chapter05/section01.tex)
+- 5.2 含参变量的反常积分 — [section02.tex](part2/chapter05/section02.tex)（已录至一致收敛及指数积分例子）
+
 ## 第四部分：Fourier 分析 / chapter1：Fourier级数的基本性质
 
 章入口：[chapter1.tex](part4/chapter1.tex)

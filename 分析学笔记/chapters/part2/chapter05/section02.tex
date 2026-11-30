@@ -1,0 +1,120 @@
+% !TEX root = ../../../main.tex
+% 第二部分第五章第二节：含参变量的反常积分
+% 来源：用户提供的“数学题解题过程/Page2.png”；本次录至指数积分例子。
+\section{含参变量的反常积分}
+
+\subsection*{收敛与收敛域}
+含参变量的反常积分有两种基本情形。
+\begin{enumerate}
+\item 积分区间无界。例如，设 $f(x,y)$ 在 $[a,+\infty)\times E$ 上有定义，且对每个固定的 $y\in E$，函数 $x\mapsto f(x,y)$ 在任意有限区间 $[a,A]$ 上可积，考虑
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x.
+\]
+\item 被积函数在有限区间的端点附近无界。例如，设对于每个固定的 $y\in E$，$f(x,y)$ 在 $[a,b)$ 上有定义，在任意 $[a,t]$（$a<t<b$）上可积，而在 $b$ 附近可能无界，考虑
+\[
+I(y)=\int_a^b f(x,y)\,\dd x.
+\]
+\end{enumerate}
+这里 $E$ 为参变量的取值集合。以下先以第一种情形为例，第二种情形将截断点 $A\to+\infty$ 换成 $t\to b^-$ 即可作相应定义。
+
+\begin{definition}
+对于固定的 $y\in E$，若有限极限
+\[
+\lim_{A\to+\infty}\int_a^A f(x,y)\,\dd x
+\]
+存在，则称反常积分 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在该 $y$ 处\textbf{收敛}，并把这个极限记为 $I(y)$；否则称为\textbf{发散}。
+
+使反常积分收敛的所有参变量组成的集合称为它的\textbf{收敛域}，即
+\[
+D=\left\{y\in E:\int_a^{+\infty}f(x,y)\,\dd x\text{ 收敛}\right\}.
+\]
+在收敛域上，$I(y)$ 是由该反常积分确定的函数。
+\end{definition}
+对于这个函数，也可研究它的连续性、可导性与可积性。
+
+\subsection*{一致收敛}
+设 $f(x,y)$ 在 $[a,+\infty)\times[c,d]$ 上连续，且对于每个 $y\in[c,d]$，反常积分
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x
+\]
+都收敛。
+
+\begin{definition}
+若对任意 $\varepsilon>0$，都存在 $A_0=A_0(\varepsilon)>a$，使对于所有 $A>A_0$ 以及所有 $y\in[c,d]$，都有
+\[
+\left|\int_a^A f(x,y)\,\dd x-I(y)\right|<\varepsilon,
+\]
+则称反常积分在 $[c,d]$ 上\textbf{一致收敛}。
+\end{definition}
+由于每个 $y$ 处的反常积分都收敛，上述条件也可写成
+\[
+\left|\int_A^{+\infty}f(x,y)\,\dd x\right|<\varepsilon
+\qquad(A>A_0,\ y\in[c,d]).
+\]
+这里 $A_0$ 只依赖于 $\varepsilon$，不依赖于 $y$。参变量集合也可换成一般的集合 $E$，定义中的 $y\in[c,d]$ 相应改为 $y\in E$。
+
+将定义中的量词依次否定可知，反常积分在 $E$ 上不一致收敛，当且仅当存在 $\varepsilon_0>0$，使对于任意 $A_0>a$，总能找到 $A>A_0$ 与 $y_A\in E$，满足
+\[
+\left|\int_a^A f(x,y_A)\,\dd x-I(y_A)\right|\ge\varepsilon_0.
+\]
+等价地，可以找到数列 $A_n\to+\infty$ 与 $y_n\in E$，使对所有 $n$ 都有
+\[
+\left|\int_a^{A_n}f(x,y_n)\,\dd x-I(y_n)\right|\ge\varepsilon_0.
+\]
+事实上，若不一致收敛，可在第 $n$ 步取阈值 $A_0>\max\{a,n\}$，再选取相应的 $A_n>A_0$ 与 $y_n$，就得到这样的数列。反之，若这些数列存在，则对任何给定的阈值，总有充分大的 $n$ 使 $A_n$ 超过它，而在 $y_n$ 处的误差仍至少为 $\varepsilon_0$，所以不可能一致收敛。
+
+\begin{example}
+求含参变量反常积分
+\[
+I(\alpha)=\int_0^{+\infty}e^{-\alpha x}\,\dd x
+\]
+的收敛域，并讨论它在 $[\alpha_0,+\infty)$（$\alpha_0>0$）及 $(0,+\infty)$ 上的一致收敛性。
+\end{example}
+\begin{solution}
+先求收敛域。
+\begin{enumerate}
+\item 若 $\alpha<0$，则 $e^{-\alpha x}\ge1$，故
+\[
+\int_0^A e^{-\alpha x}\,\dd x\ge A\longrightarrow+\infty,
+\]
+所以积分发散。
+\item 若 $\alpha=0$，则
+\[
+\int_0^A e^{-\alpha x}\,\dd x=A\longrightarrow+\infty,
+\]
+积分仍发散。
+\item 若 $\alpha>0$，则
+\[
+\int_0^A e^{-\alpha x}\,\dd x
+=\frac{1-e^{-\alpha A}}\alpha\longrightarrow\frac1\alpha,
+\]
+所以积分收敛，且 $I(\alpha)=1/\alpha$。
+\end{enumerate}
+因此收敛域为 $(0,+\infty)$。
+
+固定 $\alpha_0>0$。当 $\alpha\ge\alpha_0$ 时，对于任意 $A>0$，
+\begin{align*}
+\left|\int_A^{+\infty}e^{-\alpha x}\,\dd x\right|
+&=\frac{e^{-\alpha A}}\alpha\\
+&\le\frac{e^{-\alpha_0 A}}{\alpha_0}\longrightarrow0
+\qquad(A\to+\infty).
+\end{align*}
+右端与 $\alpha$ 无关。因此对于任意 $\varepsilon>0$，可取 $A_0>0$，使当 $A>A_0$ 时，右端小于 $\varepsilon$，从而所有 $\alpha\ge\alpha_0$ 对应的尾积分都小于 $\varepsilon$。所以原积分在 $[\alpha_0,+\infty)$ 上一致收敛。
+
+再考察 $(0,+\infty)$。对任意固定的 $A>0$，
+\[
+\lim_{\alpha\to0^+}\frac{e^{-\alpha A}}\alpha=+\infty.
+\]
+因此总可找到 $\alpha(A)>0$，使尾积分大于 $1$。这说明无论怎样增大截断点，都不能对所有 $\alpha>0$ 同时控制尾积分，故原积分在 $(0,+\infty)$ 上不一致收敛。
+
+也可按照数列形式直接验证。取
+\[
+A_n=n,\qquad\alpha_n=\frac1n.
+\]
+则 $A_n\to+\infty$，而
+\[
+\left|\int_{A_n}^{+\infty}e^{-\alpha_n x}\,\dd x\right|
+=\frac{e^{-\alpha_n A_n}}{\alpha_n}=\frac ne,
+\]
+它不仅不趋于零，而且趋于 $+\infty$，所以不一致收敛。
+\end{solution}
