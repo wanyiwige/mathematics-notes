@@ -240,3 +240,206 @@ C_-=C_+=-\pi\ln2.
 \boxed{I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}2.}
 \]
 \end{solution}
+
+\subsection*{含两个参变量的情形}
+% 按用户要求补充双参数结论、计算步骤与例题，不附定理证明。
+设 $a<b$、$c<d$、$e<g$，记
+\[
+D=[c,d]\times[e,g],\qquad
+I(y,z)=\int_a^b f(x,y,z)\,\dd x.
+\]
+其中 $x$ 是积分变量，$(y,z)$ 是两个独立的参变量。
+
+\subsubsection*{连续性与联合极限}
+\begin{theorem}
+若 $f(x,y,z)$ 在 $[a,b]\times D$ 上连续，则 $I(y,z)$ 在 $D$ 上连续。因此，对任意 $(y_0,z_0)\in D$，都有
+\[
+\lim_{\substack{(y,z)\to(y_0,z_0)\\(y,z)\in D}}I(y,z)
+=\int_a^b f(x,y_0,z_0)\,\dd x.
+\]
+这里取的是两个参变量同时变化时的联合极限。
+\end{theorem}
+
+\textbf{计算步骤：}
+\begin{enumerate}
+\item 确定参变量趋近的点 $(y_0,z_0)$，在定义域内取该点的一个闭矩形邻域；若是给定闭矩形的边界点，则只考虑矩形内的趋近。
+\item 检查 $f(x,y,z)$ 在整个 $[a,b]\times D$ 上连续。若有分母、对数或根式，应同时检查它们在这个集合上是否有定义。
+\item 将 $(y_0,z_0)$ 代入被积函数，再对 $x$ 积分：
+\[
+\lim_{(y,z)\to(y_0,z_0)}\int_a^b f(x,y,z)\,\dd x
+=\int_a^b f(x,y_0,z_0)\,\dd x.
+\]
+\end{enumerate}
+
+\begin{example}\label{ex:p2c5-two-parameter-limit}
+设
+\[
+I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x.
+\]
+求 $\displaystyle\lim_{(y,z)\to(0,0)}I(y,z)$。
+\end{example}
+\begin{solution}
+取 $D=[-1,1]\times[-1,1]$。被积函数在 $[0,1]\times D$ 上连续，因为指数函数、余弦函数连续，且 $1+x^2\ge1$。由连续性定理，
+\begin{align*}
+\lim_{(y,z)\to(0,0)}I(y,z)
+&=\int_0^1\frac{e^0\cos0}{1+x^2}\,\dd x\\
+&=\int_0^1\frac{\dd x}{1+x^2}\\
+&=\left.\arctan x\right|_0^1=\frac\pi4.
+\end{align*}
+\end{solution}
+
+\subsubsection*{积分号下积分}
+\begin{theorem}
+若 $f(x,y,z)$ 在 $[a,b]\times D$ 上连续，则对每个固定的 $z\in[e,g]$，有
+\[
+\int_c^d I(y,z)\,\dd y
+=\int_a^b\left[\int_c^d f(x,y,z)\,\dd y\right]\,\dd x.
+\]
+进一步，$I(y,z)$ 在 $D$ 上可积，且
+\begin{align*}
+\iint_D I(y,z)\,\dd y\dd z
+&=\int_e^g\int_c^d\left[\int_a^b f(x,y,z)\,\dd x\right]\,\dd y\dd z\\
+&=\int_a^b\left[\int_e^g\int_c^d f(x,y,z)\,\dd y\dd z\right]\,\dd x.
+\end{align*}
+在这个长方体上，三个积分的次序可以任意交换。
+\end{theorem}
+
+\textbf{计算步骤：}
+\begin{enumerate}
+\item 写清 $x,y,z$ 的积分范围，检查 $f$ 在相应闭长方体上连续。
+\item 将 $\displaystyle\iint_D I(y,z)\,\dd y\dd z$ 展开为关于 $x,y,z$ 的三重累次积分。
+\item 比较各个变量的积分难度，选择便于计算的次序，逐次积分。每一步只对当前积分变量积分，其余变量视为常数。
+\end{enumerate}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{example}
+设
+\[
+I(y,z)=\int_0^1 xz e^{xy}\,\dd x.
+\]
+计算 $\displaystyle J=\int_0^1\int_0^1 I(y,z)\,\dd y\dd z$。
+\end{example}
+\end{minipage}\par
+\begin{solution}
+函数 $xz e^{xy}$ 在 $[0,1]^3$ 上连续，可以交换积分次序。先对 $y$ 积分，得到
+\[
+\int_0^1 x e^{xy}\,\dd y
+=\left.e^{xy}\right|_{y=0}^{y=1}=e^x-1.
+\]
+该等式在 $x=0$ 时两端也都为零。因此
+\begin{align*}
+J
+&=\int_0^1\int_0^1\left[\int_0^1 xz e^{xy}\,\dd x\right]\,\dd y\dd z\\
+&=\int_0^1\int_0^1 z\left[\int_0^1 x e^{xy}\,\dd y\right]\,\dd z\dd x\\
+&=\int_0^1\int_0^1 z(e^x-1)\,\dd z\dd x\\
+&=\frac12\int_0^1(e^x-1)\,\dd x\\
+&=\frac12\left[e^x-x\right]_0^1=\frac{e-2}2.
+\end{align*}
+\end{solution}
+
+\subsubsection*{积分号下求导与变限积分}
+\begin{theorem}
+设 $f,f_y,f_z$ 在 $[a,b]\times D$ 上连续，则 $I(y,z)$ 在 $D$ 的内部具有连续偏导数，且
+\[
+I_y(y,z)=\int_a^b f_y(x,y,z)\,\dd x,\qquad
+I_z(y,z)=\int_a^b f_z(x,y,z)\,\dd x.
+\]
+因此 $I$ 在 $D$ 的内部可微，其全微分为
+\[
+\dd I=\left[\int_a^b f_y(x,y,z)\,\dd x\right]\dd y
++\left[\int_a^b f_z(x,y,z)\,\dd x\right]\dd z.
+\]
+
+进一步，若 $\alpha(y,z),\beta(y,z)$ 在 $D$ 上连续、在其内部具有连续偏导数，且取值都在 $[a,b]$ 内，令
+\[
+F(y,z)=\int_{\alpha(y,z)}^{\beta(y,z)}f(x,y,z)\,\dd x,
+\]
+则 $F$ 在 $D$ 的内部具有连续偏导数，并且
+\begin{align*}
+F_y(y,z)
+&=\int_{\alpha(y,z)}^{\beta(y,z)}f_y(x,y,z)\,\dd x\\
+&\quad+f(\beta(y,z),y,z)\beta_y(y,z)
+-f(\alpha(y,z),y,z)\alpha_y(y,z),\\
+F_z(y,z)
+&=\int_{\alpha(y,z)}^{\beta(y,z)}f_z(x,y,z)\,\dd x\\
+&\quad+f(\beta(y,z),y,z)\beta_z(y,z)
+-f(\alpha(y,z),y,z)\alpha_z(y,z).
+\end{align*}
+积分上下限次序相反时，仍按定向积分理解。
+\end{theorem}
+
+\textbf{计算步骤：}
+\begin{enumerate}
+\item 分别求 $f_y,f_z$，并检查 $f,f_y,f_z$ 的连续性。求关于 $y$ 的偏导数时固定 $z$，求关于 $z$ 的偏导数时固定 $y$。
+\item 若上下限为常数，直接把相应偏导数移入积分号。
+\item 若上下限也依赖于 $(y,z)$，分别求 $\alpha_y,\beta_y,\alpha_z,\beta_z$，再按“被积函数求偏导后的积分，加上上限项，减去下限项”计算。
+\item 若参变量又依赖于 $t$，最后使用复合函数求导法则。例如，$J(t)=F(y(t),z(t))$ 时，
+\[
+J'(t)=F_y(y(t),z(t))y'(t)+F_z(y(t),z(t))z'(t).
+\]
+\end{enumerate}
+
+\begin{example}
+对例~\ref{ex:p2c5-two-parameter-limit} 中的函数
+\[
+I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x,
+\]
+求 $I_y(0,0)$、$I_z(0,0)$，并求 $J(t)=I(t,t^2)$ 在 $t=0$ 处的导数。
+\end{example}
+\begin{solution}
+被积函数及其关于两个参变量的偏导数均连续，所以
+\begin{align*}
+I_y(y,z)&=\int_0^1\frac{x e^{yx}\cos(zx)}{1+x^2}\,\dd x,\\
+I_z(y,z)&=-\int_0^1\frac{x e^{yx}\sin(zx)}{1+x^2}\,\dd x.
+\end{align*}
+代入 $(y,z)=(0,0)$，有
+\begin{align*}
+I_y(0,0)
+&=\int_0^1\frac{x}{1+x^2}\,\dd x\\
+&=\left.\frac12\ln(1+x^2)\right|_0^1=\frac{\ln2}2,\\
+I_z(0,0)&=0.
+\end{align*}
+再由复合函数求导法则，
+\[
+J'(t)=I_y(t,t^2)+2tI_z(t,t^2),
+\]
+故 $J'(0)=\dfrac{\ln2}2$。
+\end{solution}
+
+\begin{example}
+设
+\[
+F(y,z)=\int_{y-z}^{y+z}(x^2+yz)\,\dd x,
+\qquad (y,z)\in(-1,1)^2.
+\]
+求 $F_y(y,z)$ 与 $F_z(y,z)$。
+\end{example}
+\begin{solution}
+这里
+\[
+f(x,y,z)=x^2+yz,\qquad
+\alpha(y,z)=y-z,\qquad\beta(y,z)=y+z.
+\]
+上下限都在 $[-2,2]$ 内，$f,f_y,f_z$ 在相应闭长方体上连续。各偏导数为
+\[
+f_y=z,\quad f_z=y,\qquad
+\alpha_y=1,\quad\beta_y=1,\quad
+\alpha_z=-1,\quad\beta_z=1.
+\]
+对 $y$ 求偏导，
+\begin{align*}
+F_y(y,z)
+&=\int_{y-z}^{y+z}z\,\dd x
++\bigl[(y+z)^2+yz\bigr]-\bigl[(y-z)^2+yz\bigr]\\
+&=2z^2+(y+z)^2-(y-z)^2\\
+&=2z^2+4yz.
+\end{align*}
+对 $z$ 求偏导，下限项中的 $\alpha_z=-1$ 与公式前的负号相乘，得到
+\begin{align*}
+F_z(y,z)
+&=\int_{y-z}^{y+z}y\,\dd x
++\bigl[(y+z)^2+yz\bigr]+\bigl[(y-z)^2+yz\bigr]\\
+&=2yz+(y+z)^2+(y-z)^2+2yz\\
+&=2y^2+4yz+2z^2.
+\end{align*}
+\end{solution}
