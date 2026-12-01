@@ -550,7 +550,41 @@ a_j=b_0c_j+b_1c_{j-1}+\cdots+b_jc_0.
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item[$1)\Rightarrow2)$] 若某个非空理想集合$S$没有极大元，先取$N_1\in S$，再逐次选取$S$中严格包含前一项的理想，得到无限严格升链$N_1\subsetneq N_2\subsetneq\cdots$，与诺特性矛盾。
+\item[$1)\Rightarrow2)$] 用反证法。假设存在一个由$R$的理想构成的非空集合$S$，使$S$按包含关系没有极大元。
+
+令$P$表示$S$的一切非空子集构成的集合，即
+\[
+P=\{T\subseteq S:T\ne\varnothing\}.
+\]
+由\textbf{选择公理}，存在定义在$P$上的选择函数$f$，满足
+\[
+f:P\longrightarrow S,\qquad f(T)\in T\quad(T\in P).
+\]
+下面利用这个选择函数递归地构造一条无限严格递升的理想链。
+
+首先取$N_1=f(S)$。设已经选定$N_i\in S$，令
+\[
+S_i=\{A\in S:N_i\subsetneq A\},
+\]
+即$S$中真包含$N_i$的一切理想构成的集合。
+
+$S_i$不是空集：否则$S$中没有真包含$N_i$的理想，$N_i$就是$S$的一个极大元，与假设矛盾。
+
+而且$S_i$也没有极大元。若$A$是$S_i$的一个极大元，对任意$B\in S$，若$A\subseteq B$，则
+\[
+N_i\subsetneq A\subseteq B,
+\]
+从而$B\in S_i$。由$A$在$S_i$中的极大性，得$B=A$。因此$A$也是$S$的一个极大元，仍与假设矛盾。
+
+因为$S_i\in P$，所以可以用同一个选择函数取
+\[
+N_{i+1}=f(S_i)\in S_i.
+\]
+于是$N_{i+1}\in S$，并且$N_i\subsetneq N_{i+1}$。从$N_1$开始按此规则递归，得到
+\[
+N_1\subsetneq N_2\subsetneq\cdots\subsetneq N_i\subsetneq N_{i+1}\subsetneq\cdots.
+\]
+这条理想升链的每一步都是严格包含，因而不可能从某项起相等，与$R$为诺特环矛盾。所以$R$满足理想的极大条件。
 \item[$2)\Rightarrow3)$] 对理想$N$，考虑包含于$N$的全部有限生成理想组成的集合。它含$(0)$，所以有极大元$A$。若$A\ne N$，取$a\in N\setminus A$，则$A+(a)$仍为有限生成理想，且严格包含$A$，矛盾。因此$N=A$有限生成。
 \item[$3)\Rightarrow1)$] 给定理想升链$N_i$，其并$N$为理想。写$N=(a_1,\ldots,a_r)$，有限个生成元同属某个$N_m$，故$N\subseteq N_m$。所以$N=N_m=N_{m+1}=\cdots$，升链终止。
 \end{enumerate}
