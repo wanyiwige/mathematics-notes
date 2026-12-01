@@ -592,19 +592,151 @@ N_1\subsetneq N_2\subsetneq\cdots\subsetneq N_i\subsetneq N_{i+1}\subsetneq\cdot
 
 \begin{proposition}
 \begin{enumerate}
-\item 诺特环的满同态像是诺特环；
-\item 若$N$和$R/N$均满足理想升链条件，则$R$也满足理想升链条件；
-\item 有限多个诺特环的直和仍为诺特环。
+\item 诺特环的商环为诺特环。
+\item 若交换环$R$有一个理想$N$，使商环$R/N$和$N$都是诺特环，则$R$本身也是诺特环。这里把$N$看作一个可能没有单位元的环。
+\item 有限多个诺特环的直和为诺特环。
+\item 有单位元的诺特环的分式环为诺特环。
 \end{enumerate}
 \end{proposition}
-% 原文作为习题给出，以下补全。第二条的N视为可能无单位元的环。
+% 原书第四章第5节在定理7后将这四条结论留作习题，以下补全证明。
 \begin{proof}
 \begin{enumerate}
-\item 对满同态取目标理想链的完全反像，得到源环中的理想链，源环链稳定后，再取像即知目标链稳定。
-\item 设$A_1\subseteq A_2\subseteq\cdots$为$R$的理想链。$A_i\cap N$为$N$的理想，$(A_i+N)/N$为$R/N$的理想；两条链从某个共同的$m$起均稳定。对$i\ge m$及$a\in A_i$，由像相等，存在$b\in A_m$使$a-b\in N$。于是$a-b\in A_i\cap N=A_m\cap N$，故$a\in A_m$。所以$A_i=A_m$。
-\item 两个环的直和中，以一个分量为理想，商环同构于另一个分量，用第二条即可；有限多个分量归纳得到。
+\item 设$R$为诺特环，$N$为$R$的理想，记自然满同态为
+\[
+\pi:R\longrightarrow R/N,\qquad a\longmapsto a+N.
+\]
+任取$R/N$的一条理想升链
+\[
+\overline A_1\subseteq\overline A_2\subseteq\cdots.
+\]
+令$A_i=\pi^{-1}(\overline A_i)$。由理想的完全反像仍为理想，得到$R$中的理想升链
+\[
+A_1\subseteq A_2\subseteq\cdots.
+\]
+由于$R$为诺特环，存在正整数$m$使$A_i=A_m$对所有$i\ge m$成立。又因为$\pi$满射，故$\pi(A_i)=\overline A_i$，于是
+\[
+\overline A_i=\pi(A_i)=\pi(A_m)=\overline A_m\qquad(i\ge m).
+\]
+所以$R/N$的每条理想升链都终止，即$R/N$为诺特环。
+
+\item 设$A_1\subseteq A_2\subseteq\cdots$为$R$的一条理想升链。
+
+对每个$i$，$A_i\cap N$是环$N$的理想：它对减法封闭，且对$n\in N$、$a\in A_i\cap N$，乘积$na$同时属于$A_i$和$N$。同时，$A_i+N$为$R$中包含$N$的理想，所以$(A_i+N)/N$为$R/N$的理想。因此得到两条理想升链
+\[
+A_1\cap N\subseteq A_2\cap N\subseteq\cdots,
+\]
+\[
+(A_1+N)/N\subseteq(A_2+N)/N\subseteq\cdots.
+\]
+由于$N$和$R/N$都是诺特环，两条链分别从某项起稳定。取这两个起始下标的较大者$m$，则对所有$i\ge m$，有
+\[
+A_i\cap N=A_m\cap N,\qquad
+(A_i+N)/N=(A_m+N)/N.
+\]
+下面证明$A_i=A_m$。已知$A_m\subseteq A_i$，只需证明反向包含。
+
+任取$a\in A_i$。由商环中的理想相等，存在$b\in A_m$使$a+N=b+N$，即$a-b\in N$。因为$a,b\in A_i$，所以
+\[
+a-b\in A_i\cap N=A_m\cap N\subseteq A_m.
+\]
+又$b\in A_m$，故$a=(a-b)+b\in A_m$。于是$A_i\subseteq A_m$，从而
+\[
+A_i=A_m\qquad(i\ge m).
+\]
+所以$R$为诺特环。
+
+\item 先考虑两个诺特环$R_1,R_2$的直和$R=R_1\oplus R_2$。其中
+\[
+N=R_1\oplus\{0\}
+\]
+为$R$的理想，且$N\cong R_1$。投影满同态
+\[
+R\longrightarrow R_2,\qquad(a_1,a_2)\longmapsto a_2
+\]
+的核为$N$，所以$R/N\cong R_2$。同构将理想及其包含关系一一对应，故$N$和$R/N$都是诺特环。由第二条，$R_1\oplus R_2$为诺特环。
+
+对直和中环的个数归纳。一个环时结论成立；若$\bigoplus\limits_{i=1}^{r-1}R_i$为诺特环，再应用两个环的情形，便知
+\[
+\bigoplus\limits_{i=1}^rR_i
+\cong\left(\bigoplus\limits_{i=1}^{r-1}R_i\right)\oplus R_r
+\]
+也为诺特环。
+
+\item 设$R$为有单位元的诺特环，$S$为$R$的乘性子集，记分式环的自然同态为
+\[
+\sigma:R\longrightarrow S^{-1}R.
+\]
+任取$S^{-1}R$的理想$J$，令
+\[
+A=\sigma^{-1}(J)=\{a\in R:\sigma(a)\in J\}.
+\]
+$A$是$R$的理想。由于$R$为诺特环，存在$a_1,\ldots,a_r\in A$使
+\[
+A=(a_1,\ldots,a_r).
+\]
+证明$J$由$\sigma(a_1),\ldots,\sigma(a_r)$在$S^{-1}R$中生成。
+
+任取$y\in J$，按分式环的定义，可写成
+\[
+y=\frac{\sigma(a)}{\sigma(s)},\qquad a\in R,\ s\in S.
+\]
+因为$J$为理想，故$\sigma(a)=\sigma(s)y\in J$，即$a\in A$。所以存在$c_1,\ldots,c_r\in R$使$a=\sum_{j=1}^r c_j a_j$，从而
+\[
+y=\sum_{j=1}^r\frac{\sigma(c_j)}{\sigma(s)}\sigma(a_j).
+\]
+因此$J\subseteq(\sigma(a_1),\ldots,\sigma(a_r))$。反过来，每个$\sigma(a_j)$都属于$J$，故它们生成的理想包含于$J$。于是
+\[
+J=(\sigma(a_1),\ldots,\sigma(a_r)).
+\]
+这说明$S^{-1}R$的每个理想都有限生成，故$S^{-1}R$为诺特环。
 \end{enumerate}
 \end{proof}
+
+但是，诺特环的子环不一定是诺特环。
+\begin{example}
+\begin{enumerate}
+\item 域$\Q(x,y)$是诺特环，但其子环
+\[
+A=\Q+x\Q[x,y]
+=\{c+xf(x,y):c\in\Q,\ f(x,y)\in\Q[x,y]\}
+\]
+不是诺特环。
+
+事实上，$A$含$1$，对减法封闭，而且
+\[
+(c+xf)(d+xg)=cd+x(cg+df+xfg)\in A,
+\]
+所以$A$确为子环。对每个非负整数$n$，在$A$中取理想
+\[
+I_n=(x,xy,\ldots,xy^n).
+\]
+有$I_n\subseteq I_{n+1}$。若$xy^{n+1}\in I_n$，则存在$c_j\in\Q$、$f_j\in\Q[x,y]$使
+\[
+xy^{n+1}=\sum_{j=0}^n(c_j+xf_j)xy^j.
+\]
+在整环$\Q[x,y]$中消去$x$，再令$x=0$，得到
+\[
+y^{n+1}=\sum_{j=0}^n c_jy^j,
+\]
+与多项式系数的唯一性矛盾。故$I_n\subsetneq I_{n+1}$对每个$n$成立，$A$不是诺特环。
+
+\item 域$\Q(x)$是诺特环，但其子环
+\[
+B=\Z+x\Q[x]=\{c+xf(x):c\in\Z,\ f(x)\in\Q[x]\}
+\]
+不是诺特环。
+
+与前例的运算公式相同，$B$对减法和乘法封闭，并含$1$。在$B$中考虑主理想链
+\[
+(x)\subseteq(x/2)\subseteq(x/2^2)\subseteq\cdots.
+\]
+由于$x/2^n=2(x/2^{n+1})$，每一步包含成立。若某一步相等，则存在$b\in B$使
+\[
+\frac{x}{2^{n+1}}=b\frac{x}{2^n}.
+\]
+在域$\Q(x)$中消去非零元$x/2^n$，得到$b=1/2$。但$B$中多项式的常数项必为整数，所以$1/2\notin B$，矛盾。因此上述链每一步都是严格包含，$B$不是诺特环。
+\end{enumerate}
+\end{example}
 
 \begin{theorem}[希尔伯特基定理]\label{p2:hilbert-basis}
 若$R$为有单位元的诺特环，则$R[x]$也是诺特环。
