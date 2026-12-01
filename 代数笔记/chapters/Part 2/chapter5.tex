@@ -1,0 +1,1053 @@
+% !TEX root = ../../main.tex
+% 来源：《代数学引论》第三版，第七章，第212--242页。
+% 本章接在现有第四章之后；章号由主文件顺次生成，不采用原教材的第七章编号。
+\setchapterimage{}
+\setchapterintro{域的单扩张与有限扩张，分裂域、正规性与可分性，以及有限域、分圆域、本原元素和迹与范数。}
+\chapter{域的基本概念}\label{p2:ch5}
+
+\section{单扩张}
+
+域$K$的特征记为$\chi(K)$。域$K$的每个子域都含有$1$，因而含有由$1$生成的最小子域，称为$K$的\textbf{素域}。特征为$0$时，它与$\Q$同构；特征为素数$p$时，它与$F_p=\Z/(p)$同构。以下把相应的素域直接看作$K$的子域。
+
+不同特征的域不可能同构。素域到自身的同构必保持$1$，从而保持整数倍及其商，所以素域只有恒等自同构。
+
+若$K$的特征为$0$，则对$a\ne0$及$n\in\Z$，$na=0$蕴含$n=0$。若特征为素数$p$，则对任意$a,b\in K$，二项式展开中各个中间系数均被$p$整除，故
+\[
+(a+b)^p=a^p+b^p.
+\]
+反复应用此式，得到
+\[
+\left(\sum_{i=1}^r a_i\right)^{p^s}=\sum_{i=1}^r a_i^{p^s},\qquad
+(a-b)^{p^s}=a^{p^s}-b^{p^s}\quad(s\ge1).
+\]
+
+\begin{definition}
+若$F$是域$K$的子域，称$K$为$F$的一个\textbf{域扩张}，记为$K/F$，并称$F$为\textbf{基域}。满足$F\subseteq L\subseteq K$的子域$L$称为$K/F$的\textbf{中间域}。
+
+设$S$为$K$的非空子集。$K$中所有包含$F$与$S$的子域之交记为$F(S)$，称为在$F$上\textbf{添加$S$得到的子域}。它是包含$F$与$S$的最小子域。
+
+$F[S]$表示$S$中有限多个元素的全部$F$系数多项式表达式组成的子环。$F[S]$的商域就是$F(S)$：包含$F[S]$的子域必须包含其中非零元素的逆，而这些商本身构成包含$F$与$S$的子域。
+
+当$S=\{\alpha_1,\ldots,\alpha_n\}$时，分别记为$F(\alpha_1,\ldots,\alpha_n)$和$F[\alpha_1,\ldots,\alpha_n]$。若$K=F(\alpha)$，则称$K/F$为\textbf{单扩张}。
+\end{definition}
+
+由生成子域的最小性，有
+\[
+F(\alpha_1,\ldots,\alpha_r,\beta_1,\ldots,\beta_s)
+=F(\alpha_1,\ldots,\alpha_r)(\beta_1,\ldots,\beta_s)
+=F(\beta_1,\ldots,\beta_s)(\alpha_1,\ldots,\alpha_r).
+\]
+
+\begin{theorem}\label{p2:field-simple}
+设$K/F$为域扩张，$\alpha\in K$。
+\begin{enumerate}
+\item 若$\alpha$在$F$上代数，$f(x)$为其首一极小多项式，则
+\[
+F(\alpha)=F[\alpha]\cong F[x]/(f(x)).
+\]
+而且$f(\alpha)=0$是$\alpha$在$F$上唯一的首一极小代数关系。
+\item 若$\alpha$在$F$上超越，则$F[\alpha]\cong F[x]$，且$F(\alpha)$与有理函数域$F(x)$同构。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+考虑代入满同态
+\[
+\eta:F[x]\longrightarrow F[\alpha],\qquad g(x)\longmapsto g(\alpha).
+\]
+由于$F[x]$为主理想整环，其核可写为$(f)$；非零时选取首一生成元。
+\begin{enumerate}
+\item $\alpha$在$F$上代数时，$\ker\eta\ne(0)$，其首一生成元$f$就是极小多项式。若$f=gh$且两因子次数均为正，则$g(\alpha)h(\alpha)=0$。域中没有零因子，故其中一个因子代入后为零，与$f$的次数最小矛盾。因此$f$不可约。
+
+由不可约多项式生成极大理想，$F[x]/(f)$为域。同态基本定理给出$F[\alpha]\cong F[x]/(f)$，所以$F[\alpha]$本身已是包含$F$与$\alpha$的域，因而等于$F(\alpha)$。核的首一生成元唯一，故$f$唯一。
+\item $\alpha$在$F$上超越时，没有非零多项式在$\alpha$处为零，所以$\ker\eta=(0)$，从而$F[x]\cong F[\alpha]$。将此同构扩充到商域，得到
+\[
+F(x)\longrightarrow F(\alpha),\qquad
+\frac{g(x)}{h(x)}\longmapsto\frac{g(\alpha)}{h(\alpha)}.
+\]
+$h\ne0$时$h(\alpha)\ne0$，故映射有定义；它保持运算且为双射，因而为域同构。
+\end{enumerate}
+\end{proof}
+
+上述两种单扩张分别称为\textbf{单代数扩张}和\textbf{超越扩张}。若
+\[
+f(x)=x^n+a_1x^{n-1}+\cdots+a_n,
+\]
+则$f(\alpha)=0$给出
+\[
+\alpha^n=-(a_1\alpha^{n-1}+\cdots+a_n).
+\]
+利用此关系反复降低幂次，$F(\alpha)$的每个元素都可唯一表示为
+\[
+b_0+b_1\alpha+\cdots+b_{n-1}\alpha^{n-1},\qquad b_i\in F.
+\]
+唯一性来自极小多项式的最小次数：若两个表达式相同，作差便得到一个次数小于$n$且在$\alpha$处为零的多项式，其系数只能全为零。乘法先按多项式相乘，再用$f(\alpha)=0$降次。
+
+\begin{definition}
+设$K_1/F,K_2/F$为两个域扩张。若域同构$\eta:K_1\to K_2$在$F$上为恒等映射，称它为一个\textbf{$F$同构}。若域同态$\eta:K_1\to K_2$在$F$上为恒等映射，则称为\textbf{$F$同态}。它的核是域$K_1$的理想，而$1$不属于核，所以核为零，因而必单射，也称为\textbf{$F$嵌入}。
+\end{definition}
+
+$F$嵌入保持$F$系数多项式关系。因此$\alpha$与其像同时代数或同时超越；代数时，两者有相同的首一极小多项式。
+
+\begin{theorem}\label{p2:root-adjoining}
+设$F$为域，$P(x)\in F[x]$为不可约多项式，则存在单扩张使$P$在其中有根。若$\alpha_1,\alpha_2$都是$P$的根，则存在唯一的$F$同构
+\[
+F(\alpha_1)\longrightarrow F(\alpha_2),\qquad\alpha_1\longmapsto\alpha_2.
+\]
+\end{theorem}
+\begin{proof}
+令$K=F[x]/(P)$。因为$(P)$极大，$K$为域。映射$a\mapsto a+(P)$将$F$单射地嵌入$K$：一个非零常数不可能是正次数多项式$P$的倍式。
+
+将$F$与其像等同，并记$\alpha=x+(P)$，则商环运算给出
+\[
+P(\alpha)=P(x)+(P)=0.
+\]
+每个陪集都是$\alpha$的多项式，故$K=F[\alpha]=F(\alpha)$。
+
+对任意两个根$\alpha_i$，其首一极小多项式都与$P$相伴。由定理\ref{p2:field-simple}，两个扩域均与$F[x]/(P)$同构，且$x+(P)$对应$\alpha_i$。复合这两个同构即得所需映射。因为域$F(\alpha_1)$由$F$和$\alpha_1$生成，映射在这些元素上的值已确定，所以它唯一。
+\end{proof}
+
+\section{有限扩张}
+
+\begin{definition}
+若$K/F$中每个元素都在$F$上代数，称$K/F$为\textbf{代数扩张}。
+
+把$K$看作$F$上的线性空间，其维数称为$K/F$的\textbf{次数}，记作$[K:F]$。若$[K:F]<\infty$，称为\textbf{有限扩张}；否则称为\textbf{无限扩张}。$K$作为$F$上线性空间的一组基称为该扩张的一组\textbf{基}。
+
+代数元$\alpha$的极小多项式的次数称为$\alpha$在$F$上的\textbf{次数}。
+\end{definition}
+
+\begin{lemma}\label{p2:algebraic-linear-dependence}
+设$\alpha\in K$。$\alpha$在$F$上代数，当且仅当存在正整数$m$使$1,\alpha,\ldots,\alpha^m$在$F$上线性相关。代数时，$\alpha$的次数恰为满足上述条件的最小正整数。
+\end{lemma}
+\begin{proof}
+线性关系$\sum_{i=0}^m c_i\alpha^i=0$（系数不全为零）正是一个非零多项式在$\alpha$处为零。若极小多项式次数为$n$，则$1,\alpha,\ldots,\alpha^n$线性相关，而此前各次幂线性无关，否则会出现次数小于$n$的非零代数关系。
+\end{proof}
+
+\begin{lemma}\label{p2:finite-algebraic}
+每个有限扩张都是代数扩张。
+\end{lemma}
+\begin{proof}
+设$[K:F]=n$。对任意$\alpha\in K$，$n+1$个元素$1,\alpha,\ldots,\alpha^n$在线性空间$K$中必线性相关。由前一引理，$\alpha$在$F$上代数。
+\end{proof}
+
+\begin{theorem}\label{p2:simple-degree}
+对域扩张$K/F$及$\alpha\in K$，下列条件等价：
+\begin{enumerate}
+\item $F(\alpha)/F$是代数扩张；
+\item $\alpha$在$F$上代数；
+\item $F(\alpha)/F$是有限扩张。
+\end{enumerate}
+条件成立时，$[F(\alpha):F]$等于$\alpha$在$F$上的次数。
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item[$1)\Rightarrow2)$] 将代数扩张的定义用于$\alpha$即可。
+\item[$2)\Rightarrow3)$] 若$\alpha$的次数为$n$，由单代数扩张的表达式及其唯一性，$1,\alpha,\ldots,\alpha^{n-1}$为$F(\alpha)/F$的一组基，所以次数为$n$。
+\item[$3)\Rightarrow1)$] 由引理\ref{p2:finite-algebraic}即得。
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\label{p2:tower-degree}
+设$K\supseteq E\supseteq F$。$[K:F]$有限当且仅当$[K:E]$与$[E:F]$都有限。此时
+\[
+[K:F]=[K:E][E:F].
+\]
+\end{theorem}
+\begin{proof}
+若$[K:F]=n<\infty$，则$E$为$K$的$F$线性子空间，故$[E:F]\le n$。$K/F$的一组基也在$E$上生成$K$，所以$[K:E]\le n$。
+
+反过来，设$\beta_1,\ldots,\beta_m$为$K/E$的一组基，$\gamma_1,\ldots,\gamma_r$为$E/F$的一组基。任取$\alpha\in K$，可先后写成
+\[
+\alpha=\sum_{i=1}^m a_i\beta_i,\qquad
+a_i=\sum_{j=1}^r b_{ij}\gamma_j,\qquad b_{ij}\in F.
+\]
+于是$\alpha=\sum_{i,j}b_{ij}\beta_i\gamma_j$，故$mr$个元素$\beta_i\gamma_j$在$F$上生成$K$。
+
+若$\sum_{i,j}b_{ij}\beta_i\gamma_j=0$，则
+\[
+\sum_{i=1}^m\left(\sum_{j=1}^r b_{ij}\gamma_j\right)\beta_i=0.
+\]
+括号中的系数属于$E$。由$\beta_i$在$E$上线性无关，每个括号都为零；再由$\gamma_j$在$F$上线性无关，所有$b_{ij}=0$。故$\beta_i\gamma_j$为$K/F$的一组基，次数为$mr$。
+\end{proof}
+
+有限扩张的中间域$E$满足$[E:F]\le[K:F]$，且$E=K$当且仅当次数相等。特别地，素数次数的扩张没有真中间域。
+
+\begin{corollary}\label{p2:finite-simple-chain}
+每个有限扩张$K/F$都有有限的单代数扩张升链
+\[
+F=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_r=K.
+\]
+反过来，有限条单代数扩张的复合仍为有限扩张。
+\end{corollary}
+\begin{proof}
+对$[K:F]$归纳。次数为$1$时$K=F$，取长度为零的链。若次数大于$1$，取$\alpha\in K\setminus F$，令$F_1=F(\alpha)$。有限扩张中的元素代数，故$[F_1:F]>1$，次数公式给出$[K:F_1]<[K:F]$。对$K/F_1$应用归纳假设，再在链前加上$F$即可。
+
+反过来，每个单代数扩张次数有限，逐次应用次数公式，得到总次数有限。
+\end{proof}
+
+\begin{corollary}\label{p2:algebraic-transitivity}
+若$K/E$和$E/F$都为代数扩张，则$K/F$为代数扩张。特别地，$F$上代数元的和、差、积、商（分母不为零）仍在$F$上代数。
+\end{corollary}
+\begin{proof}
+任取$\alpha\in K$，它满足$E$上的某个首一多项式
+\[
+\alpha^r+a_1\alpha^{r-1}+\cdots+a_r=0.
+\]
+各系数$a_i$都在$F$上代数。令$F_i=F(a_1,\ldots,a_i)$，则$F_i/F_{i-1}$为单代数扩张，且$\alpha$在$F_r$上代数。所以$F_r(\alpha)/F$为有限条单代数扩张的复合，因而有限。于是$\alpha$在$F$上代数。
+
+若$\alpha,\beta$在$F$上代数，则$F(\alpha,\beta)/F$有限，因此其中的$\alpha\pm\beta,\alpha\beta,\alpha/\beta$也在$F$上代数。
+\end{proof}
+
+\begin{definition}
+域扩张$K/F$中全部在$F$上代数的元素构成一个中间域，称为\textbf{$F$在$K$中的代数闭包}。不属于这个子域的元素在$F$上超越。
+
+复数域中在$\Q$上代数的元素称为\textbf{代数数}，全体代数数构成的子域记为$\overline\Q$，称为\textbf{代数数域}；它是$\Q$在$\C$中的代数闭包。
+\end{definition}
+
+\section{分裂域、正规扩张}
+
+\begin{definition}
+设$f(x)\in F[x]$的次数$n\ge1$。若扩张$E/F$满足
+\[
+f(x)=c(x-\alpha_1)\cdots(x-\alpha_n),\qquad c\in F^*,\quad\alpha_i\in E,
+\]
+且$E=F(\alpha_1,\ldots,\alpha_n)$，则称$E/F$为$f$的一个\textbf{分裂域}。根允许重复。
+\end{definition}
+
+\begin{theorem}\label{p2:splitting-existence}
+每个正次数多项式$f\in F[x]$都有分裂域。若$\deg f=n$，则任一分裂域$E/F$都满足$[E:F]\le n!$。
+\end{theorem}
+\begin{proof}
+对$n$归纳。$n=1$时，根已属于$F$，分裂域为$F$。
+
+设$n>1$，取$f$的一个不可约因式$p$。由定理\ref{p2:root-adjoining}，存在$K_1=F(\alpha_1)$使$p(\alpha_1)=0$，故$f$在$K_1[x]$中至少分出一个一次因式。尽可能分出在$K_1$中的根，写成
+\[
+f(x)=c(x-\alpha_1)\cdots(x-\alpha_r)f_1(x),\qquad r\ge1,
+\]
+其中$f_1\in K_1[x]$且$\deg f_1<n$。若$f_1$为常数，$K_1$就是分裂域；否则取$f_1$在$K_1$上的分裂域$E$。于是$f$在$E$中完全分解，并且
+\[
+E=K_1(\alpha_{r+1},\ldots,\alpha_n)=F(\alpha_1,\ldots,\alpha_n),
+\]
+故$E/F$为$f$的分裂域。
+
+对于次数估计，逐次添加一个根即可。在第一次添加根时，极小多项式次数不超过$n$；除去一个一次因式后，下一次添加根所需次数不超过$n-1$。继续应用次数公式，得到$[E:F]\le n(n-1)\cdots1=n!$。这也适用于任意由全部根生成的分裂域。
+\end{proof}
+
+\begin{lemma}\label{p2:coefficient-isomorphism}
+设$\sigma:F\to F'$为域同构。对$f(x)=\sum a_i x^i$，记$f^\sigma(y)=\sum\sigma(a_i)y^i$。则$\sigma$唯一扩充为同构
+\[
+\overline\sigma:F[x]\longrightarrow F'[y],\qquad f\longmapsto f^\sigma,
+\]
+且$\overline\sigma(x)=y$。该同构保持不可约性。
+\end{lemma}
+\begin{proof}
+逐项作用于系数保持加法与乘法；用$\sigma^{-1}$逐项作用于系数给出逆映射。任何保持系数映射且将$x$映为$y$的同态，都只能按此公式作用，所以扩充唯一。若$f^\sigma$有正次数分解，应用逆映射即得到$f$的正次数分解，故不可约性也被保持。
+\end{proof}
+
+\begin{lemma}\label{p2:root-isomorphism-extension}
+设$\sigma:F\to F'$为域同构，$p\in F[x]$不可约，$\alpha,\alpha'$分别为$p$与$p^\sigma$的根。则$\sigma$唯一扩充为同构
+\[
+F(\alpha)\longrightarrow F'(\alpha'),\qquad\alpha\longmapsto\alpha'.
+\]
+\end{lemma}
+\begin{proof}
+系数同构将理想$(p)$映为$(p^\sigma)$，故诱导商域同构
+\[
+F[x]/(p)\longrightarrow F'[y]/(p^\sigma).
+\]
+将$x+(p)$与$\alpha$、$y+(p^\sigma)$与$\alpha'$分别等同，即得所需映射。系数与生成元的像已确定，所以扩充唯一。
+\end{proof}
+
+\begin{theorem}\label{p2:splitting-isomorphism}
+设$\sigma:F\to F'$为域同构，$f\in F[x]$为正次数多项式，$E/F$和$E'/F'$分别为$f$和$f^\sigma$的分裂域，则$\sigma$可以扩充为同构$E\to E'$。
+\end{theorem}
+\begin{proof}
+对$[E:F]$归纳。若次数为$1$，则$f$已在$F$中分裂，逐项应用$\sigma$可知$f^\sigma$在$F'$中分裂，所以$E=F,E'=F'$，结论成立。
+
+若$[E:F]>1$，$f$有次数大于$1$的不可约因式$p$。取$p$在$E$中的根$\alpha$及$p^\sigma$在$E'$中的根$\alpha'$。由引理\ref{p2:root-isomorphism-extension}，$\sigma$扩充为同构
+\[
+\sigma_1:F(\alpha)\longrightarrow F'(\alpha').
+\]
+$E$与$E'$仍分别是$f$与$f^{\sigma_1}=f^\sigma$在这两个新基域上的分裂域。因为$[F(\alpha):F]>1$，所以$[E:F(\alpha)]<[E:F]$。应用归纳假设，$\sigma_1$扩充为同构$E\to E'$。
+\end{proof}
+
+\begin{corollary}
+同一个多项式在$F$上的任意两个分裂域，在$F$同构意义下唯一。
+\end{corollary}
+\begin{proof}
+在前一定理中取$F'=F$及$\sigma=\mathrm{id}_F$即可。
+\end{proof}
+
+\begin{proposition}\label{p2:splitting-inside}
+设$K/F$为域扩张。
+\begin{enumerate}
+\item 若两个中间域$E,E'$都是同一个$f\in F[x]$的分裂域，则$E=E'$。
+\item 若$E$为$f\in F[x]$的分裂域，$\sigma$为$K$的$F$自同构，则$\sigma(E)=E$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item $f$在$E[x]$与$E'[x]$中的一次因式分解，也都是$K[x]$中的分解。由$K[x]$中分解的唯一性，两组根只差排列。因此它们在$F$上生成相同子域。
+\item $\sigma$保持$f$的系数，故将$f$的根映为$f$的根。其逆映射也有此性质，所以$\sigma$置换全部根，进而保持它们生成的子域$E$。
+\end{enumerate}
+\end{proof}
+
+\begin{definition}
+域扩张$K/F$称为\textbf{正规扩张}，若$F[x]$的任一不可约多项式只要在$K$中有一个根，就在$K[x]$中完全分解为一次因式的乘积。
+\end{definition}
+
+\begin{theorem}\label{p2:finite-normal-splitting}
+有限扩张$K/F$为正规扩张，当且仅当$K$是$F[x]$中某个多项式的分裂域。
+\end{theorem}
+\begin{proof}
+先设$K/F$有限且正规。由有限单代数扩张链，可写$K=F(\alpha_1,\ldots,\alpha_r)$。设$f_i$为$\alpha_i$在$F$上的极小多项式，令$f=\prod_{i=1}^r f_i$。正规性保证每个$f_i$都在$K$中分裂，所以$f$在$K$中分裂。
+
+设$f$的全部根为$\beta_1,\ldots,\beta_n$，则$F(\beta_1,\ldots,\beta_n)\subseteq K$。每个$\alpha_i$都是$f$的根，反向包含也成立，故$K=F(\beta_1,\ldots,\beta_n)$。
+
+反过来，设$K/F$为$f$的分裂域，$p\in F[x]$不可约且在$K$中有根$\alpha$。取$p$在$K$上的分裂域$E$，则$E/F$为$fp$的分裂域。任取$p$在$E$中的根$\beta$。由根的同构定理，存在$F$同构$F(\alpha)\to F(\beta)$将$\alpha$映为$\beta$。
+
+$E$分别是$fp$在这两个子域上的分裂域，所以该同构可以扩充为$E$的一个$F$自同构$\tau$。由于$K$是$f$的分裂域，命题\ref{p2:splitting-inside}给出$\tau(K)=K$。因此$\beta=\tau(\alpha)\in K$。$p$的每个根都属于$K$，所以$K/F$正规。
+\end{proof}
+
+\begin{corollary}
+若$E/F$为有限正规扩张，$L$为中间域，则$E/L$也正规。
+\end{corollary}
+\begin{proof}
+把$E$写成某个$f\in F[x]\subseteq L[x]$的分裂域。全部根在$F$上生成$E$，故在$L$上也生成$E$。于是$E/L$仍是$f$的分裂域，由前一定理得正规性。
+\end{proof}
+
+\begin{definition}
+设$K/F$为有限扩张。若代数扩张$E/K$满足$E/F$正规，且任何满足$K\subseteq L\subseteq E$及$L/F$正规的中间域$L$都等于$E$，称$E/F$为$K/F$的一个\textbf{正规闭包}。
+\end{definition}
+
+\begin{proposition}
+有限扩张的正规闭包存在，并在$F$同构意义下唯一。
+\end{proposition}
+\begin{proof}
+写$K=F(\alpha_1,\ldots,\alpha_r)$，设$f_i$为各$\alpha_i$在$F$上的极小多项式，令$f=\prod_i f_i$。取$E$为$f$在$K$上的分裂域。因为全部$\alpha_i$都是$f$的根，$E$也是$f$在$F$上的分裂域，所以$E/F$有限且正规。
+
+若$K\subseteq L\subseteq E$且$L/F$正规，每个$f_i$在$L$中有根$\alpha_i$，故都在$L$中完全分裂。因此$L$包含$f$的全部根，进而包含$E$，即$L=E$。
+
+若$E'/F$是另一正规闭包，则正规性保证$f$在$E'$中分裂。其全部根在$F$上生成的子域$E_1$包含$K$，并且$E_1/F$正规。由闭包的最小性，$E_1=E'$。故$E'$也是$f$在$F$上的分裂域，分裂域唯一性给出$E\cong_F E'$。
+\end{proof}
+
+\begin{example}
+\begin{enumerate}
+\item 任意二次多项式$f(x)=x^2+ax+b$，若在$F$中可约，则其分裂域为$F$。若不可约，添加一个根$\alpha$后，另一个根为$-a-\alpha$，故$F(\alpha)$就是分裂域。
+\item $(x^2-2)(x^2-3)$在$\Q$上的分裂域为$\Q(\sqrt2,\sqrt3)$，次数为$4$。
+
+$x^2-2$在$\Q$上不可约。若$\sqrt3=a+b\sqrt2$，其中$a,b\in\Q$，平方并比较$1,\sqrt2$的系数，得
+\[
+a^2+2b^2=3,\qquad ab=0.
+\]
+$a=0$要求$b^2=3/2$，$b=0$要求$a^2=3$，均不存在有理解。故$x^2-3$在$\Q(\sqrt2)$上仍不可约，次数公式给出总次数$2\cdot2=4$。
+\item 设$p$为素数，$\zeta$为本原$p$次单位根，即乘法阶为$p$的元素。多项式$1+x+\cdots+x^{p-1}$在$\Q$上不可约：令$x=y+1$，所得首一多项式除首项外的系数均被$p$整除，常数项为$p$而不被$p^2$整除，用艾森斯坦判别法即得。因此$\Q(\zeta)$为$x^p-1$的分裂域，次数为$p-1$。
+\item 设$p$为素数。$x^p-2$由艾森斯坦判别法在$\Q$上不可约。$p=2$时分裂域为$\Q(\sqrt2)$，次数为$2$。
+
+若$p>2$，令$\alpha=\sqrt[p]{2}\in\R$、$K=\Q(\alpha)$，则$[K:\Q]=p$。$K$只有实数，而$x^p-2$还有非实根，所以尚未在$K$中分裂。在去掉$x-\alpha$后的多项式中取一个不可约因式，并添加其根$\beta\ne\alpha$。此步次数不超过$p-1$。
+
+令$\zeta=\beta/\alpha$，则$\zeta^p=1$且$\zeta\ne1$，所以$\zeta$的阶为$p$。于是
+\[
+E=\Q(\alpha,\beta)=\Q(\alpha,\zeta)
+\]
+包含全部根$\alpha,\alpha\zeta,\ldots,\alpha\zeta^{p-1}$，因而为分裂域。构造给出$[E:\Q]\le p(p-1)$。又$E$包含次数分别为$p$与$p-1$的子域，故$p$和$p-1$都整除$[E:\Q]$；两者互素，所以$[E:\Q]=p(p-1)$。于是$[E:K]=p-1$。由于$E=K(\beta)$，$\beta$在$K$上的极小多项式的次数为$p-1$，故它正是$(x^p-2)/(x-\alpha)$。这也证明了去掉$x-\alpha$后剩下的因式在$K[x]$中不可约。
+\end{enumerate}
+\end{example}
+
+\section{可分扩张}
+
+\begin{definition}
+设$f\in F[x]$为正次数多项式，在分裂域中写成
+\[
+f(x)=c\prod_{i=1}^r(x-\alpha_i)^{e_i},\qquad e_i\ge1,
+\]
+其中$\alpha_i$两两不同。称$\alpha_i$为$f$的一个\textbf{$e_i$重根}，$e_i$称为\textbf{重数}。$e_i=1$时称为\textbf{单根}，$e_i>1$时称为\textbf{重根}。
+
+分裂域之间的$F$同构保持根、相等关系及分解式，故重数不依赖分裂域的选择。
+
+对$f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n$，定义其\textbf{形式微商}为
+\[
+f'(x)=na_0x^{n-1}+(n-1)a_1x^{n-2}+\cdots+a_{n-1}.
+\]
+\end{definition}
+
+\begin{proposition}
+对$f,g\in F[x]$及$a\in F$，有
+\[
+(f+g)'=f'+g',\qquad(af)'=af',\qquad(fg)'=f'g+fg',\qquad x'=1.
+\]
+\end{proposition}
+\begin{proof}
+前两式及$x'=1$直接来自逐项求导的定义。对乘法公式，先验证单项式：
+\[
+(x^{m+n})'=(m+n)x^{m+n-1}=(x^m)'x^n+x^m(x^n)'.
+\]
+再对$\deg f$归纳。常数情形已由$(ag)'=ag'$得到。若$f=ax^n+f_1$且$\deg f_1<n$，由归纳假设及加法公式，
+\begin{align*}
+(fg)'&=(ax^ng)'+(f_1g)'\\
+&=(ax^n)'g+ax^ng'+f_1'g+f_1g'\\
+&=f'g+fg'.
+\end{align*}
+\end{proof}
+
+\begin{lemma}\label{p2:root-multiplicity-derivative}
+设$\alpha$为$f$的$k$重根，$k\ge1$。
+\begin{enumerate}
+\item 若整数$k$在$F$中不为零，则$\alpha$在$f'$中的重数恰为$k-1$；$k=1$时意为$f'(\alpha)\ne0$。
+\item 若整数$k$在$F$中为零，则$(x-\alpha)^k\mid f'$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+在分裂域中写$f=(x-\alpha)^kg$，其中$g(\alpha)\ne0$。于是
+\[
+f'=(x-\alpha)^{k-1}\bigl(kg+(x-\alpha)g'\bigr).
+\]
+\begin{enumerate}
+\item 若$k\ne0$，括号中多项式在$\alpha$处的值为$kg(\alpha)\ne0$，所以恰有$k-1$个因子$x-\alpha$。
+\item 若$k=0$，则$f'=(x-\alpha)^kg'$，所述整除关系成立；若$f'=0$，也仍成立。
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\label{p2:no-repeated-roots}
+正次数多项式$f\in F[x]$在分裂域中没有重根，当且仅当$\gcd(f,f')=1$。
+\end{theorem}
+\begin{proof}
+若$f$没有重根，前一引理说明其每个根$\alpha$都满足$f'(\alpha)\ne0$。设$d=\gcd(f,f')$为首一。如果$\deg d>0$，则$d\mid f$，所以$d$在$f$的分裂域中有根；这个根也是$f'$的根，矛盾。因此$d=1$。
+
+若$f$有重根$\alpha$，前一引理说明$f'(\alpha)=0$。若$\gcd(f,f')=1$，则存在$u,v\in F[x]$使$uf+vf'=1$，代入$\alpha$得到$0=1$，矛盾。
+\end{proof}
+
+\begin{corollary}\label{p2:irreducible-derivative}
+不可约多项式$p\in F[x]$有重根，当且仅当$p'=0$。特别地，特征为$0$时，每个不可约多项式都没有重根。
+\end{corollary}
+\begin{proof}
+$p$不可约，所以$\gcd(p,p')$只能为$1$或与$p$相伴。若有重根，则$p\mid p'$；由于非零$p'$的次数小于$\deg p$，只能$p'=0$。反过来，若$p'=0$，则$\gcd(p,p')$与$p$相伴，故有重根。
+
+特征为$0$时，正次数多项式的首项求导后仍非零，所以$p'\ne0$。
+\end{proof}
+
+\begin{definition}
+不可约多项式$p\in F[x]$若在分裂域中只有单根，称为$F$上的\textbf{可分多项式}。一般的非常数多项式$f\in F[x]$称为\textbf{可分多项式}，若它的每个不可约因式都是可分的；否则称为\textbf{不可分多项式}。按此约定，可分的可约多项式仍可能含重复的不可约因式。
+
+代数扩张$K/F$中的元素$\alpha$称为$F$上的\textbf{可分元素}，若它的极小多项式可分；否则称为\textbf{不可分元素}。若$K$的每个元素在$F$上都可分，称$K/F$为\textbf{可分扩张}；否则称为\textbf{不可分扩张}。
+\end{definition}
+
+\begin{proposition}\label{p2:inseparable-root-form}
+设$F$的特征为素数$p$，$f\in F[x]$为首一不可约多项式。存在整数$e\ge0$及首一可分不可约多项式$\psi\in F[x]$，使
+\[
+f(x)=\psi(x^{p^e}).
+\]
+在分裂域中，$f$的每个不同根的重数都等于$p^e$。
+\end{proposition}
+\begin{proof}
+若$f$可分，取$e=0,\psi=f$。若不可分，则$f'=0$，这意味着每个非零项的指数都被$p$整除。因此$f(x)=g(x^p)$，其中$g\in F[x]$。$g$必须不可约，否则将其分解代入$x^p$便得到$f$的分解。
+
+若$g$仍不可分，继续重复。每次次数至少除以$p$，所以过程有限步停止，得到$f(x)=\psi(x^{p^e})$，其中$\psi$可分。
+
+在$f$的分裂域中，设$\psi$的不同根为$\alpha_1,\ldots,\alpha_r$，取$\beta_i$使$\beta_i^{p^e}=\alpha_i$。这样的根存在，因为$f=\prod_i(x^{p^e}-\alpha_i)$在该域中分裂。由特征$p$的幂运算公式，
+\[
+x^{p^e}-\alpha_i=(x-\beta_i)^{p^e},\qquad
+f(x)=\prod_{i=1}^r(x-\beta_i)^{p^e}.
+\]
+不同的$\alpha_i$对应不同的$\beta_i$，故每个根的重数恰为$p^e$。
+\end{proof}
+
+\begin{lemma}\label{p2:p-th-root-irreducible}
+设$F$的特征为$p$，$a\in F$。则$x^p-a$或者在$F[x]$中不可约，或者有$b\in F$使$x^p-a=(x-b)^p$。
+\end{lemma}
+\begin{proof}
+若$a=b^p$，由特征$p$的幂运算公式即得第二种情形。
+
+设$a$在$F$中没有$p$次方根。反设$x^p-a$可约，取一个首一真因式$f$，其次数$r$满足$1\le r<p$。在分裂域中取$\alpha^p=a$，则$x^p-a=(x-\alpha)^p$，故
+\[
+f(x)=(x-\alpha)^r\in F[x].
+\]
+比较常数项可知$\alpha^r\in F$。$a=0$时已有$p$次方根，故此时$\alpha\ne0$。又$\gcd(r,p)=1$，存在整数$u,v$使$ur+vp=1$，于是
+\[
+\alpha=\alpha^{ur+vp}=(\alpha^r)^u a^v\in F.
+\]
+这与$a$在$F$中没有$p$次方根矛盾，因此$x^p-a$不可约。
+\end{proof}
+
+\begin{example}
+设$F=F_p(t)$为有理函数域，则$x^p-t$在$F[x]$中不可约但不可分。
+
+若$t=(h(t)/g(t))^p$，其中$h,g\in F_p[t]$且$g\ne0$，由于$F_p$中$a^p=a$，得到
+\[
+tg(t^p)=h(t^p).
+\]
+左侧所有非零项的次数模$p$余$1$，右侧所有非零项的次数模$p$余$0$，不可能相等。因此$t$在$F$中没有$p$次方根，前一引理说明$x^p-t$不可约。它的形式微商为零，所以不可分。
+\end{example}
+
+\begin{lemma}\label{p2:embedding-root-count}
+设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，$L$为$K/F$的中间域，$\tau:L\to E$为$F$嵌入，$\alpha\in K$。将$\tau$扩张为$L(\alpha)\to E$的嵌入，其不同扩张的个数记为$N(\tau,L(\alpha))$。则此数等于$\alpha$在$L$上的极小多项式的不同根的个数，因而
+\[
+N(\tau,L(\alpha))\le[L(\alpha):L],
+\]
+等号成立当且仅当$\alpha$在$L$上可分。
+\end{lemma}
+\begin{proof}
+设$g$为$\alpha$在$L$上的极小多项式，$f$为其在$F$上的极小多项式。由于$g\mid f$，在$L[x]$中有$f=gh$。对系数作用$\tau$，得到
+\[
+f=g^\tau h^\tau,
+\]
+因为$\tau$保持$F$不变。$E/F$正规，且$f$在$E$中有根$\alpha$，所以$f$在$E$中完全分裂，因而$g^\tau$也在$E$中完全分裂。
+
+$\tau$的每个扩张$\sigma$必须把$\alpha$映为$g^\tau$的一个根。反过来，对$g^\tau$的每个根$\beta$，引理\ref{p2:root-isomorphism-extension}给出唯一的扩张$L(\alpha)\to\tau(L)(\beta)\subseteq E$，使$\alpha\mapsto\beta$。
+
+因此不同扩张与$g^\tau$的不同根一一对应。系数同构保持重数，所以这个数也等于$g$的不同根的个数，至多为$\deg g=[L(\alpha):L]$。等号恰好表示$g$没有重根。
+\end{proof}
+
+特别地，上述数目与所选$\tau$无关，只取决于$L(\alpha)/L$。取$\tau$为恒等嵌入，可把它理解为$L(\alpha)$到$E$的$L$嵌入数。
+
+\begin{theorem}\label{p2:embedding-count}
+设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，则$K$到$E$的$F$嵌入数不超过$[K:F]$，等号成立当且仅当$K/F$可分。
+\end{theorem}
+\begin{proof}
+写$K=F(\alpha_1,\ldots,\alpha_r)$，令$F_0=F$、$F_i=F_{i-1}(\alpha_i)$。记$N(F,K)$为$K$到$E$的$F$嵌入数，并以$N(F_{i-1},F_i)$表示前一引理给出的扩张数。
+
+每个$F_{i-1}$的嵌入恰有$N(F_{i-1},F_i)$个扩张，而$F_i$的不同嵌入限制到$F_{i-1}$后，来自其中唯一一个嵌入。逐层计数得到
+\[
+N(F,K)=\prod_{i=1}^r N(F_{i-1},F_i)
+\le\prod_{i=1}^r[F_i:F_{i-1}]=[K:F].
+\]
+若$K/F$可分，每个$\alpha_i$在$F$上的极小多项式都没有重根；它在$F_{i-1}$上的极小多项式为此前者的因式，也没有重根。因此乘积中每个不等式都取等号。
+
+若$K/F$不可分，取一个在$F$上不可分的元素作为$\alpha_1$。第一步嵌入数严格小于$[F_1:F]$，其余步骤仍为不大于，而各因子均为正整数，故总数严格小于$[K:F]$。
+\end{proof}
+
+\begin{corollary}
+设$E/F$有限正规，$G$为$E$的全部$F$自同构组成的群，则$|G|\le[E:F]$，等号成立当且仅当$E/F$可分。
+\end{corollary}
+\begin{proof}
+$E$到自身的$F$嵌入$\sigma$是单射，且$[\sigma(E):F]=[E:F]$。由于$\sigma(E)\subseteq E$且次数有限，必有$\sigma(E)=E$，所以每个嵌入都是自同构。再应用前一定理。
+\end{proof}
+
+\begin{theorem}\label{p2:separable-tower}
+设$K/F$为有限扩张，$L$为中间域，则$K/F$可分，当且仅当$K/L$与$L/F$都可分。
+\end{theorem}
+\begin{proof}
+必要性中，$L$的元素已属于$K$，所以在$F$上可分。任取$\alpha\in K$，其在$L$上的极小多项式整除它在$F$上的极小多项式，故也没有重根。因此$K/L$可分。
+
+反过来，取包含$K$的有限正规扩张$E/F$。在前一定理的计数方法中，先从$F$扩张到$L$，再从$L$扩张到$K$。用有限条单扩张链及嵌入扩张数与先前嵌入无关的性质，得到
+\[
+N(F,K)=N(F,L)N(L,K).
+\]
+由$L/F$及$K/L$可分，右侧为$[L:F][K:L]=[K:F]$，所以$K/F$可分。
+\end{proof}
+
+\begin{proposition}
+前一定理对任意代数扩张也成立。因而一个代数扩张中，可分元素的和、差、积、商（分母不为零）仍然可分。
+\end{proposition}
+\begin{proof}
+必要性仍由极小多项式的整除关系得到。
+
+对充分性，设$K/L$和$L/F$都可分，任取$\alpha\in K$，令$g\in L[x]$为其极小多项式。取$L_0$为$F$添加$g$的有限多个系数生成的子域。各系数在$F$上可分，逐个添加并应用有限扩张的可分性传递，得$L_0/F$有限可分。
+
+$g$在$L_0[x]$中仍不可约，否则分解也会在$L[x]$中成立。又$g$没有重根，所以$L_0(\alpha)/L_0$有限可分。再次应用有限情形，得$\alpha$在$F$上可分。
+
+若$\alpha,\beta$在$F$上可分，则$\beta$在$F(\alpha)$上的极小多项式整除其在$F$上的极小多项式，所以$F(\alpha,\beta)/F(\alpha)$可分。由传递性，$F(\alpha,\beta)/F$可分，其各元素包括所述和、差、积、商，均在$F$上可分。
+\end{proof}
+
+\begin{corollary}
+一个可分多项式的分裂域是可分扩张。有限扩张$E/F$可分且正规，当且仅当$E$是$F$上某个可分多项式的分裂域。
+\end{corollary}
+\begin{proof}
+分裂域由有限多个根生成。每个根的极小多项式都是给定多项式的不可约因式，故这些根可分。逐次添加它们，利用可分性传递即可。
+
+若$E/F$有限、可分且正规，写$E=F(\alpha_1,\ldots,\alpha_r)$，各$\alpha_i$在$F$上的极小多项式$f_i$均可分，且由正规性均在$E$中分裂。因此$E$为可分多项式$\prod_i f_i$的分裂域。反向由前述结论与分裂域的正规性得到。
+\end{proof}
+
+\begin{definition}
+设$K/F$为代数扩张，$K$中全部在$F$上可分的元素构成的中间域记为$K_s$，称为\textbf{$F$在$K$中的可分闭包}。
+
+特征为$p>0$时，若$\alpha^{p^e}\in F$对某个整数$e\ge0$成立，称$\alpha$为$F$上的\textbf{纯不可分元素}。每个元素都具有此性质的扩张称为\textbf{纯不可分扩张}；当$\alpha\notin F$时，可取$e\ge1$。
+\end{definition}
+
+\begin{proposition}
+代数扩张$K/F$在特征$0$时有$K_s=K$；在特征$p>0$时，$K/K_s$是纯不可分扩张。
+\end{proposition}
+\begin{proof}
+特征$0$的情形来自不可约多项式的可分性。
+
+设特征为$p>0$，$\alpha\in K$。其在$K_s$上的极小多项式可写成$f(x)=g(x^{p^e})$，其中$g\in K_s[x]$不可约且可分。令$\beta=\alpha^{p^e}$，则$g(\beta)=0$，所以$\beta$在$K_s$上可分。
+
+由于$K_s/F$可分，传递性说明$\beta$在$F$上可分，故$\beta\in K_s$。这时$g$在$K_s$中有根且不可约，只能为一次式。因此$f(x)=x^{p^e}-\beta$，从而$\alpha^{p^e}\in K_s$。
+\end{proof}
+
+\section{有限域}
+
+有限域又称\textbf{伽罗瓦域}。有限域的特征必为素数$p$：若特征为$0$，它将包含无限子域$\Q$。设$K$对其素域$F_p$的维数为$n$，取一组基$u_1,\ldots,u_n$，则每个元素唯一写成
+\[
+a_1u_1+\cdots+a_nu_n,\qquad a_i\in F_p.
+\]
+每个系数有$p$种取法，所以$|K|=p^n$。特别地，有限域的元素个数必为素数的正整数次幂。
+
+\begin{theorem}\label{p2:finite-field-classification}
+对任意素数$p$及正整数$n$，存在一个在同构意义下唯一的$p^n$元域。它正是$x^{p^n}-x$在$F_p$上的分裂域。
+\end{theorem}
+\begin{proof}
+先设$K$有$q=p^n$个元素。其非零元素乘法群有$q-1$个元素。由拉格朗日定理，每个$a\ne0$满足$a^{q-1}=1$，故$K$的每个元素都满足$a^q=a$。于是$K$恰包含$x^q-x$的全部$q$个根，并由这些根在$F_p$上生成，所以$K$为其分裂域。这给出唯一性。
+
+为证明存在性，取$x^q-x$在$F_p$上的分裂域$E$。因为
+\[
+(x^q-x)'=qx^{q-1}-1=-1\ne0,
+\]
+该多项式没有重根，故在$E$中有$q$个不同根。记这些根的集合为$K$。
+
+若$a,b\in K$，则
+\[
+(a-b)^q=a^q-b^q=a-b,\qquad
+(ab)^q=a^qb^q=ab.
+\]
+若$b\ne0$，则$(a/b)^q=a/b$。又$0,1\in K$，所以$K$对减法、乘法及非零元素取逆均封闭，是$E$的子域。$K$包含全部根，故分裂域的生成条件迫使$E=K$，从而$E$恰有$q$个元素。
+\end{proof}
+
+$p^n$元域记为$GF(p^n)$或$F_q$，其中$q=p^n$。
+
+\begin{proposition}\label{p2:frobenius-finite}
+有限域$GF(p^n)$的映射
+\[
+\sigma:GF(p^n)\longrightarrow GF(p^n),\qquad a\longmapsto a^p
+\]
+是一个$F_p$自同构，称为\textbf{弗罗贝尼乌斯自同构}。每个元素都有唯一的$p$次方根。
+\end{proposition}
+\begin{proof}
+特征$p$的幂运算公式给出$\sigma(a+b)=\sigma(a)+\sigma(b)$，且$\sigma(ab)=\sigma(a)\sigma(b)$，所以$\sigma$为环同态。若$\sigma(a)=0$，则$a^p=0$，域中没有非零零幂元，故$a=0$。所以$\sigma$单射，有限集合上的单射必为满射，因而是自同构。
+
+它保持$1$及其整数倍，故保持$F_p$不变。满射性说明每个$a$有$b$使$b^p=a$，单射性说明这个$b$唯一。
+\end{proof}
+
+\section{分圆域}
+
+本节$P$表示素域：特征$0$时$P=\Q$，特征$p$时$P=F_p$。若特征为$p$且$n=p^rn'$、$\gcd(n',p)=1$，则
+\[
+x^n-1=(x^{n'}-1)^{p^r}.
+\]
+所以$x^n-1$与$x^{n'}-1$有相同分裂域。以下在特征$p$时假定$\gcd(n,p)=1$。
+
+\begin{definition}
+满足$\zeta^n=1$的元素称为\textbf{$n$次单位根}；其乘法阶恰为$n$时，称为\textbf{本原$n$次单位根}。
+\end{definition}
+
+因为$(x^n-1)'=nx^{n-1}$与$x^n-1$互素，$x^n-1$在分裂域$E$中有$n$个不同根。这些根在乘法下组成$n$阶群。域的有限乘法子群是循环群，故可写为
+\[
+G=\{1,\zeta,\ldots,\zeta^{n-1}\},
+\]
+其中$\zeta$为本原$n$次单位根。因此$E=P(\zeta)$是单扩张。$\zeta^\nu$为本原根当且仅当$\gcd(\nu,n)=1$，所以本原根恰有$\varphi(n)$个。
+
+\begin{theorem}\label{p2:cyclotomic-degree}
+设$E$为$x^n-1$在素域$P$上的分裂域，$\zeta$为一个本原$n$次单位根，则$E=P(\zeta)$，并且：
+\begin{enumerate}
+\item 若$P=F_p$且$\gcd(p,n)=1$，令$r$为使$p^r\equiv1\pmod n$成立的最小正整数，则
+\[
+[E:F_p]=r,\qquad
+\zeta\text{的极小多项式}=\prod_{i=0}^{r-1}(x-\zeta^{p^i}).
+\]
+\item 若$P=\Q$，则$[E:\Q]=\varphi(n)$，$\zeta$的极小多项式为
+\[
+\Phi_n(x)=\prod_{\substack{1\le\nu\le n\\(\nu,n)=1}}(x-\zeta^\nu).
+\]
+该多项式称为\textbf{分圆多项式}，$\Q(\zeta)$称为\textbf{$n$次分圆域}。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 设$[E:F_p]=s$，则$E$有$p^s$个元素。其乘法群中含阶为$n$的元素$\zeta$，故$n\mid(p^s-1)$，从而$r\le s$。
+
+另一方面，$GF(p^r)$的乘法群是$p^r-1$阶循环群，且$n\mid(p^r-1)$，所以其中有一个$n$阶循环子群，其全部元素恰为$x^n-1$的根。因此$GF(p^r)$含有$x^n-1$的一个分裂域。由分裂域唯一性及元素个数，$p^s\le p^r$，故$s\le r$。于是$s=r$。
+
+设$g$为$\zeta$在$F_p$上的极小多项式。弗罗贝尼乌斯自同构保持$g$的系数，所以$g(\zeta^{p^i})=0$。$i=0,\ldots,r-1$时这些根两两不同：否则$\zeta^{p^i}=\zeta^{p^j}$，$i<j<r$，则$n\mid p^i(p^{j-i}-1)$；由$(n,p)=1$得$p^{j-i}\equiv1\pmod n$，与$r$最小矛盾。它们恰有$r=\deg g$个，所以给出所列分解。
+
+\item 设$f\in\Q[x]$为$\zeta$的首一极小多项式。它整除$x^n-1$，由高斯引理可知$f\in\Z[x]$：首一有理因式及其首一余因式均为整系数。$f$的每个根都是本原$n$次单位根，因为$f$若有一个$d<n$阶的根，就整除$x^d-1$，迫使$\zeta^d=1$。
+
+先证明：若$\xi$为$f$的根，$\ell$为不整除$n$的素数，则$\xi^\ell$也是$f$的根。反设不是，记$g$为$\xi^\ell$的首一极小多项式，则$f,g$为不同的首一整系数不可约多项式。两者都整除无重因式的$x^n-1$，故
+\[
+x^n-1=f(x)g(x)h(x),\qquad h\in\Z[x].
+\]
+又$g(\xi^\ell)=0$，所以$f(x)\mid g(x^\ell)$，写成$g(x^\ell)=f(x)q(x)$，其中$q\in\Z[x]$。
+
+把系数模$\ell$约化，以横线记其像，得到
+\[
+x^n-1=\overline f\,\overline g\,\overline h,
+\qquad
+\overline g(x^\ell)=\overline f(x)\overline q(x).
+\]
+在$F_\ell[x]$中，系数满足$a^\ell=a$，故$\overline g(x^\ell)=\overline g(x)^\ell$。于是
+\[
+\overline f\mid\overline g^{\,\ell}.
+\]
+由于$f$首一，$\deg\overline f=\deg f>0$，因此$\overline f$与$\overline g$有共同的不可约因式。但$\ell\nmid n$，$x^n-1$与其微商$nx^{n-1}$互素，不能有重因式，与上面的乘积分解矛盾。
+
+取$f$的一个根$\zeta_0$。任一本原根都为$\zeta_0^\nu$，其中$(\nu,n)=1$。将$\nu$分解为素数之积，各素因子均不整除$n$。逐次使用刚证明的性质，得到$\zeta_0^\nu$也是$f$的根。因此$f$的根恰为全部本原根，故$f=\Phi_n$、$\deg f=\varphi(n)$。
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}
+对每个正整数$n$，有
+\[
+x^n-1=\prod_{d\mid n}\Phi_d(x),\qquad
+n=\sum_{d\mid n}\varphi(d).
+\]
+\end{proposition}
+\begin{proof}
+$x^n-1$的每个根都有唯一的乘法阶$d\mid n$，于是恰为某一个$\Phi_d$的根。不同阶的根互不相同，而$x^n-1$没有重根，所以各$\Phi_d$的乘积等于$x^n-1$。比较次数即得第二式。
+\end{proof}
+
+\begin{definition}
+正整数上的\textbf{默比乌斯函数}$\mu$定义为
+\[
+\mu(n)=\begin{cases}
+1,&n=1,\\
+(-1)^r,&n\text{为}r\text{个不同素数之积},\\
+0,&n\text{含素数的平方因子}.
+\end{cases}
+\]
+\end{definition}
+
+\begin{lemma}
+\[
+\sum_{d\mid n}\mu(d)=\begin{cases}1,&n=1,\\0,&n>1.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+$n=1$时只有一项$\mu(1)=1$。若$n>1$，设其不同素因子为$p_1,\ldots,p_r$。只有由这些素数各取至多一次组成的因子对和式有非零贡献。把每个因子与所取素数的子集对应，得到
+\[
+\sum_{d\mid n}\mu(d)
+=\prod_{i=1}^r(1+\mu(p_i))=(1-1)^r=0.
+\]
+\end{proof}
+
+\begin{proposition}
+\[
+\Phi_n(x)=\prod_{d\mid n}(x^d-1)^{\mu(n/d)}.
+\]
+负指数表示取倒数，右侧先视为$\Q(x)$中的有理函数。
+\end{proposition}
+\begin{proof}
+右侧分子、分母的根都为$n$次单位根。取其中一个根$\zeta$，设其阶为$d_1\mid n$。因为各$x^d-1$都没有重根，$x-\zeta$在右侧分子中的重数减去在分母中的重数为
+\[
+\sum_{d_1\mid d\mid n}\mu(n/d)
+=\sum_{e\mid n/d_1}\mu(e)
+=\begin{cases}0,&d_1<n,\\1,&d_1=n.\end{cases}
+\]
+因此约去共同因式后，只留下全部本原$n$次单位根对应的一次因式，且各出现一次。各因子首一，故常数因子为$1$，右侧正是$\Phi_n$。
+\end{proof}
+
+\begin{example}
+\begin{enumerate}
+\item
+\[
+\Phi_{12}(x)=\frac{(x^{12}-1)(x^2-1)}{(x^6-1)(x^4-1)}
+=\frac{x^6+1}{x^2+1}=x^4-x^2+1.
+\]
+\item 若$q$为素数、$r\ge1$，则
+\[
+\Phi_q(x)=\frac{x^q-1}{x-1}=x^{q-1}+\cdots+x+1,
+\]
+\[
+\Phi_{q^r}(x)=\frac{x^{q^r}-1}{x^{q^{r-1}}-1}
+=\sum_{j=0}^{q-1}x^{jq^{r-1}}.
+\]
+这来自$q^r$的因子中，只有$n/d=1$或$q$时$\mu(n/d)$非零。
+\end{enumerate}
+\end{example}
+
+\section{完全域}
+
+\begin{definition}
+若域$F$上的每个不可约多项式都可分，称$F$为\textbf{完全域}。
+\end{definition}
+
+特征为$0$的域都是完全域。前述$F_p(t)$不是完全域，因为$x^p-t$不可约而不可分。
+
+\begin{theorem}\label{p2:perfect-characteristic-p}
+特征为素数$p$的域$F$为完全域，当且仅当$F$的每个元素都可以在$F$中开$p$次方，即
+\[
+F^p=F,\qquad F^p=\{a^p:a\in F\}.
+\]
+\end{theorem}
+\begin{proof}
+若$F^p\ne F$，取$a\in F\setminus F^p$。由引理\ref{p2:p-th-root-irreducible}，$x^p-a$不可约，但其微商为零，所以不可分。因此$F$不完全。
+
+反过来，设$F^p=F$。反设存在首一不可约但不可分的$f\in F[x]$。由$f'=0$，可写
+\[
+f(x)=g(x^p),\qquad g(x)=x^m+b_1x^{m-1}+\cdots+b_m.
+\]
+每个$b_i$都可写成$c_i^p$，其中$c_i\in F$。令$h(x)=x^m+c_1x^{m-1}+\cdots+c_m$，则
+\[
+h(x)^p=x^{mp}+c_1^px^{(m-1)p}+\cdots+c_m^p=f(x).
+\]
+$h$的次数为$m\ge1$，而$p\ge2$，故这是$f$的非平凡分解，与不可约性矛盾。所以$F$完全。
+\end{proof}
+
+\begin{corollary}
+有限域是完全域。
+\end{corollary}
+\begin{proof}
+有限域的弗罗贝尼乌斯映射为自同构，特别地为满射，故$F^p=F$。应用前一定理即可。
+\end{proof}
+
+\begin{corollary}
+完全域的代数扩张仍为完全域。
+\end{corollary}
+\begin{proof}
+设$K/F$为代数扩张，$F$完全。若特征为$0$，结论已知。以下设特征为$p>0$。
+
+任取$\alpha\in K$，令$E=F(\alpha)$。这是有限扩张。弗罗贝尼乌斯同态
+\[
+\sigma:E\longrightarrow E,\qquad x\longmapsto x^p
+\]
+单射，其像为$E^p$。由于$F^p=F$，有
+\[
+E^p=F(\alpha^p),\qquad F\subseteq E^p\subseteq E.
+\]
+若$u_1,\ldots,u_n$为$E/F$的一组基，则$u_1^p,\ldots,u_n^p$为$E^p/F$的一组基。生成性来自对基展开取$p$次方，并利用$F^p=F$使系数遍历$F$。
+
+若$\sum_i c_i u_i^p=0$，可取$d_i\in F$使$d_i^p=c_i$，于是$(\sum_i d_i u_i)^p=0$。域中没有非零零幂元，得$\sum_i d_i u_i=0$，从而所有$c_i=0$。这证明线性无关性。因此
+\[
+[E^p:F]=[E:F].
+\]
+由有限扩张的中间域次数性质，$E^p=E$。特别地，$\alpha$可以在$E\subseteq K$中开$p$次方。$\alpha$任意，故$K^p=K$，由前一定理$K$完全。
+\end{proof}
+
+\section{本原元素}
+
+\begin{definition}
+设$K/F$为有限扩张。若存在$\alpha\in K$使$K=F(\alpha)$，则称$\alpha$为$K/F$的一个\textbf{本原元素}。
+\end{definition}
+
+有限域上的有限扩张都是单扩张。事实上，若$|F|=q$、$[K:F]=n$，对一组基的系数计数，得到$|K|=q^n$。$K$的非零元素乘法群为循环群，取其生成元$\alpha$，则$F(\alpha)$包含全部非零元素及$0$，故等于$K$。这里乘法群的生成元一定是本原元素，但本原元素不一定是乘法群的生成元。
+
+\begin{theorem}\label{p2:primitive-element}
+设$K/F$为有限扩张。若可写成
+\[
+K=F(\alpha_1,\ldots,\alpha_r),
+\]
+其中$\alpha_2,\ldots,\alpha_r$在$F$上可分，则$K/F$为单扩张。
+\end{theorem}
+\begin{proof}
+有限基域的情形已证，以下设$F$无限。
+
+先考虑两个生成元的情形$K=F(\alpha,\beta)$，其中$\beta$在$F$上可分。设$f,g\in F[x]$分别为$\alpha,\beta$的首一极小多项式，取$fg$在$K$上的分裂域$E$。记$f$的全部根为$\alpha=\alpha_1,\ldots,\alpha_s$，$g$的全部根为$\beta=\beta_1,\ldots,\beta_t$。$g$可分，所以各$\beta_j$两两不同。
+
+对$j\ne1$，方程
+\[
+\alpha_i+y\beta_j=\alpha_1+y\beta_1
+\]
+至多有一个解$y$，因为$\beta_j-\beta_1\ne0$。这样的$(i,j)$只有有限多对，故只排除$F$中的有限多个元素。由于$F$无限，可选$c\in F$使
+\[
+\alpha_i+c\beta_j\ne\alpha_1+c\beta_1\qquad(j\ne1)
+\]
+对所有$i$成立。令$\theta=\alpha_1+c\beta_1$。
+
+在$E[x]$中，$f(\theta-cx)$与$g(x)$只有一个公共根$\beta_1$：它确为公共根；若$\beta_j$也是公共根，则$\theta-c\beta_j$是某个$\alpha_i$，这与$c$的选择矛盾，除非$j=1$。又$\beta_1$是$g$的单根，所以两者的首一最大公因式为$x-\beta_1$。
+
+这两个多项式都属于$F(\theta)[x]$。在$F(\theta)[x]$中作欧几里得算法得到的首一最大公因式，扩充系数域到$E$后不变：它仍整除两者，且贝祖等式保证任何公共因式都整除它。因此$x-\beta_1\in F(\theta)[x]$，进而
+\[
+\beta_1\in F(\theta),\qquad \alpha_1=\theta-c\beta_1\in F(\theta).
+\]
+所以$F(\alpha,\beta)\subseteq F(\theta)$。反向包含来自$\theta=\alpha+c\beta\in F(\alpha,\beta)$，故$K=F(\theta)$。
+
+最后对生成元个数$r$归纳。$r=1$时已经是单扩张。若$F(\alpha_1,\ldots,\alpha_{r-1})=F(\alpha)$，则
+\[
+K=F(\alpha,\alpha_r),
+\]
+其中$\alpha_r$在$F$上可分，应用两个生成元的情形即可。
+\end{proof}
+
+\begin{corollary}
+每个有限可分扩张都有本原元素，因而是单扩张。
+\end{corollary}
+\begin{proof}
+有限扩张有有限多个生成元；可分性保证它们都在基域上可分，故满足前一定理的条件。
+\end{proof}
+
+\section{迹与范数}
+
+\begin{definition}
+设$K/F$为有限扩张，$[K:F]=n$。对$\alpha\in K$，乘法给出一个$F$线性变换
+\[
+\alpha_r:K\longrightarrow K,\qquad x\longmapsto\alpha x.
+\]
+固定$K/F$的一组基$u_1,\ldots,u_n$，以$A=(a_{ij})$表示它的矩阵，即
+\[
+(\alpha u_1,\ldots,\alpha u_n)=(u_1,\ldots,u_n)A.
+\]
+称$\det(\lambda I_n-A)$为$\alpha$在$K/F$中的\textbf{特征多项式}，称
+\[
+T_F^K(\alpha)=\operatorname{tr}(A)=\sum_{i=1}^n a_{ii},\qquad
+N_F^K(\alpha)=\det A
+\]
+为$\alpha$对$K/F$的\textbf{迹}与\textbf{范数}。
+\end{definition}
+
+换基使矩阵变为相似矩阵，因此特征多项式、迹与范数都不依赖基的选择。若
+\[
+\det(\lambda I_n-A)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n,
+\]
+则$T_F^K(\alpha)=-a_1$、$N_F^K(\alpha)=(-1)^na_n$。
+
+\begin{proposition}\label{p2:trace-norm-properties}
+对$\alpha,\beta\in K$及$a,b\in F$，有
+\begin{enumerate}
+\item $T_F^K(a\alpha+b\beta)=aT_F^K(\alpha)+bT_F^K(\beta)$；
+\item $N_F^K(\alpha\beta)=N_F^K(\alpha)N_F^K(\beta)$；
+\item $N_F^K(a\alpha)=a^nN_F^K(\alpha)$。
+\end{enumerate}
+特别地，$T_F^K(0)=0$、$N_F^K(1)=1$。
+\end{proposition}
+\begin{proof}
+在同一组基下，设$\alpha_r,\beta_r$的矩阵为$A,B$。乘法变换的定义给出
+\[
+(a\alpha+b\beta)_r=a\alpha_r+b\beta_r,\qquad
+(\alpha\beta)_r=\alpha_r\beta_r,
+\]
+故它们的矩阵分别为$aA+bB$与$AB$。
+\begin{enumerate}
+\item 由矩阵迹的线性性，$\operatorname{tr}(aA+bB)=a\operatorname{tr}A+b\operatorname{tr}B$。
+\item 由行列式乘法公式，$\det(AB)=\det A\det B$。
+\item $a\alpha$的矩阵为$aA$，所以$\det(aA)=a^n\det A$。
+\end{enumerate}
+零变换的迹为零，恒等变换的行列式为$1$，得到最后两式。
+\end{proof}
+
+\begin{theorem}\label{p2:trace-map}
+$T_F^K:K\to F$为$F$线性映射，也是加法群的同态；它或者为满同态，或者为零同态。$N_F^K:K^*\to F^*$为乘法群的同态。
+\end{theorem}
+\begin{proof}
+迹的线性性已证。若不是零映射，存在$\alpha\in K$使$T_F^K(\alpha)=a\ne0$。对任意$c\in F$，
+\[
+T_F^K((c/a)\alpha)=(c/a)T_F^K(\alpha)=c,
+\]
+所以迹映射满射。
+
+若$\alpha\ne0$，则$\alpha_r$的逆为$(\alpha^{-1})_r$，故其行列式非零。因此范数将$K^*$映入$F^*$，再由乘法公式得到群同态。
+\end{proof}
+
+\begin{proposition}\label{p2:trace-simple-reduction}
+设$F_1=F(\alpha)$、$r=[K:F_1]$。若$\alpha$在$F_1/F$中的特征多项式为$H_1(\lambda)$，在$K/F$中的特征多项式为$H(\lambda)$，则
+\[
+H(\lambda)=H_1(\lambda)^r,
+\]
+\[
+T_F^K(\alpha)=rT_F^{F_1}(\alpha),\qquad
+N_F^K(\alpha)=N_F^{F_1}(\alpha)^r.
+\]
+\end{proposition}
+\begin{proof}
+取$K/F_1$的一组基$v_1,\ldots,v_r$及$F_1/F$的一组基$w_1,\ldots,w_s$。次数公式的证明表明
+\[
+w_1v_1,\ldots,w_sv_1,\ w_1v_2,\ldots,w_sv_2,\ \ldots,\ w_1v_r,\ldots,w_sv_r
+\]
+为$K/F$的一组基。设
+\[
+\alpha w_j=\sum_{k=1}^s a_{kj}w_k,\qquad A_1=(a_{kj}).
+\]
+将等式乘以$v_i$，得到$\alpha w_jv_i=\sum_k a_{kj}w_kv_i$。因此$\alpha_r$在上述乘积基下的矩阵为含$r$个相同方块$A_1$的分块对角矩阵。其特征多项式为$\det(\lambda I_s-A_1)^r$，迹为$r\operatorname{tr}A_1$，行列式为$(\det A_1)^r$。
+\end{proof}
+
+\begin{lemma}\label{p2:trace-conjugates}
+设$K=F(\theta)$，$f$为$\theta$的首一极小多项式，$n=\deg f$。在分裂域$E/F$中按重数列出
+\[
+f(x)=\prod_{i=1}^n(x-\theta_i).
+\]
+令$\sigma_i:K\to E$为将$\theta$映为$\theta_i$的$F$嵌入；重根对应的嵌入也重复列出。则对任意$\alpha\in K$，
+\[
+T_F^K(\alpha)=\sum_{i=1}^n\sigma_i(\alpha),\qquad
+N_F^K(\alpha)=\prod_{i=1}^n\sigma_i(\alpha).
+\]
+\end{lemma}
+\begin{proof}
+先考虑$\alpha=\theta$。写
+\[
+f(x)=x^n+a_1x^{n-1}+\cdots+a_n.
+\]
+在基$1,\theta,\ldots,\theta^{n-1}$下，乘以$\theta$的矩阵$C$满足：前$n-1$列的第$j$列在第$j+1$行为$1$，其余为零；最后一列为
+\[
+(-a_n,-a_{n-1},\ldots,-a_1)^{\mathsf T}.
+\]
+这是由$\theta^n=-a_1\theta^{n-1}-\cdots-a_n$得到的。沿$\lambda I_n-C$第一行展开，并对阶数归纳，得到
+\[
+\det(\lambda I_n-C)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_n=f(\lambda).
+\]
+具体地，$n=1$时为$\lambda+a_1$；一般情形的展开为$\lambda$乘以系数$a_1,\ldots,a_{n-1}$对应的低一阶行列式，再加$a_n$。由根与系数的关系，
+\[
+T_F^K(\theta)=-a_1=\sum_i\theta_i,\qquad
+N_F^K(\theta)=(-1)^na_n=\prod_i\theta_i.
+\]
+
+再设$\alpha\in K$，令$F_1=F(\alpha)$，其首一极小多项式为$f_1$，次数为$s$，并记$r=[K:F_1]=n/s$。在$E$中按重数写$f_1(x)=\prod_{j=1}^s(x-\alpha_j)$。对$F_1/F$应用刚证明的生成元情形，再用命题\ref{p2:trace-simple-reduction}，得到
+\[
+T_F^K(\alpha)=r\sum_{j=1}^s\alpha_j,\qquad
+N_F^K(\alpha)=\left(\prod_{j=1}^s\alpha_j\right)^r.
+\]
+以下核对$\sigma_i(\alpha)$恰好给出这些根各重复$r$次。
+
+写$\alpha=h(\theta)$，其中$h\in F[x]$，则$\sigma_i(\alpha)=h(\theta_i)$。矩阵$C$的特征多项式在$E$中分裂，所以可以在$E$上将$C$化为上三角矩阵，对角元按重数为$\theta_1,\ldots,\theta_n$。这里的上三角化可逐次选取特征向量并对商空间归纳：每次取一个一维不变子空间，余下商空间的特征多项式仍分裂，故过程可继续。
+
+于是$h(C)$在同一组基下也是上三角矩阵，对角元为$h(\theta_i)$。另一方面，$h(C)$正是乘以$\alpha$的矩阵，所以
+\[
+\prod_{i=1}^n(x-\sigma_i(\alpha))
+=\det(xI_n-h(C))\in F[x].
+\]
+每个$\sigma_i(\alpha)$都是$f_1$的根。左侧作为$F[x]$中的首一多项式，其不可约因式只能是$f_1$：任一不可约因式的根也是$f_1$的根，故其极小多项式就是$f_1$。比较次数，得到
+\[
+\prod_{i=1}^n(x-\sigma_i(\alpha))=f_1(x)^r.
+\]
+比较一次基本系数与常数项，即知这些根的和为$r\sum_j\alpha_j$、积为$(\prod_j\alpha_j)^r$。代入前述迹与范数公式即得结论。
+\end{proof}
+
+\begin{lemma}\label{p2:simple-trace-separability}
+设$K=F(\theta)$、$[K:F]=n$。
+\begin{enumerate}
+\item 若$K/F$不可分，则$T_F^K(\theta)=0$。
+\item 若$K/F$可分，则$T_F^K(\theta^i)$，$i=0,1,\ldots,n-1$，不全为零。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item 不可分性只能出现在特征$p>0$。此时$\theta$的极小多项式不可分，否则$F(\theta)/F$由可分元素生成，必可分。由命题\ref{p2:inseparable-root-form}，各不同根具有共同重数$p^e$，其中$e\ge1$。设不同根为$\theta_1',\ldots,\theta_t'$，由前一引理，
+\[
+T_F^K(\theta)=p^e\sum_{j=1}^t\theta_j'=0.
+\]
+\item 可分时，$\theta$的$n$个根$\theta_1,\ldots,\theta_n$两两不同，且
+\[
+T_F^K(\theta^i)=\sum_{j=1}^n\theta_j^i.
+\]
+若$i=0,\ldots,n-1$时这些和全为零，则范德蒙德矩阵
+\[
+V=(\theta_j^i)_{\substack{0\le i\le n-1\\1\le j\le n}}
+\]
+将非零列向量$(1,\ldots,1)^{\mathsf T}$映为零。但
+\[
+\det V=\prod_{1\le j<k\le n}(\theta_k-\theta_j)\ne0,
+\]
+故$V$可逆，矛盾。因此这些迹不全为零。
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\label{p2:trace-separability}
+对有限扩张$K/F$，迹映射$T_F^K:K\to F$为满同态，当且仅当$K/F$可分。不可分时，迹映射为零同态。
+\end{theorem}
+\begin{proof}
+若$K/F$可分，由本原元素定理，存在$\theta$使$K=F(\theta)$。前一引理说明某个$T_F^K(\theta^i)\ne0$，故迹映射非零。由定理\ref{p2:trace-map}，它必为满同态。
+
+反过来，对$n=[K:F]$归纳，证明不可分时迹恒为零。次数为$1$时没有不可分扩张，归纳起点成立。设$K/F$不可分，特征必为$p>0$。取不可分元素作为有限生成元列的第一项，其单扩张次数由命题\ref{p2:inseparable-root-form}可知被$p$整除，再由次数公式，得到$p\mid n$。
+
+若$\alpha\in F$，乘以$\alpha$的矩阵为$\alpha I_n$，所以$T_F^K(\alpha)=n\alpha=0$。
+
+设$\alpha\in K\setminus F$，令$F_1=F(\alpha)$。若$F_1=K$，由前一引理第一条，$T_F^K(\alpha)=0$。以下设$F_1\ne K$。由可分性的传递定理，$F_1/F$和$K/F_1$至少有一个不可分。
+
+若$F_1/F$不可分，前一引理给出$T_F^{F_1}(\alpha)=0$，故
+\[
+T_F^K(\alpha)=[K:F_1]T_F^{F_1}(\alpha)=0.
+\]
+若$K/F_1$不可分，因$[K:F_1]<n$，归纳假设说明$T_{F_1}^K$为零映射。特别地，
+\[
+0=T_{F_1}^K(1)=[K:F_1]\,1_{F_1}.
+\]
+所以整数$[K:F_1]$在$F$中为零，再由同一迹公式得到$T_F^K(\alpha)=0$。
+
+因此对任意$\alpha\in K$均有$T_F^K(\alpha)=0$，归纳完成。
+\end{proof}
