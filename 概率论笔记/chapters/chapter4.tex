@@ -989,7 +989,13 @@ Y_n\uparrow\liminf_{n\to\infty}X_n.
 \[
 \int_{\mathbb R^d}g(x)\,\mu_{\boldsymbol X}(dx)
 \]
-也称为 \textbf{Lebesgue--Stieltjes 积分}。$d=1$ 时记为 $\displaystyle\int_{\mathbb R}g(x)\,\mu_X(dx)$；多维时也可写作 $\mu_{\boldsymbol X}(dx_1,\ldots,dx_d)$。
+也称为 \textbf{Lebesgue--Stieltjes 积分}。
+
+$d=1$ 时记为
+\[
+\int_{\mathbb R}g(x)\,\mu_X(dx).
+\]
+多维分布测度的积分微元也可写作 $\mu_{\boldsymbol X}(dx_1,\ldots,dx_d)$。
 \end{example}
 
 \begin{proposition}{独立变量的乘积分解}{independent-product-integral}
@@ -1156,6 +1162,10 @@ Eg(X)=\int_{\mathbb R}g(x)\,\mu_X(dx).
 \[
 EX=\int_{\mathbb R}x\,\mu_X(dx).
 \]
+进一步，$g(X)$ 可积当且仅当 $g$ 关于 $\mu_X$ 可积，且
+\[
+E|g(X)|=\int_{\mathbb R}|g(x)|\,\mu_X(dx).
+\]
 \end{mytheorem}
 
 \begin{proof}
@@ -1182,8 +1192,8 @@ Eg(X)=\lim_{n\to\infty}Eg_n(X)
 \]
 对一般实值 $g$，有 $(g(X))^\pm=g^\pm(X)$，故
 \[
-E(g(X))^+=\int_{\mathbb R}g^+\,d\mu_X,\qquad
-E(g(X))^-=\int_{\mathbb R}g^-\,d\mu_X.
+E[(g(X))^+]=\int_{\mathbb R}g^+\,d\mu_X,\qquad
+E[(g(X))^-]=\int_{\mathbb R}g^-\,d\mu_X.
 \]
 左侧至少有一个有限当且仅当右侧至少有一个有限，因而两种积分同时存在。存在时相减，得到
 \[
@@ -1191,7 +1201,13 @@ Eg(X)
 =\int_{\mathbb R}g^+\,d\mu_X-\int_{\mathbb R}g^-\,d\mu_X
 =\int_{\mathbb R}g\,d\mu_X.
 \]
-令 $g(x)=x$，即得最后一个公式。
+令 $g(x)=x$，即得 $EX$ 的分布积分公式。上面正负部等式也给出
+\[
+\max\{E[(g(X))^+],E[(g(X))^-]\}<+\infty
+\quad\Longleftrightarrow\quad
+\max\left\{\int_{\mathbb R}g^+\,d\mu_X,\int_{\mathbb R}g^-\,d\mu_X\right\}<+\infty.
+\]
+这正是两边可积性的等价条件。对非负函数 $|g|$ 使用已证公式，得到 $E|g(X)|$ 的表达式。
 \end{proof}
 
 \begin{mycorollary}{离散型随机变量的期望公式}{discrete-expectation}
@@ -1386,6 +1402,30 @@ EY
 Eg(\boldsymbol X)
 =\int_{\mathbb R^d}g(x)\,\mu_{\boldsymbol X}(dx).
 \]
+进一步，$g(\boldsymbol X)$ 可积当且仅当 $g$ 关于 $\mu_{\boldsymbol X}$ 可积，且
+\[
+E|g(\boldsymbol X)|=\int_{\mathbb R^d}|g(x)|\,\mu_{\boldsymbol X}(dx).
+\]
+特别地，有以下计算形式。
+\begin{enumerate}
+\item 若 $\boldsymbol X$ 为离散型，所有不同的取值向量构成可数集合 $S$，记 $p(x)=P(\boldsymbol X=x)$，则 $g(\boldsymbol X)$ 可积当且仅当
+\[
+\sum_{x\in S}|g(x)|p(x)<+\infty,
+\]
+此时
+\[
+Eg(\boldsymbol X)=\sum_{x\in S}g(x)p(x).
+\]
+这里的求和也可按各坐标的可能取值写成多重求和，概率使用联合分布列。
+\item 若 $\boldsymbol X$ 为连续型，联合密度为 $f$，则 $g(\boldsymbol X)$ 可积当且仅当
+\[
+\int_{\mathbb R^d}|g(x)|f(x)\,dx<+\infty,
+\]
+此时
+\[
+Eg(\boldsymbol X)=\int_{\mathbb R^d}g(x)f(x)\,dx.
+\]
+\end{enumerate}
 \end{mytheorem}
 
 % 多维结论只给出陈述；沿用一维的简单函数、单调逼近、正负部分解路线补证。
@@ -1404,5 +1444,491 @@ Eg(\boldsymbol X)
 =\lim_{n\to\infty}\int_{\mathbb R^d}g_n\,d\mu_{\boldsymbol X}
 =\int_{\mathbb R^d}g\,d\mu_{\boldsymbol X}.
 \]
-最后，对一般实值 $g$，分别对 $g^+,g^-$ 应用非负情形。由于 $(g(\boldsymbol X))^\pm=g^\pm(\boldsymbol X)$，得到两边正部积分相同、负部积分相同，因而存在性等价；存在时将二者相减，即得结论。
+最后，对一般实值 $g$，分别对 $g^+,g^-$ 应用非负情形。由于 $(g(\boldsymbol X))^\pm=g^\pm(\boldsymbol X)$，得到两边正部积分相同、负部积分相同。两者至少一个有限的条件等价，两个均有限的条件也等价，因而积分存在性和可积性分别等价；存在时将二者相减，即得期望公式。对 $|g|$ 应用非负情形，得到绝对值期望公式。
+
+两种计算形式分别验证如下。
+\begin{enumerate}
+\item 非负 $g$ 时，取有限部分和
+\[
+h_n(x)=\sum_{i=1}^n g(x_i)I_{\{x_i\}}(x),
+\]
+其中 $x_i$ 枚举 $S$。这些简单函数在 $S$ 上递增至 $g$，且 $\mu_{\boldsymbol X}(S)=1$，故由 Levi 定理，
+\[
+\int_{\mathbb R^d}g\,d\mu_{\boldsymbol X}
+=\sum_{x\in S}g(x)p(x).
+\]
+对一般实值 $g$，分别用于 $g^+,g^-$ 和 $|g|$，得到可积性判别及可积时的求和公式。若 $S$ 有限，有限和取全后保持不变。
+\item 非负简单函数 $g=\sum_i a_iI_{B_i}$ 时，由联合密度定义，
+\[
+\int_{\mathbb R^d}g\,d\mu_{\boldsymbol X}
+=\sum_i a_i\int_{B_i}f(x)\,dx
+=\int_{\mathbb R^d}g(x)f(x)\,dx.
+\]
+非负 $g$ 用简单函数递增逼近，再在两边应用 Levi 定理；一般实值 $g$ 对正部、负部和绝对值分别应用非负情形，得到所述判别及公式。
+\end{enumerate}
 \end{proof}
+
+\subsection*{数学期望的性质}
+
+\begin{mytheorem}{数学期望的基本性质}{expectation-properties}
+以下随机变量均定义在同一概率空间 $(\Omega,\mathcal F,P)$ 上。
+\begin{enumerate}
+\item 若 $EX$ 存在，则 $|EX|\leq E|X|$。
+\item 若 $EX,EY$ 分别存在，且 $X\geq Y,\ \mathrm{a.e.}$，则 $EX\geq EY$。
+\item 若 $X=Y,\ \mathrm{a.e.}$，且其中一个的期望存在，则另一个也存在，且 $EX=EY$。
+\item 若 $X=c,\ \mathrm{a.e.}$，$c$ 为实常数，则 $EX=c$。
+\item 若 $X\geq0,\ \mathrm{a.e.}$ 且 $EX=0$，则 $X=0,\ \mathrm{a.e.}$。
+\item 若 $X_1,\ldots,X_d$ 可积，$a_1,\ldots,a_d$ 为实常数，则 $\sum_{i=1}^d a_iX_i$ 可积，且
+\[
+E\left(\sum_{i=1}^d a_iX_i\right)=\sum_{i=1}^d a_iEX_i.
+\]
+\item 若 $X_1,\ldots,X_d$ 可积且相互独立，则 $\prod_{i=1}^dX_i$ 可积，且
+\[
+E\left(\prod_{i=1}^dX_i\right)=\prod_{i=1}^dEX_i.
+\]
+\end{enumerate}
+\end{mytheorem}
+
+\begin{proof}
+\begin{enumerate}
+\item 将积分的绝对值估计用于概率测度 $P$，即有
+\[
+|EX|=\left|\int_\Omega X\,dP\right|\leq\int_\Omega|X|\,dP=E|X|.
+\]
+\item 由几乎处处关系下积分的单调性，
+\[
+EX=\int_\Omega X\,dP\geq\int_\Omega Y\,dP=EY.
+\]
+\item 几乎处处相等不改变正部、负部的积分，所以两边的存在性一致，存在时期望相同。
+\item 令 $Y$ 为恒等于 $c$ 的随机变量。它的分布集中于单点 $c$，所以
+\[
+EY=cP(Y=c)=c.
+\]
+再由 $X=Y,\ \mathrm{a.e.}$ 和 (3)，得到 $EX=c$。
+\item 对概率测度 $P$ 应用非负函数积分为零的判别，即得 $X=0,\ \mathrm{a.e.}$。
+\item 由可积函数积分的线性，每个 $a_iX_i$ 可积，再反复使用两项相加的可积性，有限和可积。因此
+\[
+E\left(\sum_{i=1}^d a_iX_i\right)
+=\int_\Omega\sum_{i=1}^d a_iX_i\,dP
+=\sum_{i=1}^d a_i\int_\Omega X_i\,dP
+=\sum_{i=1}^d a_iEX_i.
+\]
+\item 记 $\boldsymbol X=(X_1,\ldots,X_d)$。函数期望公式说明 $x_i$ 关于边缘分布 $\mu_{X_i}$ 可积。由独立变量的乘积分解，$\prod_i x_i$ 关于 $\mu_{\boldsymbol X}$ 可积，且
+\begin{align*}
+E\left(\prod_{i=1}^dX_i\right)
+&=\int_{\mathbb R^d}\prod_{i=1}^dx_i\,\mu_{\boldsymbol X}(dx)\\
+&=\prod_{i=1}^d\int_{\mathbb R}x_i\,\mu_{X_i}(dx_i)
+=\prod_{i=1}^dEX_i.
+\end{align*}
+同一可积性等价也保证 $\prod_iX_i$ 可积。
+\end{enumerate}
+\end{proof}
+
+\begin{example}[二项分布的期望]
+若 $X\sim B(n,p)$，$n\geq1$，$0\leq p\leq1$，则 $EX=np$。
+\begin{proof}
+在 $n$ 次独立 Bernoulli 试验中，令 $I_i$ 表示第 $i$ 次是否成功，则 $I_i\sim B(1,p)$，成功总数
+\[
+S=I_1+\cdots+I_n\sim B(n,p).
+\]
+由期望的线性性，
+\[
+ES=\sum_{i=1}^nEI_i=np.
+\]
+由于 $X$ 与 $S$ 同分布，它们的期望相同，故 $EX=np$。
+\end{proof}
+\end{example}
+
+\subsection*{尾概率与期望}
+
+\begin{proposition}{分布函数的不连续点至多可数}{cdf-countable-discontinuities}
+任意实值随机变量 $X$ 的分布函数 $F$ 在 $\mathbb R$ 上至多有可数个不连续点。
+\end{proposition}
+
+\begin{proof}
+由 $F$ 单调且右连续，并且
+\[
+P(X=u)=F(u)-F(u-),
+\]
+可知 $u$ 是不连续点当且仅当 $P(X=u)>0$。固定整数 $n$，令
+\[
+A_n=\{u\in[n,n+1]:P(X=u)>0\}
+=\bigcup_{k=1}^{\infty}A_{n,k},
+\]
+其中 $A_{n,k}=\{u\in[n,n+1]:P(X=u)>1/k\}$。
+
+若 $A_{n,k}$ 含有 $k+1$ 个不同的点 $u_1,\ldots,u_{k+1}$，则对应事件两两互斥，由有限可加性，
+\[
+1\geq P\left(\bigcup_{i=1}^{k+1}\{X=u_i\}\right)
+=\sum_{i=1}^{k+1}P(X=u_i)
+>\frac{k+1}{k}>1,
+\]
+产生矛盾。因此每个 $A_{n,k}$ 都是有限集，$A_n$ 是可数集。再由 $\mathbb R=\bigcup_{n\in\mathbb Z}[n,n+1]$，全部不连续点构成可数集。
+\end{proof}
+
+\begin{mytheorem}{用尾概率计算期望}{tail-expectation}
+\begin{enumerate}
+\item 若 $X\geq0$，则对任意 $\alpha>0$，
+\[
+E[X^\alpha]
+=\int_0^\infty\alpha t^{\alpha-1}P(X>t)\,dt
+=\int_0^\infty\alpha t^{\alpha-1}P(X\geq t)\,dt.
+\]
+两侧允许为 $+\infty$，被积函数在 $t=0$ 的取值不影响积分。
+\item 若 $X$ 只取非负整数值，则
+\[
+EX=\sum_{k=1}^{\infty}P(X\geq k)
+=\sum_{k=0}^{\infty}P(X>k).
+\]
+\item 若实值随机变量 $X$ 的期望存在，则
+\[
+EX=\int_0^\infty P(X>t)\,dt
+-\int_{-\infty}^0P(X\leq t)\,dt.
+\]
+两个非负积分至少有一个有限，右侧按此意义相减。
+\end{enumerate}
+\end{mytheorem}
+
+\begin{proof}
+\begin{enumerate}
+\item 记 $X$ 的分布测度为 $\mu_X$。对 $x\geq0$，
+\[
+x^\alpha=\int_0^\infty\alpha t^{\alpha-1}I_{\{t<x\}}\,dt.
+\]
+由函数期望公式及非负积分换序，
+\begin{align*}
+E[X^\alpha]
+&=\int_{[0,\infty)}
+ \left(\int_0^\infty\alpha t^{\alpha-1}I_{\{t<x\}}\,dt\right)\mu_X(dx)\\
+&=\int_0^\infty\alpha t^{\alpha-1}\mu_X((t,\infty))\,dt\\
+&=\int_0^\infty\alpha t^{\alpha-1}P(X>t)\,dt.
+\end{align*}
+
+% 补足本处非负换序的依据，保留积分换序的原有路线，不假定目标积分有限。
+这里的换序可以直接用有限分块和 Levi 定理验证。令 $h_n=2^{-n}$，对 $t>0$ 定义
+\[
+K_n(t,x)=\alpha t^{\alpha-1}
+\sum_{j=1}^{n2^n}
+I_{((j-1)h_n,jh_n]}(t)\,I_{(jh_n,\infty)}(x).
+\]
+随 $n$ 增大，截断区间扩大，而包含 $t$ 的小区间右端点不增，故 $K_n$ 单调不减；并且
+\[
+K_n(t,x)\uparrow\alpha t^{\alpha-1}I_{\{t<x\}}.
+\]
+每个 $K_n$ 只有有限个分块，按两种顺序积分均得到
+\[
+\sum_{j=1}^{n2^n}
+\bigl[(jh_n)^\alpha-((j-1)h_n)^\alpha\bigr]\mu_X((jh_n,\infty)).
+\]
+再对两个积分顺序分别应用 Levi 定理，就得到上面的非负换序等式，允许结果为无穷。
+
+由分布函数不连续点的可数性，只有可数个 $t$ 满足 $P(X=t)>0$。因而对 Lebesgue 几乎所有 $t>0$，
+\[
+\alpha t^{\alpha-1}P(X\geq t)
+=\alpha t^{\alpha-1}P(X>t).
+\]
+非负函数几乎处处相等，其积分相同，所以可将 $>$ 换为 $\geq$。此处无须对两个可能为无穷的积分作减法。
+\item 对 $t\in[k-1,k)$，非负整数值条件给出 $\{X>t\}=\{X\geq k\}$。由 (1) 取 $\alpha=1$，并按这些区间分解积分，
+\[
+EX=\sum_{k=1}^{\infty}\int_{k-1}^kP(X>t)\,dt
+=\sum_{k=1}^{\infty}P(X\geq k).
+\]
+又因 $\{X\geq k\}=\{X>k-1\}$，平移指标即得另一形式。
+
+也可直接由分布列求和。各项非负，有限部分和递增取极限即可交换两重求和：
+\begin{align*}
+EX
+&=\sum_{m=1}^{\infty}mP(X=m)
+=\sum_{m=1}^{\infty}\sum_{k=1}^mP(X=m)\\
+&=\sum_{k=1}^{\infty}\sum_{m=k}^{\infty}P(X=m)
+=\sum_{k=1}^{\infty}P(X\geq k).
+\end{align*}
+\item 对 $X^+,X^-$ 分别应用 (1)。当 $t>0$ 时，
+\[
+\{X^+>t\}=\{X>t\},\qquad
+\{X^-\geq t\}=\{X\leq-t\}.
+\]
+所以
+\[
+EX^+=\int_0^\infty P(X>t)\,dt,
+\qquad
+EX^-=\int_0^\infty P(X\leq-t)\,dt
+=\int_{-\infty}^0P(X\leq s)\,ds.
+\]
+由 $EX$ 存在，两个积分至少有一个有限。用 $EX=EX^+-EX^-$ 相减即得结论。
+\end{enumerate}
+\end{proof}
+
+\begin{example}[几何分布与 Pascal 分布的期望]
+\begin{enumerate}
+\item 若 $X$ 为首次成功所需的试验次数，每次独立试验成功概率为 $0<p\leq1$，则 $EX=1/p$。
+\begin{proof}
+由 $X$ 取正整数值，有
+\[
+P(X>k)=(1-p)^k,\qquad k=0,1,\ldots.
+\]
+因此
+\[
+EX=\sum_{k=0}^{\infty}P(X>k)
+=\sum_{k=0}^{\infty}(1-p)^k=\frac1p.
+\]
+\end{proof}
+\item 若 $X$ 为第 $r$ 次成功所需的试验次数，$r\geq1$ 为整数，即 $X$ 服从参数 $r,p$ 的 Pascal 分布，则 $EX=r/p$。
+\begin{proof}
+令 $W_1$ 为首次成功所需次数，$W_i$ 为第 $i-1$ 次成功之后到第 $i$ 次成功所需次数，则
+\[
+X=W_1+\cdots+W_r.
+\]
+这些等待次数独立同分布于上述几何分布。具体地，对任意正整数 $k_1,\ldots,k_r$，给定这些等待次数的事件要求在指定位置成功共 $r$ 次，其余 $\sum_i(k_i-1)$ 次失败，所以
+\[
+P(W_1=k_1,\ldots,W_r=k_r)
+=p^r(1-p)^{\sum_i(k_i-1)}
+=\prod_{i=1}^r p(1-p)^{k_i-1}.
+\]
+这验证了联合分布列的独立分解。由期望线性性，
+\[
+EX=\sum_{i=1}^rEW_i=\frac rp.
+\]
+\end{proof}
+\end{enumerate}
+\end{example}
+
+\section{方差、协方差和高阶矩}
+
+\subsection*{方差}
+
+\begin{mydefinition}{方差与标准差}{variance}
+设实值随机变量 $X$ 可积，即 $EX$ 为有限实数。定义 $X$ 的\textbf{方差}为
+\[
+\operatorname{Var}(X):=E[(X-EX)^2].
+\]
+它表示相对均值的平方偏离的平均大小，取值于 $[0,+\infty]$。定义\textbf{标准差}为
+\[
+\operatorname{SD}(X):=\sqrt{\operatorname{Var}(X)}.
+\]
+\end{mydefinition}
+
+\begin{mytheorem}{方差的计算公式}{variance-second-moment}
+若 $X$ 可积且 $\operatorname{Var}(X)<+\infty$，则 $E[X^2]<+\infty$，并且
+\[
+\operatorname{Var}(X)=E[X^2]-(EX)^2.
+\]
+进一步，若 $E[X^2]<+\infty$，则 $X$ 可积、方差有限，也可使用上述公式。
+\end{mytheorem}
+
+\begin{proof}
+记 $\mu=EX$。先由
+\[
+X^2=((X-\mu)+\mu)^2\leq2(X-\mu)^2+2\mu^2
+\]
+得到 $E[X^2]\leq2\operatorname{Var}(X)+2\mu^2<+\infty$。因此下面展开中的各项均可积，可以使用期望线性性：
+\begin{align*}
+\operatorname{Var}(X)
+&=E[(X-\mu)^2]\\
+&=E[X^2-2\mu X+\mu^2]\\
+&=E[X^2]-2\mu EX+\mu^2\\
+&=E[X^2]-\mu^2.
+\end{align*}
+反过来，若 $E[X^2]<+\infty$，由 $|X|\leq1+X^2$ 得 $E|X|<+\infty$，所以 $\mu=EX$ 有限。再由
+\[
+(X-\mu)^2\leq2X^2+2\mu^2
+\]
+可知方差有限，因而前面已经证明的公式适用。
+\end{proof}
+
+\begin{example}[Bernoulli 分布的方差]
+若 $X\sim B(1,p)$，则 $\operatorname{Var}(X)=p(1-p)$。
+\begin{proof}
+已知 $EX=p$，且
+\[
+E[X^2]=1^2p+0^2(1-p)=p.
+\]
+所以 $\operatorname{Var}(X)=p-p^2=p(1-p)$。
+\end{proof}
+\end{example}
+
+\begin{example}[Poisson 分布的方差]
+若 $X\sim P(\lambda)$，$\lambda>0$，则 $\operatorname{Var}(X)=\lambda$。
+\begin{proof}
+已知 $EX=\lambda$。为求二阶矩，先计算
+\begin{align*}
+E[X(X-1)]
+&=\sum_{k=2}^{\infty}k(k-1)\frac{\lambda^k}{k!}e^{-\lambda}\\
+&=\lambda^2e^{-\lambda}
+ \sum_{k=2}^{\infty}\frac{\lambda^{k-2}}{(k-2)!}
+=\lambda^2.
+\end{align*}
+由 $X^2=X(X-1)+X$，得到 $E[X^2]=\lambda^2+\lambda<+\infty$，因此
+\[
+\operatorname{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda.
+\]
+\end{proof}
+\end{example}
+
+\begin{example}[均匀分布的方差]
+若 $X\sim U(a,b)$，$a<b$，则 $\operatorname{Var}(X)=(b-a)^2/12$。
+\begin{proof}
+由 $EX=(a+b)/2$ 和
+\[
+E[X^2]=\int_a^b\frac{x^2}{b-a}\,dx
+=\frac{b^3-a^3}{3(b-a)}
+=\frac{a^2+ab+b^2}{3},
+\]
+得到
+\[
+\operatorname{Var}(X)
+=\frac{a^2+ab+b^2}{3}-\left(\frac{a+b}{2}\right)^2
+=\frac{(b-a)^2}{12}.
+\]
+\end{proof}
+\end{example}
+
+\begin{example}[Gamma 分布与指数分布的方差]
+若 $X\sim\Gamma(\alpha,\lambda)$，$\alpha,\lambda>0$，$\lambda$ 为率参数，则 $\operatorname{Var}(X)=\alpha/\lambda^2$。
+\begin{proof}
+已知 $EX=\alpha/\lambda$。由密度并令 $u=\lambda x$，
+\begin{align*}
+E[X^2]
+&=\frac{\lambda^\alpha}{\Gamma(\alpha)}
+ \int_0^\infty x^{\alpha+1}e^{-\lambda x}\,dx\\
+&=\frac{1}{\lambda^2\Gamma(\alpha)}
+ \int_0^\infty u^{\alpha+1}e^{-u}\,du\\
+&=\frac{\Gamma(\alpha+2)}{\lambda^2\Gamma(\alpha)}
+=\frac{\alpha(\alpha+1)}{\lambda^2}.
+\end{align*}
+所以
+\[
+\operatorname{Var}(X)
+=\frac{\alpha(\alpha+1)}{\lambda^2}
+-\frac{\alpha^2}{\lambda^2}
+=\frac{\alpha}{\lambda^2}.
+\]
+特别地，$X\sim\operatorname{Exp}(\lambda)=\Gamma(1,\lambda)$ 时，$\operatorname{Var}(X)=1/\lambda^2$。
+\end{proof}
+\end{example}
+
+\begin{example}[Beta 分布的方差]
+若 $X\sim\operatorname{Beta}(a,b)$，$a,b>0$，则
+\[
+\operatorname{Var}(X)=\frac{ab}{(a+b)^2(a+b+1)}.
+\]
+\begin{proof}
+已知 $EX=a/(a+b)$。由密度和 Beta--Gamma 关系，
+\begin{align*}
+E[X^2]
+&=\frac{1}{B(a,b)}\int_0^1x^{a+1}(1-x)^{b-1}\,dx\\
+&=\frac{B(a+2,b)}{B(a,b)}\\
+&=\frac{\Gamma(a+2)\Gamma(b)}{\Gamma(a+b+2)}
+ \frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}\\
+&=\frac{a(a+1)}{(a+b)(a+b+1)}.
+\end{align*}
+因此
+\begin{align*}
+\operatorname{Var}(X)
+&=\frac{a(a+1)}{(a+b)(a+b+1)}
+ -\frac{a^2}{(a+b)^2}\\
+&=\frac{a(a+1)(a+b)-a^2(a+b+1)}
+ {(a+b)^2(a+b+1)}\\
+&=\frac{ab}{(a+b)^2(a+b+1)}.
+\end{align*}
+\end{proof}
+\end{example}
+
+\begin{mytheorem}{方差的基本性质}{variance-properties}
+\begin{enumerate}
+\item 若 $X$ 的方差有限，$a,b$ 为实常数，则
+\[
+\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).
+\]
+\item 若 $X$ 可积，则 $\operatorname{Var}(X)=0$ 当且仅当存在实常数 $c$，使 $X=c,\ \mathrm{a.e.}$。
+\item 若 $X_1,\ldots,X_n$ 相互独立且方差均有限，则
+\[
+\operatorname{Var}\left(\sum_{i=1}^nX_i\right)
+=\sum_{i=1}^n\operatorname{Var}(X_i).
+\]
+\end{enumerate}
+\end{mytheorem}
+
+\begin{proof}
+\begin{enumerate}
+\item 由二阶矩有限，$E[(aX+b)^2]<+\infty$。展开并使用期望的线性性，
+\begin{align*}
+\operatorname{Var}(aX+b)
+&=E[(aX+b)^2]-(aEX+b)^2\\
+&=a^2E[X^2]+2abEX+b^2
+ -a^2(EX)^2-2abEX-b^2\\
+&=a^2\bigl(E[X^2]-(EX)^2\bigr)
+=a^2\operatorname{Var}(X).
+\end{align*}
+\item 若 $\operatorname{Var}(X)=0$，则 $E[(X-EX)^2]=0$。由于 $(X-EX)^2\geq0$，非负变量期望为零的判别给出
+\[
+(X-EX)^2=0,\ \mathrm{a.e.},
+\qquad X=EX,\ \mathrm{a.e.}
+\]
+所以取 $c=EX$ 即可。
+
+反过来，若 $X=c,\ \mathrm{a.e.}$，则 $EX=c$，且 $(X-EX)^2=0,\ \mathrm{a.e.}$，故
+\[
+\operatorname{Var}(X)=E[(X-EX)^2]=E0=0.
+\]
+\item 每个 $X_i$ 的二阶矩有限。由独立性及乘积期望公式，$X_iX_j$ 在 $i\ne j$ 时可积，且
+\[
+E[X_iX_j]=(EX_i)(EX_j).
+\]
+因此平方展开中的各项均可积，和的二阶矩有限，可以逐项取期望。令 $S=\sum_{i=1}^nX_i$，则
+\begin{align*}
+\operatorname{Var}(S)
+&=E[S^2]-(ES)^2\\
+&=\sum_{i=1}^nE[X_i^2]
+ +2\sum_{1\leq i<j\leq n}E[X_iX_j]
+ -\left(\sum_{i=1}^nEX_i\right)^2\\
+&=\sum_{i=1}^n\bigl(E[X_i^2]-(EX_i)^2\bigr)\\
+&\quad+2\sum_{1\leq i<j\leq n}
+ \bigl(E[X_iX_j]-(EX_i)(EX_j)\bigr)\\
+&=\sum_{i=1}^n\operatorname{Var}(X_i).
+\end{align*}
+\end{enumerate}
+\end{proof}
+
+\begin{example}[二项分布的方差]
+若 $X\sim B(n,p)$，则 $\operatorname{Var}(X)=np(1-p)$。
+\begin{proof}
+在独立 Bernoulli 试验模型中，成功总数 $S=\sum_{i=1}^nI_i$ 与 $X$ 同分布，各 $I_i$ 相互独立且方差为 $p(1-p)$。因此
+\[
+\operatorname{Var}(X)=\operatorname{Var}(S)
+=\sum_{i=1}^n\operatorname{Var}(I_i)=np(1-p).
+\]
+\end{proof}
+\end{example}
+
+\begin{example}[几何分布与 Pascal 分布的方差]
+\begin{enumerate}
+\item 若 $X$ 为首次成功所需的试验次数，成功概率为 $0<p\leq1$，则 $\operatorname{Var}(X)=(1-p)/p^2$。
+\begin{proof}
+令 $q=1-p$。已知 $EX=1/p$，并且
+\begin{align*}
+E[X(X+1)]
+&=p\sum_{k=1}^{\infty}k(k+1)q^{k-1}\\
+&=p\frac{d^2}{dq^2}\left(\sum_{k=1}^{\infty}q^{k+1}\right)\\
+&=p\frac{d^2}{dq^2}\left(\frac{q^2}{1-q}\right)\\
+&=\frac{2p}{(1-q)^3}=\frac{2}{p^2}.
+\end{align*}
+幂级数在 $|q|<1$ 内可以逐项求导，这里 $0\leq q<1$，故上述步骤适用。于是
+\[
+E[X^2]=E[X(X+1)]-EX=\frac{2-p}{p^2}<+\infty,
+\]
+\[
+\operatorname{Var}(X)=\frac{2-p}{p^2}-\frac1{p^2}
+=\frac{1-p}{p^2}.
+\]
+\end{proof}
+\item 若 $X$ 为第 $r$ 次成功所需的试验次数，即参数为 $r,p$ 的 Pascal 分布，则 $\operatorname{Var}(X)=r(1-p)/p^2$。
+\begin{proof}
+沿用前面的独立几何等待次数 $W_1,\ldots,W_r$，有 $X=\sum_{i=1}^rW_i$。由独立变量方差的可加性，
+\[
+\operatorname{Var}(X)=\sum_{i=1}^r\operatorname{Var}(W_i)
+=\frac{r(1-p)}{p^2}.
+\]
+\end{proof}
+\end{enumerate}
+\end{example}
