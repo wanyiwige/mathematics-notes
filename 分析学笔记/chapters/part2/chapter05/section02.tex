@@ -1,6 +1,6 @@
 % !TEX root = ../../../main.tex
 % 第二部分第五章第二节：含参变量的反常积分
-% 来源：用户提供的“数学题解题过程/Page2.png”；本次录至指数积分例子。
+% 来源：“数学题解题过程/Page2.png”及“Page1等2项文件/Page1.png、Page2.png”。
 \section{含参变量的反常积分}
 
 \subsection*{收敛与收敛域}
@@ -126,3 +126,364 @@ A_n=n,\qquad\alpha_n=\frac1n.
 \]
 它不仅不趋于零，而且趋于 $+\infty$，所以不一致收敛。
 \end{solution}
+
+\subsection*{一致收敛的判别法}
+以下设对于每个固定的 $y\in[c,d]$，$f(x,y)$ 在任意有限区间 $[a,A]$ 上可积。
+
+\begin{theorem}[Cauchy 收敛原理]\label{thm:p2c5-uniform-cauchy}
+含参变量反常积分 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛，当且仅当对于任意 $\varepsilon>0$，存在与 $y$ 无关的 $A_0>a$，使对任意 $A_2>A_1>A_0$ 及任意 $y\in[c,d]$，都有
+\[
+\left|\int_{A_1}^{A_2}f(x,y)\,\dd x\right|<\varepsilon.
+\]
+\end{theorem}
+\begin{proof}
+先证必要性。设原积分一致收敛，记其值为 $I(y)$。给定 $\varepsilon>0$，由一致收敛的定义，存在 $A_0>a$，使对所有 $A>A_0$ 与 $y\in[c,d]$，有
+\[
+\left|\int_a^A f(x,y)\,\dd x-I(y)\right|<\frac\varepsilon2.
+\]
+因此当 $A_2>A_1>A_0$ 时，
+\begin{align*}
+\left|\int_{A_1}^{A_2}f(x,y)\,\dd x\right|
+&=\left|\int_a^{A_2}f(x,y)\,\dd x-\int_a^{A_1}f(x,y)\,\dd x\right|\\
+&\le\left|\int_a^{A_2}f(x,y)\,\dd x-I(y)\right|
++\left|\int_a^{A_1}f(x,y)\,\dd x-I(y)\right|\\
+&<\varepsilon.
+\end{align*}
+
+再证充分性。设所述 Cauchy 条件成立。固定任意 $y\in[c,d]$，该条件特别给出这个 $y$ 处的反常积分 Cauchy 条件，所以积分收敛，记其值为 $I(y)$。
+
+对任意 $\varepsilon>0$，取与 $y$ 无关的 $A_0$，使当 $A_2>A_1>A_0$ 时，对所有 $y\in[c,d]$ 都有
+\[
+\left|\int_a^{A_2}f(x,y)\,\dd x-\int_a^{A_1}f(x,y)\,\dd x\right|<\frac\varepsilon2.
+\]
+固定 $A_1>A_0$，令 $A_2\to+\infty$，得到
+\[
+\left|I(y)-\int_a^{A_1}f(x,y)\,\dd x\right|
+\le\frac\varepsilon2<\varepsilon.
+\]
+这个 $A_0$ 对所有 $y$ 都适用，故原积分一致收敛。
+\end{proof}
+
+\begin{corollary}
+原积分在 $[c,d]$ 上不一致收敛，当且仅当存在 $\varepsilon_0>0$，使对于任意 $A_0>a$，总能找到 $A_2>A_1>A_0$ 和 $y\in[c,d]$，满足
+\[
+\left|\int_{A_1}^{A_2}f(x,y)\,\dd x\right|\ge\varepsilon_0.
+\]
+等价地，存在 $\varepsilon_0>0$ 及数列 $A_n,B_n,y_n$，满足
+\[
+a<B_1<A_1<B_2<A_2<\cdots,\qquad B_n\to+\infty,
+\qquad y_n\in[c,d],
+\]
+并且对所有 $n$ 都有
+\[
+\left|\int_{B_n}^{A_n}f(x,y_n)\,\dd x\right|\ge\varepsilon_0.
+\]
+\end{corollary}
+\begin{proof}
+第一个条件就是将 Cauchy 收敛原理中的量词依次否定。
+
+若该条件成立，先取阈值 $M_1>a+1$，选出 $A_1>B_1>M_1$ 及 $y_1$，使相应积分的绝对值不小于 $\varepsilon_0$。再取 $M_2>A_1+1$，选出 $A_2>B_2>M_2$ 及 $y_2$，使同一不等式成立。
+
+如此递推，每一步取 $M_n>A_{n-1}+1$，再选出 $A_n>B_n>M_n$ 及 $y_n$，便得到所需数列。由于相邻区间之间至少相隔 $1$，$B_n\to+\infty$。
+
+反之，若这些数列存在，则对任意 $A_0>a$，总有充分大的 $n$ 使 $A_n>B_n>A_0$，而对应积分的绝对值仍不小于 $\varepsilon_0$，故 Cauchy 条件不成立。
+\end{proof}
+
+\begin{theorem}[Weierstrass 判别法]
+若存在非负函数 $F(x)$，使
+\[
+|f(x,y)|\le F(x),\qquad x\ge a,\quad y\in[c,d],
+\]
+且反常积分 $\displaystyle\int_a^{+\infty}F(x)\,\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛。
+\end{theorem}
+\begin{proof}
+由 $\displaystyle\int_a^{+\infty}F(x)\,\dd x$ 的 Cauchy 收敛原理，对任意 $\varepsilon>0$，存在 $A_0>a$，使当 $A_2>A_1>A_0$ 时，
+\[
+\int_{A_1}^{A_2}F(x)\,\dd x<\varepsilon.
+\]
+所以对所有 $y\in[c,d]$，都有
+\begin{align*}
+\left|\int_{A_1}^{A_2}f(x,y)\,\dd x\right|
+&\le\int_{A_1}^{A_2}|f(x,y)|\,\dd x\\
+&\le\int_{A_1}^{A_2}F(x)\,\dd x<\varepsilon.
+\end{align*}
+由定理~\ref{thm:p2c5-uniform-cauchy}，原积分一致收敛。
+\end{proof}
+
+\begin{theorem}[Abel 判别法与 Dirichlet 判别法]
+设对每个固定的 $y\in[c,d]$，$f(x,y)$ 在任意有限区间 $[a,A]$ 上可积。若 $f,g$ 满足下列两组条件中的任意一组，则
+\[
+\int_a^{+\infty}f(x,y)g(x,y)\,\dd x
+\]
+关于 $y\in[c,d]$ 一致收敛。
+\begin{enumerate}
+\item \textbf{Abel 判别法：}
+\begin{enumerate}
+\item $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛；
+\item 对每个固定的 $y$，$g(x,y)$ 关于 $x$ 单调；
+\item $g$ 一致有界，即存在 $L>0$，使
+\[
+|g(x,y)|\le L,\qquad x\ge a,\quad y\in[c,d].
+\]
+\end{enumerate}
+\item \begin{minipage}[t]{\linewidth}
+\textbf{Dirichlet 判别法：}
+\begin{enumerate}
+\item 积分 $\displaystyle\int_a^A f(x,y)\,\dd x$ 一致有界，即存在 $M>0$，使
+\[
+\left|\int_a^A f(x,y)\,\dd x\right|\le M,
+\qquad A>a,\quad y\in[c,d];
+\]
+\item 对每个固定的 $y$，$g(x,y)$ 关于 $x$ 单调；
+\item 当 $x\to+\infty$ 时，$g(x,y)$ 关于 $y\in[c,d]$ 一致趋于零，即对任意 $\varepsilon>0$，存在与 $y$ 无关的 $A_0>a$，使
+\[
+|g(x,y)|<\varepsilon,
+\qquad x>A_0,\quad y\in[c,d].
+\]
+\end{enumerate}
+\end{minipage}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+固定 $y$ 后，$g(x,y)$ 在每个有限区间上单调有界，所以乘积 $fg$ 在该区间上可积。
+\begin{enumerate}
+\item 在 Abel 条件下，给定 $\varepsilon>0$。由 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 一致收敛，存在与 $y$ 无关的 $A_0>a$，使任意 $v>u>A_0$ 及 $y\in[c,d]$ 都满足
+\[
+\left|\int_u^v f(x,y)\,\dd x\right|<\frac\varepsilon{2L}.
+\]
+当 $A_2>A_1>A_0$ 时，由积分第二中值定理，存在 $\xi\in[A_1,A_2]$，使
+\begin{align*}
+\int_{A_1}^{A_2}f(x,y)g(x,y)\,\dd x
+&=g(A_1,y)\int_{A_1}^{\xi}f(x,y)\,\dd x\\
+&\quad+g(A_2,y)\int_{\xi}^{A_2}f(x,y)\,\dd x.
+\end{align*}
+因此
+\begin{align*}
+\left|\int_{A_1}^{A_2}fg\,\dd x\right|
+&\le |g(A_1,y)|\left|\int_{A_1}^{\xi}f\,\dd x\right|
++|g(A_2,y)|\left|\int_{\xi}^{A_2}f\,\dd x\right|\\
+&<L\frac\varepsilon{2L}+L\frac\varepsilon{2L}=\varepsilon.
+\end{align*}
+故乘积积分满足一致 Cauchy 条件。
+
+\item 在 Dirichlet 条件下，对任意 $v\ge u\ge a$，有
+\begin{align*}
+\left|\int_u^v f(x,y)\,\dd x\right|
+&=\left|\int_a^v f(x,y)\,\dd x-\int_a^u f(x,y)\,\dd x\right|\\
+&\le2M.
+\end{align*}
+由 $g$ 一致趋于零，给定 $\varepsilon>0$，可取与 $y$ 无关的 $A_0$，使当 $x>A_0$ 时，对所有 $y$ 都有 $|g(x,y)|<\varepsilon/(4M)$。
+
+对 $A_2>A_1>A_0$ 再用积分第二中值定理，得到
+\begin{align*}
+\left|\int_{A_1}^{A_2}fg\,\dd x\right|
+&\le |g(A_1,y)|\left|\int_{A_1}^{\xi}f\,\dd x\right|
++|g(A_2,y)|\left|\int_{\xi}^{A_2}f\,\dd x\right|\\
+&<\frac\varepsilon{4M}\,2M+\frac\varepsilon{4M}\,2M=\varepsilon.
+\end{align*}
+故乘积积分也满足一致 Cauchy 条件。
+\end{enumerate}
+两种情形都由定理~\ref{thm:p2c5-uniform-cauchy} 得到一致收敛。
+\end{proof}
+
+\begin{proposition}[比较判别法及其极限形式]
+设 $f(x,y),g(x,y)$ 对每个固定的 $y$ 都在有限区间上可积。
+\begin{enumerate}
+\item 若存在 $A_*>a$，使当 $x\ge A_*$、$y\in[c,d]$ 时，有
+\[
+|f(x,y)|\le g(x,y),
+\]
+且 $\displaystyle\int_a^{+\infty}g(x,y)\,\dd x$ 一致收敛，则 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 一致收敛。
+\item 若当 $x\ge A_*$ 时 $f(x,y)\ge0$、$g(x,y)>0$，并且
+\[
+\lim_{x\to+\infty}\frac{f(x,y)}{g(x,y)}=\ell>0
+\]
+关于 $y\in[c,d]$ 一致成立，则两个反常积分的一致收敛性相同。
+\end{enumerate}
+\end{proposition}
+% 原图在此提示参照前面的比较判别法；以下列出相应的一致版本。
+\begin{proof}
+\begin{enumerate}
+\item 给定 $\varepsilon>0$，由 $g$ 的积分一致收敛，可取 $A_0>A_*$，使对于 $A_2>A_1>A_0$ 及所有 $y$，有
+\[
+\left|\int_{A_1}^{A_2}f\,\dd x\right|
+\le\int_{A_1}^{A_2}|f|\,\dd x
+\le\int_{A_1}^{A_2}g\,\dd x<\varepsilon.
+\]
+故 $f$ 的积分一致收敛。
+\item 由比值的一致极限，存在与 $y$ 无关的 $A_0\ge A_*$，使当 $x>A_0$ 时，
+\[
+\frac\ell2\,g(x,y)\le f(x,y)\le\frac{3\ell}2\,g(x,y)
+\qquad(y\in[c,d]).
+\]
+分别用第一条比较判别法：由 $g$ 的积分一致收敛可得 $f$ 的积分一致收敛；由 $g\le(2/\ell)f$ 又可得到反方向。
+\end{enumerate}
+\end{proof}
+
+\subsection*{瑕积分的一致收敛判别}
+设对每个固定的 $y\in[c,d]$，$f(x,y)$ 在任意 $[a,t]$（$a<t<b$）上可积，且 $b$ 是可能的瑕点。这里
+\[
+\int_a^b f(x,y)\,\dd x
+=\lim_{t\to b^-}\int_a^t f(x,y)\,\dd x,
+\]
+一致收敛指上述极限关于 $y\in[c,d]$ 一致成立。
+
+\begin{theorem}
+对于瑕积分 $\displaystyle\int_a^b f(x,y)\,\dd x$，有以下判别法。
+\begin{enumerate}
+\item \textbf{Cauchy 收敛原理：}积分一致收敛，当且仅当对任意 $\varepsilon>0$，存在 $\delta>0$，使
+\[
+\left|\int_{t_1}^{t_2}f(x,y)\,\dd x\right|<\varepsilon,
+\qquad b-\delta<t_1<t_2<b,\quad y\in[c,d].
+\]
+\item \textbf{Weierstrass 判别法：}若 $|f(x,y)|\le F(x)$，且非负函数 $F$ 的瑕积分 $\displaystyle\int_a^b F(x)\,\dd x$ 收敛，则原积分一致收敛。
+\item \textbf{Abel 判别法：}若 $\displaystyle\int_a^b f(x,y)\,\dd x$ 一致收敛，$g(x,y)$ 对每个固定的 $y$ 关于 $x$ 单调，且存在 $L>0$ 使
+\[
+|g(x,y)|\le L,\qquad a\le x<b,\quad y\in[c,d],
+\]
+则 $\displaystyle\int_a^b f(x,y)g(x,y)\,\dd x$ 一致收敛。
+\item \textbf{Dirichlet 判别法：}若存在 $M>0$，使
+\[
+\left|\int_a^t f(x,y)\,\dd x\right|\le M,
+\qquad a<t<b,\quad y\in[c,d],
+\]
+$g(x,y)$ 对每个固定的 $y$ 关于 $x$ 单调，且当 $x\to b^-$ 时关于 $y$ 一致趋于零，则 $\displaystyle\int_a^b f(x,y)g(x,y)\,\dd x$ 一致收敛。
+\end{enumerate}
+\end{theorem}
+% 原图略去瑕积分的四种对应陈述及证明；以下用同一换元归结到前面的判别法。
+\begin{proof}
+作换元
+\[
+s=\frac1{b-x},\qquad x=b-\frac1s,\qquad
+\dd x=\frac1{s^2}\,\dd s,
+\]
+记 $s_0=1/(b-a)$，并令
+\[
+\widetilde f(s,y)=\frac1{s^2}f\left(b-\frac1s,y\right).
+\]
+对任意 $a<t<b$，有
+\[
+\int_a^t f(x,y)\,\dd x
+=\int_{s_0}^{1/(b-t)}\widetilde f(s,y)\,\dd s.
+\]
+截断点 $1/(b-t)$ 与 $y$ 无关，且当 $t\to b^-$ 时趋于 $+\infty$，所以两个含参积分的一致收敛性等价。
+\begin{enumerate}
+\item 将区间 $[t_1,t_2]$ 换成 $[1/(b-t_1),1/(b-t_2)]$，无穷限积分的 Cauchy 条件恰好成为这里的条件。
+\item 令 $\widetilde F(s)=s^{-2}F(b-1/s)$，则 $|\widetilde f|\le\widetilde F$，且
+\[
+\int_{s_0}^{+\infty}\widetilde F(s)\,\dd s=\int_a^b F(x)\,\dd x<+\infty.
+\]
+由无穷限积分的 Weierstrass 判别法得结论。
+\item 令 $\widetilde g(s,y)=g(b-1/s,y)$。由于 $x=b-1/s$ 关于 $s$ 递增，$\widetilde g$ 仍关于 $s$ 单调，且保持相同的一致界；$\widetilde f$ 的积分一致收敛。由 Abel 判别法，$\widetilde f\widetilde g$ 的积分一致收敛，换回原变量即可。
+\item $\widetilde f$ 的有限截断积分与原来的截断积分相等，因而保持同一个界 $M$；$\widetilde g$ 关于 $s$ 单调，并在 $s\to+\infty$ 时关于 $y$ 一致趋于零。由 Dirichlet 判别法得结论。
+\end{enumerate}
+\end{proof}
+
+\subsection*{Dini 定理}
+\begin{theorem}[Dini 定理]
+设 $f(x,y)$ 在 $[a,+\infty)\times[c,d]$ 上连续且保持定号，即在整个集合上恒有 $f\ge0$，或恒有 $f\le0$。若反常积分
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x
+\]
+对每个 $y\in[c,d]$ 都收敛，且 $I$ 在 $[c,d]$ 上连续，则该反常积分在 $[c,d]$ 上一致收敛。
+\end{theorem}
+\begin{proof}
+用反证法。不妨设 $f(x,y)\ge0$；若 $f\le0$，对 $-f$ 使用下面的论证即可。
+
+若原积分不一致收敛，则存在 $\varepsilon_0>0$，使任意阈值之后仍能找到某个截断点与参变量，其尾积分不小于 $\varepsilon_0$。由于 $f\ge0$，尾积分随截断点增大而不增，所以对每个整数 $n>a$，都能找到 $y_n\in[c,d]$，使
+\[
+\int_n^{+\infty}f(x,y_n)\,\dd x\ge\varepsilon_0.
+\]
+闭区间 $[c,d]$ 是紧集，故可取子列 $y_{n_k}\to y_0\in[c,d]$。
+
+由 $\displaystyle\int_a^{+\infty}f(x,y_0)\,\dd x$ 收敛，存在 $A>a$，使
+\[
+\int_A^{+\infty}f(x,y_0)\,\dd x<\frac{\varepsilon_0}2.
+\]
+当 $n_k>A$ 时，因 $f\ge0$，有
+\[
+\int_A^{+\infty}f(x,y_{n_k})\,\dd x
+\ge\int_{n_k}^{+\infty}f(x,y_{n_k})\,\dd x
+\ge\varepsilon_0.
+\]
+另一方面，由有限区间含参积分的连续性，$\displaystyle\int_a^A f(x,y)\,\dd x$ 在 $[c,d]$ 上连续，而 $I(y)$ 也连续，所以
+\[
+\int_A^{+\infty}f(x,y)\,\dd x
+=I(y)-\int_a^A f(x,y)\,\dd x
+\]
+是 $y$ 的连续函数。令 $k\to\infty$，便得到
+\[
+\lim_{k\to\infty}\int_A^{+\infty}f(x,y_{n_k})\,\dd x
+=\int_A^{+\infty}f(x,y_0)\,\dd x
+<\frac{\varepsilon_0}2,
+\]
+这与各项都不小于 $\varepsilon_0$ 矛盾。故原积分一致收敛。
+\end{proof}
+
+\subsection*{分段积分与函数项级数}
+取严格递增的数列 $a_n$，满足
+\[
+a_0=a,\qquad a_n\to+\infty,
+\]
+并令
+\[
+u_n(y)=\int_{a_{n-1}}^{a_n}f(x,y)\,\dd x,
+\qquad n\ge1.
+\]
+
+\begin{lemma}\label{lem:p2c5-integral-to-series}
+若 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛，则函数项级数 $\displaystyle\sum_{n=1}^{\infty}u_n(y)$ 在 $[c,d]$ 上一致收敛，且
+\[
+\sum_{n=1}^{\infty}u_n(y)=\int_a^{+\infty}f(x,y)\,\dd x.
+\]
+\end{lemma}
+\begin{proof}
+由积分的可加性，级数的第 $N$ 个部分和为
+\[
+\sum_{n=1}^N u_n(y)=\int_a^{a_N}f(x,y)\,\dd x.
+\]
+给定 $\varepsilon>0$，由原积分一致收敛，可取与 $y$ 无关的 $A_0$，使当 $A>A_0$ 时，对所有 $y\in[c,d]$ 有
+\[
+\left|\int_a^A f(x,y)\,\dd x-I(y)\right|<\varepsilon.
+\]
+由于 $a_N\to+\infty$，存在 $N_0$，使当 $N>N_0$ 时 $a_N>A_0$。于是
+\[
+\left|\sum_{n=1}^N u_n(y)-I(y)\right|<\varepsilon
+\qquad(y\in[c,d]),
+\]
+故级数一致收敛于 $I(y)$。
+\end{proof}
+
+\begin{example}
+上述引理的逆命题不成立。取与 $y$ 无关的函数 $f(x,y)=\cos x$，令 $a_n=n\pi$，则
+\[
+u_n(y)=\int_{(n-1)\pi}^{n\pi}\cos x\,\dd x=0.
+\]
+因此函数项级数 $\displaystyle\sum_{n=1}^{\infty}u_n(y)$ 在任意参数区间上一致收敛于零，但是 $\displaystyle\int_0^{+\infty}\cos x\,\dd x$ 不收敛。
+\end{example}
+% 原图的反例采用半周期积分；取 a_n=n\pi，使各分段首尾相接并覆盖整个半轴。
+\begin{proof}
+对任意 $A>0$，有 $\displaystyle\int_0^A\cos x\,\dd x=\sin A$。沿两列截断点
+\[
+A_N=2N\pi+\frac\pi2,\qquad B_N=2N\pi+\frac{3\pi}2,
+\]
+这些积分分别恒等于 $1$ 与 $-1$，故当 $A\to+\infty$ 时没有极限。
+\end{proof}
+
+\subsection*{一致收敛积分的连续性}
+\begin{theorem}
+设 $f(x,y)$ 在 $[a,+\infty)\times[c,d]$ 上连续，且反常积分
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上一致收敛，则 $I(y)$ 在 $[c,d]$ 上连续。
+\end{theorem}
+\begin{proof}
+取 $a_n=a+n$，令 $\displaystyle u_n(y)=\int_{a_{n-1}}^{a_n}f(x,y)\,\dd x$。每个 $u_n$ 都是有限区间上的含参积分，由第一节的连续性定理，$u_n$ 在 $[c,d]$ 上连续。
+
+由引理~\ref{lem:p2c5-integral-to-series}，级数 $\displaystyle\sum_{n=1}^{\infty}u_n(y)$ 在 $[c,d]$ 上一致收敛，且其和为 $I(y)$。连续函数项级数的一致收敛和函数连续，因此
+\[
+I(y)=\sum_{n=1}^{\infty}u_n(y)
+\]
+在 $[c,d]$ 上连续。
+\end{proof}
