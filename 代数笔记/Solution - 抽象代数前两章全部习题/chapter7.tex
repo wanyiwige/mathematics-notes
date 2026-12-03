@@ -1,0 +1,1814 @@
+% !TEX root = 抽象代数习题详解.tex
+
+\clearpage\section{第7章：域的基本概念}
+
+原题据聂灵沼、丁石孙《代数学引论》第三版书页242--245（扫描PDF第252--255页）逐页转录，共43题。题号、条件及子问按教材保留。证明为本册补写；所用定义、定理与证明引用原笔记“域的基本概念”章。该章现存于\path{chapters/Part 2/chapter5.tex}，文件名和当前正文自动章号均不作为教材章号。原笔记中已注释的部分仍按源文件定位，并在文末注明状态。
+
+\subsection{习题1：素数次扩张的生成元}
+
+\label{ex:7:1}
+
+\paragraph{题目}
+
+设$K/F$为一个有限域扩张，且$[K:F]=p$为一素数。证明：任一元素$\alpha\in K\setminus F$在$F$上生成$K$，即$K=F(\alpha)$。
+
+\paragraph{考点与思路}
+
+在中间域链上使用次数乘法公式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7tower}；\noteref{c7simpledeg}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+由$\alpha\notin F$，$[F(\alpha):F]>1$。另一方面，
+\[
+p=[K:F]=[K:F(\alpha)][F(\alpha):F].
+\]
+两个因子都是正整数，故$[F(\alpha):F]=p$且$[K:F(\alpha)]=1$，即$K=F(\alpha)$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先排除中间域次数为1的可能。
+
+\subsection{习题2：元素次数整除扩张次数}
+
+\label{ex:7:2}
+
+\paragraph{题目}
+
+设$K/F$为一有限扩张，$\alpha\in K$是$F$上一个$n$次元素，证明$n\mid[K:F]$。
+
+\paragraph{考点与思路}
+
+将元素次数写成单扩张的次数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simpledeg}；\noteref{c7tower}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+$\alpha$的极小多项式次数为$n$，故$[F(\alpha):F]=n$。次数乘法公式给出
+\[
+[K:F]=[K:F(\alpha)]n,
+\]
+其中$[K:F(\alpha)]$为正整数，所以$n\mid[K:F]$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+元素次数与扩张次数通过极小多项式联系。
+
+\subsection{习题3：复合域与生成子域}
+
+\label{ex:7:3}
+
+\paragraph{题目}
+
+设$L,M$为域$K$的两个子域，$K$中包含$L$和$M$的一切子域的交叫做子域$L$和$M$在$K$中的复合域，记作$LM$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item 设$L\cap M=F$，若$L$和$M$分别由子集$S$和$T$在$F$上生成，即$L=F(S)$、$M=F(T)$，则$LM=F(S\cup T)$。
+\item 若$L$由子集$S$在$F$上生成，则$LM=M(S)$。
+\item $LM\supseteq L\cup M$。在什么条件下等号成立？
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+分别验证两边包含同一组生成元；第三问判定两个子域的并何时为域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7generated}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item $F(S\cup T)$包含$F(S)=L$与$F(T)=M$，故$LM\subseteq F(S\cup T)$。反之，$LM$包含$F,S,T$，故$F(S\cup T)\subseteq LM$。这里实际只需$F\subseteq L\cap M$。
+\item 这里$F$为$L,M$的公共子域。$M(S)$包含$M$与$F(S)=L$，故$LM\subseteq M(S)$；而$LM$包含$M$与$S$，故$M(S)\subseteq LM$。
+\item 定义已给出$LM\supseteq L\cup M$。若$L\subseteq M$或$M\subseteq L$，较大的域就是$LM$，等号成立。
+
+反之，若两个域互不包含，取$a\in L\setminus M$、$b\in M\setminus L$。假如$L\cup M$为域，则$a+b\in L\cup M$。若$a+b\in L$，则$b=(a+b)-a\in L$；若$a+b\in M$，则$a=(a+b)-b\in M$，均矛盾。因此等号成立当且仅当两个域之一包含另一个。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+复合域由最小性定义，并集通常不是域。
+
+\subsection{习题4：奇次元素与平方}
+
+\label{ex:7:4}
+
+\paragraph{题目}
+
+设$K$为$F$上域扩张。证明：如果$u\in K$是$F$上代数元而且次数为奇数，则$u^2$也是$F$上奇次代数元而且$F(u)=F(u^2)$。
+
+\paragraph{考点与思路}
+
+在$F(u^2)\subseteq F(u)$之间利用一个二次方程。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7tower}；\noteref{c7simpledeg}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+记$n=[F(u):F]$，则$n$为奇数。$u^2\in F(u)$是代数元，而$u$满足$F(u^2)$上的方程$X^2-u^2=0$，所以
+\[
+[F(u):F(u^2)]\le2,\qquad
+n=[F(u):F(u^2)][F(u^2):F].
+\]
+第一个因子同时是奇数，故只能为1。因此$F(u)=F(u^2)$，且$u^2$的次数仍为$n$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+次数至多为2与次数为奇数须同时使用。
+
+\subsection{习题5：二项式不可约性的必要条件}
+
+\label{ex:7:5}
+
+\paragraph{题目}
+
+证明：若$x^n-a\in F[x]$不可约，则对于任一正整数$m\mid n$，$x^m-a$在$F$上也不可约。
+
+\paragraph{考点与思路}
+
+将低次二项式的因式分解代入高次式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4ufd}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+写$n=km$。若$X^m-a=g(X)h(X)$，其中$g,h\in F[X]$次数均为正，则
+\[
+X^n-a=g(X^k)h(X^k).
+\]
+右边两个因子的次数分别为$k\deg g$与$k\deg h$，仍为正，违反$X^n-a$不可约。故$X^m-a$不可约。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+代入后须检查因子仍为非常数。
+
+\subsection{习题6：两个具体扩张的基}
+
+\label{ex:7:6}
+
+\paragraph{题目}
+
+求下列扩域的一基：
+\begin{enumerate}[label=(\roman*)]
+\item $K=\Q(\sqrt2,\sqrt3)$；
+\item $K=\Q(\sqrt3,\sqrt{-1},\omega)$，其中$\omega=\tfrac12(-1+\sqrt{-3})$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先确定逐次扩张的次数，再用乘积基。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7tower}；\noteref{c7simpledeg}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item $X^2-2$在$\Q$上不可约。若$\sqrt3=a+b\sqrt2$，$a,b\in\Q$，平方并比较$1,\sqrt2$的系数，得
+\[
+3=a^2+2b^2,\qquad 2ab=0.
+\]
+若$b=0$，则$a^2=3$；若$a=0$，则$b^2=3/2$，均不可能为有理数的平方（考察素因子3的指数）。故$\sqrt3\notin\Q(\sqrt2)$。两个逐次扩张均为二次，乘积基为
+\[
+1,\quad\sqrt2,\quad\sqrt3,\quad\sqrt6.
+\]
+\item 置$i=\sqrt{-1}$。因$\omega=(-1+i\sqrt3)/2$，所求域就是$\Q(\sqrt3,i)$。$\Q(\sqrt3)\subset\R$，故$i$不在其中，$[\Q(\sqrt3,i):\Q(\sqrt3)]=2$。又$[\Q(\sqrt3):\Q]=2$，故一组基为
+\[
+1,\quad\sqrt3,\quad i,\quad i\sqrt3.
+\]
+乘积基的线性无关性和生成性均由次数乘法公式证明中的基构造保证。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+生成元个数不能直接代替扩张次数。
+
+\subsection{习题7：两个二次域不同构}
+
+\label{ex:7:7}
+
+\paragraph{题目}
+
+证明在$\Q(\sqrt{-1})$和$\Q(\sqrt2)$之间不存在在$\Q$同构。
+
+\paragraph{考点与思路}
+
+有理数域同构必须把$i$送到$X^2+1$的根。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7rootiso}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+若存在$\Q$同构$\sigma:\Q(i)\longrightarrow\Q(\sqrt2)$，则
+\[
+\sigma(i)^2=\sigma(i^2)=\sigma(-1)=-1.
+\]
+但$\Q(\sqrt2)\subseteq\R$，实数的平方非负，矛盾。因此这样的同构不存在。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+扩张次数相同只是同构的必要条件。
+
+\subsection{习题8：复合域次数与代数性}
+
+\label{ex:7:8}
+
+\paragraph{题目}
+
+设$L$和$M$为域扩张$K/F$中的中间域。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $[LM:F]$有限当且仅当$[L:F]$和$[M:F]$都有限；
+\item $[LM:F]\le[L:F][M:F]$；
+\item 若$[L:F]$与$[M:F]$互素，则(ii)中等式成立；
+\item 若$L/F$和$M/F$都是代数的，则$LM/F$也是代数的。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+用两组基的乘积张成一个有限维子环，再证明它是域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finite}；\noteref{c7tower}；\noteref{c7algtrans}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 若$LM/F$有限，其子空间$L,M$在$F$上均有限维。
+
+反之，设$u_1,\ldots,u_m$与$v_1,\ldots,v_n$分别为$L/F,M/F$的基。令
+\[
+V=\sum_{i=1}^m\sum_{j=1}^n F u_i v_j\subseteq K.
+\]
+基的乘法展开表明$V$对加法和乘法封闭，并包含$1,L,M$。对$0\ne a\in V$，映射$V\to V$，$z\mapsto az$为单射，因$V$有限维而为满射；故$ab=1$对某个$b\in V$成立。于是$V$是域，且$V=LM$，从而$LM/F$有限。
+\item 在(i)的有限情形，$mn$个乘积张成$LM$，故$[LM:F]\le mn$。
+
+若次数允许为无限基数，结论仍成立，补充说明如下。若$L,M$均为代数扩张，两组基的有限乘积线性组合组成子环$V$；每个$0\ne a\in V$在$F$上代数，其极小多项式的常数项非零，由该方程可将$a^{-1}$写成$a$的多项式，故$V$为域，仍有乘积张成证明。
+
+若其中一个域（设为$L$）含超越元$t$，记$m=[L:F],n=[M:F]$为基数。$m$无限，且$m\ge|F|$：$F$无限时，$\{1/(t-a):a\in F\}$在$F$上线性无关，因为任一有限线性关系乘以$\prod(t-a)$、再分别代入各$a$，便使每个系数为零；$F$有限时此不等式由$m$无限直接成立。令$\kappa=\max(m,n)$。按基的有限线性组合计数，$|L|,|M|\le\kappa$；$LM$的每个元素为有限多个$L\cup M$中元素的有理式，所以$|LM|\le\kappa$。故$[LM:F]\le\kappa=mn$，得到无限次数下的解释。
+\item 设$m,n$有限且互素。由塔式，$m,n$均整除$[LM:F]$，故$mn\mid[LM:F]$。结合(ii)，得$[LM:F]=mn$。
+\item 任一$z\in LM$都是有限多个$L\cup M$中元素的有理式。这些元素在$F$上代数，逐个添加便得到有限扩张$D/F$，且$z\in D$。因此$z$在$F$上代数，$LM/F$为代数扩张。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+(ii)通常在(i)的有限次数条件下使用；不要把乘积基误称为必然线性无关。
+
+\subsection{习题9：代数扩张的自同态}
+
+\label{ex:7:9}
+
+\paragraph{题目}
+
+证明：若$K/F$是一个代数扩张，则$K$的任一个$F$自同态是一个$F$自同构。
+
+\paragraph{考点与思路}
+
+固定一个元素的极小多项式，利用其根集合的有限性。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7minimal}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+设$\sigma:K\to K$为$F$自同态。域同态保持单位元，核只能为零，故$\sigma$为单射。
+
+任取$\alpha\in K$，令$f$为其在$F$上的极小多项式，$S=\{a\in K:f(a)=0\}$。$S$有限且含$\alpha$。因为$\sigma$固定$f$的系数，$\sigma(S)\subseteq S$。有限集合上的单射是满射，所以存在$\beta\in S$满足$\sigma(\beta)=\alpha$。每个$\alpha$均有原像，故$\sigma$满射，是$F$自同构。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+整个扩张可以无限；所用有限集合是一个多项式的根集。
+
+\subsection{习题10：三个多项式的分裂域}
+
+\label{ex:7:10}
+
+\paragraph{题目}
+
+决定下列多项式在有理数域上的分裂域：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)=x^4-2$；
+\item $f(x)=x^3-2x-2$；
+\item $f(x)=x^3-3x-1$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先添加一个根，再利用剩余二次因子的判别式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7splitting}；\noteref{c7simpledeg}；\noteref{c4eisenstein}。原题：《代数学引论》第三版，书页242--243，扫描PDF第252--253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 取$r=\sqrt[4]2>0$。四个根为$r,-r,ir,-ir$，所以分裂域为$E=\Q(r,i)$：它包含全部根，而任一包含全部根的域均包含$r$和$ir/r=i$。$X^4-2$由素数2的艾森斯坦判别不可约，$[\Q(r):\Q]=4$。$\Q(r)\subset\R$，$i$不在其中，故$[E:\Q]=8$。
+\item $X^3-2X-2$同样由素数2的艾森斯坦判别不可约。取一个实根$\alpha$，则
+\[
+f(X)=(X-\alpha)(X^2+\alpha X+\alpha^2-2),
+\]
+另外两个根为$(-\alpha\pm\sqrt{8-3\alpha^2})/2$。利用$\alpha^3=2\alpha+2$，逐次约去高次幂得
+\[
+(3\alpha^2-2)^2(8-3\alpha^2)=-76.
+\]
+所以$3\alpha^2-2\ne0$，且
+\[
+\Q(\alpha,\sqrt{8-3\alpha^2})=\Q(\alpha,\sqrt{-19}).
+\]
+前者正是由三个根生成的域。因$\Q(\alpha)$为实域，$\sqrt{-19}$不在其中，分裂域次数为$3\cdot2=6$。
+\item $X^3-3X-1$若可约，必有有理根；可能的有理根$1,-1$均不是根，故不可约。取实根$\alpha$，剩余因子为$X^2+\alpha X+\alpha^2-3$。由$\alpha^3=3\alpha+1$得到
+\[
+(3\alpha^2-3)^2(12-3\alpha^2)=81.
+\]
+因此$3\alpha^2-3\ne0$，二次因子的判别式在$\Q(\alpha)$中有平方根$9/(3\alpha^2-3)$。全部根已在$\Q(\alpha)$内，分裂域就是$\Q(\alpha)$，次数为3。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+写出全部根，并同时证明所得域的最小性。
+
+\subsection{习题11：特征p中的重根二项式}
+
+\label{ex:7:11}
+
+\paragraph{题目}
+
+决定$x^{p^e}-1$（$e\ge1$）在特征$p$的素域$F_p=\Z/(p)$上的分裂域。
+
+\paragraph{考点与思路}
+
+用弗罗贝尼乌斯公式分解。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7multiplicity}；\noteref{c7splitting}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+在特征$p$中反复使用$(a+b)^p=a^p+b^p$，得到
+\[
+X^{p^e}-1=(X-1)^{p^e}.
+\]
+唯一不同的根为$1\in F_p$，所以多项式已在$F_p$上分裂，分裂域就是$F_p$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+根的重数不增加生成分裂域所需的元素。
+
+\subsection{习题12：特征3中的六次多项式}
+
+\label{ex:7:12}
+
+\paragraph{题目}
+
+决定$x^6+2x^3+2$在$F_3=\Z/(3)$上的分裂域。
+
+\paragraph{考点与思路}
+
+先取三次幂，再添加不可约二次因子的根。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simple}；\noteref{c7splitting}；\noteref{c7multiplicity}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+在$F_3[X]$中，
+\[
+X^6+2X^3+2=(X^2+2X+2)^3,\qquad
+X^2+2X+2=(X+1)^2+1.
+\]
+$X^2+1$在$F_3$上没有根，因为平方只能为0或1。因此令
+\[
+E=F_3[i]=F_3[T]/(T^2+1),\qquad i^2=2,
+\]
+便得到一个9元域。原多项式的两个不同的根为$-1+i,-1-i$，各有重数3。它们生成$E$，故分裂域就是$E$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先处理不可分重数，再处理不同的根。
+
+\subsection{习题13：提高基域后的分裂域}
+
+\label{ex:7:13}
+
+\paragraph{题目}
+
+设$E$是多项式$f(x)\in F[x]$在$F$上的分裂域，$K$为$E/F$的一个中间域，证明$E$也是$f(x)$在$K$上的分裂域。
+
+\paragraph{考点与思路}
+
+分裂性与由根生成这两个条件均需核对。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7splitting}；\noteref{c7generated}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+设$f$的全部不同的根为$\alpha_1,\ldots,\alpha_s$。已知
+\[
+E=F(\alpha_1,\ldots,\alpha_s),\qquad F\subseteq K\subseteq E.
+\]
+$f$在$E$中仍分裂，且
+\[
+E=F(\alpha_1,\ldots,\alpha_s)\subseteq
+K(\alpha_1,\ldots,\alpha_s)\subseteq E.
+\]
+所以$E=K(\alpha_1,\ldots,\alpha_s)$，符合$f$在$K$上的分裂域定义。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+包含全部根的域不一定是分裂域，还必须由根生成。
+
+\subsection{习题14：正规性不具有传递性}
+
+\label{ex:7:14}
+
+\paragraph{题目}
+
+设$F\subset K\subset L$是代数扩张链。如果$L/K$和$K/F$都是正规的，问$L/F$是否是正规的？
+
+\paragraph{考点与思路}
+
+用两个二次正规扩张组成一个非正规扩张。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c4eisenstein}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+取$F=\Q$，$K=\Q(\sqrt2)$，$L=\Q(\sqrt[4]2)$。$K$是$X^2-2$在$F$上的分裂域；$L$是$X^2-\sqrt2$在$K$上的分裂域，故这两个扩张均正规。
+
+但$X^4-2$在$\Q$上不可约，在$L$中有根$\sqrt[4]2$，却有根$i\sqrt[4]2$不在实域$L$中。因此$L/F$不正规。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+代数性、可分性的传递性不能直接用于正规性。
+
+\subsection{习题15：正规中间域的稳定性}
+
+\label{ex:7:15}
+
+\paragraph{题目}
+
+证明：若域扩张$E/F$的中间域$K$在$F$上正规，则$K$关于$E/F$是稳定的，即对于$E$的任一个$F$自同构$\sigma$恒有$\sigma(K)=K$。
+
+\paragraph{考点与思路}
+
+自同构把元素送到其极小多项式的另一个根。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c7minimal}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+任取$\sigma\in\Aut_F(E)$和$\alpha\in K$。$\sigma(\alpha)$是$\alpha$在$F$上的极小多项式的根。由于$K/F$正规，该多项式的所有根均在$K$中，所以$\sigma(K)\subseteq K$。
+
+对$\sigma^{-1}$重复论证得$\sigma^{-1}(K)\subseteq K$，施以$\sigma$即得$K\subseteq\sigma(K)$。因此$\sigma(K)=K$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先得包含，再用逆自同构取得相反包含。
+
+\subsection{习题16：稳定中间域的正规性}
+
+\label{ex:7:16}
+
+\paragraph{题目}
+
+设$E/F$为有限正规，$K$为它的中间域。证明：$K$在$F$上正规的充要条件是$K$关于$E/F$是稳定的。
+
+\paragraph{考点与思路}
+
+在有限正规扩张内，将共轭根之间的同构延拓为自同构。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c7splitiso}；\exref{7}{13}；\exref{7}{15}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+必要性即\exref{7}{15}。证明充分性。设每个$\sigma\in\Aut_F(E)$均使$\sigma(K)=K$。
+
+任取$\alpha\in K$，设$f$为其在$F$上的极小多项式。因$E/F$正规，$f$的全部根均在$E$内。对任一根$\beta$，有$F$同构
+\[
+F(\alpha)\longrightarrow F(\beta),\qquad\alpha\longmapsto\beta.
+\]
+$E$为某个$h\in F[X]$的分裂域，也为$h$在上述两个中间域上的分裂域。由分裂域同构延拓定理，上述同构延拓为$\sigma:E\to E$。于是$\beta=\sigma(\alpha)\in K$。
+
+所以每个在$K$中有根的$F$上不可约多项式都在$K$中分裂，$K/F$正规。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+延拓同构时需要使用$E/F$的正规性。
+
+\subsection{习题17：正规扩张的交与复合}
+
+\label{ex:7:17}
+
+\paragraph{题目}
+
+设$K,L$是域扩张$E/F$的两个中间域。证明：如果$K/F$和$L/F$都正规，则复合域$KL$和$K\cap L$在$F$上都正规。
+
+\paragraph{考点与思路}
+
+交域逐根检验，复合域将每个元素放入一个有限分裂域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c7splitting}；\exref{7}{8}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+两个域都在$F$上代数，故$K\cap L$及$KL$在$F$上代数（复合域使用\exref{7}{8}(iv)）。
+
+若不可约多项式$f\in F[X]$在$K\cap L$中有根，则其所有根同时在$K$和$L$中，因而在$K\cap L$中。因此交域正规。
+
+任取$\alpha\in KL$，选取有限多个$K\cup L$中的元素，使$\alpha$属于它们在$F$上生成的域。对这些元素取各自在$F$上的极小多项式。由$K/F,L/F$正规，来自$K$的元素的极小多项式的全部根均在$K$中，来自$L$的亦然。
+
+将所选全部多项式的全部根加入$F$，所得$D$是它们乘积的分裂域，且$\alpha\in D\subseteq KL$。$D/F$有限正规，故$\alpha$在$F$上的极小多项式在$D$中分裂，也在$KL$中分裂。由此$KL/F$正规。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+题目没有有限性条件，需先把所讨论的元素放入有限分裂域。
+
+\subsection{习题18：正规扩张的基域扩大}
+
+\label{ex:7:18}
+
+\paragraph{题目}
+
+设$K,L$是域扩张$E/F$的两个中间域。证明：如果$K/F$正规，则$KL$在$L$上正规。
+
+\paragraph{考点与思路}
+
+先对有限分裂域作基域扩大，再取并。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c7splitting}；\exref{7}{8}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+任取$\alpha\in KL$，用有限多个$K$中元素及$L$中系数表示它。因$K/F$正规，所选$K$中元素在$F$上的极小多项式均在$K$中分裂。令$D\subseteq K$为这些多项式全部根在$F$上生成的域，则$D/F$为有限分裂域，且$\alpha\in LD$。
+
+若这些多项式的乘积为$h\in F[X]$，$LD$恰为$h$在$L$上的分裂域，故$LD/L$有限正规。因此$\alpha$在$L$上的极小多项式在$LD\subseteq KL$中分裂。每个$\alpha$如此，且$KL/L$代数，所以$KL/L$正规。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+分裂域作基域扩大后，仍由同一组根生成。
+
+\subsection{习题19：正规扩张上的不可约因子}
+
+\label{ex:7:19}
+
+\paragraph{题目}
+
+设$E/F$为有限正规扩张，$f(x)\in F[x]$在$F$上不可约。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)$在$E$上分解成次数相等的不可约多项式$f_1(x),f_2(x),\ldots,f_r(x)$的同方幂的乘积，即
+\[
+f(x)=[f_1(x)f_2(x)\cdots f_r(x)]^{p^e},\qquad e\ge0,
+\]
+其中$f_i(x)$（$1\le i\le r$）为两两互不相伴的不可约多项式。而且当$F$的特征为$0$时，$e=0$；当$F$的特征为素数$p$时，$e\ge0$。（设$f(x)$的首项系数为$1$。）
+\item 设$E$的全部$F$自同构组成的群记作$G$。令$H=\{\sigma\in G\mid f_1^\sigma(x)=f_1(x)\}$（当然取$f_1(x)$的首项系数为$1$）。于是，令
+\[
+G=\sigma_1H\cup\sigma_2H\cup\cdots\cup\sigma_{r'}H,\qquad\sigma_1=1,
+\]
+则有
+\[
+f(x)=\left[\prod_{i=1}^{r'}f_1^{\sigma_i}(x)\right]^{p^e}.
+\]
+从而$r'=r$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先用同构延拓证明自同构群传递地置换各因子，再比较根重数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7splitiso}；\noteref{c7rootiso}；\noteref{c7inseparable}；\noteref{c7normal}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+将$f$在$E[X]$中写成
+\[
+f=\prod_{j=1}^r f_j^{m_j},
+\]
+其中$f_j$两两不同且为首一不可约多项式。取$\Omega$为$f$与一个以$E$为分裂域的$F$上多项式之积的分裂域，故$\Omega/F$有限正规且包含$E$。
+
+对任意$i,j$，取$f_i,f_j$的根$\alpha,\beta\in\Omega$。因$f$在$F$上不可约，$\alpha\mapsto\beta$给出$F(\alpha)\cong F(\beta)$，可延拓为$\Omega$的$F$自同构$\tau$。$E$由一个$F$上多项式的全部根生成，所以$\tau(E)=E$。令$\sigma=\tau|_E$。$f_i^\sigma$为$\beta$在$E$上的首一极小多项式，故
+\[
+f_i^\sigma=f_j.
+\]
+这里$g^\sigma$指对$g$的每个系数施以$\sigma$。因此$G=\Aut_F(E)$在这些因子上传递地作用。
+\begin{enumerate}[label=(\roman*)]
+\item 系数自同构保持次数，且由$f^\sigma=f$及唯一因子分解保持因子的指数，所以所有$\deg f_j$相等，所有$m_j$也相等，记为$m$。
+
+特征0时，不可约多项式均无重根，所以$m=1$。特征$p$时，原笔记的不可分多项式分解给出$f$的每个根有相同重数$p^a$；每个$f_j$的根有重数$p^{b_j}$。自同构保持形式导数及迭代提取$p$次幂的次数，故所有$b_j$相等，记作$b$。比较同一根在$f$中的重数，得
+\[
+m p^b=p^a,\qquad m=p^{a-b}.
+\]
+令$e=a-b\ge0$，即得$f=(f_1\cdots f_r)^{p^e}$。特征0时该式中的指数约定为1。
+\item $H$是$f_1$的稳定子群：恒等映射固定$f_1$，复合与逆也固定$f_1$。并且
+\[
+f_1^\sigma=f_1^\tau
+\quad\Longleftrightarrow\quad \tau^{-1}\sigma\in H
+\quad\Longleftrightarrow\quad \sigma H=\tau H.
+\]
+这里自同构按函数复合相乘。因此不同左陪集对应不同的因子；传递性又说明全部因子都能取得。于是$r'=r$，代入(i)的分解即得
+\[
+f(X)=\left[\prod_{i=1}^{r'}f_1^{\sigma_i}(X)\right]^{p^e}.
+\]
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+传递性要在共同分裂域中证明；共同指数还要比较不可分重数。
+
+\subsection{习题20：有限正规扩张中的可分与纯不可分部分}
+
+\label{ex:7:20}
+
+\paragraph{题目}
+
+设$E/F$为一个有限正规扩张，$G$表示$E$的全部$F$自同构组成的群。证明：
+\begin{enumerate}[label=(\roman*)]
+\item 令$L=\{\alpha\in E\mid\sigma(\alpha)=\alpha,\text{ 对所有的 }\sigma\in G\}$，则$L$是$E$的子域，包含$F$而且$L$是$F$上的纯不可分扩张。$L$叫做$G$的不动子域。
+\item 用$K$表示$F$在$E$内的可分闭包，则$K$在$F$上正规。
+\item $E=LK$，$L\cap K=F$。
+\item 用$G'$表示$K$的全部$F$自同构组成的群，则$G'\cong G$。
+\end{enumerate}
+对每个$\sigma\in G$，$\sigma$在$K$上诱导出$K$的一个$F$自同构$\sigma'$。于是映射$\sigma\mapsto\sigma'$给出$G$到$G'$的同构。
+
+\paragraph{考点与思路}
+
+沿用共轭根与同构延拓的方法，不预先使用伽罗瓦对应。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7inseparable}；\noteref{c7septower}；\noteref{c7splitiso}；\exref{7}{16}。原题：《代数学引论》第三版，书页243--244，扫描PDF第253--254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+先说明所用术语。在特征$p>0$时，代数元$a$纯不可分是指$a^{p^s}\in F$对某个$s\ge0$成立；等价地，它的极小多项式只有一个不同的根。后一等价由极小多项式写成$\psi(X^{p^s})$、$\psi$不可约可分得到。特征0时，纯不可分元只有$F$中元素。
+
+本题还反复使用以下事实：有限正规扩张中的同一$F$上不可约多项式的任意两个根，可以由$E$的某个$F$自同构互相送到。证明是先作两个根生成的单扩张之间的同构，再按\exref{7}{16}的方式延拓。
+\begin{enumerate}[label=(\roman*)]
+\item 所有$\sigma\in G$都固定$0,1$，且对共同不动的$a,b$，也固定$a-b,ab$和$b^{-1}$（$b\ne0$）。所以共同不动点集$L$为包含$F$的子域。
+
+若$a\in L$，其极小多项式的每个根都在$E$内，并为某个$\sigma(a)$，故只能为$a$。所以$a$纯不可分。反之，纯不可分元只有一个共轭根，必为所有$\sigma$固定。因此$L$恰由$E$中在$F$上纯不可分的元素组成。
+\item $K$为$E$中在$F$上可分的元素组成的子域；其为域的理由见原笔记可分扩张的塔式定理及其证明。若不可约$f\in F[X]$在$K$中有根，则它可分，且由$E/F$正规，其全部根在$E$中。这些根仍在$F$上可分，因而均在$K$中。故$K/F$正规。
+\item 同时可分与纯不可分的元素的极小多项式只有一个单根，故次数为1，所以$L\cap K=F$。
+
+特征0时$K=E,L=F$，结论成立。设特征为$p$，任取$a\in E$，其极小多项式为$f(X)=\psi(X^{p^s})$，$\psi$可分，故$a^{p^s}\in K$。将$f$的全部不同的根记为$a_1,\ldots,a_d$，其中包含$a$，并令
+\[
+q(X)=\prod_{j=1}^d(X-a_j).
+\]
+$G$置换这些根，所以固定$q$的每个系数，即$q\in L[X]$。在$LK[X]$中，$a$的极小多项式同时整除$q(X)$与$X^{p^s}-a^{p^s}$。前者无重根，后者只有一个不同的根，故其公因式次数至多为1。于是$a\in LK$。这证明$E\subseteq LK$；反向包含由$L,K\subseteq E$得到，故$E=LK$。
+\item 由(ii)或\exref{7}{15}，每个$\sigma\in G$保持$K$，限制映射
+\[
+\rho:G\longrightarrow G',\qquad\sigma\longmapsto\sigma|_K
+\]
+是群同态。若$\rho(\sigma)=1$，$\sigma$既固定$K$，又按$L$的定义固定$L$，故固定$LK=E$，所以$\rho$单射。
+
+给定$\tau\in G'$，因$E$为某个$F$上多项式在$K$上的分裂域，且$\tau$固定该多项式的系数，分裂域同构延拓定理把$\tau$延拓为$E$的$F$自同构。故$\rho$满射，$G\cong G'$。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+不动域在这里未必等于$F$；不可分部分必须保留。
+
+\subsection{习题21：九元域与八元域的完整运算表}
+
+\label{ex:7:21}
+
+\paragraph{题目}
+
+\begin{enumerate}[label=(\roman*)]
+\item 构造一个$9$个元素的域并给出加法和乘法表。
+\item 构造一个$8$个元素的域并给出加法和乘法表。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+以不可约多项式的商域构造有限域，并用余式运算列出两张表。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simple}；\noteref{c7finitefield}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 在$F_3$中平方只有0和1，故$X^2+1$无根而不可约。取
+\[
+F_9=F_3[X]/(X^2+1),\qquad u=\overline X,\qquad u^2=2.
+\]
+每个元素唯一写成$a+bu$，$a,b\in F_3$，故共有9个元素。商环为域，运算为
+\begin{align*}
+(a+bu)+(c+du)&=(a+c)+(b+d)u,\\
+(a+bu)(c+du)&=(ac+2bd)+(ad+bc)u,
+\end{align*}
+系数均模3计算。完整加法表和乘法表如下。
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|ccccccccc}
+$+$ & $0$ & $1$ & $2$ & $u$ & $u+1$ & $u+2$ & $2u$ & $2u+1$ & $2u+2$\\\hline
+$0$ & $0$ & $1$ & $2$ & $u$ & $u+1$ & $u+2$ & $2u$ & $2u+1$ & $2u+2$\\
+$1$ & $1$ & $2$ & $0$ & $u+1$ & $u+2$ & $u$ & $2u+1$ & $2u+2$ & $2u$\\
+$2$ & $2$ & $0$ & $1$ & $u+2$ & $u$ & $u+1$ & $2u+2$ & $2u$ & $2u+1$\\
+$u$ & $u$ & $u+1$ & $u+2$ & $2u$ & $2u+1$ & $2u+2$ & $0$ & $1$ & $2$\\
+$u+1$ & $u+1$ & $u+2$ & $u$ & $2u+1$ & $2u+2$ & $2u$ & $1$ & $2$ & $0$\\
+$u+2$ & $u+2$ & $u$ & $u+1$ & $2u+2$ & $2u$ & $2u+1$ & $2$ & $0$ & $1$\\
+$2u$ & $2u$ & $2u+1$ & $2u+2$ & $0$ & $1$ & $2$ & $u$ & $u+1$ & $u+2$\\
+$2u+1$ & $2u+1$ & $2u+2$ & $2u$ & $1$ & $2$ & $0$ & $u+1$ & $u+2$ & $u$\\
+$2u+2$ & $2u+2$ & $2u$ & $2u+1$ & $2$ & $0$ & $1$ & $u+2$ & $u$ & $u+1$\\
+\end{tabular}\end{center}\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|ccccccccc}
+$\cdot$ & $0$ & $1$ & $2$ & $u$ & $u+1$ & $u+2$ & $2u$ & $2u+1$ & $2u+2$\\\hline
+$0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$1$ & $0$ & $1$ & $2$ & $u$ & $u+1$ & $u+2$ & $2u$ & $2u+1$ & $2u+2$\\
+$2$ & $0$ & $2$ & $1$ & $2u$ & $2u+2$ & $2u+1$ & $u$ & $u+2$ & $u+1$\\
+$u$ & $0$ & $u$ & $2u$ & $2$ & $u+2$ & $2u+2$ & $1$ & $u+1$ & $2u+1$\\
+$u+1$ & $0$ & $u+1$ & $2u+2$ & $u+2$ & $2u$ & $1$ & $2u+1$ & $2$ & $u$\\
+$u+2$ & $0$ & $u+2$ & $2u+1$ & $2u+2$ & $1$ & $u$ & $u+1$ & $2u$ & $2$\\
+$2u$ & $0$ & $2u$ & $u$ & $1$ & $2u+1$ & $u+1$ & $2$ & $2u+2$ & $u+2$\\
+$2u+1$ & $0$ & $2u+1$ & $u+2$ & $u+1$ & $2$ & $2u$ & $2u+2$ & $u$ & $1$\\
+$2u+2$ & $0$ & $2u+2$ & $u+1$ & $2u+1$ & $u$ & $2$ & $u+2$ & $1$ & $2u$\\
+\end{tabular}\end{center}
+\item $X^3+X+1$在$F_2$中取0、1的值均为1，所以没有一次因子；三次多项式可约必有一次因子，故它不可约。取
+\[
+F_8=F_2[X]/(X^3+X+1),\qquad v=\overline X,\qquad v^3=v+1.
+\]
+余式$ a+bv+cv^2$给出8个元素。由关系$v^3=v+1$逐次相乘，得
+\[
+v^3=v+1,\quad v^4=v^2+v,\quad
+v^5=v^2+v+1,\quad v^6=v^2+1,\quad v^7=1.
+\]
+因此非零元素恰为$1,v,\ldots,v^6$。加法按上述多项式表达式的系数模2相加；非零元素乘法将指数模7相加。两张完整运算表为
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|cccccccc}
+$+$ & $0$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$\\\hline
+$0$ & $0$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$\\
+$1$ & $1$ & $0$ & $v^3$ & $v^6$ & $v$ & $v^5$ & $v^4$ & $v^2$\\
+$v$ & $v$ & $v^3$ & $0$ & $v^4$ & $1$ & $v^2$ & $v^6$ & $v^5$\\
+$v^2$ & $v^2$ & $v^6$ & $v^4$ & $0$ & $v^5$ & $v$ & $v^3$ & $1$\\
+$v^3$ & $v^3$ & $v$ & $1$ & $v^5$ & $0$ & $v^6$ & $v^2$ & $v^4$\\
+$v^4$ & $v^4$ & $v^5$ & $v^2$ & $v$ & $v^6$ & $0$ & $1$ & $v^3$\\
+$v^5$ & $v^5$ & $v^4$ & $v^6$ & $v^3$ & $v^2$ & $1$ & $0$ & $v$\\
+$v^6$ & $v^6$ & $v^2$ & $v^5$ & $1$ & $v^4$ & $v^3$ & $v$ & $0$\\
+\end{tabular}\end{center}\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|cccccccc}
+$\cdot$ & $0$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$\\\hline
+$0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$1$ & $0$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$\\
+$v$ & $0$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$ & $1$\\
+$v^2$ & $0$ & $v^2$ & $v^3$ & $v^4$ & $v^5$ & $v^6$ & $1$ & $v$\\
+$v^3$ & $0$ & $v^3$ & $v^4$ & $v^5$ & $v^6$ & $1$ & $v$ & $v^2$\\
+$v^4$ & $0$ & $v^4$ & $v^5$ & $v^6$ & $1$ & $v$ & $v^2$ & $v^3$\\
+$v^5$ & $0$ & $v^5$ & $v^6$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$\\
+$v^6$ & $0$ & $v^6$ & $1$ & $v$ & $v^2$ & $v^3$ & $v^4$ & $v^5$\\
+\end{tabular}\end{center}
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+表中每个符号均已对应一个唯一的低次余式。
+
+\subsection{习题22：有限域上的不可约多项式计数}
+
+\label{ex:7:22}
+
+\paragraph{题目}
+
+设$F_p=\Z/(p)$，$p$为素数，$f(x)\in F_p[x]$为一个$n$（$n\ge1$）次不可约多项式，$P_n(x)$表示$F_p[x]$中首项系数为$1$的$n$次不可约多项式全体的乘积。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)\mid(x^{p^m}-x)$当且仅当$n\mid m$；
+\item $(x^{p^n}-x)\mid(x^{p^m}-x)$当且仅当$n\mid m$；
+\item $x^{p^n}-x=\prod\limits_{d\mid n}P_d(x)$；
+\item $P_n(x)=\prod\limits_{d\mid n}(x^{p^d}-x)^{\mu(n/d)}$，其中$\mu(n)$为默比乌斯函数；
+\item $F_p$上$n$次不可约多项式（互不相伴）的个数等于
+\[
+N_n=\frac1n\sum_{d\mid n}\mu\left(\frac nd\right)p^d.
+\]
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+用弗罗贝尼乌斯轨道判定根的次数，再对因子乘积及次数作默比乌斯反演。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\noteref{c7frobenius}；\noteref{c7cyclotomic}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+先证明一个所需事实。设$\alpha$为$n$次不可约多项式的根，则$F_p(\alpha)$有$p^n$个元素，因而$\alpha^{p^n}=\alpha$。记$\alpha,\alpha^p,\alpha^{p^2},\ldots$的最小正周期为$d$，则$d\mid n$。轨道多项式
+\[
+g(X)=\prod_{j=0}^{d-1}(X-\alpha^{p^j})
+\]
+的系数被弗罗贝尼乌斯映射固定；满足$c^p=c$的元素恰为$F_p$中元素（$X^p-X$已有$p$个根），故$g\in F_p[X]$。极小多项式整除$g$，所以$n\le d$，结合$d\mid n$得$d=n$。
+\begin{enumerate}[label=(\roman*)]
+\item $f\mid X^{p^m}-X$等价于$\alpha^{p^m}=\alpha$，也就是上述轨道的周期$n$整除$m$。
+\item $X^{p^n}-X$的根集为$p^n$元域，且导数为$-1$，所有根均为单根。若$n\mid m$，迭代弗罗贝尼乌斯映射可知每个根也满足$X^{p^m}-X$，故整除成立。
+
+反之，取$p^n$元域乘法群的生成元$\gamma$，它生成整个域，故在$F_p$上的次数为$n$。若整除成立，则$\gamma^{p^m}=\gamma$，由(i)得$n\mid m$。
+\item 由(i)，$X^{p^n}-X$的首一不可约因子恰为次数$d\mid n$的全部首一不可约多项式。又其导数为$-1$，每个因子只出现一次，故
+\[
+X^{p^n}-X=\prod_{d\mid n}P_d(X).
+\]
+\item 定义$\mu(1)=1$；若正整数$a$含素数平方因子，令$\mu(a)=0$；若$a$为$k$个不同素数之积，令$\mu(a)=(-1)^k$。由素因子子集求和，
+\[
+\sum_{d\mid a}\mu(d)=
+\begin{cases}1,&a=1,\\0,&a>1.\end{cases}
+\]
+将(iii)代入题目右边，在有理函数域$F_p(X)$中计算：
+\begin{align*}
+\prod_{d\mid n}(X^{p^d}-X)^{\mu(n/d)}
+&=\prod_{d\mid n}\prod_{e\mid d}P_e(X)^{\mu(n/d)}\\
+&=\prod_{e\mid n}P_e(X)^{\sum_{e\mid d\mid n}\mu(n/d)}
+=P_n(X).
+\end{align*}
+这也说明右边的分母最终约去，所得确为多项式。
+\item 每个互不相伴类有唯一的首一代表，故$\deg P_d=dN_d$。对(iii)取次数得$p^n=\sum_{d\mid n}dN_d$。乘以$\mu(n/d)$再对$d\mid n$求和，利用(iv)的除数和恒等式，得
+\begin{align*}
+\sum_{d\mid n}\mu(n/d)p^d
+&=\sum_{e\mid n}eN_e\sum_{e\mid d\mid n}\mu(n/d)\\
+&=nN_n.
+\end{align*}
+除以$n$即得所求公式。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+乘积反演在有理函数域中进行；计数反演在整数中进行。
+
+\subsection{习题23：一族特征2多项式的可约性}
+
+\label{ex:7:23}
+
+\paragraph{题目}
+
+证明$x^{2^n}+x+1$当$n\le2$时在$F_2$上不可约，当$n>2$时可约。
+
+\paragraph{考点与思路}
+
+低次逐项排除因子，高次利用根所在有限域的次数上界。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\exref{7}{22}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+题中$n$取正整数；若允许$n=0$，多项式为1，不属于不可约多项式。
+
+当$n=1$时，$X^2+X+1$在$F_2$上无根，故不可约。当$n=2$时，$X^4+X+1$也无根。如果它可约，只能分成两个不可约二次式。$F_2$上唯一的首一不可约二次式为$X^2+X+1$：无根要求常数项为1，代入1又要求一次项系数为1。在模此二次式的商域中，$\alpha^3=1$，因而
+\[
+\alpha^4+\alpha+1=\alpha+\alpha+1=1\ne0.
+\]
+所以二次式也不整除，四次式不可约。
+
+当$n>2$时，取$f_n=X^{2^n}+X+1$的任一根$\alpha$。在特征2中，
+\begin{align*}
+\alpha^{2^n}&=\alpha+1,\\
+\alpha^{2^{2n}}&=(\alpha+1)^{2^n}=\alpha^{2^n}+1=\alpha.
+\end{align*}
+故$\alpha$属于$2^{2n}$元域，其在$F_2$上的次数至多为$2n$。由于$n>2$时$2n<2^n=\deg f_n$，$\alpha$的极小多项式是$f_n$的真因子，$f_n$可约。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+这里根所在域的元素个数为$2^{2n}$，扩张次数才是$2n$。
+
+\subsection{习题24：有限域中的两平方和}
+
+\label{ex:7:24}
+
+\paragraph{题目}
+
+证明有限域的每个元素可表成两个元素的平方和。
+
+\paragraph{考点与思路}
+
+特征2时用平方映射；奇特征时比较两个集合的大小。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+设域有$q$个元素。若特征为2，平方映射为有限域上的单射，故满射。任一$a$可写为$b^2=b^2+0^2$。
+
+若特征不为2，非零平方恰有$(q-1)/2$个：$x^2=y^2$当且仅当$x=\pm y$，且非零时两解不同。令$S$为包含0的平方元集合，则$|S|=(q+1)/2$。
+
+对任意$a$，集合$a-S$也有$(q+1)/2$个元素。因此$|S|+|a-S|=q+1>q$，两个集合必相交。取$s=a-t$，其中$s,t\in S$，写$s=b^2,t=c^2$，即得$a=b^2+c^2$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+计数时必须将0也包括在平方集合中。
+
+\subsection{习题25：纯不可分性的传递性}
+
+\label{ex:7:25}
+
+\paragraph{题目}
+
+证明：若$L/K$是纯不可分扩张而且$K/F$是纯不可分扩张，则$L/F$也是纯不可分扩张。
+
+\paragraph{考点与思路}
+
+对每个元素依次取$p$的幂。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7pure}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+特征0时两个纯不可分扩张都平凡，结论成立。设特征为$p>0$。任取$a\in L$，由$L/K$纯不可分，存在$r\ge0$使$a^{p^r}\in K$；再由$K/F$纯不可分，存在$s\ge0$使
+\[
+(a^{p^r})^{p^s}=a^{p^{r+s}}\in F.
+\]
+所以每个$a$在$F$上纯不可分，$L/F$纯不可分。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+幂指数可以依赖所取元素，不要求统一。
+
+\subsection{习题26：可分元与纯不可分元的合成}
+
+\label{ex:7:26}
+
+\paragraph{题目}
+
+设在一域扩张$K/F$中元素$\alpha$和$\beta$分别是$F$上可分元素和纯不可分元素。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $F(\alpha,\beta)=F(\alpha+\beta)$；
+\item 当$\alpha\ne0,\beta\ne0$时，$F(\alpha,\beta)=F(\alpha\beta)$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先证明可分元可由任意$p$次幂恢复，再消去纯不可分元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7inseparable}；\noteref{c7pure}；\noteref{c7derivative}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+先证所需结论：若$a$在特征$p$的$F$上可分，则对任意$q=p^r$，
+\[
+F(a)=F(a^q).
+\]
+事实上，$a$在$F(a^q)$上的极小多项式既整除其在$F$上的可分极小多项式，又整除只有一个不同根的$X^q-a^q$，故次数为1。
+
+特征0时$\beta\in F$，两问直接由加减$\beta$或除以非零$\beta$成立。以下设特征为$p$，取$q=p^r$使$\beta^q\in F$。
+\begin{enumerate}[label=(\roman*)]
+\item 置$c=\alpha+\beta$，则$\alpha^q=c^q-\beta^q\in F(c)$。由上述结论，$\alpha\in F(\alpha^q)\subseteq F(c)$，继而$\beta=c-\alpha\in F(c)$。故$F(\alpha,\beta)\subseteq F(c)$；反向包含由$c\in F(\alpha,\beta)$得出。
+\item 置$c=\alpha\beta$。因$\beta\ne0$，有$\alpha^q=c^q/\beta^q\in F(c)$。仍得$\alpha\in F(c)$，再由$\alpha\ne0$得$\beta=c/\alpha\in F(c)$。两个包含给出$F(\alpha,\beta)=F(c)$。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+两个非零条件用于除法；恢复可分元的理由不可省略。
+
+\subsection{习题27：纯不可分二项式的不可约性}
+
+\label{ex:7:27}
+
+\paragraph{题目}
+
+设域$F$的特征为素数$p$。证明：若$a\in F$但$a\notin F^p$，则$x^{p^e}-a$（$e\ge1$）在$F$上不可约。
+
+\paragraph{考点与思路}
+
+由唯一根判定极小多项式，再利用$a$不是$p$次幂。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7inseparable}；\noteref{c7pth}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+这里$F^p=\{b^p:b\in F\}$。在代数闭域中取$\alpha^{p^e}=a$。$X^{p^e}-a=(X-\alpha)^{p^e}$只有一个不同的根，所以$\alpha$的首一极小多项式必为
+\[
+X^{p^r}-b,\qquad b\in F,\quad 0\le r\le e.
+\]
+这是不可分多项式形式$\psi(X^{p^r})$在只有一个不同根时的情形：可分的$\psi$必须为一次式。
+
+若$r<e$，则$a=(\alpha^{p^r})^{p^{e-r}}=b^{p^{e-r}}\in F^p$，与条件矛盾。故$r=e$，极小多项式就是$X^{p^e}-a$，它不可约。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+不能仅从多项式只有一个不同根就断言它不可约。
+
+\subsection{习题28：次数与特征互素时的可分性}
+
+\label{ex:7:28}
+
+\paragraph{题目}
+
+设域$F$的特征为素数$p$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item 若多项式$f(x)\in F[x]$不可约而且$f(x)$的次数与$p$互素，则$f(x)$在$F$上可分。
+\item 若有限扩张$K/F$的次数$[K:F]$与$p$互素，则$K/F$是可分扩张。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先用导数判定不可约多项式，再对每个元素使用塔式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7derivative}；\noteref{c7tower}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 记$\deg f=d$，首项系数为$a\ne0$。因$p\nmid d$，$f'$的首项系数$da\ne0$，所以$f'\ne0$。不可约的$f$与较低次的$f'$互素，故$f$无重根，即可分。
+\item 任取$\alpha\in K$。由次数乘法公式，$[F(\alpha):F]\mid[K:F]$，因此其极小多项式的次数与$p$互素。由(i)，$\alpha$可分。每个元素均可分，故$K/F$可分。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+有限扩张的可分性要对每一个元素验证。
+
+\subsection{习题29：由p次幂恢复可分代数元}
+
+\label{ex:7:29}
+
+\paragraph{题目}
+
+设域$F$的特征为素数$p$，$K$为$F$的扩域。证明：$K$的元素$\alpha$在$F$上是代数的而且可分的充要条件是$F(\alpha)=F(\alpha^{p^n})$对所有$n\ge1$都成立。
+
+\paragraph{考点与思路}
+
+必要性沿用第26题；充分性先排除超越元，再排除不可分元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7inseparable}；\exref{7}{26}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+若$\alpha$在$F$上代数可分，\exref{7}{26}证明开头已给出$F(\alpha)=F(\alpha^{p^n})$对所有$n\ge1$成立。
+
+反之，设这些等式全部成立。若$\alpha$超越，则
+\[
+1,\alpha,\ldots,\alpha^{p-1}
+\]
+在$F(\alpha^p)$上线性无关：将一个线性关系的系数通分，会得到$\sum_{j=0}^{p-1}P_j(\alpha^p)\alpha^j=0$，$P_j\in F[X]$；其中不同$j$的单项式次数模$p$不同，故不能互相抵消。超越性迫使所有$P_j$均为零。这与$F(\alpha)=F(\alpha^p)$矛盾，故$\alpha$代数。
+
+将其极小多项式写成$f(X)=\psi(X^{p^e})$，$\psi$不可约可分。若$e>0$，则$\alpha^{p^e}$的极小多项式为$\psi$，所以
+\[
+[F(\alpha^{p^e}):F]=\deg\psi
+<p^e\deg\psi=[F(\alpha):F],
+\]
+违反假设的域相等。于是$e=0$，$f$可分。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+题目没有预设$\alpha$代数，充分性必须补上这一部分。
+
+\subsection{习题30：唯一嵌入与纯不可分性}
+
+\label{ex:7:30}
+
+\paragraph{题目}
+
+证明：一个有限扩张$K/F$纯不可分的充要条件是$K/F$到$K$的正规闭包$E/F$的$F$嵌入只能是恒等嵌入。
+
+\paragraph{考点与思路}
+
+利用共轭根及有限代数扩张的逐元嵌入延拓。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c7rootiso}；\noteref{c7pure}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+若$K/F$纯不可分，任取$F$嵌入$\sigma:K\to E$。特征$p$时，对每个$a\in K$选$q=p^r$使$a^q\in F$，则$\sigma(a)^q=a^q$。域中$X^q-a^q$只有一个不同的根，故$\sigma(a)=a$。特征0时$K=F$，结论也成立。
+
+反之，若$K/F$不纯不可分，有$a\in K$的极小多项式$f\in F[X]$具有至少两个不同的根。$E/F$正规，故可取另一个根$b\in E$，得到嵌入$F(a)\to E$，$a\mapsto b$。
+
+说明它能延拓到$K$。因$K/F$有限，可写$K=F(a,a_2,\ldots,a_s)$。假设嵌入已定义在$D=F(a,a_2,\ldots,a_j)$上，将$a_{j+1}$在$D$上的极小多项式的系数按该嵌入变换。所得不可约多项式整除$a_{j+1}$在$F$上的极小多项式，因为原来的整除式经系数变换仍成立。后者在$E$中完全分裂，所以变换后的多项式在$E$内有根；选择一个根，按单根扩张的同构定理延拓嵌入。有限次后得到$K\to E$的$F$嵌入，并仍把$a$送到$b\ne a$，与唯一性矛盾。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+唯一的是到正规闭包中的嵌入，不仅是$K$自身的自同构。
+
+\subsection{习题31：非单的有限纯不可分扩张}
+
+\label{ex:7:31}
+
+\paragraph{题目}
+
+设$F_p[x,y]$是$F_p$上的二元多项式环，$K=F_p(x,y)$表示$F_p[x,y]$的商域。令$K^p=F$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $F=F_p(x^p,y^p)$；
+\item $K$不是$F$上的单扩张；
+\item 在$K$与$F$之间存在无穷多个中间域。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+按$x,y$的指数模$p$分组，构造一组$p^2$元基。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simpledeg}；\noteref{c7pure}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 任意有理函数的$p$次幂满足
+\[
+\left(\frac{A(x,y)}{B(x,y)}\right)^p
+=\frac{A(x^p,y^p)}{B(x^p,y^p)}\in F_p(x^p,y^p),
+\]
+因为系数属于$F_p$。反之，右边任意有理函数都可按此公式取$p$次根，故$K^p=F_p(x^p,y^p)=F$。
+\item 证明$\{x^iy^j:0\le i,j<p\}$为$K/F$的一组基。每个多项式按两指数模$p$分组，属于这些单项式的$F$线性张成。对非零多项式$B$，$1/B=B^{p-1}/B^p$，且$B^p\in F$，故每个有理函数也在该张成中。
+
+若存在$F$线性关系，将系数在$F_p[x^p,y^p]$中通分，得到
+\[
+\sum_{0\le i,j<p} A_{ij}(x^p,y^p)x^iy^j=0.
+\]
+不同$(i,j)$所含单项式的两指数模$p$不同，不能抵消，故所有$A_{ij}=0$。这证明线性无关，从而$[K:F]=p^2$。
+
+然而每个$a\in K$均满足$a^p\in F$，所以$[F(a):F]\le p$，不可能有$F(a)=K$。因此不是单扩张。
+\item $F$为无限域，因为$x^p$在$F_p$上超越。对$c\in F$令$L_c=F(x+cy)$。由(ii)的基，$x+cy\notin F$，故$[L_c:F]=p$。
+
+若$c\ne d$而$L_c=L_d$，则该域含有
+\[
+y=\frac{(x+cy)-(x+dy)}{c-d},\qquad x=(x+cy)-cy,
+\]
+从而等于$K$，与其次数为$p<p^2$矛盾。因此$L_c$两两不同，给出无穷多个真中间域。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+纯不可分并不保证单扩张；本例每个元素的次数都不超过$p$。
+
+\subsection{习题32：分圆多项式的三个恒等式}
+
+\label{ex:7:32}
+
+\paragraph{题目}
+
+利用$\S6$的公式，证明分圆多项式$\Phi_n$有如下性质：
+\begin{enumerate}[label=(\roman*)]
+\item 设$n=p_1^{r_1}\cdots p_s^{r_s}$，$p_i$为不同素数，$r_i\ge1$，则
+\[
+\Phi_n(x)=\Phi_{p_1\cdots p_s}\left(x^{p_1^{r_1-1}\cdots p_s^{r_s-1}}\right);
+\]
+\item 设$n$为奇数，则$\Phi_{2n}(x)=\Phi_n(-x)$；
+\item 设$p$为素数且$p\nmid n$，则$\Phi_{pn}(x)=\Phi_n(x^p)/\Phi_n(x)$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+使用原笔记的默比乌斯乘积公式；第二问单独保留并说明$n=1$的例外。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7cyclotomic}；\exref{7}{22}。原题：《代数学引论》第三版，书页244--245，扫描PDF第254--255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+采用原笔记中的公式
+\[
+\Phi_n(X)=\prod_{d\mid n}(X^d-1)^{\mu(n/d)},
+\]
+其中含负指数的乘积先在$\Q(X)$中理解，最终为多项式。
+\begin{enumerate}[label=(\roman*)]
+\item 令$r=p_1\cdots p_s$，$k=n/r$。只有$n/d$无平方因子时，$\mu(n/d)$才可能非零。这些$d$恰可写为$ke$，其中$e\mid r$，且$\mu(n/d)=\mu(r/e)$。所以
+\[
+\Phi_n(X)=\prod_{e\mid r}(X^{ke}-1)^{\mu(r/e)}=\Phi_r(X^k).
+\]
+$n=1$时也可按空乘积$r=k=1$理解。
+\item 原题在$n=1$时有例外：$\Phi_2(X)=X+1$，而$\Phi_1(-X)=-X-1$。因此题中等式须限于奇数$n>1$；对全部奇数的统一形式为$\Phi_{2n}(X)=(-1)^{\varphi(n)}\Phi_n(-X)$。
+
+以下设$n>1$为奇数。把$2n$的除数分成$d$和$2d$（$d\mid n$），利用$\mu(2n/d)=-\mu(n/d)$，得
+\begin{align*}
+\Phi_{2n}(X)
+&=\prod_{d\mid n}\left(\frac{X^{2d}-1}{X^d-1}\right)^{\mu(n/d)}\\
+&=\prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
+\end{align*}
+另一方面，每个$d\mid n$为奇数，且$\sum_{d\mid n}\mu(n/d)=0$，故
+\[
+\Phi_n(-X)=\prod_{d\mid n}[-(X^d+1)]^{\mu(n/d)}
+=\prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
+\]
+这就证明了修正条件下的等式。
+\item $p\nmid n$时，$pn$的除数分成$d$、$pd$（$d\mid n$）。同样利用默比乌斯函数的定义，
+\begin{align*}
+\Phi_{pn}(X)
+&=\prod_{d\mid n}(X^d-1)^{-\mu(n/d)}(X^{pd}-1)^{\mu(n/d)}\\
+&=\frac{\Phi_n(X^p)}{\Phi_n(X)}.
+\end{align*}
+左边为多项式，也说明右边确实整除。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+原题条件的例外在解答中说明，不改写题目。
+
+\subsection{习题33：分圆域的最大实子域}
+
+\label{ex:7:33}
+
+\paragraph{题目}
+
+设$\zeta$为复数域中一个本原$n$次单位根，证明$[\Q(\zeta+\zeta^{-1}):\Q]=\tfrac12\varphi(n)$（假定$n>2$）。因而$\Q(\zeta+\zeta^{-1})$是$\Q(\zeta)$的最大实子域。
+
+\paragraph{考点与思路}
+
+将单位根视为其与逆元之和上的二次元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7cyclotomic}；\noteref{c7tower}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+令$t=\zeta+\zeta^{-1}=2\operatorname{Re}\zeta\in\R$。$\zeta$满足
+\[
+X^2-tX+1=0,
+\]
+所以$[\Q(\zeta):\Q(t)]\le2$。因$n>2$，本原$n$次单位根不是实数，而$\Q(t)\subseteq\R$，故该次数恰为2。由分圆域次数公式与塔式，
+\[
+[\Q(t):\Q]=\frac{[\Q(\zeta):\Q]}2=\frac{\varphi(n)}2.
+\]
+进一步，每个$z\in\Q(\zeta)$唯一写成$a+b\zeta$，$a,b\in\Q(t)\subseteq\R$。若$z$为实数，取共轭并相减得$b(\zeta-\zeta^{-1})=0$。因$\zeta\ne\zeta^{-1}$，有$b=0$，故$z\in\Q(t)$。于是
+\[
+\Q(\zeta)\cap\R=\Q(\zeta+\zeta^{-1}),
+\]
+这正是其最大实子域。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+次数相等之外，还应明确证明所有实元素都属于该子域。
+
+\subsection{习题34：代数元的可分p次幂}
+
+\label{ex:7:34}
+
+\paragraph{题目}
+
+设域$F$的特征为素数$p$，$K/F$为一代数扩张。证明：对于每个元素$\alpha\in K$，存在一个适当的方幂$\alpha^{p^r}$使得$\alpha^{p^r}$在$F$上可分。当$[K:F]=n<\infty$时，有$r\le\log n/\log p$。
+
+\paragraph{考点与思路}
+
+直接应用不可约多项式的不可分指数分解。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7inseparable}；\noteref{c7tower}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+将$\alpha$在$F$上的极小多项式写成
+\[
+f(X)=\psi(X^{p^r}),
+\]
+其中$\psi\in F[X]$不可约可分、$r\ge0$。于是$\psi(\alpha^{p^r})=0$，且$\psi$正是$\alpha^{p^r}$的极小多项式，故$\alpha^{p^r}$可分。
+
+若$[K:F]=n$，则由$F(\alpha)\subseteq K$，
+\[
+p^r\le p^r\deg\psi=\deg f=[F(\alpha):F]\le n.
+\]
+取对数得$r\le\log n/\log p$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+应取去除全部不可分重数后的指数，而非任意大的指数来验证上界。
+
+\subsection{习题35：有限扩张的可分闭包}
+
+\label{ex:7:35}
+
+\paragraph{题目}
+
+设域$F$的特征为素数$p$，$K/F$为一个代数扩张。$K^{p^r}$表示集合$\{\alpha^{p^r}\mid\alpha\in K\}$。证明：若$[K:F]<\infty$，则存在一个适当的正整数$r$使得$F(K^{p^r})$在$F$上可分而且是$F$在$K$中的可分闭包。
+
+\paragraph{考点与思路}
+
+对有限生成元统一取$p$次幂，使剩余扩张纯不可分。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7septower}；\noteref{c7pure}；\exref{7}{34}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+写$K=F(\alpha_1,\ldots,\alpha_s)$。由\exref{7}{34}，选取正整数$r$，使每个$\alpha_i^{p^r}$都在$F$上可分；若原来所需指数为0，可增大为1。增大指数仍可分，因为可分扩张的子域仍可分。
+
+令$q=p^r$，$L=F(K^q)$。弗罗贝尼乌斯公式对有理式同样成立，因而
+\[
+L=F(\alpha_1^q,\ldots,\alpha_s^q).
+\]
+这里包含“$\supseteq$”直接成立；反向包含由$\beta\in K$的任意有理式取$q$次幂后，系数仍在$F$中得到。故$L/F$有限可分。
+
+对每个$\beta\in K$有$\beta^q\in L$，所以$K/L$纯不可分。若$\beta$在$F$上可分，则它在$L$上的极小多项式整除一个$F$上的可分多项式，所以也可分；同时它在$L$上纯不可分。因此其极小多项式次数为1，$\beta\in L$。反之$L$的每个元素均在$F$上可分，故$L$正是$F$在$K$中的可分闭包。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+统一指数依赖有限生成性；确定闭包还要证明包含所有可分元。
+
+\subsection{习题36：有限单扩张的必要条件}
+
+\label{ex:7:36}
+
+\paragraph{题目}
+
+设$K/F$为有限扩张。证明：若$K/F$为单扩张，则域特征$\chi(F)=0$或者$\chi(F)=p>0$，而且$[K:F(K^p)]\le p$。
+
+\paragraph{考点与思路}
+
+在$F(K^p)$上，生成元满足一个$p$次方程。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simpledeg}；\noteref{c7pure}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+特征0时已满足题目的第一种情形。设特征为$p>0$，且$K=F(\alpha)$。有
+\[
+F(K^p)=F(\alpha^p),
+\]
+因为$K$中每个有理式的$p$次幂均为$\alpha^p$与$F$中系数的有理式，而$\alpha^p\in K^p$。$\alpha$在此域上满足$X^p-\alpha^p=0$，故
+\[
+[K:F(K^p)]=[F(\alpha):F(\alpha^p)]\le p.
+\]
+
+\end{proof}
+
+\paragraph{复习提示}
+
+$K^p$不一定包含$F$，故需要写$F(K^p)$。
+
+\subsection{习题37：有限单扩张的充分条件}
+
+\label{ex:7:37}
+
+\paragraph{题目}
+
+设$K/F$为有限扩张。证明：若域特征$\chi(F)=0$或者$\chi(F)=p>0$，而且$[K:F(K^p)]\le p$，则$K/F$是单扩张。
+
+\paragraph{考点与思路}
+
+反复取$p$次幂，直到到达可分闭包，再用本原元素定理。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7primitive}；\noteref{c7pure}；\exref{7}{35}；\exref{7}{1}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+特征0时有限扩张可分，由原笔记本原元素定理即为单扩张。以下设特征为$p>0$。令
+\[
+F_i=F(K^{p^i}),\qquad i\ge0,
+\]
+故$F_0=K$，$F_{i+1}\subseteq F_i$。$K/F_1$纯不可分，且每个元素的$p$次幂在$F_1$中。逐次添加有限多个生成元，每一步次数为1或$p$，故$[K:F_1]$为$p$的幂。由假设，它只能为1或$p$。
+
+若$K=F_1=F(K^p)$，对此等式取$p^i$次幂并与$F$合成，可得$F_i=F_{i+1}$，所以全部$F_i=K$。由\exref{7}{35}，充分大的$i$使$F_i$为可分闭包，故$K/F$本身可分，由本原元素定理为单扩张。
+
+若$[K:F_1]=p$，取$\alpha\in K\setminus F_1$，则由\exref{7}{1}，$K=F_1(\alpha)$。对该等式取$p^i$次幂再与$F$合成，得到
+\[
+F_i=F_{i+1}(\alpha^{p^i})\qquad(i\ge0).
+\]
+由此归纳得$K=F_i(\alpha)$对每个$i$成立：已知$K=F_i(\alpha)$时，代入上式，并利用$\alpha^{p^i}\in F(\alpha)$即可。
+
+选$r$使$F_r=L$为$F$在$K$中的可分闭包。有限可分扩张$L/F$有本原元素$\beta$，于是$K=F(\alpha,\beta)$。原笔记本原元素定理允许有限个代数生成元中至多一个不预设可分；这里$\beta$可分，所以再次应用该定理得$K/F$单扩张。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+需要原笔记中允许一个不可分生成元的本原元素定理，而不只是有限可分版本。
+
+\subsection{习题38：代数单扩张的中间域}
+
+\label{ex:7:38}
+
+\paragraph{题目}
+
+设$K/F$为一个代数单扩张。令$K=F(\theta)$，设$L$为$K/F$的任一中间域。证明：$\theta$在$L$上的极小多项式$g(x)=x^r+a_1x^{r-1}+\cdots+a_r$的系数$a_1,\ldots,a_r$在$F$上生成的子域$F(a_1,\ldots,a_r)$就是$L$。并由此进一步证明，代数单扩张$K/F$只有有限多个中间域。
+
+\paragraph{考点与思路}
+
+以极小多项式的系数生成子域，再比较两个次数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simpledeg}；\noteref{c7tower}；\noteref{c4ufd}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+令$L_0=F(a_1,\ldots,a_r)\subseteq L$。$g\in L_0[X]$且$g(\theta)=0$；它在$L[X]$中不可约，故在较小的$L_0[X]$中也不可约。因此
+\[
+[K:L_0]=[L_0(\theta):L_0]=r=[L(\theta):L]=[K:L].
+\]
+塔式给出$[K:L_0]=[K:L][L:L_0]$，故$[L:L_0]=1$，即$L=L_0$。
+
+设$f$为$\theta$在$F$上的首一极小多项式。每个中间域$L$对应的$g$均为$f$在$K[X]$中的首一因子。将$f$在$K[X]$中分解为有限多个首一不可约因子的幂，首一因子由每个指数的有限种选择确定，所以只有有限多个。由上段，$g$又唯一确定$L$，因此中间域只有有限多个。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+系数生成的域等于中间域，需用不可约性和塔式证明。
+
+\subsection{习题39：有限多个中间域推出单扩张}
+
+\label{ex:7:39}
+
+\paragraph{题目}
+
+设$F$为一个无限域，$K/F$为一个代数扩张。证明：若$K/F$只有有限多个中间域，则对于任意元素$\alpha,\beta\in K$，$F(\alpha)$和$F(\beta)$在$K$内的复合域仍然是$F$上的一个单扩张。由此进一步证明，若代数扩张$K/F$只有有限多个中间域，则$K/F$是一个单扩张。
+
+\paragraph{考点与思路}
+
+无限域上比较$\alpha+c\beta$生成的域，再用最大次数；有限域另论。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\noteref{c7tower}；\exref{7}{3}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+先设$F$无限。对每个$c\in F$，令$L_c=F(\alpha+c\beta)$。中间域只有有限多个，而$c$有无限种取值，故存在$c\ne d$使$L_c=L_d$。于是该域含有
+\[
+\beta=\frac{(\alpha+c\beta)-(\alpha+d\beta)}{c-d},\qquad
+\alpha=(\alpha+c\beta)-c\beta.
+\]
+它既包含$F(\alpha,\beta)$，又包含于后者，所以$F(\alpha,\beta)=L_c$为单扩张。
+
+进一步，所有$F(a)$，$a\in K$，也只有有限多个，且因$a$代数，其次数均有限。选取其中次数最大的一个$F(\alpha)$。任取$\beta\in K$，上段表明$F(\alpha,\beta)=F(\gamma)$。由最大性及包含关系，
+\[
+[F(\alpha):F]\le[F(\gamma):F]\le[F(\alpha):F].
+\]
+故$F(\gamma)=F(\alpha)$，$\beta\in F(\alpha)$。于是$K=F(\alpha)$。
+
+若$F$为有限域，每个$F(a)$都是有限集合。因这样的子域只有有限多个，且$K=\bigcup_{a\in K}F(a)$，$K$也是有限域。取$K^*$的生成元$\theta$，则$F(\theta)$包含$K$的每个非零元素，故等于$K$。这也证明了第二个结论在有限基域情形成立。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+不能未经说明把代数扩张当作有限扩张；最大次数论证补足了这一点。
+
+\subsection{习题40：单扩张的中间域仍为单扩张}
+
+\label{ex:7:40}
+
+\paragraph{题目}
+
+证明单扩张$K/F$的中间域$L/F$是一个单扩张。
+
+\paragraph{考点与思路}
+
+代数情形衔接前两题；超越情形证明有理函数域的中间域定理。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simple}；\noteref{c7tower}；\noteref{c4gauss}；\exref{7}{38}；\exref{7}{39}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+若$K/F$代数，由\exref{7}{38}，$K/F$只有有限多个中间域，故$L/F$亦只有有限多个中间域。由\exref{7}{39}，$L/F$为单扩张。
+
+以下处理原题没有排除的超越情形，给出所需证明。写$K=F(t)$，$t$在$F$上超越。$L=F$时可写$L=F(0)$；设$L\ne F$。对非恒定有理函数$u=P(t)/Q(t)$，取互素的$P,Q\in F[t]$，定义其次数为$\max(\deg P,\deg Q)$。在$L\setminus F$中选取此次数最小的$u$，记其次数为$m>0$。
+
+令
+\[
+R(X)=P(X)-uQ(X)\in L[X].
+\]
+$\deg_X R=m$：最高次项若抵消会使$u$等于$F$中的系数之比，与$u\notin F$矛盾。且$R(t)=0$，故$t$在$L$上代数。令$f\in L[X]$为其首一极小多项式，$n=\deg f\le m$。我们证明$n=m$。
+
+设$n<m$。在$F[t,X]$中考虑
+\[
+D(t,X)=P(X)Q(t)-P(t)Q(X).
+\]
+视为$F[t]$上的$X$多项式，$D$为本原多项式。说明如下：写$P(X)=\sum p_jX^j,Q(X)=\sum q_jX^j$。因$P,Q$不成比例，存在$i,j$使$p_iq_j-p_jq_i\ne0$。若某个$h(t)$整除$D$的所有系数$p_jQ(t)-q_jP(t)$，对上述两系数作线性组合可知$h$同时整除$P(t),Q(t)$，故由互素性$h$为单位。
+
+因$f\mid R$，在商域$F(t)[X]$中有一个次数分别为$n,m-n$的分解。将两个因子通分并除去各自的系数公因子，由高斯引理，得到
+\[
+D(t,X)=cA(t,X)B(t,X),\qquad c\in F^*,
+\]
+其中$A,B\in F[t,X]$对$X$本原，$A$在$F(t)[X]$中与$f$相伴，且$\deg_X A=n,\deg_X B=m-n>0$。常数$c$属于$F^*$的理由是$D,A,B$均本原，比较内容后两边的比例因子只能为$F[t]$的单位。
+
+将$A$除以其$X$首项系数得到$f$。$f$至少有一个系数不属于$F$，否则非零的$f\in F[X]$会以超越元$t$为根。这个非常数系数属于$L$，是$A$的两个系数之比；约分后的有理函数次数至多为$\deg_t A$。由$m$的最小性，
+\[
+m\le\deg_t A.
+\]
+另一方面，$\deg_t D=m$，其理由与$\deg_XR=m$相同：$P,Q$不成比例，最高次$t$项不可能作为$X$多项式恒等消失。把乘积视为$F[X][t]$中的乘积，次数相加，所以
+\[
+m=\deg_t D=\deg_t A+\deg_t B.
+\]
+因此$\deg_t B=0$，即$B\in F[X]$为非常数多项式。
+
+取$B$的一个不可约因子$b\in F[X]$，在扩域中取其根$\eta$。由$b(X)\mid D(t,X)$，得到
+\[
+P(\eta)Q(t)-Q(\eta)P(t)=0.
+\]
+$P,Q$的上述非零二阶系数行列式在扩域中仍非零，所以该恒等式迫使$P(\eta)=Q(\eta)=0$。但互素多项式满足贝祖等式$UP+VQ=1$，代入$\eta$矛盾。因此$n<m$不可能，$n=m$。
+
+最后，$t$在$F(u)$上也满足$m$次方程$R$，所以
+\[
+m=[F(t):L]\le[F(t):F(u)]\le m.
+\]
+由塔式$[F(t):F(u)]=[F(t):L][L:F(u)]$，得$[L:F(u)]=1$，故$L=F(u)$。超越情形也得证。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+本题未写“代数”，故需包括超越单扩张；后半证明为本册补写。
+
+\subsection{习题41：有理高斯域的范数群}
+
+\label{ex:7:41}
+
+\paragraph{题目}
+
+设$F=\Q(\sqrt{-1})$。试决定$F$到$\Q$的范数群
+\[
+N_{\Q}^{F}(F^*)=\{N_{\Q}^{F}(\alpha)\mid\alpha\in F^*\}
+\]
+（参看第四章习题18）。
+
+\paragraph{考点与思路}
+
+先写出范数，再用第四章两平方和判据描述像。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7norm}；\exref{4}{18}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+对$z=x+yi\in\Q(i)$，$x,y\in\Q$，乘法映射在基$1,i$下的矩阵及范数为
+\[
+\begin{pmatrix}x&-y\\y&x\end{pmatrix},\qquad N_\Q^{\Q(i)}(z)=x^2+y^2.
+\]
+因此非零元的范数为正有理数。对素数$\ell$，记$v_\ell(r)$为正有理数$r$的分解中$\ell$的整数指数（分母中的指数取负）。所求群为
+\[
+\left\{r\in\Q_{>0}:v_\ell(r)\text{为偶数，对每个素数 }\ell\equiv3\pmod4\right\}.
+\]
+证明这一描述。若$r=x^2+y^2$，通分写成$r=(a^2+b^2)/d^2$，$a,b,d\in\Z,d\ne0$。由\exref{4}{18}，整数$a^2+b^2>0$中每个$\ell\equiv3\pmod4$的指数为偶数，减去分母的偶指数后仍为偶数。
+
+反之，将$r=A/B>0$写成正整数的既约分数。若上述指数条件成立，因$\gcd(A,B)=1$，每个$\ell\equiv3\pmod4$在$A,B$中的指数均为偶数，故在$AB$中也是偶数。再次由\exref{4}{18}，有$AB=a^2+b^2$。于是
+\[
+r=\frac{AB}{B^2}=\left(\frac aB\right)^2+\left(\frac bB\right)^2
+=N_\Q^{\Q(i)}\left(\frac aB+\frac bB i\right).
+\]
+所写集合确为乘法群，因各$v_\ell$在乘法下相加、取逆时变号，偶数条件保持。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+范数像并非全部正有理数，例如3不是像。
+
+\subsection{习题42：有限域范数的满射性}
+
+\label{ex:7:42}
+
+\paragraph{题目}
+
+设$K=GF(p^n)$。直接证明$K$到子域$F_p$的范数群$N_{F_p}^{K}(K^*)=F_p^*$。
+
+\paragraph{考点与思路}
+
+直接计算一个乘法群生成元的范数及其阶。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\noteref{c7frobenius}；\noteref{c7norm}；\noteref{c7normconjugate}；\exref{7}{22}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+取$K^*$的生成元$\zeta$，其阶为$p^n-1$，且$K=F_p(\zeta)$。由弗罗贝尼乌斯轨道论证，$\zeta$的全部共轭根为$\zeta,\zeta^p,\ldots,\zeta^{p^{n-1}}$。根据原笔记单扩张范数的共轭乘积公式，
+\[
+N_{F_p}^K(\zeta)=\prod_{j=0}^{n-1}\zeta^{p^j}
+=\zeta^s,\qquad s=1+p+\cdots+p^{n-1}=\frac{p^n-1}{p-1}.
+\]
+$\zeta^s$的阶为$(p^n-1)/s=p-1$。范数按定义属于$F_p$，且非零，因此$\zeta^s$生成$F_p^*$。范数的乘法性给出$N(\zeta^k)=N(\zeta)^k$，故每个$F_p^*$中的元素均为范数。反向包含由范数的定义成立，所以$N_{F_p}^K(K^*)=F_p^*$。$p=2$时$p-1=1$，同一计算给出平凡目标群。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+只需计算一个生成元的像，不必使用伽罗瓦对应。
+
+\subsection{习题43：复数域到实数域的范数群}
+
+\label{ex:7:43}
+
+\paragraph{题目}
+
+证明复数域$\C$到实数域$\R$的范数群$N_{\R}^{\C}(\C^*)=\R^+=\{\alpha\in\R\mid\alpha>0\}$。
+
+\paragraph{考点与思路}
+
+以实基$1,i$计算乘法映射的行列式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7norm}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+任取$z=a+bi\in\C$，$a,b\in\R$。乘以$z$的$\R$线性变换在基$1,i$下的矩阵为
+\[
+\begin{pmatrix}a&-b\\b&a\end{pmatrix},
+\]
+故$N_\R^\C(z)=a^2+b^2$。若$z\ne0$，至少一个实系数非零，所以该值严格大于0，得到$N_\R^\C(\C^*)\subseteq\R^+$。
+
+反之，对任意$r>0$，实数$\sqrt r$为非零复数，且$N_\R^\C(\sqrt r)=(\sqrt r)^2=r$。因此$\R^+\subseteq N_\R^\C(\C^*)$，两边相等。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+范数的定义是乘法映射的行列式；本例由此得到模的平方。

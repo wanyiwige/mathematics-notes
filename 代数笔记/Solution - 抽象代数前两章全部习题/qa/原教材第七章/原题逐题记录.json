@@ -1,0 +1,350 @@
+{
+  "source_pdf": "D:\\四川大学学习资料\\四川大学大二教材\\代数学引论, 第三版 -- 聂灵沼, 丁石孙 .pdf",
+  "pages": "书页242--245 / PDF252--255",
+  "questions": [
+    {
+      "exercise": 1,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "设$K/F$为一个有限域扩张，且$[K:F]=p$为一素数。证明：任一元素$\\alpha\\in K\\setminus F$在$F$上生成$K$，即$K=F(\\alpha)$。",
+      "question_sha256": "acea93897f0d72d5c0e2c1895f6f423216dbecc1d0177fa983a0f970f66d0f86"
+    },
+    {
+      "exercise": 2,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "设$K/F$为一有限扩张，$\\alpha\\in K$是$F$上一个$n$次元素，证明$n\\mid[K:F]$。",
+      "question_sha256": "e6744a9636de6878e66120a64c9109e3b47f015c638332485f2f35f93dcc77e8"
+    },
+    {
+      "exercise": 3,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "设$L,M$为域$K$的两个子域，$K$中包含$L$和$M$的一切子域的交叫做子域$L$和$M$在$K$中的复合域，记作$LM$。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item 设$L\\cap M=F$，若$L$和$M$分别由子集$S$和$T$在$F$上生成，即$L=F(S)$、$M=F(T)$，则$LM=F(S\\cup T)$。\n\\item 若$L$由子集$S$在$F$上生成，则$LM=M(S)$。\n\\item $LM\\supseteq L\\cup M$。在什么条件下等号成立？\n\\end{enumerate}",
+      "question_sha256": "f3164a99f5fa4d814517d06f6116d272b0c75ab4ea383c01bd0b99edeb1bb146"
+    },
+    {
+      "exercise": 4,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "设$K$为$F$上域扩张。证明：如果$u\\in K$是$F$上代数元而且次数为奇数，则$u^2$也是$F$上奇次代数元而且$F(u)=F(u^2)$。",
+      "question_sha256": "a6faf4550ffb62ca510b43076f25e0e80f1a2081f06b5918bada8688694390be"
+    },
+    {
+      "exercise": 5,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "证明：若$x^n-a\\in F[x]$不可约，则对于任一正整数$m\\mid n$，$x^m-a$在$F$上也不可约。",
+      "question_sha256": "c51f6fae3bf1dbe63149d0b9b317cfeb8bb09676c4132e4e307415b3eed77d73"
+    },
+    {
+      "exercise": 6,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "求下列扩域的一基：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $K=\\Q(\\sqrt2,\\sqrt3)$；\n\\item $K=\\Q(\\sqrt3,\\sqrt{-1},\\omega)$，其中$\\omega=\\tfrac12(-1+\\sqrt{-3})$。\n\\end{enumerate}",
+      "question_sha256": "74184a9f9554cf9d1d07438422cb6132ea57cd68064763b0c34e8772d4f0753d"
+    },
+    {
+      "exercise": 7,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "证明在$\\Q(\\sqrt{-1})$和$\\Q(\\sqrt2)$之间不存在在$\\Q$同构。",
+      "question_sha256": "71b6c2639c9b29722c5ff893ae59f328c2e77a8043670029aba5e1f36f63fa2e"
+    },
+    {
+      "exercise": 8,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "设$L$和$M$为域扩张$K/F$中的中间域。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $[LM:F]$有限当且仅当$[L:F]$和$[M:F]$都有限；\n\\item $[LM:F]\\le[L:F][M:F]$；\n\\item 若$[L:F]$与$[M:F]$互素，则(ii)中等式成立；\n\\item 若$L/F$和$M/F$都是代数的，则$LM/F$也是代数的。\n\\end{enumerate}",
+      "question_sha256": "302532e8d3926b9953756e75eca0deaab4afca528558c106ca8dc46d022604f7"
+    },
+    {
+      "exercise": 9,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 242,
+      "text": "证明：若$K/F$是一个代数扩张，则$K$的任一个$F$自同态是一个$F$自同构。",
+      "question_sha256": "dc4a0610ed4912e7f1ead40b5fc31903e16f2477e14cc78502bcafc5f1db8a4b"
+    },
+    {
+      "exercise": 10,
+      "book_page": 242,
+      "pdf_page": 252,
+      "end_book_page": 243,
+      "text": "决定下列多项式在有理数域上的分裂域：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $f(x)=x^4-2$；\n\\item $f(x)=x^3-2x-2$；\n\\item $f(x)=x^3-3x-1$。\n\\end{enumerate}",
+      "question_sha256": "50c94b9c60ff09074a3c4cefdfff50c00e4c61bdf699c5af4bec6cd19e37a953"
+    },
+    {
+      "exercise": 11,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "决定$x^{p^e}-1$（$e\\ge1$）在特征$p$的素域$F_p=\\Z/(p)$上的分裂域。",
+      "question_sha256": "3a81c8e5ce509c961e536d5e2f754a1a56f241eb798e1230501fae5c5fbf1f75"
+    },
+    {
+      "exercise": 12,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "决定$x^6+2x^3+2$在$F_3=\\Z/(3)$上的分裂域。",
+      "question_sha256": "7f55f251a9d91205a9c4916fd77aea09fba2537af3c78e8ee065c6b54d27add7"
+    },
+    {
+      "exercise": 13,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$E$是多项式$f(x)\\in F[x]$在$F$上的分裂域，$K$为$E/F$的一个中间域，证明$E$也是$f(x)$在$K$上的分裂域。",
+      "question_sha256": "33731e51969da3240e1e0936f78391a4048bf80a8bbb7de2da0556ff48c73f31"
+    },
+    {
+      "exercise": 14,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$F\\subset K\\subset L$是代数扩张链。如果$L/K$和$K/F$都是正规的，问$L/F$是否是正规的？",
+      "question_sha256": "e151e2f911234cb79ac9890ff1a347e043f3310d3d87bf8f59da549ef59408ef"
+    },
+    {
+      "exercise": 15,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "证明：若域扩张$E/F$的中间域$K$在$F$上正规，则$K$关于$E/F$是稳定的，即对于$E$的任一个$F$自同构$\\sigma$恒有$\\sigma(K)=K$。",
+      "question_sha256": "f985764c04e8ac971689776b71b032f25dfaefe30dc215e5653f55e1d5c10f4a"
+    },
+    {
+      "exercise": 16,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$E/F$为有限正规，$K$为它的中间域。证明：$K$在$F$上正规的充要条件是$K$关于$E/F$是稳定的。",
+      "question_sha256": "5d60a610ac78ca353b18e2f089a5baabc2bf762ad2284a6641d681450078b0ce"
+    },
+    {
+      "exercise": 17,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$K,L$是域扩张$E/F$的两个中间域。证明：如果$K/F$和$L/F$都正规，则复合域$KL$和$K\\cap L$在$F$上都正规。",
+      "question_sha256": "0898e0ce137821c540c1b744745c3a7d05bb4167230213b2ebd588a3fa8e7eb8"
+    },
+    {
+      "exercise": 18,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$K,L$是域扩张$E/F$的两个中间域。证明：如果$K/F$正规，则$KL$在$L$上正规。",
+      "question_sha256": "3092adf2b8ae198cf1d3a3d83d0c2ace4266ee3fca2886bd390de31bcd87430a"
+    },
+    {
+      "exercise": 19,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 243,
+      "text": "设$E/F$为有限正规扩张，$f(x)\\in F[x]$在$F$上不可约。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $f(x)$在$E$上分解成次数相等的不可约多项式$f_1(x),f_2(x),\\ldots,f_r(x)$的同方幂的乘积，即\n\\[\nf(x)=[f_1(x)f_2(x)\\cdots f_r(x)]^{p^e},\\qquad e\\ge0,\n\\]\n其中$f_i(x)$（$1\\le i\\le r$）为两两互不相伴的不可约多项式。而且当$F$的特征为$0$时，$e=0$；当$F$的特征为素数$p$时，$e\\ge0$。（设$f(x)$的首项系数为$1$。）\n\\item 设$E$的全部$F$自同构组成的群记作$G$。令$H=\\{\\sigma\\in G\\mid f_1^\\sigma(x)=f_1(x)\\}$（当然取$f_1(x)$的首项系数为$1$）。于是，令\n\\[\nG=\\sigma_1H\\cup\\sigma_2H\\cup\\cdots\\cup\\sigma_{r'}H,\\qquad\\sigma_1=1,\n\\]\n则有\n\\[\nf(x)=\\left[\\prod_{i=1}^{r'}f_1^{\\sigma_i}(x)\\right]^{p^e}.\n\\]\n从而$r'=r$。\n\\end{enumerate}",
+      "question_sha256": "fcecdd9410e409da9106f500f65a0e3fdadf437de272a04b2b73fd5ae7208443"
+    },
+    {
+      "exercise": 20,
+      "book_page": 243,
+      "pdf_page": 253,
+      "end_book_page": 244,
+      "text": "设$E/F$为一个有限正规扩张，$G$表示$E$的全部$F$自同构组成的群。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item 令$L=\\{\\alpha\\in E\\mid\\sigma(\\alpha)=\\alpha,\\text{ 对所有的 }\\sigma\\in G\\}$，则$L$是$E$的子域，包含$F$而且$L$是$F$上的纯不可分扩张。$L$叫做$G$的不动子域。\n\\item 用$K$表示$F$在$E$内的可分闭包，则$K$在$F$上正规。\n\\item $E=LK$，$L\\cap K=F$。\n\\item 用$G'$表示$K$的全部$F$自同构组成的群，则$G'\\cong G$。\n\\end{enumerate}\n对每个$\\sigma\\in G$，$\\sigma$在$K$上诱导出$K$的一个$F$自同构$\\sigma'$。于是映射$\\sigma\\mapsto\\sigma'$给出$G$到$G'$的同构。",
+      "question_sha256": "f4862c500bbe2035db26a5efc6d7ec2d6e7d8279d714b42bdff07b082baf05be"
+    },
+    {
+      "exercise": 21,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "\\begin{enumerate}[label=(\\roman*)]\n\\item 构造一个$9$个元素的域并给出加法和乘法表。\n\\item 构造一个$8$个元素的域并给出加法和乘法表。\n\\end{enumerate}",
+      "question_sha256": "d3697127284833f097c306b718b37a5654cab139b24dbc36d724b12644bc62b1"
+    },
+    {
+      "exercise": 22,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设$F_p=\\Z/(p)$，$p$为素数，$f(x)\\in F_p[x]$为一个$n$（$n\\ge1$）次不可约多项式，$P_n(x)$表示$F_p[x]$中首项系数为$1$的$n$次不可约多项式全体的乘积。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $f(x)\\mid(x^{p^m}-x)$当且仅当$n\\mid m$；\n\\item $(x^{p^n}-x)\\mid(x^{p^m}-x)$当且仅当$n\\mid m$；\n\\item $x^{p^n}-x=\\prod\\limits_{d\\mid n}P_d(x)$；\n\\item $P_n(x)=\\prod\\limits_{d\\mid n}(x^{p^d}-x)^{\\mu(n/d)}$，其中$\\mu(n)$为默比乌斯函数；\n\\item $F_p$上$n$次不可约多项式（互不相伴）的个数等于\n\\[\nN_n=\\frac1n\\sum_{d\\mid n}\\mu\\left(\\frac nd\\right)p^d.\n\\]\n\\end{enumerate}",
+      "question_sha256": "1fca24b12a42f088b3b411e1378a0b1606ecca5983832692001cc326450b4d4e"
+    },
+    {
+      "exercise": 23,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "证明$x^{2^n}+x+1$当$n\\le2$时在$F_2$上不可约，当$n>2$时可约。",
+      "question_sha256": "a793e0d38c3d44d2644248b70f029cf99d4725917b77e9426678907b5ec09b43"
+    },
+    {
+      "exercise": 24,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "证明有限域的每个元素可表成两个元素的平方和。",
+      "question_sha256": "fccd95f65961c8ebceed53707b2f1eede8733bc76e62f53b534c1eb0847c6eb7"
+    },
+    {
+      "exercise": 25,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "证明：若$L/K$是纯不可分扩张而且$K/F$是纯不可分扩张，则$L/F$也是纯不可分扩张。",
+      "question_sha256": "5a38fc029b803ba5e70df630b35b5251de46011545758c6ab17f9f28c19c7275"
+    },
+    {
+      "exercise": 26,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设在一域扩张$K/F$中元素$\\alpha$和$\\beta$分别是$F$上可分元素和纯不可分元素。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $F(\\alpha,\\beta)=F(\\alpha+\\beta)$；\n\\item 当$\\alpha\\ne0,\\beta\\ne0$时，$F(\\alpha,\\beta)=F(\\alpha\\beta)$。\n\\end{enumerate}",
+      "question_sha256": "df6fcb3f612650f95bd2b366e600cb6e18405dc48895a42a2b3eca8d36d4d942"
+    },
+    {
+      "exercise": 27,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设域$F$的特征为素数$p$。证明：若$a\\in F$但$a\\notin F^p$，则$x^{p^e}-a$（$e\\ge1$）在$F$上不可约。",
+      "question_sha256": "aa2bae57ac16d4d26e30b8c9e85ef6e64b4bbdf5fd00ca25b75103f4d4f18ffa"
+    },
+    {
+      "exercise": 28,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设域$F$的特征为素数$p$。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item 若多项式$f(x)\\in F[x]$不可约而且$f(x)$的次数与$p$互素，则$f(x)$在$F$上可分。\n\\item 若有限扩张$K/F$的次数$[K:F]$与$p$互素，则$K/F$是可分扩张。\n\\end{enumerate}",
+      "question_sha256": "33874c3b8eeef1f115807169a14b70f2bdd3f79b8517e42ba824b69dac8ba34a"
+    },
+    {
+      "exercise": 29,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设域$F$的特征为素数$p$，$K$为$F$的扩域。证明：$K$的元素$\\alpha$在$F$上是代数的而且可分的充要条件是$F(\\alpha)=F(\\alpha^{p^n})$对所有$n\\ge1$都成立。",
+      "question_sha256": "77ab3b6fce0b6e163785fbcc06bf08ea01719ae944f06f371dd2acc0bd1673cd"
+    },
+    {
+      "exercise": 30,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "证明：一个有限扩张$K/F$纯不可分的充要条件是$K/F$到$K$的正规闭包$E/F$的$F$嵌入只能是恒等嵌入。",
+      "question_sha256": "d70ed4e94a1717ab5bc8d578ea9c62c9b47b04ba0e1a58c809a11c31ae638a7d"
+    },
+    {
+      "exercise": 31,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 244,
+      "text": "设$F_p[x,y]$是$F_p$上的二元多项式环，$K=F_p(x,y)$表示$F_p[x,y]$的商域。令$K^p=F$。证明：\n\\begin{enumerate}[label=(\\roman*)]\n\\item $F=F_p(x^p,y^p)$；\n\\item $K$不是$F$上的单扩张；\n\\item 在$K$与$F$之间存在无穷多个中间域。\n\\end{enumerate}",
+      "question_sha256": "d642fd51d0cf22784cfd1a6c0a2dcfb97dbec47683f84112640ecafd5a416858"
+    },
+    {
+      "exercise": 32,
+      "book_page": 244,
+      "pdf_page": 254,
+      "end_book_page": 245,
+      "text": "利用$\\S6$的公式，证明分圆多项式$\\Phi_n$有如下性质：\n\\begin{enumerate}[label=(\\roman*)]\n\\item 设$n=p_1^{r_1}\\cdots p_s^{r_s}$，$p_i$为不同素数，$r_i\\ge1$，则\n\\[\n\\Phi_n(x)=\\Phi_{p_1\\cdots p_s}\\left(x^{p_1^{r_1-1}\\cdots p_s^{r_s-1}}\\right);\n\\]\n\\item 设$n$为奇数，则$\\Phi_{2n}(x)=\\Phi_n(-x)$；\n\\item 设$p$为素数且$p\\nmid n$，则$\\Phi_{pn}(x)=\\Phi_n(x^p)/\\Phi_n(x)$。\n\\end{enumerate}",
+      "question_sha256": "cda559a42fcfa02db56a3dd1a991eb5f4112d04a899d652fcbeb96654da11966"
+    },
+    {
+      "exercise": 33,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$\\zeta$为复数域中一个本原$n$次单位根，证明$[\\Q(\\zeta+\\zeta^{-1}):\\Q]=\\tfrac12\\varphi(n)$（假定$n>2$）。因而$\\Q(\\zeta+\\zeta^{-1})$是$\\Q(\\zeta)$的最大实子域。",
+      "question_sha256": "ae6f5ff4c385ebb231d7b380676ff49290ecafce497573e335f987cb195bffbe"
+    },
+    {
+      "exercise": 34,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设域$F$的特征为素数$p$，$K/F$为一代数扩张。证明：对于每个元素$\\alpha\\in K$，存在一个适当的方幂$\\alpha^{p^r}$使得$\\alpha^{p^r}$在$F$上可分。当$[K:F]=n<\\infty$时，有$r\\le\\log n/\\log p$。",
+      "question_sha256": "4b49a483c45ea963bb3551394be2646bbf45948b0a20b935926a264d3396d258"
+    },
+    {
+      "exercise": 35,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设域$F$的特征为素数$p$，$K/F$为一个代数扩张。$K^{p^r}$表示集合$\\{\\alpha^{p^r}\\mid\\alpha\\in K\\}$。证明：若$[K:F]<\\infty$，则存在一个适当的正整数$r$使得$F(K^{p^r})$在$F$上可分而且是$F$在$K$中的可分闭包。",
+      "question_sha256": "294ce50db4cbace55db545c4c1cae56e7734b45f7c595d915767a94d6e57ec63"
+    },
+    {
+      "exercise": 36,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$K/F$为有限扩张。证明：若$K/F$为单扩张，则域特征$\\chi(F)=0$或者$\\chi(F)=p>0$，而且$[K:F(K^p)]\\le p$。",
+      "question_sha256": "cf733cf66de216df9855b26df900120b0a76b1fc450810beb4efd7f64a04663e"
+    },
+    {
+      "exercise": 37,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$K/F$为有限扩张。证明：若域特征$\\chi(F)=0$或者$\\chi(F)=p>0$，而且$[K:F(K^p)]\\le p$，则$K/F$是单扩张。",
+      "question_sha256": "9b331ae56569830c1b3d16f8e13441cb5e247c8f613667fe10edc17599a3c296"
+    },
+    {
+      "exercise": 38,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$K/F$为一个代数单扩张。令$K=F(\\theta)$，设$L$为$K/F$的任一中间域。证明：$\\theta$在$L$上的极小多项式$g(x)=x^r+a_1x^{r-1}+\\cdots+a_r$的系数$a_1,\\ldots,a_r$在$F$上生成的子域$F(a_1,\\ldots,a_r)$就是$L$。并由此进一步证明，代数单扩张$K/F$只有有限多个中间域。",
+      "question_sha256": "d49276b8716c085faa6ac4b5a33db4f5360ccd68603f06fc9cd7e0aa77c0fff1"
+    },
+    {
+      "exercise": 39,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$F$为一个无限域，$K/F$为一个代数扩张。证明：若$K/F$只有有限多个中间域，则对于任意元素$\\alpha,\\beta\\in K$，$F(\\alpha)$和$F(\\beta)$在$K$内的复合域仍然是$F$上的一个单扩张。由此进一步证明，若代数扩张$K/F$只有有限多个中间域，则$K/F$是一个单扩张。",
+      "question_sha256": "4a732887e9961659c4507652d25c914a79e472df83d1be5270a89d2761317245"
+    },
+    {
+      "exercise": 40,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "证明单扩张$K/F$的中间域$L/F$是一个单扩张。",
+      "question_sha256": "31e78e1bab68656204ace6f70284fc77f33617eee2a8cdeab42b1c4464cecb99"
+    },
+    {
+      "exercise": 41,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$F=\\Q(\\sqrt{-1})$。试决定$F$到$\\Q$的范数群\n\\[\nN_{\\Q}^{F}(F^*)=\\{N_{\\Q}^{F}(\\alpha)\\mid\\alpha\\in F^*\\}\n\\]\n（参看第四章习题18）。",
+      "question_sha256": "220f290887462feb9284e047e3151b9bd479f83b7c0f4a2b536d8ef7485df5f2"
+    },
+    {
+      "exercise": 42,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "设$K=GF(p^n)$。直接证明$K$到子域$F_p$的范数群$N_{F_p}^{K}(K^*)=F_p^*$。",
+      "question_sha256": "d52bb2c219eba599823ed4596b2ceb3b926856202665b2c602f591b1fbfe2567"
+    },
+    {
+      "exercise": 43,
+      "book_page": 245,
+      "pdf_page": 255,
+      "end_book_page": 245,
+      "text": "证明复数域$\\C$到实数域$\\R$的范数群$N_{\\R}^{\\C}(\\C^*)=\\R^+=\\{\\alpha\\in\\R\\mid\\alpha>0\\}$。",
+      "question_sha256": "9e085a5b4515f9b23b1955805a3b66d80be468a4dbdb55467d23fda9dc70742b"
+    }
+  ]
+}
