@@ -1,0 +1,222 @@
+[
+  {
+    "number": 1,
+    "source_key": "ex:w01-t2",
+    "question": "从数字$0,1,2,3,4,5,6,7$中不放回地随机取出4个，按取出的先后顺序排成一行，各种有序结果等可能。求这一行数字恰好组成四位偶数的概率。",
+    "solution": "全部有序结果数为\n\\[\n8\\cdot7\\cdot6\\cdot5=1680.\n\\]\n四位数的首位不能是$0$，偶数的末位只能是$0,2,4,6$，按末位分两类计数。\n\n末位为$0$时，首位有$7$种选法，中间两位依次有$6$、$5$种，共有\n\\[\n7\\cdot6\\cdot5=210\n\\]\n种结果。\n\n末位为$2,4,6$之一时，末位有$3$种选法，首位排除$0$和已用末位后有$6$种选法，中间两位依次有$6$、$5$种，共有\n\\[\n3\\cdot6\\cdot6\\cdot5=540\n\\]\n种结果。因此所求概率为\n\\[\nP=\\frac{210+540}{1680}=\\frac{25}{56}.\n\\]",
+    "summary": "$\\dfrac{25}{56}$。",
+    "topic": "排列计数",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "数字集合由0至5改为0至7，明确按顺序不放回抽取。"
+  },
+  {
+    "number": 2,
+    "source_key": "note:c1:e9",
+    "question": "某仓库有编号为$1,2,\\ldots,20$的20辆搬运车。独立记录遇到的4辆车的编号，允许重复，每次记录各编号的概率均为$1/20$。设$M$为4次记录中的最大编号。（1）求$M$的分布列；（2）求$P(M=15)$。",
+    "solution": "\\begin{enumerate}\n\\item 对$k=1,\\ldots,20$，事件$\\{M\\leq k\\}$表示4次记录均在前$k$个编号内。由独立性，\n\\[\nP(M\\leq k)=\\left(\\frac{k}{20}\\right)^4.\n\\]\n将相邻的累积概率相减，得到\n\\[\nP(M=k)=\\frac{k^4-(k-1)^4}{20^4},\\qquad k=1,\\ldots,20.\n\\]\n其他取值的概率为$0$。这里$k=1$时$(k-1)^4=0$，仍适用。\n\\item 代入$k=15$，\n\\begin{align*}\nP(M=15)&=\\frac{15^4-14^4}{20^4}\\\\\n&=\\frac{50625-38416}{160000}\n=\\frac{12209}{160000}=0.07630625.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）$P(M=k)=[k^4-(k-1)^4]/160000$，$k=1,\\ldots,20$；（2）$12209/160000=0.07630625$。",
+    "topic": "最大号码分布",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "给定20辆车、4次记录，并增加最大编号恰为15的计算。"
+  },
+  {
+    "number": 3,
+    "source_key": "note:c1:e22",
+    "question": "一架失联飞机落在第1、2、3号区域的概率依次为$1/2,3/10,1/5$，且必在这三个区域之一。记$B_i$为飞机落在第$i$区，$A_i$为搜索第$i$区后未找到飞机。已知\n\\[\nP(A_1\\mid B_1)=\\frac15,\\quad P(A_2\\mid B_2)=\\frac25,\\quad P(A_3\\mid B_3)=\\frac12.\n\\]\n若飞机不在被搜索的区域，该次搜索必然找不到飞机。求各区域的后验概率：（1）仅搜索第1区失败后；（2）依次搜索第1、2区均失败后；（3）依次搜索三个区域均失败后。",
+    "solution": "三个位置事件互不相容且并集为全集。给定飞机所在区域时，其余区域搜索失败均为必然事件，因此各阶段只需计入真实所在区域的漏检概率。\n\\begin{enumerate}\n\\item 第1区搜索失败且飞机位于各区的联合概率依次为\n\\[\n\\frac12\\cdot\\frac15=\\frac1{10},\\qquad\n\\frac3{10},\\qquad\\frac15.\n\\]\n故$P(A_1)=3/5$。由贝叶斯公式，\n\\[\n\\bigl(P(B_1\\mid A_1),P(B_2\\mid A_1),P(B_3\\mid A_1)\\bigr)\n=\\left(\\frac16,\\frac12,\\frac13\\right).\n\\]\n\\item 两次均失败且位于各区的联合概率依次为\n\\[\n\\frac12\\cdot\\frac15=\\frac1{10},\\qquad\n\\frac3{10}\\cdot\\frac25=\\frac3{25},\\qquad\\frac15.\n\\]\n分母为$1/10+3/25+1/5=21/50$，所以\n\\[\n\\bigl(P(B_i\\mid A_1\\cap A_2)\\bigr)_{i=1}^3\n=\\left(\\frac5{21},\\frac27,\\frac{10}{21}\\right).\n\\]\n\\item 三次均失败且位于各区的联合概率依次为\n\\[\n\\frac1{10},\\quad\\frac3{25},\\quad\\frac15\\cdot\\frac12=\\frac1{10}.\n\\]\n分母为$8/25$，因而\n\\[\n\\bigl(P(B_i\\mid A_1\\cap A_2\\cap A_3)\\bigr)_{i=1}^3\n=\\left(\\frac5{16},\\frac38,\\frac5{16}\\right).\n\\]\n\\end{enumerate}",
+    "summary": "三个阶段依次为$(1/6,1/2,1/3)$、$(5/21,2/7,10/21)$、$(5/16,3/8,5/16)$，均按区域1、2、3排序。",
+    "topic": "全概率与贝叶斯",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "改为不等先验并给出三项具体漏检率，保留三个搜索阶段。"
+  },
+  {
+    "number": 4,
+    "source_key": "ex:w06-h1",
+    "question": "袋中有7个球，编号为$1,2,\\ldots,7$。不放回地任取3个，各三元子集等可能。设$X$是所取3个号码中居中的号码，求$X$的分布列及分布函数$F(t)$。",
+    "solution": "总取法为$\\binom73=35$种。居中号码不能为$1$或$7$，所以$X$只可能取$2,3,4,5,6$。\n\n若$X=j$，必须取到$j$，并从比$j$小和比$j$大的号码中各取一个。因此\n\\[\nP(X=j)=\\frac{(j-1)(7-j)}{35},\\qquad j=2,3,4,5,6.\n\\]\n分布列为\n\\[\n\\begin{array}{c|ccccc}\nj&2&3&4&5&6\\\\\\hline\nP(X=j)&5/35&8/35&9/35&8/35&5/35\n\\end{array}.\n\\]\n按$F(t)=P(X\\leq t)$逐段累加，得到\n\\[\nF(t)=\\begin{cases}\n0,&t<2,\\\\\n1/7,&2\\leq t<3,\\\\\n13/35,&3\\leq t<4,\\\\\n22/35,&4\\leq t<5,\\\\\n6/7,&5\\leq t<6,\\\\\n1,&t\\geq6.\n\\end{cases}\n\\]",
+    "summary": "分布列为$(5,8,9,8,5)/35$，取值依次为$2,3,4,5,6$；分布函数依次为$0,1/7,13/35,22/35,6/7,1$，分段点为$2,3,4,5,6$。",
+    "topic": "抽样中位数分布",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "球数由5改为7，增加分布列的明确要求。"
+  },
+  {
+    "number": 5,
+    "source_key": "note:c2:e10",
+    "question": "随机变量$X$的密度为\n\\[\nf(x)=\\begin{cases}\n1/10,&0<x<2,\\\\\nkx,&2\\leq x<4,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n（1）求$k$；（2）求$P(1<X\\leq3)$；（3）求分布函数$F(t)$。",
+    "solution": "\\begin{enumerate}\n\\item 密度的积分等于$1$，因此\n\\begin{align*}\n1&=\\int_0^2\\frac1{10}\\,dx+\\int_2^4kx\\,dx\\\\\n&=\\frac15+6k.\n\\end{align*}\n解得$k=2/15>0$。\n\\item 所求区间跨越分段点$2$，故\n\\begin{align*}\nP(1<X\\leq3)\n&=\\int_1^2\\frac1{10}\\,dx+\\int_2^3\\frac{2x}{15}\\,dx\\\\\n&=\\frac1{10}+\\frac{9-4}{15}=\\frac{13}{30}.\n\\end{align*}\n\\item 当$0\\leq t<2$时，$F(t)=t/10$。当$2\\leq t<4$时，应先计入$(0,2)$内的全部概率：\n\\begin{align*}\nF(t)&=\\frac15+\\int_2^t\\frac{2x}{15}\\,dx\\\\\n&=\\frac15+\\frac{t^2-4}{15}=\\frac{t^2-1}{15}.\n\\end{align*}\n因此\n\\[\nF(t)=\\begin{cases}\n0,&t<0,\\\\\nt/10,&0\\leq t<2,\\\\\n(t^2-1)/15,&2\\leq t<4,\\\\\n1,&t\\geq4.\n\\end{cases}\n\\]\n\\end{enumerate}",
+    "summary": "（1）$k=2/15$；（2）$13/30$；（3）$F(t)$在$t<0$、$0\\leq t<2$、$2\\leq t<4$、$t\\geq4$上依次为$0,t/10,(t^2-1)/15,1$。",
+    "topic": "分段密度与分布函数",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "第一段密度由1/8改为1/10，所有参数和概率重新计算。"
+  },
+  {
+    "number": 6,
+    "source_key": "ex:w09-h2",
+    "question": "设$X\\sim N(12,25)$，其中第二个参数为正态分布的方差参数。求下列概率，结果保留4位小数：（1）$P(X>8)$；（2）$P(7\\leq X\\leq17)$；（3）$P(X<20)$。可使用标准正态分布表或计算器。",
+    "solution": "令$Z=(X-12)/5$，则$Z\\sim N(0,1)$。记$\\Phi$为标准正态分布函数。\n\\begin{enumerate}\n\\item 标准化得\n\\[\nP(X>8)=P(Z>-0.8)=1-\\Phi(-0.8)=\\Phi(0.8)\\approx0.7881.\n\\]\n\\item 区间两个端点分别对应$-1$和$1$，故\n\\begin{align*}\nP(7\\leq X\\leq17)&=\\Phi(1)-\\Phi(-1)\\\\\n&=2\\Phi(1)-1\\approx0.6827.\n\\end{align*}\n\\item 由于$(20-12)/5=1.6$，\n\\[\nP(X<20)=\\Phi(1.6)\\approx0.9452.\n\\]\n\\end{enumerate}",
+    "summary": "（1）$0.7881$；（2）$0.6827$；（3）$0.9452$。",
+    "topic": "正态概率标准化",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "正态参数改为12和25，三问的端点均改变。"
+  },
+  {
+    "number": 7,
+    "source_key": "note:c2:e23",
+    "question": "随机变量$X$的密度为\n\\[\nf_X(x)=\\begin{cases}\n|x|/9,&-3\\leq x<0,\\\\\nx/4,&0\\leq x\\leq2,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n求$Y=X^2$的概率密度。",
+    "solution": "负、正两个区间的概率分别为\n\\[\n\\int_{-3}^0\\frac{|x|}{9}\\,dx=\\frac12,\\qquad\n\\int_0^2\\frac{x}{4}\\,dx=\\frac12.\n\\]\n所以$Y$的取值范围可限制在$[0,9]$。\n\n对$y>0$，变换的两个反函数为$\\sqrt y$和$-\\sqrt y$，导数绝对值均为$1/(2\\sqrt y)$。当$0<y<4$时，两个原像均在密度的非零区间内，从而\n\\begin{align*}\nf_Y(y)&=\\frac{f_X(\\sqrt y)+f_X(-\\sqrt y)}{2\\sqrt y}\\\\\n&=\\frac{\\sqrt y/4+\\sqrt y/9}{2\\sqrt y}=\\frac{13}{72}.\n\\end{align*}\n当$4<y<9$时，正原像超过$2$，只有负分支贡献：\n\\[\nf_Y(y)=\\frac{\\sqrt y/9}{2\\sqrt y}=\\frac1{18}.\n\\]\n于是可取\n\\[\nf_Y(y)=\\begin{cases}\n13/72,&0<y<4,\\\\\n1/18,&4\\leq y<9,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n单点$0,4,9$的密度值不影响概率；$P(Y=0)=P(X=0)=0$。全积分为\n\\[\n4\\cdot\\frac{13}{72}+5\\cdot\\frac1{18}=1.\n\\]",
+    "summary": "$f_Y(y)=13/72$（$0<y<4$），$1/18$（$4\\leq y<9$），其他处为$0$。",
+    "topic": "非单调函数的密度",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "原变量支持改为负侧至-3、正侧至2，并相应调整密度系数。"
+  },
+  {
+    "number": 8,
+    "source_key": "ex:w10-h2",
+    "question": "已知$(X,Y)$的联合分布列为\n\\[\n\\begin{array}{c|cc}\nX\\backslash Y&0&1\\\\\\hline\n0&0.3&a\\\\\n1&b&0.2\n\\end{array}.\n\\]\n事件$\\{X=1\\}$与$\\{X+Y=1\\}$相互独立。（1）求$a,b$；（2）求$X,Y$的边缘分布列；（3）计算四个取值对的联合概率与相应边缘概率乘积，判断$X,Y$是否相互独立。",
+    "solution": "\\begin{enumerate}\n\\item 由联合概率总和为$1$，\n\\[\na+b=1-0.3-0.2=0.5.\n\\]\n记$A=\\{X=1\\}$、$B=\\{X+Y=1\\}$，则\n\\[\nP(A)=b+0.2,\\quad P(B)=a+b=0.5,\\quad P(A\\cap B)=b.\n\\]\n独立性给出$b=0.5(b+0.2)$，故$b=0.2$，$a=0.3$。\n\\item 沿行求和、沿列求和分别得到\n\\[\n\\begin{array}{c|cc}\nx&0&1\\\\\\hline P(X=x)&0.6&0.4\n\\end{array},\\qquad\n\\begin{array}{c|cc}\ny&0&1\\\\\\hline P(Y=y)&0.5&0.5\n\\end{array}.\n\\]\n\\item 四个乘积为\n\\begin{align*}\nP(X=0)P(Y=0)&=0.6\\cdot0.5=0.3=P(X=0,Y=0),\\\\\nP(X=0)P(Y=1)&=0.6\\cdot0.5=0.3=P(X=0,Y=1),\\\\\nP(X=1)P(Y=0)&=0.4\\cdot0.5=0.2=P(X=1,Y=0),\\\\\nP(X=1)P(Y=1)&=0.4\\cdot0.5=0.2=P(X=1,Y=1).\n\\end{align*}\n因此$X,Y$相互独立。\n\\end{enumerate}",
+    "summary": "（1）$a=0.3,b=0.2$；（2）$X$在$0,1$处概率为$0.6,0.4$，$Y$在$0,1$处均为$0.5$；（3）相互独立，四个乘积依次为$0.3,0.3,0.2,0.2$。",
+    "topic": "联合分布与事件独立",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "联合表已知项由0.4、0.1改为0.3、0.2，保留事件独立条件。"
+  },
+  {
+    "number": 9,
+    "source_key": "ex:w11-h7",
+    "question": "设$(X,Y)$的联合密度为\n\\[\nf(x,y)=\\begin{cases}3y/8,&0<x<y<2,\\\\0,&\\text{其他}.\\end{cases}\n\\]\n（1）求给定$X=x$（$0<x<2$）时$Y$的条件密度；（2）求$P(1/2<Y<3/2\\mid X=1)$。",
+    "solution": "\\begin{enumerate}\n\\item 固定$x\\in(0,2)$后，$Y$的可取范围为$(x,2)$。于是\n\\begin{align*}\nf_X(x)&=\\int_x^2\\frac{3y}{8}\\,dy\n=\\frac3{16}(4-x^2)>0.\n\\end{align*}\n用联合密度除以边缘密度可得\n\\[\nf_{Y\\mid X}(y\\mid x)=\\begin{cases}\n\\dfrac{2y}{4-x^2},&x<y<2,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n\\item 在$X=1$的条件下，$Y$的支持为$(1,2)$。原概率的积分区间必须与这一支持相交，故\n\\begin{align*}\nP\\left(\\frac12<Y<\\frac32\\,\\middle|\\,X=1\\right)\n&=\\int_1^{3/2}\\frac{2y}{3}\\,dy\\\\\n&=\\frac13\\left[ y^2\\right]_1^{3/2}\n=\\frac13\\left(\\frac94-1\\right)=\\frac5{12}.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）$f_{Y\\mid X}(y\\mid x)=2y/(4-x^2)$，$x<y<2$，其他处为$0$（$0<x<2$）；（2）$5/12$。",
+    "topic": "条件密度与支持区域",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "三角形上界由1改为2，密度改为3y/8，条件取值及概率区间均改变。"
+  },
+  {
+    "number": 10,
+    "source_key": "note:c3:e10",
+    "question": "设$X\\sim U(0,2)$、$Y\\sim U(0,3)$，且$X,Y$相互独立。令$Z=X+Y$。（1）求$Z$的密度；（2）求$Z$的分布函数；（3）求$P(1<Z<4)$。",
+    "solution": "\\begin{enumerate}\n\\item 由独立性，卷积被积函数在$0<x<2$且$0<z-x<3$时为$1/6$。积分区间为\n\\[\n\\max(0,z-3)<x<\\min(2,z).\n\\]\n当$0<z<2$时区间长为$z$；当$2\\leq z<3$时区间长为$2$；当$3\\leq z<5$时区间长为$5-z$。因此\n\\[\nf_Z(z)=\\begin{cases}\nz/6,&0<z<2,\\\\\n1/3,&2\\leq z<3,\\\\\n(5-z)/6,&3\\leq z<5,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n\\item 从左端逐段积分。在中间一段，要加上此前累积的概率$F_Z(2)=1/3$；在最后一段可从右尾计算。得到\n\\[\nF_Z(z)=\\begin{cases}\n0,&z<0,\\\\\nz^2/12,&0\\leq z<2,\\\\\n(z-1)/3,&2\\leq z<3,\\\\\n1-(5-z)^2/12,&3\\leq z<5,\\\\\n1,&z\\geq5.\n\\end{cases}\n\\]\n例如$3\\leq z<5$时，$1-F_Z(z)=\\displaystyle\\int_z^5(5-u)/6\\,du=(5-z)^2/12$。\n\\item $Z$为连续型随机变量，故\n\\begin{align*}\nP(1<Z<4)&=F_Z(4)-F_Z(1)\\\\\n&=\\left(1-\\frac1{12}\\right)-\\frac1{12}=\\frac56.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）密度在$(0,2),[2,3),[3,5)$依次为$z/6,1/3,(5-z)/6$，其余为$0$；（2）分布函数在$[0,2),[2,3),[3,5)$依次为$z^2/12,(z-1)/3,1-(5-z)^2/12$，左侧为$0$、右侧为$1$；（3）$5/6$。",
+    "topic": "不同区间均匀变量的和",
+    "difficulty": "提高",
+    "variation": "思路变化",
+    "changes": "由同区间两个均匀变量改为长度2与3的不同区间，出现中间平台，并求CDF及区间概率。"
+  },
+  {
+    "number": 11,
+    "source_key": "ex:w03-h4",
+    "question": "某陶瓷杯第一次跌落时破裂的概率为$0.2$。若第一次未破裂，则第二次跌落破裂的条件概率为$0.5$；若前两次均未破裂，则第三次跌落破裂的条件概率为$0.8$。求连续跌落三次后仍未破裂的概率。",
+    "solution": "记$S_i$为第$i$次跌落未破裂。由题设，\n\\[\nP(S_1)=0.8,\\qquad P(S_2\\mid S_1)=0.5,\\qquad\nP(S_3\\mid S_1\\cap S_2)=0.2.\n\\]\n连续三次后仍未破裂对应$S_1\\cap S_2\\cap S_3$。依次使用乘法公式，\n\\begin{align*}\nP(S_1\\cap S_2\\cap S_3)\n&=P(S_1)P(S_2\\mid S_1)P(S_3\\mid S_1\\cap S_2)\\\\\n&=0.8\\cdot0.5\\cdot0.2=0.08.\n\\end{align*}\n这里使用的是题中给出的条件概率。",
+    "summary": "$0.08$。",
+    "topic": "条件概率乘法公式",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "玻璃器皿改为陶瓷杯，三个破裂概率改为0.2、0.5、0.8。"
+  },
+  {
+    "number": 12,
+    "source_key": "note:c1:e10",
+    "question": "6名同学各带一把互不相同的雨伞，离开时每人从随机混放的6把伞中无放回地取一把，所有分配方式等可能。（1）求至少一人取到自己雨伞的概率；（2）求无人取到自己雨伞的概率。",
+    "solution": "\\begin{enumerate}\n\\item 将人和相应雨伞编号为$1,\\ldots,6$，记$A_i$为第$i$人取到自己的伞。若指定$r$人取对，剩余$6-r$把伞仍可任意分配，所以\n\\[\nP(A_{i_1}\\cap\\cdots\\cap A_{i_r})=\\frac{(6-r)!}{6!}.\n\\]\n同阶交事件有$\\binom6r$个，由容斥公式，\n\\begin{align*}\nP\\left(\\bigcup_{i=1}^6A_i\\right)\n&=\\sum_{r=1}^6(-1)^{r+1}\\binom6r\\frac{(6-r)!}{6!}\\\\\n&=1-\\frac1{2!}+\\frac1{3!}-\\frac1{4!}+\\frac1{5!}-\\frac1{6!}\\\\\n&=\\frac{455}{720}=\\frac{91}{144}.\n\\end{align*}\n\\item 无人取对是前一事件的补事件，因此\n\\[\nP\\left(\\bigcap_{i=1}^6A_i^c\\right)=1-\\frac{91}{144}=\\frac{53}{144}.\n\\]\n\\end{enumerate}",
+    "summary": "（1）$91/144$；（2）$53/144$。",
+    "topic": "配对问题与容斥",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "改为6人取雨伞，将抽象n及极限问法改为两个有限概率的具体计算。"
+  },
+  {
+    "number": 13,
+    "source_key": "note:c1:e31",
+    "question": "先等概率转动一个标有$1,2,\\ldots,8$的八等分转盘，再从分别标有红、白、蓝、绿的4个球中等概率取一个。两项操作相互独立。以$(i,c)$表示转盘数字与球颜色的联合结果。（1）求任意指定联合结果$(i,c)$的概率；（2）求数字为偶数且球为红色或蓝色的概率。",
+    "solution": "\\begin{enumerate}\n\\item 数字$i$的概率为$1/8$，颜色$c$的概率为$1/4$，两项操作独立，所以\n\\[\nP(\\{(i,c)\\})=\\frac18\\cdot\\frac14=\\frac1{32},\\qquad i=1,\\ldots,8.\n\\]\n这里$c$可为红、白、蓝、绿中的任一种。\n\\item 偶数共有$2,4,6,8$四个，合格颜色共有红、蓝两种。所求事件含$4\\cdot2=8$个联合结果，因此\n\\[\nP=\\frac8{32}=\\frac14.\n\\]\n也可分别计算两个事件的概率并相乘：\n\\[\n\\frac48\\cdot\\frac24=\\frac14.\n\\]\n\\end{enumerate}",
+    "summary": "（1）每个指定联合结果的概率为$1/32$；（2）$1/4$。",
+    "topic": "独立试验的联合概率",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "六面骰改为八等分转盘，三色球改为四色球，将抽象验证改为具体事件概率计算。"
+  },
+  {
+    "number": 14,
+    "source_key": "note:c2:e4",
+    "question": "某活动有4种纪念卡，每次随机获得一张，各种卡出现的概率均为$1/4$，各次相互独立。设$T$为首次集齐4种卡时累计获得的张数。（1）求$T$的分布列；（2）求$P(T=6)$。",
+    "solution": "\\begin{enumerate}\n\\item 少于4张不能集齐，所以$n<4$时$P(T=n)=0$。\n\n对$m\\geq3$，记$A_j^{(m)}$为前$m$张中缺少第$j$种卡。缺少任意指定的$k$种卡的概率是$((4-k)/4)^m$。由容斥公式，\n\\[\nP(T>m)=4\\left(\\frac34\\right)^m-6\\left(\\frac12\\right)^m+4\\left(\\frac14\\right)^m.\n\\]\n事件$T=n$等价于前$n-1$张尚未集齐而前$n$张已经集齐，因此对整数$n\\geq4$，\n\\begin{align*}\nP(T=n)&=P(T>n-1)-P(T>n)\\\\\n&=\\left(\\frac34\\right)^{n-1}-3\\left(\\frac12\\right)^{n-1}+3\\left(\\frac14\\right)^{n-1}.\n\\end{align*}\n$T$不取其他值。\n\\item 取$n=6$，\n\\begin{align*}\nP(T=6)&=\\left(\\frac34\\right)^5-3\\left(\\frac12\\right)^5+3\\left(\\frac14\\right)^5\\\\\n&=\\frac{243-96+3}{1024}=\\frac{75}{512}.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）整数$n\\geq4$时$P(T=n)=(3/4)^{n-1}-3(1/2)^{n-1}+3(1/4)^{n-1}$，其他处为$0$；（2）$75/512$。",
+    "topic": "集券分布与容斥",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "种类数具体设为4，增加首次在第6张集齐的概率。"
+  },
+  {
+    "number": 15,
+    "source_key": "ex:w06-h4",
+    "question": "随机变量$X$的分布函数为\n\\[\nF(t)=\\begin{cases}\n0,&t<-3,\\\\\n1/6,&-3\\leq t<-1,\\\\\nBt+A,&-1\\leq t<0,\\\\\n1-\\dfrac13e^{-2t},&t\\geq0.\n\\end{cases}\n\\]\n其中$A,B$为常数，且$P(X=-1)=1/3$、$P(X=0)=0$。（1）求$A,B$；（2）求$P(-1\\leq X\\leq-1/2)$。",
+    "solution": "\\begin{enumerate}\n\\item 分布函数在一点的跳跃量等于该点的概率。在$0$处，\n\\[\n0=P(X=0)=F(0)-F(0^-)=\\frac23-A,\n\\]\n所以$A=2/3$。\n\n在$-1$处，\n\\[\n\\frac13=P(X=-1)=F(-1)-F(-1^-)=A-B-\\frac16.\n\\]\n于是$A-B=1/2$，得到$B=1/6$。\n\\item 因左端点$-1$包含在事件中，应减去$F(-1^-)$，故\n\\begin{align*}\nP\\left(-1\\leq X\\leq-\\frac12\\right)\n&=F\\left(-\\frac12\\right)-F(-1^-)\\\\\n&=\\left(-\\frac1{12}+\\frac23\\right)-\\frac16\n=\\frac5{12}.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）$A=2/3,B=1/6$；（2）$5/12$。",
+    "topic": "混合分布与单点概率",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "左支跳跃点和常数、-1处点质量及指数尾项均改变。"
+  },
+  {
+    "number": 16,
+    "source_key": "ex:w08-h4",
+    "question": "从早上7:00起，每隔20分钟有一趟开往A地的列车；从7:08起，每隔20分钟有一趟开往B地的列车，之后均按此规律持续发车。乘客到站后乘上下一趟列车，不区分方向。求其乘上A地列车的概率：（1）到站时刻在7:00至8:00之间均匀分布；（2）到站时刻在7:10至8:05之间均匀分布。",
+    "solution": "以7:00为起点，用分钟数表示时刻。两方向的发车时刻分别为\n\\[\n\\begin{aligned}\nA\\text{车}:&\\quad 0,20,40,60,\\ldots,\\\\\nB\\text{车}:&\\quad 8,28,48,68,\\ldots.\n\\end{aligned}\n\\]\n恰好在发车时刻到站的概率为$0$，所以端点取舍不影响计算。\n\\begin{enumerate}\n\\item 到站范围为$[0,60]$。下一趟为A车的时间段为\n\\[\n(8,20),\\quad(28,40),\\quad(48,60).\n\\]\n总长度为$12+12+12=36$分钟，故\n\\[\nP=\\frac{36}{60}=\\frac35.\n\\]\n\\item 到站范围为$[10,65]$，总长度为$55$分钟。与下一趟为A车的时间段相交，得到\n\\[\n(10,20),\\quad(28,40),\\quad(48,60).\n\\]\n其中$(60,65)$内下一趟为68分钟的B车，不计入。于是\n\\[\nP=\\frac{10+12+12}{55}=\\frac{34}{55}.\n\\]\n\\end{enumerate}",
+    "summary": "（1）$3/5$；（2）$34/55$。",
+    "topic": "均匀到达与区间长度",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "发车周期改为20分钟，B车偏移8分钟，第二问改为55分钟到达窗口。"
+  },
+  {
+    "number": 17,
+    "source_key": "note:c2:e11",
+    "question": "某类电子元件的寿命$X$（单位：小时）具有密度\n\\[\nf(x)=\\begin{cases}120/x^2,&x>120,\\\\0,&x\\leq120.\\end{cases}\n\\]\n6个原装元件从时刻0同时开始使用，寿命同分布且相互独立。求180小时内恰有3个原装元件寿命耗尽的概率，不计替换后元件的寿命。",
+    "solution": "单个原装元件在180小时内寿命耗尽的概率为\n\\begin{align*}\np=P(X\\leq180)&=\\int_{120}^{180}\\frac{120}{x^2}\\,dx\\\\\n&=\\left[-\\frac{120}{x}\\right]_{120}^{180}\n=1-\\frac23=\\frac13.\n\\end{align*}\n记180小时内寿命耗尽的原装元件数为$K$。每个元件的耗尽事件由其寿命决定，因此6个事件相互独立，且发生概率均为$1/3$。于是$K\\sim B(6,1/3)$，从而\n\\begin{align*}\nP(K=3)&=\\binom63\\left(\\frac13\\right)^3\\left(\\frac23\\right)^3\\\\\n&=20\\cdot\\frac1{27}\\cdot\\frac8{27}=\\frac{160}{729}.\n\\end{align*}",
+    "summary": "$160/729$。",
+    "topic": "寿命概率与二项分布",
+    "difficulty": "基础",
+    "variation": "轻改",
+    "changes": "密度下界改为120小时，元件数改为6，截止时间180小时，耗尽数改为3。"
+  },
+  {
+    "number": 18,
+    "source_key": "note:c3:e5",
+    "question": "设$(X,Y)$的联合密度为\n\\[\nf(x,y)=\\begin{cases}\n3/4,&x^2\\leq y\\leq2x,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n（1）求边缘密度$f_X,f_Y$；（2）求$P(-1<X\\leq1/2)$。",
+    "solution": "\\begin{enumerate}\n\\item 由$x^2\\leq2x$得$0\\leq x\\leq2$。固定$x\\in(0,2)$时，纵向截面为$x^2\\leq y\\leq2x$，所以\n\\[\nf_X(x)=\\begin{cases}\n\\dfrac34(2x-x^2),&0<x<2,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n固定$y$时，$y\\leq2x$给出$x\\geq y/2$，而$x^2\\leq y$结合$x\\geq0$给出$x\\leq\\sqrt y$。不退化截面存在于$0<y<4$，于是\n\\[\nf_Y(y)=\\begin{cases}\n\\dfrac34\\left(\\sqrt y-\\dfrac y2\\right),&0<y<4,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n\\item $X$只能在$[0,2]$内取值，故\n\\begin{align*}\nP\\left(-1<X\\leq\\frac12\\right)\n&=\\int_0^{1/2}\\frac34(2x-x^2)\\,dx\\\\\n&=\\frac34\\left[x^2-\\frac{x^3}{3}\\right]_0^{1/2}\\\\\n&=\\frac34\\left(\\frac14-\\frac1{24}\\right)=\\frac5{32}.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）$f_X(x)=3(2x-x^2)/4$，$0<x<2$；$f_Y(y)=3(\\sqrt y-y/2)/4$，$0<y<4$；各自在支持外为$0$。（2）$5/32$。",
+    "topic": "曲边区域的边缘密度",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "区域上界由y=x改为y=2x，密度改为3/4，支持与积分限相应改变。"
+  },
+  {
+    "number": 19,
+    "source_key": "ex:w11-h4",
+    "question": "甲、乙的保龄球得分分别近似服从$N(180,24^2)$和$N(165,10^2)$，两人各打一局，得分相互独立。（1）求甲得分高于乙的近似概率；（2）求两人总得分超过371分的近似概率。可使用独立正态变量线性组合的分布结论，结果保留4位小数。",
+    "solution": "记甲、乙得分分别为$A,B$。由独立正态变量的线性组合分布，\n\\[\nA-B\\sim N(15,26^2),\\qquad A+B\\sim N(345,26^2),\n\\]\n其中$24^2+10^2=676=26^2$。记$\\Phi$为标准正态分布函数。\n\\begin{enumerate}\n\\item 标准化差值，得到\n\\begin{align*}\nP(A>B)&=P(A-B>0)\\\\\n&=1-\\Phi\\left(-\\frac{15}{26}\\right)\n=\\Phi\\left(\\frac{15}{26}\\right)\\approx0.7180.\n\\end{align*}\n\\item 对总分标准化，\n\\begin{align*}\nP(A+B>371)&=1-\\Phi\\left(\\frac{371-345}{26}\\right)\\\\\n&=1-\\Phi(1)\\approx0.1587.\n\\end{align*}\n\\end{enumerate}",
+    "summary": "（1）$\\Phi(15/26)\\approx0.7180$；（2）$1-\\Phi(1)\\approx0.1587$。",
+    "topic": "独立正态变量线性组合",
+    "difficulty": "中等",
+    "variation": "轻改",
+    "changes": "两人分布参数改为180、24及165、10，总分阈值改为371。"
+  },
+  {
+    "number": 20,
+    "source_key": "ex:w12-h4",
+    "question": "两台设备的寿命$X,Y$（单位：年）相互独立，分别服从率参数为$2$和$5$（单位：年$^{-1}$）的指数分布，即\n\\[\nf_X(x)=2e^{-2x}\\quad(x>0),\\qquad f_Y(y)=5e^{-5y}\\quad(y>0),\n\\]\n各自在其余范围的密度为$0$。设两台设备的绝对寿命差为$R=|X-Y|$。（1）求$R$的分布函数；（2）求$R$的密度。请通过平面区域积分计算。",
+    "solution": "\\begin{enumerate}\n\\item 由独立性，第一象限内的联合密度为$10e^{-2x-5y}$。对$r\\geq0$，事件$\\{|X-Y|>r\\}$可分为两个互不相交的区域：$x>y+r$和$y>x+r$。\n\n在第一个区域先对$x$积分，得\n\\begin{align*}\nP(X>Y+r)\n&=\\int_0^\\infty\\int_{y+r}^\\infty10e^{-2x-5y}\\,dx\\,dy\\\\\n&=5e^{-2r}\\int_0^\\infty e^{-7y}\\,dy\n=\\frac57e^{-2r}.\n\\end{align*}\n在第二个区域先对$y$积分，得\n\\begin{align*}\nP(Y>X+r)\n&=\\int_0^\\infty\\int_{x+r}^\\infty10e^{-2x-5y}\\,dy\\,dx\\\\\n&=2e^{-5r}\\int_0^\\infty e^{-7x}\\,dx\n=\\frac27e^{-5r}.\n\\end{align*}\n两区域概率相加再取补，得到\n\\[\nF_R(r)=\\begin{cases}\n0,&r<0,\\\\\n1-\\dfrac57e^{-2r}-\\dfrac27e^{-5r},&r\\geq0.\n\\end{cases}\n\\]\n\\item 对$r>0$求导，故可取密度\n\\[\nf_R(r)=\\begin{cases}\n\\dfrac{10}{7}\\left(e^{-2r}+e^{-5r}\\right),&r>0,\\\\\n0,&r\\leq0.\n\\end{cases}\n\\]\n在$0$处$F_R(0)=0$，无点质量；且$F_R(r)\\to1$，全积分为\n\\[\n\\int_0^\\infty f_R(r)\\,dr\n=\\frac{10}{7}\\left(\\frac12+\\frac15\\right)=1.\n\\]\n\\end{enumerate}",
+    "summary": "（1）$r\\geq0$时$F_R(r)=1-(5/7)e^{-2r}-(2/7)e^{-5r}$，$r<0$时为$0$；（2）$r>0$时$f_R(r)=(10/7)(e^{-2r}+e^{-5r})$，其他处为$0$。",
+    "topic": "不同率指数变量的绝对差",
+    "difficulty": "提高",
+    "variation": "思路变化",
+    "changes": "同分布指数样本极差改为两台不同率设备的绝对寿命差，通过两个平面区域积分求分布与密度。"
+  }
+]

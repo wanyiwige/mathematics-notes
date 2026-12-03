@@ -1,0 +1,192 @@
+{
+  "note:c1:e15": {
+    "question": "一串钥匙可能落在左口袋或右口袋。设 $L$ 表示“钥匙在左口袋”，$R$ 表示“钥匙在右口袋”，且\n\\[\nP(L)=0.4,\\qquad P(R)=0.4,\\qquad R\\subseteq L^{\\mathrm c}.\n\\]\n检查左口袋后发现没有钥匙，即已知 $L^{\\mathrm c}$ 发生。求此时钥匙在右口袋的条件概率 $P(R\\mid L^{\\mathrm c})$。",
+    "solution": "由 $R\\subseteq L^{\\mathrm c}$，有 $R\\cap L^{\\mathrm c}=R$，因此\n\\[\nP(R\\mid L^{\\mathrm c})\n=\\frac{P(R\\cap L^{\\mathrm c})}{P(L^{\\mathrm c})}\n=\\frac{P(R)}{1-P(L)}\n=\\frac{0.4}{0.6}\n=\\frac23.\n\\]",
+    "kind": "解答",
+    "question_basis": "按原例已有内容整理所求",
+    "changes": "将已知和所求集中为题面，保留原计算并对应解答。",
+    "source": "原复习册第1章例题“寻找钥匙”",
+    "title": "寻找钥匙",
+    "source_file": "example_structure01.json"
+  },
+  "note:c1:e21": {
+    "question": "某项血液化验对患者有 $95\\%$ 的概率检出阳性，对健康人有 $1\\%$ 的概率出现伪阳性，患者占总人口的 $0.5\\%$。记 $A$ 为患病，$B$ 为第一次阳性，$B_2$ 为第二次阳性。\n\\begin{enumerate}\n\\item 若一次化验呈阳性，求此人确实患病的条件概率 $P(A\\mid B)$。\n\\item 再次接受同样化验，假设两次化验在给定患病状态后条件独立，即\n\\[P(B_2\\mid A\\cap B)=P(B_2\\mid A)=0.95,\\qquad P(B_2\\mid A^{\\mathrm c}\\cap B)=P(B_2\\mid A^{\\mathrm c})=0.01.\\]\n求连续两次呈阳性后的患病概率 $P(A\\mid B\\cap B_2)$。\n\\end{enumerate}",
+    "solution": "\\begin{enumerate}\n\\item 设 $A$ 表示“此人患病”，$B$ 表示“第一次化验呈阳性”。则\n\\[\nP(A)=0.005,\n\\qquad\nP(B\\mid A)=0.95,\n\\qquad\nP(B\\mid A^{\\mathrm c})=0.01.\n\\]\n由贝叶斯公式，\n\\[\n\\begin{aligned}\nP(A\\mid B)\n&=\\frac{P(A)P(B\\mid A)}\n{P(A)P(B\\mid A)+P(A^{\\mathrm c})P(B\\mid A^{\\mathrm c})}\\\\\n&=\\frac{0.005\\times0.95}\n{0.005\\times0.95+(1-0.005)\\times0.01}\\\\\n&\\approx0.323.\n\\end{aligned}\n\\]\n因此，即使检验对患者的阳性检出率很高，一次阳性结果所对应的患病概率也只有约 $32.3\\%$。原因在于患病率很低，健康人数量很大，伪阳性在全部阳性结果中占据了不可忽略的比例。\n\\item 由题设的条件独立性，连续两次呈阳性后，\n\\[\n\\begin{aligned}\nP(A\\mid B\\cap B_2)\n&=\\frac{P(A)P(B\\mid A)P(B_2\\mid A)}\n{P(A)P(B\\mid A)P(B_2\\mid A)\n+P(A^{\\mathrm c})P(B\\mid A^{\\mathrm c})P(B_2\\mid A^{\\mathrm c})}\\\\\n&=\\frac{0.005\\times0.95^2}\n{0.005\\times0.95^2+0.995\\times0.01^2}\\\\\n&\\approx0.978.\n\\end{aligned}\n\\]\n连续两次阳性使后验患病概率提高到约 $97.8\\%$。\n\\end{enumerate}",
+    "kind": "解答",
+    "question_basis": "原题明确",
+    "changes": "将已知和所求集中为题面，保留原计算并对应解答。",
+    "source": "原复习册第1章例题“血液化验与重复检测”",
+    "title": "血液化验与重复检测",
+    "source_file": "example_structure01.json"
+  },
+  "ex:w03-h5": {
+    "question": "只考虑有雨、无雨两种天气。已知今天天气时，明天天气保持不变的条件概率为$p$，$0<p<1$，改变的条件概率为$1-p$。设第一天无雨，求第$n$天也无雨的概率，$n\\geq1$。",
+    "solution": "记$q_n=P(\\text{第$n$天无雨})$，则$q_1=1$。按题给的一步转移概率与全概率公式，\n\\begin{align*}\nq_{n+1}&=pq_n+(1-p)(1-q_n)\\\\\n&=(2p-1)q_n+1-p.\n\\end{align*}\n因此\n\\[q_{n+1}-\\frac12=(2p-1)\\left(q_n-\\frac12\\right).\\]\n迭代$n-1$次得到\n\\[q_n-\\frac12=(2p-1)^{n-1}\\left(q_1-\\frac12\\right)=\\frac12(2p-1)^{n-1}.\\]\n所以\n\\[q_n=\\frac{1+(2p-1)^{n-1}}2.\\]\n$n=1$时将零次幂按1处理，结果为1；$p=1/2$时$n\\geq2$的结果为$1/2$。",
+    "kind": "解答",
+    "summary": "$\\bigl[1+(2p-1)^{n-1}\\bigr]/2$。",
+    "source": "原复习册第3周，作业第5题：两种天气的递推",
+    "title": "两种天气的递推",
+    "source_file": "week03.tex"
+  },
+  "note:c2:e7": {
+    "question": "设某仪器在一定时间内发射的粒子总数 $\\xi\\sim\\mathcal P(\\lambda)$。给定 $\\xi=n$ 时，每个粒子以相同概率 $p$ 被捕捉记录，且各粒子的捕捉结果相互独立，其中 $0<p<1$。记捕捉到的粒子总数为 $\\eta$，证明 $\\eta\\sim\\mathcal P(\\lambda p)$。",
+    "solution": "令 $q=1-p$。给定 $\\xi=n$ 时，$\\eta$ 的条件分布为 $B(n,p)$。对任意非负整数 $k$，由全概率公式，\n\\[\n\\begin{aligned}\nP(\\eta=k)\n&=\\sum_{n=k}^{\\infty}P(\\xi=n)P(\\eta=k\\mid\\xi=n)\\\\\n&=\\sum_{n=k}^{\\infty}\\frac{\\lambda^n}{n!}e^{-\\lambda}\n\\binom nk p^kq^{n-k}\\\\\n&=\\frac{e^{-\\lambda}(\\lambda p)^k}{k!}\n\\sum_{n=k}^{\\infty}\\frac{(\\lambda q)^{n-k}}{(n-k)!}\\\\\n&=\\frac{e^{-\\lambda}(\\lambda p)^k}{k!}\n\\sum_{j=0}^{\\infty}\\frac{(\\lambda q)^j}{j!}\\\\\n&=\\frac{(\\lambda p)^k}{k!}e^{-\\lambda}e^{\\lambda q}\n=\\frac{(\\lambda p)^k}{k!}e^{-\\lambda p}.\n\\end{aligned}\n\\]\n其中换元 $j=n-k$，所以 $\\eta\\sim\\mathcal P(\\lambda p)$。",
+    "kind": "证明",
+    "question_basis": "原题明确",
+    "changes": "将完整题面与原解答分开陈述。",
+    "source": "原复习册第2章例题“泊松粒子数的独立捕捉”",
+    "title": "泊松粒子数的独立捕捉",
+    "source_file": "example_structure02.json"
+  },
+  "ex:w07-h3": {
+    "question": "一个加油站每周补给一次油。如果它每周的销售量（单位：千升）为随机变量 $X$，且 $X$ 的密度为\n\\[\nf(x)=\\begin{cases}0.05(1-x/100)^4,&0\\leq x\\leq100,\\\\0,&\\text{其他。}\\end{cases}\n\\]\n设 $a$ 表示储油罐的最大储油量（单位：千升）。问 $a$ 至少取多大整数，才能把一周内缺油的概率控制到 $0.01$ 以下？",
+    "solution": "每周开始时储满油，缺油事件为 $\\{X>a\\}$。当 $0\\leq a\\leq100$ 时，令 $u=1-x/100$，得到\n\\begin{align*}\n\\P(X>a)\n&=\\int_a^{100}0.05(1-x/100)^4\\,dx\\\\\n&=5\\int_0^{1-a/100}u^4\\,du\n=(1-a/100)^5.\n\\end{align*}\n因此要求\n\\[\n(1-a/100)^5<0.01\n\\quad\\Longleftrightarrow\\quad\na>100(1-0.01^{1/5})\\approx60.1893.\n\\]\n满足条件的最小整数为 $61$。其中 $a=60$ 时缺油概率为 $0.4^5=0.01024>0.01$，而 $a=61$ 时为 $0.39^5\\approx0.00902<0.01$。",
+    "kind": "解答",
+    "summary": "至少 $61$ 千升。",
+    "source": "原复习册第7周，作业第3题：储油量",
+    "title": "作业第3题：储油量",
+    "source_file": "week07.tex"
+  },
+  "ex:w09-h4": {
+    "question": "设 $X\\sim N(12,4)$。若 $\\P(X>c)=0.1$，求 $c$（结果保留2位小数）。",
+    "solution": "由标准化，\n\\[\n0.1=\\P\\left(\\frac{X-12}{2}>\\frac{c-12}{2}\\right)\n=1-\\Phi\\left(\\frac{c-12}{2}\\right).\n\\]\n因此 $(c-12)/2=\\Phi^{-1}(0.9)\\approx1.28155157$，即\n\\[\nc=12+2\\Phi^{-1}(0.9)\\approx14.56310313.\n\\]",
+    "kind": "解答",
+    "summary": "$c\\approx14.56$。",
+    "source": "原复习册第9周，作业第4题：正态分位点",
+    "title": "作业第4题：正态分位点",
+    "source_file": "week09.tex"
+  },
+  "note:c2:e20": {
+    "question": "已知 $X$ 的分布列为\n\\[\n\\begin{array}{c|ccccc}\nX&-2&-1&0&1&2\\\\ \\hline\nP&0.2&0.1&0.1&0.3&0.3\n\\end{array},\n\\]\n求 $Y=X^2+X$ 的分布列。",
+    "solution": "逐项计算并保留原来的概率：\n\\[\n\\begin{array}{c|ccccc}\nX&-2&-1&0&1&2\\\\ \\hline\nY=X^2+X&2&0&0&2&6\\\\\nP&0.2&0.1&0.1&0.3&0.3\n\\end{array}.\n\\]\n$Y=0$ 对应 $X=-1,0$，$Y=2$ 对应 $X=-2,1$，$Y=6$ 对应 $X=2$。合并后得到\n\\[\n\\begin{array}{c|ccc}\nY&0&2&6\\\\ \\hline\nP&0.2&0.5&0.3\n\\end{array}.\n\\]\n三个概率之和为 $1$。",
+    "kind": "解答",
+    "question_basis": "原题明确",
+    "changes": "将完整题面与原解答分开陈述。",
+    "source": "原复习册第2章例题“离散型随机变量的多项式变换”",
+    "title": "离散型随机变量的多项式变换",
+    "source_file": "example_structure02.json"
+  },
+  "note:c3:e11": {
+    "question": "设 $X\\sim P(\\lambda_1)$、$Y\\sim P(\\lambda_2)$ 相互独立，$\\lambda_1,\\lambda_2>0$，求给定 $X+Y=n$ 时 $X$ 的分布，$n$ 为非负整数。",
+    "solution": "泊松可加性给出 $X+Y\\sim P(\\lambda_1+\\lambda_2)$，故该条件事件具有正概率。对 $0\\leq k\\leq n$，\n\\begin{align*}\nP(X=k\\mid X+Y=n)\n&=\\frac{P(X=k,Y=n-k)}{P(X+Y=n)}\\\\\n&=\\frac{\\dfrac{\\lambda_1^k}{k!}e^{-\\lambda_1}\n \\dfrac{\\lambda_2^{n-k}}{(n-k)!}e^{-\\lambda_2}}\n {\\dfrac{(\\lambda_1+\\lambda_2)^n}{n!}e^{-(\\lambda_1+\\lambda_2)}}\\\\\n&=\\binom nk\\left(\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right)^k\n \\left(\\frac{\\lambda_2}{\\lambda_1+\\lambda_2}\\right)^{n-k}.\n\\end{align*}\n其他 $k$ 的条件概率为 $0$。所以条件分布为\n\\[\nX\\mid(X+Y=n)\\sim B\\left(n,\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right).\n\\]\n当 $n=0$ 时，条件下 $X=0$ 的概率为 $1$。",
+    "kind": "解答",
+    "question_basis": "原题明确",
+    "changes": "先集中列出已知条件和全部所求，再按题面顺序组织原例解答。",
+    "source": "原复习册第3章例题“给定独立泊松变量的和”",
+    "title": "给定独立泊松变量的和",
+    "source_file": "example_structure03.json"
+  },
+  "ex:w10-h4": {
+    "question": "设 $(X,Y)$ 有联合密度函数\n\\[\nf(x,y)=Ax^{-3}y^{-2},\\qquad 1<x,\\quad x^{-1}<y<x,\n\\]\n区域外为 $0$。（1）求 $A$；（2）求边缘密度 $f_X(x),f_Y(y)$；（3）求 $P(1<X<2)$、$P(\\frac12<Y<2)$。",
+    "solution": "\\begin{enumerate}\n\\item 对固定 $x>1$，\n\\[\n\\int_{1/x}^xy^{-2}dy=x-\\frac1x.\n\\]\n于是\n\\[\n1=A\\int_1^\\infty(x^{-2}-x^{-4})\\,dx=A\\left(1-\\frac13\\right),\n\\qquad A=\\frac32.\n\\]\n\\item 由上一计算，\n\\[\nf_X(x)=\\begin{cases}\\frac32(x^{-2}-x^{-4}),&x>1,\\\\0,&\\text{其他}.\\end{cases}\n\\]\n固定 $y>0$，若 $0<y<1$，则 $x>1/y$；若 $y\\geq1$，则 $x>y$。设 $L=\\max(y,1/y)$，有\n\\[\nf_Y(y)=\\frac32y^{-2}\\int_L^\\infty x^{-3}dx=\\frac34y^{-2}L^{-2}.\n\\]\n因此可取\n\\[\nf_Y(y)=\\begin{cases}\\frac34,&0<y<1,\\\\\\frac3{4y^4},&y\\geq1,\\\\0,&y\\leq0.\\end{cases}\n\\]\n\\item 使用边缘密度，\n\\begin{align*}\nP(1<X<2)&=\\frac32\\int_1^2(x^{-2}-x^{-4})dx\n=\\left[-\\frac3{2x}+\\frac1{2x^3}\\right]_1^2=\\frac5{16},\\\\\nP\\left(\\frac12<Y<2\\right)\n&=\\int_{1/2}^1\\frac34dy+\\int_1^2\\frac3{4y^4}dy\n=\\frac38+\\frac14\\left(1-\\frac18\\right)=\\frac{19}{32}.\n\\end{align*}\n\\end{enumerate}",
+    "kind": "解答",
+    "summary": "$A=3/2$；边缘密度如上；两概率为 $5/16$、$19/32$。",
+    "source": "原复习册第10周，作业第4题：双曲线之间的联合密度",
+    "title": "作业第4题：双曲线之间的联合密度",
+    "source_file": "week10.tex"
+  },
+  "ex:w12-h5": {
+    "question": "某机器里有五台发动机，寿命独立同分布，密度为 $f(t)=te^{-t}$，$t>0$，其他处为 $0$。只要五台发动机中至少有三台正常工作，机器就能正常工作。求机器正常工作时间的密度。提示：机器寿命可以表示为某个次序统计量。",
+    "solution": "记五台发动机寿命为 $T_1,\\ldots,T_5$，按递增顺序排列为 $T_{(1)}<\\cdots<T_{(5)}$；等值情况概率为 $0$。\n前两台失效后仍有三台工作；第三台失效后只剩两台工作。因此机器寿命为 $T=T_{(3)}$。\n\n单台发动机的分布函数为\n\\[\nF(t)=\\int_0^t se^{-s}ds=1-(1+t)e^{-t},\\qquad t>0.\n\\]\n单个次序统计量密度公式给出\n\\begin{align*}\nf_T(t)\n&=\\frac{5!}{(3-1)!(5-3)!}[F(t)]^{3-1}[1-F(t)]^{5-3}f(t)\\\\\n&=30[1-(1+t)e^{-t}]^2[(1+t)e^{-t}]^2te^{-t}\\\\\n&=30t(1+t)^2e^{-3t}[1-(1+t)e^{-t}]^2,\\qquad t>0.\n\\end{align*}\n$t\\leq0$ 时密度取 $0$。",
+    "kind": "解答",
+    "summary": "机器寿命为 $T_{(3)}$，密度为\n\\[\nf_T(t)=30t(1+t)^2e^{-3t}[1-(1+t)e^{-t}]^2I_{\\{t>0\\}}.\n\\]",
+    "source": "原复习册第12周，作业第5题：五台发动机组成的机器寿命",
+    "title": "作业第5题：五台发动机组成的机器寿命",
+    "source_file": "week12.tex"
+  },
+  "note:c1:e20": {
+    "question": "汽车以相同概率位于三扇门中的任意一扇门后；三扇门后分别藏有一辆汽车和两只山羊。参赛者先选择第 $1$ 扇门；主持人知道汽车的位置，随后一定在第 $2,3$ 扇门中打开一扇藏有山羊的门。若两扇门都可打开，主持人以相同概率选择其中一扇。已知主持人打开了第 $3$ 扇门，求不换门与换门的获胜概率，并判断是否应改选第 $2$ 扇门。",
+    "solution": "令 $A_i$ 表示“汽车在第 $i$ 扇门后”，$B$ 表示“主持人打开第 $3$ 扇门”。则\n\\[\nP(A_1)=P(A_2)=P(A_3)=\\frac13,\n\\]\n且\n\\[\nP(B\\mid A_1)=\\frac12,\n\\qquad\nP(B\\mid A_2)=1,\n\\qquad\nP(B\\mid A_3)=0.\n\\]\n因此\n\\[\nP(B)=\\frac13\\cdot\\frac12+\\frac13\\cdot1+\\frac13\\cdot0=\\frac12.\n\\]\n由贝叶斯公式，\n\\[\nP(A_1\\mid B)=\\frac13,\n\\qquad\nP(A_2\\mid B)=\\frac23.\n\\]\n所以改选第 $2$ 扇门的获胜概率为 $2/3$，应当换门。",
+    "kind": "解答",
+    "question_basis": "原题明确",
+    "changes": "将已知和所求集中为题面，保留原计算并对应解答。",
+    "source": "原复习册第1章例题“Monty Hall 问题”",
+    "title": "Monty Hall 问题",
+    "source_file": "example_structure01.json"
+  },
+  "note:c1:e29": {
+    "question": "进行独立重复试验。每次试验中，互斥事件 $A,B$ 发生的概率分别为 $p_A,p_B$，并设 $p_A+p_B>0$。求 $A$ 先于 $B$ 发生的概率，分别用按首次出现时刻求和和按第一次试验分类两种方法计算。",
+    "solution": "$A$ 首次出现且早于 $B$ 发生在第 $n$ 次，当且仅当前 $n-1$ 次二者均未发生，第 $n$ 次发生 $A$。这些事件两两互斥，故\n\n\\[\n\\begin{aligned}\nP(A\\text{ 先于 }B\\text{ 发生})\n&=\\sum_{n=1}^{\\infty}(1-p_A-p_B)^{n-1}p_A\\\\\n&=\\frac{p_A}{p_A+p_B}.\n\\end{aligned}\n\\]\n也可以令所求概率为 $x$。按第一次试验分类，\n\\[\nx=p_A+(1-p_A-p_B)x,\n\\]\n解得同一结果。",
+    "kind": "解答",
+    "question_basis": "按原例已有内容整理所求",
+    "changes": "将已知和所求集中为题面，保留原计算并对应解答。",
+    "source": "原复习册第1章例题“事件 $A$ 先于事件 $B$ 发生”",
+    "title": "事件 $A$ 先于事件 $B$ 发生",
+    "source_file": "example_structure01.json"
+  },
+  "ex:w03-h2": {
+    "question": "有$n$对夫妇随机地坐成一排，求没有任何妻子坐在她丈夫身边的概率。",
+    "solution": "总排法为$(2n)!$，并且各排法等可能。指定$i_1,\\ldots,i_r$这$r$对夫妻相邻时，捆绑后共有$2n-r$个对象，各对内部有两种次序，所以\n\\[P(A_{i_1}\\cap\\cdots\\cap A_{i_r})=\\frac{2^r(2n-r)!}{(2n)!}.\\]\n这样的$r$对可以从$n$对中选出$\\binom nr$种。由容斥公式，至少一对夫妻相邻的概率为\n\\[P\\left(\\bigcup_{i=1}^nA_i\\right)\n=\\sum_{r=1}^n(-1)^{r+1}\\binom nr\\frac{2^r(2n-r)!}{(2n)!}.\\]\n取补，并把常数1记为$r=0$项，所求概率为\n\\[\\boxed{\\sum_{r=0}^n(-1)^r\\binom nr\\frac{2^r(2n-r)!}{(2n)!}}.\\]",
+    "kind": "解答",
+    "summary": "$\\displaystyle\\sum_{r=0}^n(-1)^r\\binom nr2^r(2n-r)!/(2n)!$。",
+    "source": "原复习册第3周，作业第2题：一排夫妻均不相邻",
+    "title": "作业第2题：一排夫妻均不相邻",
+    "source_file": "week03.tex"
+  },
+  "ex:w07-h4": {
+    "question": "设连续型随机变量 $X$ 的密度函数为\n\\[\nf(x)=\\begin{cases}Cxe^{-x/2},&x>0,\\\\0,&\\text{其他。}\\end{cases}\n\\]\n求常数 $C$，求概率 $\\P(-1<X\\leq1)$。",
+    "solution": "由分部积分，\n\\[\n\\int_0^{\\infty}xe^{-x/2}\\,dx\n=\\left[-2xe^{-x/2}-4e^{-x/2}\\right]_0^{\\infty}=4.\n\\]\n因此 $4C=1$，即 $C=1/4$。因为 $X>0$ 几乎必然，\n\\begin{align*}\n\\P(-1<X\\leq1)\n&=\\frac14\\int_0^1xe^{-x/2}\\,dx\\\\\n&=\\frac14\\left[-2xe^{-x/2}-4e^{-x/2}\\right]_0^1\n=1-\\frac32e^{-1/2}.\n\\end{align*}",
+    "kind": "解答",
+    "summary": "$C=1/4$，所求概率为 $1-\\tfrac32e^{-1/2}$。",
+    "source": "原复习册第7周，作业第4题：由归一化求密度参数",
+    "title": "作业第4题：由归一化求密度参数",
+    "source_file": "week07.tex"
+  },
+  "note:c2:e18": {
+    "question": "设 $X\\sim N(\\mu,\\sigma^2)$，求 $P(|X-\\mu|<3\\sigma)$。",
+    "solution": "\\[\n\\begin{aligned}\nP(|X-\\mu|<3\\sigma)\n&=P\\left(-3<\\frac{X-\\mu}{\\sigma}<3\\right)\\\\\n&=\\Phi(3)-\\Phi(-3)\\\\\n&=2\\Phi(3)-1\\approx0.9973002.\n\\end{aligned}\n\\]\n若先取 $\\Phi(3)\\approx0.9987$，再计算得到 $0.9974$，这是粗查表近似；较精细的概率约为 $99.73\\%$。\n\n\\textbf{注：}\\quad 这称为 $3\\sigma$ 原则，可用于理解质量控制中的异常提示。但区间外仍有约 $0.27\\%$ 的概率，并非概率为 $0$；一次观测落在区间外，不能单凭这一点就断言随机变量不服从该正态分布。",
+    "kind": "解答",
+    "question_basis": "按原例已有内容整理所求",
+    "changes": "明确三倍尺度区间概率为所求，保留精细值、粗查表值与原注。",
+    "source": "原复习册第2章例题“三倍尺度区间的概率”",
+    "title": "三倍尺度区间的概率",
+    "source_file": "example_structure02.json"
+  },
+  "ex:w09-h6": {
+    "question": "设 $X\\sim U(0,1)$，令 $Y=-\\lambda^{-1}\\ln X$，$\\lambda>0$。求 $Y$ 的密度函数并判断 $Y$ 服从什么常用分布。",
+    "solution": "因为 $0<X<1$ 几乎必然，$Y>0$ 几乎必然。对 $y<0$，$F_Y(y)=0$；对 $y\\geq0$，\n\\begin{align*}\nF_Y(y)\n&=\\P\\left(-\\frac1\\lambda\\ln X\\leq y\\right)\\\\\n&=\\P(X\\geq e^{-\\lambda y})\n=1-e^{-\\lambda y}.\n\\end{align*}\n在各开区间求导，得到一个密度版本\n\\[\nf_Y(y)=\\begin{cases}\\lambda e^{-\\lambda y},&y>0,\\\\0,&y\\leq0.\\end{cases}\n\\]\n这与参数为 $\\lambda$ 的指数密度一致。",
+    "kind": "解答",
+    "summary": "$Y\\sim\\operatorname{Exp}(\\lambda)$，密度为 $\\lambda e^{-\\lambda y}$（$y>0$），其他处取 $0$。",
+    "source": "原复习册第9周，作业第6题：由均匀分布构造指数分布",
+    "title": "作业第6题：由均匀分布构造指数分布",
+    "source_file": "week09.tex"
+  },
+  "note:c2:e16": {
+    "question": "设商场从开门时刻 $0$ 起，在 $[0,t]$ 内的到达人数满足\n\\[\nN(t)\\sim\\mathcal P(\\lambda t),\\qquad t>0,\\quad\\lambda>0.\n\\]\n令 $S_n$ 为第 $n$ 位顾客的到达时刻，$n\\geq1$。证明 $S_n\\sim\\Gamma(n,\\lambda)$。",
+    "solution": "先求分布函数，再求导。对 $t>0$，\n\\[\n\\{S_n\\leq t\\}=\\{N(t)\\geq n\\}.\n\\]\n所以\n\\[\n\\begin{aligned}\nF_{S_n}(t)\n&=P(N(t)\\geq n)\\\\\n&=1-P(N(t)\\leq n-1)\\\\\n&=1-e^{-\\lambda t}\\sum_{k=0}^{n-1}\\frac{(\\lambda t)^k}{k!}.\n\\end{aligned}\n\\]\n$t\\leq0$ 时取 $F_{S_n}(t)=0$，与右侧在 $0$ 处的极限一致。\n\n对 $t>0$ 求导，将乘积的两部分分别列出：\n\\[\n\\begin{aligned}\nf_{S_n}(t)\n&=e^{-\\lambda t}\\sum_{k=0}^{n-1}\n\\frac{\\lambda^{k+1}t^k}{k!}\n-e^{-\\lambda t}\\sum_{k=1}^{n-1}\n\\frac{\\lambda^kt^{k-1}}{(k-1)!}\\\\\n&=e^{-\\lambda t}\\left[\n\\sum_{k=0}^{n-1}\\frac{\\lambda^{k+1}t^k}{k!}\n-\\sum_{j=0}^{n-2}\\frac{\\lambda^{j+1}t^j}{j!}\n\\right]\\\\\n&=\\frac{\\lambda^nt^{n-1}}{(n-1)!}e^{-\\lambda t}\\\\\n&=\\frac{(\\lambda t)^{n-1}}{\\Gamma(n)}\n\\lambda e^{-\\lambda t}.\n\\end{aligned}\n\\]\n前两式中两个求和的共有项逐项抵消；$n=1$ 时第二个求和为空和，按 $0$ 处理。取 $t\\leq0$ 时密度为 $0$，便得到 Gamma 密度，故\n\\[\nS_n\\sim\\Gamma(n,\\lambda).\n\\]\n特别地，$S_1\\sim\\Gamma(1,\\lambda)=\\operatorname{Exp}(\\lambda)$，与第一位顾客的结果一致。",
+    "kind": "证明",
+    "question_basis": "原题明确",
+    "changes": "将完整题面与原解答分开陈述。",
+    "source": "原复习册第2章例题“第 $n$ 位顾客的到达时刻”",
+    "title": "第 $n$ 位顾客的到达时刻",
+    "source_file": "example_structure02.json"
+  },
+  "note:c3:e4": {
+    "question": "设 $G=\\{(x,y):x^2+y^2\\leq R^2\\}$，$R>0$，且 $(X,Y)\\sim U(G)$。\n\\begin{enumerate}\n\\item 求 $P(|X|\\leq R/2)$。\n\n\\item 令 $D=\\sqrt{X^2+Y^2}$，求 $D$ 的分布函数。\n\\end{enumerate}",
+    "solution": "\\begin{enumerate}\n\\item 联合密度在圆盘内为 $1/(\\pi R^2)$，外部为 $0$。利用关于两轴的对称性，\n\\[\nP(|X|\\leq R/2)=\\frac4{\\pi R^2}\\int_0^{R/2}\\sqrt{R^2-x^2}\\,dx.\n\\]\n取 $x=R\\sin\\theta$，则 $dx=R\\cos\\theta\\,d\\theta$，上下限为 $0,\\pi/6$，于是\n\\begin{align*}\nP(|X|\\leq R/2)\n&=\\frac4\\pi\\int_0^{\\pi/6}\\cos^2\\theta\\,d\\theta\\\\\n&=\\frac4\\pi\\left[\\frac\\theta2+\\frac{\\sin2\\theta}4\\right]_0^{\\pi/6}\\\\\n&=\\frac13+\\frac{\\sqrt3}{2\\pi}.\n\\end{align*}\n\n\\item $t<0$ 时事件为空，$t\\geq R$ 时覆盖整个圆盘。$0\\leq t<R$ 时，事件对应半径为 $t$ 的同心圆盘，其面积与原圆盘面积之比为 $t^2/R^2$。所以\n\\[\nF_D(t)=\n\\begin{cases}\n0,&t<0,\\\\\nt^2/R^2,&0\\leq t<R,\\\\\n1,&t\\geq R.\n\\end{cases}\n\\]\n它在 $0,R$ 两端连续。\n\\end{enumerate}",
+    "kind": "解答",
+    "question_basis": "原题明确",
+    "changes": "先集中列出已知条件和全部所求，再按题面顺序组织原例解答。",
+    "source": "原复习册第3章例题“圆盘上的均匀分布”",
+    "title": "圆盘上的均匀分布",
+    "source_file": "example_structure03.json"
+  },
+  "ex:w11-h6": {
+    "question": "从数集 $\\{1,2,3,4,5\\}$ 中随机选一个数 $X$，再从比 $X$ 小的数集（即集合 $\\{1,2,\\ldots,X\\}$）中随机取第二个数，记为 $Y$。\n（a）求 $X,Y$ 的联合分布列；（b）在 $Y=i$ 的条件下求 $X$ 的条件分布列，$i=1,\\ldots,5$；（c）$X,Y$ 是否独立？为什么？\n\n题目文字“比 $X$ 小”与括号中的集合不一致。以下按题目明确给出的集合 $\\{1,2,\\ldots,X\\}$，即允许 $Y=X$ 解答；否则 $X=1$ 时第二次选取无法进行。",
+    "solution": "\\begin{enumerate}[label=(\\alph*)]\n\\item 对整数 $1\\leq j\\leq k\\leq5$，\n\\[\nP(X=k,Y=j)=P(X=k)P(Y=j\\mid X=k)=\\frac1{5k}.\n\\]\n其他取值对概率为 $0$，所以联合分布表为\n\\[\n\\begin{array}{c|ccccc}\nX\\backslash Y&1&2&3&4&5\\\\\\hline\n1&1/5&0&0&0&0\\\\\n2&1/10&1/10&0&0&0\\\\\n3&1/15&1/15&1/15&0&0\\\\\n4&1/20&1/20&1/20&1/20&0\\\\\n5&1/25&1/25&1/25&1/25&1/25\n\\end{array}\n\\]\n\\item 对 $i=1,\\ldots,5$，\n\\[\nP(Y=i)=\\frac15\\sum_{r=i}^5\\frac1r>0.\n\\]\n因此\n\\[\nP(X=k\\mid Y=i)=\n\\begin{cases}\n\\dfrac{1/k}{\\sum_{r=i}^5 1/r},& k=i,i+1,\\ldots,5,\\\\\n0,&\\text{其他}.\n\\end{cases}\n\\]\n若将各个条件分布按 $k=1,\\ldots,5$ 排列，可写成\n\\[\n\\begin{array}{c|ccccc}\ni&k=1&k=2&k=3&k=4&k=5\\\\\\hline\n1&60/137&30/137&20/137&15/137&12/137\\\\\n2&0&30/77&20/77&15/77&12/77\\\\\n3&0&0&20/47&15/47&12/47\\\\\n4&0&0&0&5/9&4/9\\\\\n5&0&0&0&0&1\n\\end{array}\n\\]\n\\item $P(X=1)=1/5$、$P(Y=5)=1/25$，但 $P(X=1,Y=5)=0$。联合概率不等于边缘概率的乘积，故不独立。\n\\end{enumerate}",
+    "kind": "解答",
+    "summary": "联合分布为 $1/(5k)$（$1\\leq j\\leq k\\leq5$）；条件分布如表；$X,Y$ 不独立。",
+    "source": "原复习册第11周，作业第6题：逐次选数的条件分布",
+    "title": "作业第6题：逐次选数的条件分布",
+    "source_file": "week11.tex"
+  },
+  "ex:w12-h6": {
+    "question": "设 $X,Y$ 独立同分布于标准正态分布 $N(0,1)$。令 $U=X^2+Y^2$、$V=X/Y$。求 $(U,V)$ 的联合密度和边缘密度，并判断 $U,V$ 是否相互独立。",
+    "solution": "$P(Y=0)=0$，所以 $V$ 在 $Y=0$ 上任意定义不改变分布。对 $u>0,v\\in\\R$，逆变换有两个分支：\n\\[\ny_\\pm=\\pm\\sqrt{\\frac{u}{1+v^2}},\\qquad x_\\pm=vy_\\pm.\n\\]\n两个分支分别对应 $y>0$ 与 $y<0$，各自是一一变换。正向雅可比为\n\\[\n\\frac{\\partial(u,v)}{\\partial(x,y)}\n=\\begin{vmatrix}2x&2y\\\\1/y&-x/y^2\\end{vmatrix}\n=-2\\frac{x^2+y^2}{y^2}=-2(1+v^2),\n\\]\n所以每一分支的逆雅可比绝对值为 $1/[2(1+v^2)]$。\n\n原联合密度为 $(2\\pi)^{-1}e^{-(x^2+y^2)/2}$。两个分支对变换后密度的贡献相同，故\n\\begin{align*}\nf_{U,V}(u,v)\n&=2\\cdot\\frac1{2\\pi}e^{-u/2}\\frac1{2(1+v^2)}\\\\\n&=\\frac{e^{-u/2}}{2\\pi(1+v^2)},\\qquad u>0,\\ v\\in\\R.\n\\end{align*}\n$u\\leq0$ 时密度取 $0$。分别积分得到\n\\[\nf_U(u)=\\frac12e^{-u/2}I_{\\{u>0\\}},\\qquad\nf_V(v)=\\frac1{\\pi(1+v^2)},\\quad v\\in\\R,\n\\]\n其中使用了 $\\int_{\\mathbb R}(1+v^2)^{-1}dv=\\pi$ 与 $\\int_0^\\infty e^{-u/2}du=2$。\n联合密度等于上述两个边缘密度的乘积，故 $U,V$ 相互独立。",
+    "kind": "解答",
+    "summary": "$U\\sim\\operatorname{Exp}(1/2)=\\chi^2(2)$，$V$ 服从标准柯西分布；联合密度如上，二者独立。",
+    "source": "原复习册第12周，作业第6题：平方和与比值的联合分布",
+    "title": "作业第6题：平方和与比值的联合分布",
+    "source_file": "week12.tex"
+  }
+}

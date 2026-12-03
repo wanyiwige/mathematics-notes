@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-03",
+  "papers": {
+    "第六份": {
+      "questions": 20,
+      "concept_questions": 0,
+      "minor_variants": 18,
+      "method_variants": 2,
+      "areas": [
+        6,
+        8,
+        6
+      ],
+      "question_versions_identical": true,
+      "questions_no_answers": true
+    },
+    "第七份": {
+      "questions": 20,
+      "concept_questions": 0,
+      "minor_variants": 18,
+      "method_variants": 2,
+      "areas": [
+        6,
+        8,
+        6
+      ],
+      "question_versions_identical": true,
+      "questions_no_answers": true
+    }
+  },
+  "total_questions": 40,
+  "scope": "前三章，计算应用，不含第四章期望与方差计算",
+  "source_questions_unique": 40,
+  "original_materials_unchanged": true,
+  "compilation": [
+    {
+      "file": "第七份\\第七份_题目版.tex",
+      "exit": 0,
+      "pages": 4,
+      "passes": 3,
+      "warnings": []
+    },
+    {
+      "file": "第七份\\第七份_答案版.tex",
+      "exit": 0,
+      "pages": 15,
+      "passes": 3,
+      "warnings": []
+    },
+    {
+      "file": "第六份\\第六份_答案版.tex",
+      "exit": 0,
+      "pages": 14,
+      "passes": 3,
+      "warnings": [],
+      "final_log": "qa/第六份_答案版-final.txt"
+    },
+    {
+      "file": "第六份\\第六份_题目版.tex",
+      "exit": 0,
+      "pages": 4,
+      "passes": 3,
+      "warnings": []
+    }
+  ],
+  "visual_review": false,
+  "independent_reviews": {
+    "paper6": "PASS；逐题新数据重算、积分/枚举及摘要覆盖核验",
+    "paper7": "PASS；逐题新数据重算、三泊松条件分布与四逆分支核验"
+  },
+  "pdf_sha256": {
+    "第六份\\第六份_题目版.pdf": "bf880893566fbce202202d7726eaa05eba79b1405965912025b39fb7ed56c367",
+    "第六份\\第六份_答案版.pdf": "295bda5e3b72952a2c42cccde523373baf2d07e23268d076c92c9b6444486ac3",
+    "第七份\\第七份_题目版.pdf": "6c4f5184e5efc03ff92e82fe8f6ef934ad76c8b01059c3eaae47b5f44bf37be6",
+    "第七份\\第七份_答案版.pdf": "9e1d70cf5fd047cb417b9771356305aed11a8634850806928324cbfc4e86c7c2"
+  }
+}

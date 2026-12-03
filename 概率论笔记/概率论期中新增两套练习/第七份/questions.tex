@@ -1,0 +1,123 @@
+\section*{一、事件与概率（6题）}
+\subsection*{第1题}\label{q:7:1}
+一张存储卡可能放在书包的前袋、侧袋或其他地方。记 $A$ 为“在前袋”，$B$ 为“在侧袋”，已知 $A,B$ 互斥，且 $P(A)=0.30$、$P(B)=0.50$。检查前袋未发现存储卡，求此时存储卡在侧袋的概率。
+\medskip
+\subsection*{第2题}\label{q:7:2}
+某批产品的不合格率为 $2\%$。检测仪对不合格品判为阳性的概率为 $90\%$，对合格品误判为阳性的概率为 $5\%$。随机抽取一件产品，记 $A$ 为“不合格”，$B_1,B_2$ 分别为两次检测呈阳性。
+\begin{enumerate}
+\item 已知第一次阳性，求产品不合格的条件概率。
+\item 假设给定产品是否合格后，两次检测结果条件独立。已知连续两次阳性，求产品不合格的条件概率。
+\end{enumerate}
+\medskip
+\subsection*{第3题}\label{q:7:3}
+只考虑有雨、无雨两种天气。已知某一天的天气后，下一天天气保持不变的条件概率为 $0.8$，改变的条件概率为 $0.2$。第一天有雨。求第 $n$ 天无雨的概率（$n\geq1$），并计算第 $4$ 天无雨的概率。
+\medskip
+\subsection*{第4题}\label{q:7:4}
+三扇门后等可能地放置一辆汽车，其他两扇门后是山羊。参赛者先选第 $1$ 扇门。主持人知道汽车位置，必定从第 $2,3$ 扇门中打开一扇有山羊的门；若两扇都能打开，则以概率 $3/4$ 打开第 $3$ 扇，以概率 $1/4$ 打开第 $2$ 扇。已知主持人打开第 $3$ 扇门，分别求坚持第 $1$ 扇门和改选第 $2$ 扇门的获胜概率，并选择获胜概率较大的方案。
+\medskip
+\subsection*{第5题}\label{q:7:5}
+进行相互独立的重复试验。每次试验有互斥结果 $A,B,C$，概率依次为 $0.15,0.25,0.60$。
+\begin{enumerate}
+\item 求 $A$ 先于 $B$ 出现的概率。
+\item 求 $A$ 先于 $B$ 出现且首次出现 $A$ 的时刻不晚于第 $4$ 次试验的概率。
+\end{enumerate}
+\medskip
+\subsection*{第6题}\label{q:7:6}
+三对夫妇共六人随机坐成一排，所有排列等可能。求没有任何一对夫妻相邻的概率。
+\medskip
+\section*{二、一维随机变量（8题）}
+\subsection*{第7题}\label{q:7:7}
+某设备在一小时内发射的粒子总数 $\xi\sim\mathcal P(8)$。给定 $\xi=n$，每个粒子以概率 $1/4$ 被记录，各粒子的记录结果相互独立。记这一小时内记录到的粒子数为 $\eta$。求 $\eta$ 的分布列，并求 $P(\eta\geq2)$。
+\medskip
+\subsection*{第8题}\label{q:7:8}
+某供水站每周补水一次，每周用水量 $X$（单位：千立方米）的密度为
+\[
+f(x)=\begin{cases}\dfrac1{25}(1-x/75)^2,&0\leq x\leq75,\\0,&\text{其他}.
+\end{cases}
+\]
+每周开始时将水罐加满，罐容量 $a$ 以千立方米为单位且取整数。求使一周内缺水概率严格小于 $0.02$ 的最小容量 $a$。
+\medskip
+\subsection*{第9题}\label{q:7:9}
+某零件长度 $X$（单位：毫米）服从 $N(20,9)$，其中第二个参数表示尺度参数的平方。若 $P(X>c)=0.025$，求长度界限 $c$，结果保留两位小数。可使用 $\Phi(1.959964)\approx0.975$。
+\medskip
+\subsection*{第10题}\label{q:7:10}
+随机变量 $X$ 的分布列为
+\[
+\begin{array}{c|ccccc}
+X&-2&-1&0&1&2\\\hline
+P&0.10&0.20&0.25&0.15&0.30
+\end{array}.
+\]
+令 $Y=X^2-X$，求 $Y$ 的分布列。
+\medskip
+\subsection*{第11题}\label{q:7:11}
+连续型随机变量 $X$ 的密度为
+\[
+f(x)=\begin{cases}Cxe^{-x/3},&x>0,\\0,&\text{其他}.
+\end{cases}
+\]
+求常数 $C$，并求 $P(-2<X\leq3)$。
+\medskip
+\subsection*{第12题}\label{q:7:12}
+某仪器单次测量值 $X$ 服从 $N(50,16)$，即密度为
+\[
+f(x)=\frac1{4\sqrt{2\pi}}\exp\left(-\frac{(x-50)^2}{32}\right),\quad x\in\mathbb R.
+\]
+求 $P(44<X<56)$，结果保留四位小数。可使用 $\Phi(1.5)\approx0.9331928$。
+\medskip
+\subsection*{第13题}\label{q:7:13}
+设 $X\sim U(0,2)$，令 $Y=-3\ln(X/2)$。求 $Y$ 的分布函数和密度，并求 $P(Y>6)$。
+\medskip
+\subsection*{第14题}\label{q:7:14}
+某服务点从开门时刻 $0$ 起计时，时间单位为分钟。设 $N(t)$ 为前 $t$ 分钟的到达人数，且对每个 $t>0$，有 $N(t)\sim\mathcal P(2t)$。记第四位顾客到达时刻为 $S_4$。求 $S_4$ 的分布函数和密度，并求第四位顾客在开门后一分钟内到达的概率。
+\medskip
+\section*{三、联合分布与变量变换（6题）}
+\subsection*{第15题}\label{q:7:15}
+设 $X,Y,Z$ 相互独立，分别服从参数为 $1,2,3$ 的泊松分布。记 $S=X+Y+Z$。
+\begin{enumerate}
+\item 求在 $S=6$ 条件下 $(X,Y)$ 的联合条件分布列。
+\item 求 $P(X\geq1\mid S=6)$。
+\end{enumerate}
+\medskip
+\subsection*{第16题}\label{q:7:16}
+设 $(X,Y)$ 的联合密度为
+\[
+f(x,y)=\begin{cases}Ax^{-4}y^{-2},&x>1,\quad x^{-1}<y<x,\\0,&\text{其他}.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求常数 $A$。
+\item 求边缘密度 $f_X(x),f_Y(y)$。
+\item 求 $P(1<X<2)$ 和 $P(1/2<Y<2)$。
+\end{enumerate}
+\medskip
+\subsection*{第17题}\label{q:7:17}
+某机器装有六台发动机，各台发动机寿命相互独立，且密度相同：
+\[
+f(t)=\begin{cases}4te^{-2t},&t>0,\\0,&t\leq0.
+\end{cases}
+\]
+寿命以小时为单位。机器在至少四台发动机正常时才能工作。求机器正常工作时间 $T$ 的密度。
+\medskip
+\subsection*{第18题}\label{q:7:18}
+在圆盘 $G=\{(x,y):x^2+y^2\leq16\}$ 内按面积均匀取点 $(X,Y)$。
+\begin{enumerate}
+\item 求 $P(|X|\leq2\sqrt2)$。
+\item 令 $D=\sqrt{X^2+Y^2}$，求 $D$ 的分布函数和 $P(2<D\leq3)$。
+\end{enumerate}
+\medskip
+\subsection*{第19题}\label{q:7:19}
+从集合 $\{1,2,3,4\}$ 中等可能选取一个数，记为 $X$；给定 $X=k$ 后，再从集合 $\{1,2,\ldots,k\}$ 中等可能选取一个数，记为 $Y$。
+\begin{enumerate}
+\item 求 $(X,Y)$ 的联合分布列。
+\item 对每个 $i=1,2,3,4$，求在 $Y=i$ 条件下 $X$ 的条件分布列。
+\item 判断 $X,Y$ 是否独立，并通过具体概率计算说明。
+\end{enumerate}
+\medskip
+\subsection*{第20题}\label{q:7:20}
+设 $X,Y$ 相互独立，且均服从 $N(0,9)$，即各自的密度为 $\dfrac1{3\sqrt{2\pi}}e^{-x^2/18}$。令
+\[
+U=X^2+Y^2,\qquad V=\frac{X^2}{X^2+Y^2}.
+\]
+在 $X=Y=0$ 时任意定义 $V$。求 $(U,V)$ 的联合密度、$U,V$ 的边缘密度，并判断 $U,V$ 是否独立。
+\medskip
