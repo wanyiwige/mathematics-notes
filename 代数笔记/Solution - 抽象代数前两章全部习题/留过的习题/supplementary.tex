@@ -1,0 +1,271 @@
+% !TEX root = 抽象代数作业习题详解.tex
+\clearpage\section{引用习题补充}
+
+\subsection{第1章习题20：\texorpdfstring{子群乘积的判别}{子群乘积的判别}}
+\label{ex:1:20}
+
+\paragraph{题目}
+对$H,K\leq G$，$HK$为子群当且仅当$HK=KH$。
+
+\paragraph{考点与思路}
+用集合取逆公式证明必要性，再分别验证乘法和取逆封闭。
+
+\paragraph{所用结论与原文依据}
+\noteref{setproduct}；\noteref{subgroup}。
+
+% 原解来源：chapters/Part 2/chapter1-exercises.tex:199；第1章原\exref{1}{20}。
+
+\begin{proof}
+若$HK$为子群，则它对取逆封闭，因而
+\[
+HK=(HK)^{-1}=K^{-1}H^{-1}=KH.
+\]
+这里使用$H^{-1}=H$、$K^{-1}=K$。
+
+反之，设$HK=KH$。$e=ee\in HK$，故$HK$非空。集合乘法的结合律给出
+\begin{align*}
+(HK)(HK)&=H(KH)K=H(HK)K\\
+&=(HH)(KK)=HK.
+\end{align*}
+所以$HK$对乘法封闭。又$(HK)^{-1}=KH=HK$，故对取逆封闭。由\proofref{subgroup}{子群判别法}，$HK$为子群。
+\end{proof}
+
+\paragraph{复习提示}
+集合相等$HK=KH$不要求每个$h\in H$与每个$k\in K$交换。
+
+\subsection{第1章习题25：\texorpdfstring{4阶群的分类}{4阶群的分类}}
+\label{ex:1:25}
+
+\paragraph{题目}
+确定4阶群的全部同构类型。
+
+\paragraph{考点与思路}
+按是否存在4阶元素分类；不存在时确定全部乘法。
+
+\paragraph{所用结论与原文依据}
+\noteref{lagrange}；\noteref{cyclic}；\noteref{iso}；\exref{1}{2}。
+
+% 原解来源：chapters/Part 2/chapter1-exercises.tex:252；第1章原\exref{1}{25}。
+
+\begin{proof}
+设$|G|=4$。若存在4阶元素$a$，则$\langle a\rangle$已有4个元素，所以$G=\langle a\rangle\cong\Z/4\Z$。
+
+若不存在4阶元素，由\proofref{lagrange}{拉格朗日定理}，每个非单位元都只能为2阶，故所有$x\in G$均满足$x^2=e$。第一章习题2给出$G$交换。取两个不同的非单位元$a,b$。若$ab=e$，则$b=a^{-1}=a$，矛盾；若$ab=a$或$ab=b$，消去得$b=e$或$a=e$，也矛盾。因此$e,a,b,ab$两两不同，已穷尽$G$。
+
+由$a^2=b^2=e$及$ab=ba$，映射
+\[
+(\bar i,\bar j)\longmapsto a^ib^j\quad
+\text{从 }(\Z/2\Z)\times(\Z/2\Z)\text{ 到 }G
+\]
+良定义、保乘法且为双射，故$G\cong V_4$。
+
+$\Z/4\Z$含4阶元素，而$V_4$没有，两者不同构。这证明4阶群恰有上述两种同构类型。
+\end{proof}
+
+\paragraph{复习提示}
+分类必须穷尽，并且最后要证明两个候选不同构。
+
+\subsection{第1章习题38：\texorpdfstring{$1-a$的有限几何级数逆}{1-a的有限几何级数逆}}
+\label{ex:1:38}
+
+\paragraph{题目}
+幺环中若$a^n=0$，则$a$称\textbf{幂零元}，且$1-a$可逆。
+
+\paragraph{考点与思路}
+构造有限几何级数，并分别核对左右乘积。
+
+\paragraph{所用结论与原文依据}
+\noteref{unit}；\noteref{ringlaws}。
+
+% 原解来源：chapters/Part 2/chapter1-exercises.tex:387；第1章原\exref{1}{38}。
+
+\begin{proof}
+令$u=1+a+\cdots+a^{n-1}$。由分配律及幂法则，
+\begin{align*}
+(1-a)u&=(1+a+\cdots+a^{n-1})-(a+a^2+\cdots+a^n)\\
+&=1-a^n=1,\\
+u(1-a)&=(1+a+\cdots+a^{n-1})-(a+a^2+\cdots+a^n)\\
+&=1-a^n=1.
+\end{align*}
+所以$u$是$1-a$的双侧逆元，即$(1-a)^{-1}=1+a+\cdots+a^{n-1}$。这里不要求$R$交换，因为计算中只出现同一个元素$a$的幂，它们彼此交换。
+\end{proof}
+
+\paragraph{复习提示}
+非交换环中必须核对双侧逆元；同一元素的幂仍可按通常幂法则计算。
+
+\subsection{第2章习题6：\texorpdfstring{对称群的中心}{对称群的中心}}
+\label{ex:2:6}
+
+\paragraph{题目}
+$Z(S_n)=\{e\}$，$n>2$。
+
+\paragraph{考点与思路}
+中心元素与每个对换交换，因而保持每个二元子集。
+
+\paragraph{所用结论与原文依据}
+\noteref{center}；\noteref{conjugation}。
+
+% 原解来源：chapters/Part 2/chapter2-exercises.tex:88；第2章原\exref{2}{6}。
+
+\begin{proof}
+设$\sigma\in Z(S_n)$。对任意不同的$i,j$，由\proofref{conjugation}{共轭公式}及中心的定义，
+\[
+(\sigma(i)\ \sigma(j))=\sigma(ij)\sigma^{-1}=(ij).
+\]
+两个对换相同当且仅当它们交换的是同一个二元集合，因此
+\[
+\{\sigma(i),\sigma(j)\}=\{i,j\}.
+\]
+固定任意$i$。由于$n>2$，可选择两个与$i$不同且彼此不同的$j,k$。上式分别用于$\{i,j\}$及$\{i,k\}$，得到
+\[
+\sigma(i)\in\{i,j\}\cap\{i,k\}=\{i\}.
+\]
+所以$\sigma(i)=i$。$i$任意，故$\sigma=e$。反之恒等置换属于中心，因而$Z(S_n)=\{e\}$。
+\end{proof}
+
+\paragraph{复习提示}
+条件$n>2$保证可以选取第三个点；$S_2$本身交换，中心并不平凡。
+
+\subsection{第2章习题20：\texorpdfstring{$p^2$阶群的分类}{p2阶群的分类}}
+\label{ex:2:20}
+
+\paragraph{题目}
+设$p$为素数，$|G|=p^2$。证明$G$交换，并证明$p^2$阶群恰有$C_{p^2}$与$C_p\times C_p$两种同构类型。
+
+\paragraph{考点与思路}
+先由中心非平凡证明交换，再按是否存在$p^2$阶元素分类。
+
+\paragraph{所用结论与原文依据}
+\noteref{pcenter}；\noteref{lagrange}；\noteref{cyclic}；\noteref{internal}。
+
+% 原解来源：chapters/Part 2/chapter2-exercises.tex:421；第2章原\exref{2}{20}。
+
+\begin{proof}
+有限$p$群的中心非平凡，所以$|Z(G)|$只能为$p$或$p^2$。若为$p^2$，则$G=Z(G)$，已经交换。若为$p$，则$G/Z(G)$为$p$阶循环群。取生成元的提升$a\in G$，每个群元素都可写成$a^iz$，其中$z\in Z(G)$。因而任意两个元素满足
+\begin{align*}
+(a^iz)(a^jw)&=a^{i+j}zw\\
+&=a^{j+i}wz=(a^jw)(a^iz).
+\end{align*}
+所以$G$仍交换。
+
+若有$p^2$阶元素，则它生成$G$，故$G\cong C_{p^2}$。否则每个非单位元的阶都是$p$。选$a\ne e$，再选$b\notin\langle a\rangle$。两个$p$阶子群$\langle a\rangle,\langle b\rangle$的交只能为$\{e\}$：若交非平凡，任一非单位元便生成两个子群，使它们相等，与$b$的选取矛盾。
+
+因为$G$交换，由第一章习题21，$|\langle a\rangle\langle b\rangle|=p^2$，故乘积等于$G$。映射$C_p\times C_p\to G$，$(\bar i,\bar j)\mapsto a^ib^j$为同态且满射；核平凡，因为$a^i=b^{-j}$必须属于两个因子的交。故$G\cong C_p\times C_p$。
+
+这两个群因是否存在$p^2$阶元素而不同构，所以恰为两种类型。
+\end{proof}
+
+\paragraph{复习提示}
+中心商群循环推出交换的计算在这里已经给出，不把后面的\exref{2}{39}作为未证前提。
+
+\subsection{第2章习题25：\texorpdfstring{$p^2q$阶群有正规西罗子群}{p2q阶群有正规西罗子群}}
+\label{ex:2:25}
+
+\paragraph{题目}
+设$p,q$为不同的素数，$|G|=p^2q$。证明$G$至少有一个正规的西罗子群。
+
+\paragraph{考点与思路}
+先用西罗数的整除和同余约束缩小到12阶，再直接数元素。
+
+\paragraph{所用结论与原文依据}
+\noteref{sylow3}；\noteref{lagrange}。
+
+% 原解来源：chapters/Part 2/chapter2-exercises.tex:509；第2章原\exref{2}{25}。
+
+\begin{proof}
+若$n_p=1$，已得到正规西罗子群。否则$n_p\mid q$给出$n_p=q$，再由$n_p\equiv1\pmod p$得$q>p$。
+
+若$n_q=1$，同样已完成。反设$n_q\ne1$。由$n_q\mid p^2$，它只能为$p$或$p^2$。因$p<q$，$p$不可能模$q$余1，故$n_q=p^2$，于是
+\[
+q\mid p^2-1=(p-1)(p+1).
+\]
+$q$为素数，必整除$p-1$或$p+1$；前者因$0<p-1<q$不可能。因此$q\mid p+1$。又$q>p$，只能$q=p+1$。两个相邻整数都为素数，只可能$p=2,q=3$，故剩下12阶情形。
+
+此时反设给出$n_2=3$、$n_3=4$。不同3阶子群交平凡，所以四个3阶子群共有$4(3-1)=8$个3阶元素。群中余下恰有四个元素，包含$e$。
+
+任一西罗2子群有四个元素，其中的元素阶整除4，不能是3阶元，故它只能恰好等于这四个剩余元素组成的集合。因此西罗2子群唯一，与$n_2=3$矛盾。故至少有一个西罗子群正规。
+\end{proof}
+
+\paragraph{复习提示}
+12阶时要说明每个西罗2子群都被同一个四元素集合容纳，才能推出唯一。
+
+\subsection{第3章习题20：非单位属于某个极大理想}
+
+\label{ex:3:20}
+
+\paragraph{题目}
+
+设$R$为一个交换环，$a$是$R$的不可逆元。证明$R$有一个极大理想$M$而且包含$a$。
+
+\paragraph{考点与思路}
+
+从真主理想$(a)$出发，以佐恩引理选极大元，并检查它在全部真理想中也极大。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3prime}；\noteref{c3principal}；\noteref{c3maxexists}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+这里$R$为交换幺环，$a$为非单位。若$(a)=R$，则$1=ra$对某个$r\in R$成立；交换性使$r$为$a$的双侧逆，矛盾。因此$(a)\ne R$。
+
+令$\mathcal S=\{I\lhd R:(a)\subseteq I\ne R\}$，以包含关系赋序。它含$(a)$。设$\mathcal C\subseteq\mathcal S$为非空链，令$U=\bigcup_{I\in\mathcal C}I$。任取$x,y\in U$，可在链中找一个同时含二者的理想，故$x-y\in U$；对$r\in R$，$rx\in U$。所以$U$是包含$(a)$的理想。
+
+若$U=R$，则$1\in U$，从而链中某个$I$含$1$，使$I=R$，矛盾。因此$U\in\mathcal S$，是该链的上界。空链可取$(a)$为上界。由佐恩引理，$\mathcal S$有极大元$M$。
+
+若$M\subsetneq J\subsetneq R$且$J$为理想，则$J$也含$(a)$，故$J\in\mathcal S$，违背$M$的极大性。因此$M$为$R$的极大理想，并含$a$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+链的并仍是真理想，关键在于一旦并含$1$，某个链成员就已含$1$。
+
+\subsection{第3章习题38：五元域上的全部首一不可约二次式}
+
+\label{ex:3:38}
+
+\paragraph{题目}
+
+设$F_5=\Z/(5)$，试定出$F_5[x]$中全部首项系数为$1$的$2$次不可约多项式。
+
+\paragraph{考点与思路}
+
+保留判别式路线，以表格逐一列出$b$与两种非平方判别式对应的$c$。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3irred}；\noteref{c3roots}。原题：《代数学引论》第三版，书页134，扫描PDF第144页。
+
+% 原题逐页视觉核对；扫描PDF第144页；本题证明为本册解答。
+
+\begin{proof}
+
+考虑$f=x^2+bx+c\in\F_5[x]$。域上的二次式可约当且仅当有根，而
+\[
+4f(x)=(2x+b)^2-(b^2-4c).
+\]
+因$2$可逆，映射$x\mapsto2x+b$为双射，所以$f$有根当且仅当$\Delta=b^2-4c$是平方（含$0$）。$\F_5$的平方为$0,1,4$，非平方恰为$2,3$。
+
+模$5$下$4=-1$，故$\Delta=b^2+c$，即$c=\Delta-b^2$。计算如下：
+\begin{center}\begin{tabular}{c|c|cc}
+$b$&$b^2$&$\Delta=2$时的$c$&$\Delta=3$时的$c$\\\hline
+0&0&2&3\\1&1&1&2\\2&4&3&4\\3&4&3&4\\4&1&1&2
+\end{tabular}\end{center}
+因此全部所求多项式为
+\begin{align*}
+&x^2+2,\quad x^2+3,\\
+&x^2+x+1,\quad x^2+x+2,\\
+&x^2+2x+3,\quad x^2+2x+4,\\
+&x^2+3x+3,\quad x^2+3x+4,\\
+&x^2+4x+1,\quad x^2+4x+2.
+\end{align*}
+表格遍历了全部五个$b$及全部非平方判别式，每对$b,c$唯一决定一个多项式，故无遗漏或重复。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+判别式为零也可约；必须取非平方$2,3$，而不是仅要求判别式非零。

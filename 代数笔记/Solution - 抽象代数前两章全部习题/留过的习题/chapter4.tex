@@ -1,0 +1,432 @@
+% !TEX root = 抽象代数作业习题详解.tex
+\clearpage\section{第4章：整环的整除性}
+
+\subsection{习题1：主理想整环中最大公因子在扩环内的保持}
+
+\label{ex:4:1}
+
+\paragraph{题目}
+
+设$D$为一个主理想整环而且包含在一个整环$R$内，设$a,b\in D$。证明，若$d$是$a,b$在$D$中的最大公因子，则$d$也是$a,b$在$R$内的最大公因子。
+
+\paragraph{考点与思路}
+
+使用主理想整环中的贝祖表示，使扩环中的任意公因子也整除$d$。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4bezout}；\noteref{c4gcd}。原题：《代数学引论》第三版，书页157，扫描PDF第167页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+在$D$中，存在$u,v\in D$使$d=ua+vb$。又$d\mid a,b$在$D$中成立，故这些整除关系在包含$D$的环$R$中仍成立。
+
+任取$R$中$a,b$的公因子$c$，写$a=cr,b=cs$，其中$r,s\in R$。则
+\[
+d=ua+vb=c(ur+vs),
+\]
+所以$c\mid d$在$R$中成立。因此$d$在$R$中也满足最大公因子的两个定义条件。
+若$a=b=0$，其最大公因子为$0$，每个环元都整除$0$，结论同样成立。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+只保留原来的整除关系不足以说明最大性；贝祖等式使新出现的公因子也受到限制。
+
+\subsection{习题2：主理想整环中素元的商环}
+
+\label{ex:4:2}
+
+\paragraph{题目}
+
+设$D$为主理想整环，$a\in D$，$a\ne0$。若$a$为素元，则$D/(a)$为一域。
+
+\paragraph{考点与思路}
+
+将素元转为非零素理想，再使用主理想整环中非零素理想的极大性。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4pidprime}；\noteref{c3prime}。原题：《代数学引论》第三版，书页157，扫描PDF第167页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+$a$为素元意味着$a\ne0$且不是单位，故$(a)$为非零真理想。若$bc\in(a)$，则$a\mid bc$；素性给出$a\mid b$或$a\mid c$，即$b\in(a)$或$c\in(a)$。因此$(a)$为素理想。
+
+主理想整环中的非零素理想均极大，所以$(a)$极大。由极大理想的商域判据，$D/(a)$为域。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+$a\ne0$排除了零素理想；在非域的主理想整环中，零理想并非极大理想。
+
+\subsection{习题4：二次域中的代数整数环}
+
+\label{ex:4:4}
+
+\paragraph{题目}
+
+设$m$是一个无平方因子的整数且$m\ne0,1$，令
+\[
+F=\Q(\sqrt m)=\{a+b\sqrt m\mid a,b\in\Q\},
+\]
+则$F$是一域，叫做有理数域$\Q$上的二次域。$F$中有一个子集$R$定义如下：
+当$m\equiv2$或$3\pmod4$时，$R=\{a+b\sqrt m\mid a,b\in\Z\}$；
+当$m\equiv1\pmod4$时，$R=\{a+b(1+\sqrt m)/2\mid a,b\in\Z\}$。
+证明$R$是$F$的一个子环。$R$以后分别记作$\Z[\sqrt m]$、$\Z[(1+\sqrt m)/2]$（即$\S2$中的$R_m$），$R$叫做$F$的代数整数环。
+
+\paragraph{考点与思路}
+
+两种情形分别以一个满足整系数二次关系的生成元表示，再检查减法与乘法封闭。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4quadratic}；\noteref{subring}。原题：《代数学引论》第三版，书页157，扫描PDF第167页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+若$m\equiv2,3\pmod4$，对$a+b\sqrt m,c+d\sqrt m\in R$，有
+\begin{align*}
+(a+b\sqrt m)-(c+d\sqrt m)&=(a-c)+(b-d)\sqrt m,\\
+(a+b\sqrt m)(c+d\sqrt m)&=(ac+mbd)+(ad+bc)\sqrt m.
+\end{align*}
+新系数仍为整数，且$1\in R$，故$R$为$F$的子环。
+
+若$m\equiv1\pmod4$，令$\omega=(1+\sqrt m)/2$、$h=(m-1)/4\in\Z$，则$\omega^2=\omega+h$。于是
+\begin{align*}
+(a+b\omega)-(c+d\omega)&=(a-c)+(b-d)\omega,\\
+(a+b\omega)(c+d\omega)&=(ac+hbd)+(ad+bc+bd)\omega.
+\end{align*}
+新系数同样为整数，且$1\in R$，故也是子环。
+
+$m$无平方因子且$m\ne0,1$，所以$\sqrt m\notin\Q$。因此两种情形中的整数系数表示都唯一。共轭$a+b\sqrt m\mapsto a-b\sqrt m$保持相应子环，范数$N(z)=z\bar z$为整数，且$N(zw)=N(z)N(w)$。这些是以下各题使用的二次环运算。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+第二种情形不要求两个半整数系数任意出现；使用整基$1,\omega$可以直接保证封闭性。
+
+\subsection{习题5：虚二次代数整数环的单位群}
+
+\label{ex:4:5}
+
+\paragraph{题目}
+
+假设$\Q(\sqrt m)$、$\Z[\sqrt m]$或$\Z[\tfrac12(1+\sqrt m)]$如习题4。$\Z[\sqrt m]$或$\Z[\tfrac12(1+\sqrt m)]$统记作$R_m$。$R_m$的单位乘法群记作$R_m^*$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $R_{-1}^*=\{\pm1,\pm\sqrt{-1}\}$；
+\item $R_{-3}^*=\{\pm1,\pm\omega,\pm\omega^2\}$，其中$\omega=\tfrac12(-1+\sqrt{-3})$，$\omega$是一个三次单位根；
+\item 当$m<0$但$m\ne-1,-3$时，$R_m^*=\{\pm1\}$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先以整数范数判别单位，再在正定二次型等于1时列出全部解。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4quadratic}；\exref{4}{4}。原题：《代数学引论》第三版，书页157，扫描PDF第167页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+先说明单位判据。若$z\in R_m$为单位，则$N(z)N(z^{-1})=1$，两范数为整数，故$N(z)=\pm1$。反之，若$N(z)=\pm1$，则$z^{-1}=\bar z/N(z)\in R_m$，所以$z$为单位。对$m<0$，非零元的范数为正，故单位恰满足$N(z)=1$。
+\begin{enumerate}[label=(\roman*)]
+\item $R_{-1}=\Z[i]$，$N(a+bi)=a^2+b^2$。等于$1$的整数解恰为$(\pm1,0),(0,\pm1)$，所以单位为$\pm1,\pm i$。
+\item 在$R_{-3}$中，每个元素可写为$(u+v\sqrt{-3})/2$，其中$u,v$同奇偶。单位条件为$u^2+3v^2=4$。若$v=0$，则$u=\pm2$；若$|v|=1$，则$u=\pm1$；$|v|\ge2$不可能。因此单位恰为
+\[
+\pm1,\qquad \frac{\pm1\pm\sqrt{-3}}2.
+\]
+令$\omega=(-1+\sqrt{-3})/2$，有$\omega^2=(-1-\sqrt{-3})/2$、$\omega^3=1$且$\omega\ne1$，所以这六个单位正是$\pm1,\pm\omega,\pm\omega^2$。
+\item 若$m\equiv2,3\pmod4$且$m<0,m\ne-1$，写$z=a+b\sqrt m$，$1=N(z)=a^2+|m|b^2$，$|m|\ge2$迫使$b=0,a=\pm1$。
+
+若$m\equiv1\pmod4$且$m<0,m\ne-3$，则$m\le-7$。写$z=(u+v\sqrt m)/2$，其中$u,v$同奇偶。单位条件为$u^2+|m|v^2=4$，故$v=0$、$u=\pm2$。所以其单位也仅为$\pm1$。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+虚二次范数为正；实二次情形必须允许范数为$-1$，不能套用这里的单位列表。
+
+\subsection{习题9：整数多项式环的主理想不极大}
+
+\label{ex:4:9}
+
+\paragraph{题目}
+
+证明$\Z[x]$的任一个主理想都非极大。
+
+\paragraph{考点与思路}
+
+先排除零理想与单位生成的理想，对其余生成元选择不整除首项系数的素数，再取模后不可约因子。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4zprimes}；\noteref{c3polyquot}；\noteref{c3prime}；\noteref{c4polynomial}。原题：《代数学引论》第三版，书页158，扫描PDF第168页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+设主理想为$(f)$。若$f=0$，商环为$\Z[x]$而不是域（例如$2$不可逆），故不极大。若$f=\pm1$，则$(f)$为整个环，不是极大理想。若$f=gh$为两个非单位之积，则$g,h$取模$(f)$后的类均非零：例如若$g=fk=ghk$，整环中消去$g\ne0$会使$hk=1$，与$h$非单位矛盾。两个非零类的乘积却为零，所以商环不可能是域。因此只需处理不可约$f$。
+
+若$f$为常数，忽略符号后为整数素数$p$，商环为$\F_p[x]$，其中$x$不可逆，不是域。
+
+若$\deg f>0$，取一个不整除其首项系数的素数$p$。模$p$约化后，$\bar f\in\F_p[x]$仍有正次数，故有一个首一不可约因子$h$。取$h$的整数系数提升$\widetilde h$，理想$M=(p,\widetilde h)$的商环为$\F_p[x]/(h)$，是域，故$M$是真理想。由$h\mid\bar f$得$f\in M$，从而$(f)\subseteq M$。
+
+但$p\notin(f)$：若$p=fg$，非零乘积次数可加会使$0=\deg f+\deg g>0$，矛盾。所以$(f)\subsetneq M\subsetneq\Z[x]$，$(f)$不极大。所有情形已覆盖。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+正次数多项式取模后必须仍为正次数，所以素数$p$要避开其首项系数的素因子。
+
+\subsection{习题25：实二次环的基本单位与非唯一分解}
+
+\label{ex:4:25}
+
+\paragraph{题目}
+
+在$R_{10}=\Z[\sqrt{10}]$中证明：
+\begin{enumerate}[label=(\roman*)]
+\item $\varepsilon=\sqrt{10}+3$是一个单位；
+\item $R_{10}$的任一个单位$u$可写成$u=\pm\varepsilon^r$，$r\in\Z$。因此$R_{10}$的单位群$U$等于一个$2$阶群$\langle-1\rangle$和一个无限循环群$\langle\varepsilon\rangle$的直积。$\pm\varepsilon^{\pm1}$叫做$R_{10}$的基本单位。（注意，若$v=a+b\sqrt{10}$是$R_{10}$的单位，则$\pm v^{\pm1}=\pm a\pm b\sqrt{10}$也都是$R_{10}$的单位。）
+\item $R_{10}$不是唯一因子分解整环。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+用范数给出逆元，把任一单位乘以适当幂压到$[1,\varepsilon)$内，再排除该区间中的非平凡单位。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4quadratic}；\noteref{c4ufd}；\exref{4}{4}；\exref{4}{5}。原题：《代数学引论》第三版，书页159，扫描PDF第169页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item $N(3+\sqrt{10})=9-10=-1$，且
+\[
+(3+\sqrt{10})(\sqrt{10}-3)=1.
+\]
+故$\varepsilon=3+\sqrt{10}$是单位，逆为$\sqrt{10}-3$。
+\item 取任意单位$u$。按实数域中的嵌入，$u\ne0$；先乘$\pm1$使之为正，再乘适当的$\varepsilon$整数次幂，使所得单位$v$满足$1\le v<\varepsilon$。这样的整数存在，因为$\varepsilon>1$，其正整数次幂无界，负整数次幂趋于零。
+
+写$v=a+b\sqrt{10}$，$a,b\in\Z$。单位范数为$\delta=\pm1$，所以$\bar v=\delta/v$，从而
+\[
+b=\frac{v-\delta/v}{2\sqrt{10}}\ge0.
+\]
+对$1\le v<\varepsilon$，$v+v^{-1}<\varepsilon+\varepsilon^{-1}=2\sqrt{10}$：函数$t+t^{-1}$在$[1,\infty)$严格递增，可由差$(t-s)(1-1/(st))$判断。因此
+\[
+0\le b\le\frac{v+v^{-1}}{2\sqrt{10}}<1.
+\]
+$b$为整数，故$b=0$。$v$为正整数单位，其范数$a^2=1$，所以$v=1$。还原先前的符号和幂，得到$u=\pm\varepsilon^r$。
+
+因$\varepsilon>1$，它的整数次幂两两不同，故生成无限循环群；又其所有整数次幂为正实数，与$\langle-1\rangle$的交仅有$1$。两者交换并生成全部单位，因此$U=\langle-1\rangle\times\langle\varepsilon\rangle$。
+
+原题提示中的符号由范数公式解释：若$v=a+b\sqrt{10}$为单位，$v^{-1}=\pm\bar v$，故各符号的共轭元素也都是单位。分类证明中没有预先假定这类单位只有有限多个。
+\item 若存在$z=a+b\sqrt{10}$满足$|N(z)|=2$，则$a^2-10b^2=\pm2$。模5化为$a^2\equiv2$或$3$，但模5平方只可能为$0,1,4$，矛盾。因此不存在绝对范数为2的元素。
+
+若$2$为两个非单位之积，其绝对范数$4$必须分解为$2\cdot2$，与刚才的结论矛盾，所以$2$不可约。但
+\[
+(\sqrt{10}+2)(\sqrt{10}-2)=6
+\]
+被$2$整除，而两个因子均不被$2$整除，因为其$\sqrt{10}$系数均为$1$。因此$2$不是素元。唯一因子分解整环的不可约元必为素元，所以$R_{10}$不是唯一因子分解整环。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先把单位归一化到一个有界实区间，再利用整数系数排除余下可能；非唯一分解可由不可约而非素直接证明。
+
+\subsection{习题33：诺特性在商环、直和与分式环中的保持}
+
+\label{ex:4:33}
+
+\paragraph{题目}
+
+证明：
+\begin{enumerate}[label=(\roman*)]
+\item 诺特环的商环为诺特环；
+\item 有限多个诺特环的直和为诺特环；
+\item 诺特环的分式环为诺特环；
+\item 举例说明诺特环的子环不一定是诺特环。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+用理想有限生成的刻画处理前三项；子环的反例取无限多个未定元的多项式环嵌入其商域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4noeth}；\noteref{c3direct}；\noteref{c3fraction}；\noteref{c3correspondence}。原题：《代数学引论》第三版，书页161，扫描PDF第171页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+以下使用交换幺环的诺特性约定。
+\begin{enumerate}[label=(\roman*)]
+\item 设$A\lhd R$，$J$为$R/A$的理想。其完全反像$I$是$R$的理想，故$I=(a_1,\ldots,a_s)$。满同态取像给出$J=(a_1+A,\ldots,a_s+A)$，所以商环的每个理想有限生成，商环诺特。
+\item 设$R=\bigoplus\limits_{i=1}^rR_i$，各$R_i$诺特。令$e_i$为第$i$分量的单位元，其他分量为零。对理想$J\lhd R$及$x\in J$，$e_ix\in J\cap R_i$，并有$x=\sum_i e_ix$，所以$J=\bigoplus_i(J\cap R_i)$。每个交在对应的$R_i$内有限生成；把有限多个分量的生成元嵌入$R$后合并，就得到$J$的有限生成元。因此直和诺特。
+\item 设$S$为乘性子集，$J\lhd S^{-1}R$。令$I=\{a\in R:a/1\in J\}$，它为$R$的理想，取有限生成元$a_1,\ldots,a_s$。若$a/t\in J$，则$a/1=(t/1)(a/t)\in J$，所以$a\in I$。写$a=\sum r_ia_i$，便有
+\[
+a/t=\sum_i(r_i/t)(a_i/1).
+\]
+反过来，$a_i/1\in J$。因此$J=(a_1/1,\ldots,a_s/1)$，分式环诺特。
+\item 取域$F$及可数个代数无关未定元$X_1,X_2,\ldots$，令$B=F[X_1,X_2,\ldots]$表示所有仅含有限多个未定元的多项式。它为整环，故嵌入其商域$K$。域的理想只有零理想和整个域，所以$K$诺特。
+
+但$B$中的链$(X_1)\subsetneq(X_1,X_2)\subsetneq\cdots$无限严格增加：将$X_1,\ldots,X_n$都代为零会消去前一理想的全部元素，却不会消去$X_{n+1}$，故后者不属于该理想。所以$B$不诺特，是诺特环$K$的一个非诺特子环。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+第三项中把分母移回分子时，使用的是分式环内$t/1$为单位，不要求原环元素$t$可逆。
+
+\subsection{习题34：唯一分解整环的素理想商未必唯一分解}
+
+\label{ex:4:34}
+
+\paragraph{题目}
+
+举例说明一个唯一因子分解整环$R$模它的一个素理想得到的商环不一定是唯一因子分解整环。
+
+\paragraph{考点与思路}
+
+取整数多项式环模掉$x^2+5$，识别为$\Z[\sqrt{-5}]$，再给出不可约而非素的元素。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4polynomial}；\noteref{c4ufd}；\noteref{c4nonufd}；\noteref{c3prime}。原题：《代数学引论》第三版，书页161，扫描PDF第171页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+取$R=\Z[x]$、$P=(x^2+5)$。$\Z$为唯一因子分解整环，由高斯整环的多项式扩张定理，$R$也是唯一因子分解整环。
+
+代入$x\mapsto\sqrt{-5}$给出满同态$\Z[x]\to\Z[\sqrt{-5}]$。用首一多项式$x^2+5$作带余除法，余式形如$a+bx$；若代入值为零，则$a+b\sqrt{-5}=0$使$a=b=0$。故核恰为$P$，得到
+\[
+R/P\cong\Z[\sqrt{-5}].
+\]
+右侧为复数域的子环，是整环，所以$P$确为素理想。
+
+在右侧，范数为$a^2+5b^2$，非零非单位的范数大于$1$。范数为$2$的元素不存在：$b\ne0$时范数至少为$5$，$b=0$时为整数平方。因此$2$的范数$4$不能分为两个非单位的范数乘积，$2$不可约。
+
+但$(1+\sqrt{-5})(1-\sqrt{-5})=6$被$2$整除，而两个因子的系数并非全为偶数，所以均不被$2$整除。$2$不可约而非素，右侧不是唯一因子分解整环。这给出所求反例。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+须同时验证母环唯一分解、所模理想为素理想，以及商整环不唯一分解。
+
+\subsection{习题35：唯一分解整环的子环未必唯一分解}
+
+\label{ex:4:35}
+
+\paragraph{题目}
+
+举例说明唯一因子分解整环的子环不一定是唯一因子分解整环。
+
+\paragraph{考点与思路}
+
+在域上一元多项式环内，取由$t^2,t^3$生成的子环，用$t^2$不可约而不素作判别。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4ufd}；\noteref{c4polynomial}；\noteref{c4div}。原题：《代数学引论》第三版，书页161，扫描PDF第171页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+取域$F$，母环$F[t]$为主理想整环，因而为唯一因子分解整环。令$A=F[t^2,t^3]\subseteq F[t]$。它由形如$c_0+\sum_{j\ge2}c_jt^j$的多项式组成，和式仅有有限个非零项：每个$j\ge2$均可写为$2a+3b$，而次数为$1$的项不可能由$t^2,t^3$产生。
+
+$A$的单位只能是$F^\times$，因为在$F[t]$中非零多项式乘积次数可加。故每个非单位非零元的次数至少为$2$。若$t^2$分为两个非单位之积，其次数至少为$4$，矛盾，因此$t^2$在$A$内不可约。
+
+但$t^2\mid(t^3)^2$在$A$中成立，商为$t^4\in A$，而$t^2\nmid t^3$，因为在母环中的唯一商为$t$，它不在$A$中。因此$t^2$不是素元，$A$不为唯一因子分解整环。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+整除是否成立取决于商是否仍在子环内；母环中的商$t$不属于这里的子环。
+
+\subsection{习题37：诺特环上形式幂级数环仍为诺特环}
+
+\label{ex:4:37}
+
+\paragraph{题目}
+
+设$R$为一诺特环。证明$R$上形式幂级数环$R[[x]]$也是诺特环。
+
+\paragraph{考点与思路}
+
+把理想中从第$n$次开始的级数的第$n$项系数组成升链，选有限个代表级数后逐项消去，并将无限消去过程收集为有限个形式级数系数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c4noeth}；\noteref{c4hilbert}；\exref{3}{62}。原题：《代数学引论》第三版，书页161，扫描PDF第171页。
+
+% 原题来自扫描本；下列证明为本册补写，不声称教材提供了原解。
+
+\begin{proof}
+
+设$H\lhd R[[x]]$，须证明$H$有限生成。形式级数的相等按系数判断，乘法的每个系数仅涉及有限个项，使用\exref{3}{62}的运算约定。
+
+对每个$n\ge0$，令
+\[
+I_n=\{a\in R:\text{存在 }f=ax^n+a_{n+1}x^{n+1}+\cdots\in H\}.
+\]
+这里$f$的低于$n$次项全为零，允许$a=0$。两个代表级数相减、或乘以$R$中的常数，说明$I_n$对减法与常数乘法封闭，且含$0$，故为$R$的理想。将代表级数乘以$x$，得$I_n\subseteq I_{n+1}$。
+
+$R$诺特，所以存在$m$使$I_m=I_{m+1}=\cdots$。对$0\le n\le m$，取有限生成元$I_n=(a_{n1},\ldots,a_{nr_n})$，并为每个非零生成元选择
+\[
+f_{nj}=a_{nj}x^n+\text{高于 }n\text{ 次的项}\in H.
+\]
+若$I_n=0$，无需选代表，视$r_n=0$。这些级数总共只有有限个。令$J$为它们在$R[[x]]$中生成的理想，已有$J\subseteq H$。
+
+任取$f\in H$。递推构造余项$g_t\in H\cap x^tR[[x]]$，从$g_0=f$开始。设$g_t$的$x^t$系数为$c_t$，令$n=\min(t,m)$。由定义$c_t\in I_t=I_n$，选$b_{tj}\in R$使$c_t=\sum_j b_{tj}a_{nj}$，并置
+\[
+g_{t+1}=g_t-\sum_{j=1}^{r_n}b_{tj}x^{t-n}f_{nj}.
+\]
+被减级数均在$H$中，最低次至少为$t$，其第$t$项系数之和恰为$c_t$。所以$g_{t+1}\in H$且低于$t+1$次的项全零，递推成立。若$c_t=0$，可将所有$b_{tj}$取零。
+
+现在把这些消去项收集起来。对$n<m$，该组$f_{nj}$仅在$t=n$时出现，给它的系数为常数$b_{nj}$。对$n=m$，定义形式级数
+\[
+B_j(x)=\sum_{t=m}^{\infty}b_{tj}x^{t-m}\in R[[x]].
+\]
+每个系数在递推时已经确定，不涉及解析收敛。于是形成有限个生成元的组合
+\[
+F(x)=\sum_{n=0}^{m-1}\sum_{j=1}^{r_n}b_{nj}f_{nj}
++\sum_{j=1}^{r_m}B_j(x)f_{mj}\in J.
+\]
+若$m=0$，前面的双重有限和为空，仍按相同公式理解。
+
+对任意固定次数$k$，所有$t>k$时减去的项都从高于$k$次开始，不影响前$k+1$个系数；而递推后的$g_{k+1}$这几个系数全为零。因此$f$与$F$在每个固定次数$k$的系数相等，故$f=F\in J$。
+
+所以$H\subseteq J$，合并得到$H=J$有限生成。$R[[x]]$的每个理想都有限生成，由诺特性等价判据，$R[[x]]$为诺特环。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+形式级数不能靠最高次数下降；要逐次消去最低未消去项，再证明所得无限过程确实给出有限个生成元的形式级数线性组合。

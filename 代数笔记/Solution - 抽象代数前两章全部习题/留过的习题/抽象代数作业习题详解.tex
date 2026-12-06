@@ -1,0 +1,631 @@
+% !TEX program = xelatex
+% 主文件；作业选编各章通过 input 加载。
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl,fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{抽象代数作业习题详解}\fancyhead[R]{题目、思路与证明}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{0.35em}
+\setlist[enumerate]{itemsep=0.35em,topsep=0.4em}
+\renewcommand{\proofname}{证明}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\lcm}{lcm}\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\Ker}{Ker}
+\newcommand{\noteref}[1]{\hyperref[note:#1]{\csname notename@#1\endcsname}}
+\newcommand{\proofref}[2]{\hyperref[note:#1]{#2}}
+\newcommand{\exref}[2]{\ifcsname selected@#1@#2\endcsname\hyperref[ex:#1:#2]{第#1章习题#2}\else 第#1章习题#2（见完整版）\fi}
+\newcommand{\registerref}[2]{\expandafter\gdef\csname notename@#1\endcsname{#2}}
+
+\registerref{group}{原笔记第1章第2节，定义 1.2.1（群的定义）}
+
+\registerref{glaws}{原笔记第1章第2节，命题 1.2.3（单位元、逆元与反序取逆）}
+
+\registerref{cancel}{原笔记第1章第2节，命题 1.2.4（方程、消去律）}
+
+\registerref{powers}{原笔记第1章第2节，命题 1.2.5（整数指数法则）}
+
+\registerref{abelianpowers}{原笔记第1章第2节，命题 1.2.7（交换元素的乘积幂）}
+
+\registerref{dihedral}{原笔记第1章第3节，定义 1.3.2（二面体群及其阶数与乘法关系）}
+
+\registerref{cycles}{原笔记第1章第3节，定义 1.3.7（轮换与对换）}
+
+\registerref{cycledecomp}{原笔记第1章第3节，定理 1.3.9（不相交轮换分解）}
+
+\registerref{subgroup}{原笔记第1章第4节，定理 1.4.3（子群判别法）}
+
+\registerref{cosets}{原笔记第1章第4节，命题 1.4.8（陪集相等的判据与陪集划分）}
+
+\registerref{lagrange}{原笔记第1章第4节，定理 1.4.10（拉格朗日定理）}
+
+\registerref{order}{原笔记第1章第4节，命题 1.4.12（元素的阶与幂的判据）}
+
+\registerref{iso}{原笔记第1章第5节，定义 1.5.1（群同构及同构不变量）}
+
+\registerref{cayley}{原笔记第1章第5节，定理 1.5.3（凯莱定理及左正则表示）}
+
+\registerref{sign}{原笔记第1章第4节，命题 1.4.6（符号同态与交错群的阶）}
+
+\registerref{hom}{原笔记第1章第6节，定义 1.6.1（群同态、像与核）}
+
+\registerref{normal}{原笔记第1章第6节，命题 1.6.5（正规子群的等价判据）}
+
+\registerref{setproduct}{原笔记第1章第7节，命题 1.7.2（集合乘积及取逆公式）}
+
+\registerref{quotient}{原笔记第1章第7节，定义 1.7.4（商群及自然同态）}
+
+\registerref{firstiso}{原笔记第1章第7节，定理 1.7.7（群同态基本定理）}
+
+\registerref{ring}{原笔记第1章第8节，定义 1.8.1（环的定义）}
+
+\registerref{ringlaws}{原笔记第1章第8节，命题 1.8.2（环中零元、负元和分配律的运算）}
+
+\registerref{subring}{原笔记第1章第8节，定理 1.8.5（子环判别法）}
+
+\registerref{ringiso}{原笔记第1章第8节，定义 1.8.7（环同构及其性质）}
+
+\registerref{unit}{原笔记第1章第9节，定义 1.9.1（幺环、单位及双侧逆元）}
+
+\registerref{zerodiv}{原笔记第1章第9节，定义 1.9.3（左右零因子、无零因子的消去律）}
+
+\registerref{field}{原笔记第1章第9节，定义 1.9.6（域与体）}
+
+\registerref{quaternion}{原笔记第1章第9节，命题 1.9.9（四元数体的矩阵模型）}
+
+\registerref{ideal}{原笔记第1章第10节，定义 1.10.3（理想的定义）}
+
+\registerref{idealunit}{原笔记第1章第10节，命题 1.10.5（含有单位的理想）}
+
+\registerref{correspondence}{原笔记第2章第1节，定理 2.1.1（子群对应定理）}
+
+\registerref{secondiso}{原笔记第2章第1节，定理 2.1.3（群的第二同构定理）}
+
+\registerref{generated}{原笔记第2章第1节（生成子群与有限生成群）}
+
+\registerref{derived}{原笔记第2章第1节，定义 2.1.6（换位子与换位子群）}
+
+\registerref{abelianization}{原笔记第2章第1节，定理 2.1.7（交换同态像与换位子群）}
+
+\registerref{cyclic}{原笔记第2章第2节，定理 2.2.2（循环群及其子群分类）}
+
+\registerref{powerorder}{原笔记第2章第2节，命题 2.2.3（幂的阶的公式）}
+
+\registerref{coprime}{原笔记第2章第2节，引理 2.2.4（互素阶交换元素乘积的阶）}
+
+\registerref{simple}{原笔记第2章第3节，定义 2.3.1（单群的定义）}
+
+\registerref{threecycles}{原笔记第2章第3节，引理 2.3.3（对换与3-轮换的生成结论）}
+
+\registerref{conjugation}{原笔记第2章第3节，命题 2.3.4（轮换的共轭公式）}
+
+\registerref{an}{原笔记第2章第3节，定理 2.3.6（交错群的单性）}
+
+\registerref{derivedseries}{原笔记第2章第4节，定义 2.4.1（导出列）}
+
+\registerref{solvabledef}{原笔记第2章第4节，定义 2.4.2（可解群的定义）}
+
+\registerref{solvable}{原笔记第2章第4节，命题 2.4.8（可解群的子群、像与扩张）}
+
+\registerref{aut}{原笔记第2章第5节，定义 2.5.1（自同构与自同构群）}
+
+\registerref{cyclicaut}{原笔记第2章第5节，命题 2.5.3（循环群的自同构）}
+
+\registerref{inner}{原笔记第2章第5节，定理 2.5.6（内自同构群与中心商群）}
+
+\registerref{center}{原笔记第2章第5节，定义 2.5.5（群的中心）}
+
+\registerref{autcenterless}{原笔记第2章第5节，定理 2.5.8（无中心群的自同构定理）}
+
+\registerref{complete}{原笔记第2章第5节，定义 2.5.9（完全群）}
+
+\registerref{characteristic}{原笔记第2章第5节，定义 2.5.10（特征子群及其性质）}
+
+\registerref{action}{原笔记第2章第6节，定义 2.6.1（群作用及对应的置换表示）}
+
+\registerref{orbit}{原笔记第2章第6节，定理 2.6.11（轨道稳定子定理）}
+
+\registerref{pcenter}{原笔记第2章第6节，推论 2.6.16（有限$p$群的中心非平凡）}
+
+\registerref{centerizer}{原笔记第2章第6节，定义 2.6.17（元素的中心化子）}
+
+\registerref{classeq}{原笔记第2章第6节，定理 2.6.18（类方程）}
+
+\registerref{normalizer}{原笔记第2章第6节，定义 2.6.20（子群的正规化子）}
+
+\registerref{sylow1}{原笔记第2章第7节，定理 2.7.2（西罗第一定理）}
+
+\registerref{sylowdef}{原笔记第2章第7节，定义 2.7.3（西罗子群的定义）}
+
+\registerref{sylow2}{原笔记第2章第7节，定理 2.7.4（西罗第二定理）}
+
+\registerref{sylow3}{原笔记第2章第7节，定理 2.7.7（西罗第三定理）}
+
+\registerref{internal}{原笔记第2章第8节，定理 2.8.3（内直和分解定理）}
+
+\registerref{free}{原笔记第2章第11节，定理 2.11.7（自由群的泛性质与生成关系）}
+
+
+\registerref{c3correspondence}{原笔记第3章“环的同态定理”节（环的对应定理，现为源码注释）}
+\registerref{c3isomorphism}{原笔记第3章“环的同态定理”节（第三同构定理及其证明，现为源码注释）}
+\registerref{c3direct}{原笔记第3章“环的直和”节（直和定义、分量理想与内直和，现为源码注释）}
+\registerref{c3internal}{原笔记第3章“环的直和”节（环的内直和判别定理及其证明，现为源码注释）}
+\registerref{c3product}{原笔记第3章“环的直和”节（理想积的定义与分配律，现为源码注释）}
+\registerref{c3comaximal}{原笔记第3章“环的直和”节（互素理想的积等于交，现为源码注释）}
+\registerref{c3crt}{原笔记第3章“环的直和”节（中国剩余定理及证明，现为源码注释）}
+\registerref{c3principal}{原笔记第3章“环的直和”节（生成理想与主理想的定义及表达式，现为源码注释）}
+\registerref{c3anti}{原笔记第3章“环的反同构”节（反同构、反同态与反自同构定义，现为源码注释）}
+\registerref{c3conjugate}{原笔记第3章“环的反同构”节（四元数共轭与乘法表，现为源码注释）}
+\registerref{c3prime}{原笔记第3章“素理想和极大理想”节（素理想、极大理想及商环判据，现为源码注释）}
+\registerref{c3maxexists}{原笔记第3章“素理想和极大理想”节（极大理想存在性与佐恩引理构造，现为源码注释）}
+\registerref{c3nil}{原笔记第3章“素理想和极大理想”节（幂零元等于全部素理想之交，现为源码注释）}
+\registerref{c3fraction}{原笔记第3章“商域和分式环”节（商域的存在与分式表示，当前正文）}
+\registerref{c3poly}{原笔记第3章“交换环上的多项式环”节（多项式环的定义、系数唯一性和代入，当前正文）}
+\registerref{c3multi}{原笔记第3章“交换环上的多项式环”节（多元多项式环的定义，当前正文）}
+\registerref{c3algebraic}{原笔记第3章“交换环上的多项式环”节（代数关系与代数无关的定义，当前正文）}
+\registerref{c3polyquot}{原笔记第3章“交换环上的多项式环”节（系数取商诱导的多项式商环同构，当前正文）}
+\registerref{c3degree}{原笔记第3章“整环上的一元多项式环”节（次数法则、整环性与单位，现为源码注释）}
+\registerref{c3division}{原笔记第3章“整环上的一元多项式环”节（带余除法与因式定理，现为源码注释）}
+\registerref{c3roots}{原笔记第3章“整环上的一元多项式环”节（非零多项式的根数上界，现为源码注释）}
+\registerref{c3qroots}{原笔记第3章“整环上的一元多项式环”节（四元数二次方程的共轭根构造，现为源码注释）}
+\registerref{c3finite}{原笔记第3章“整环上的一元多项式环”节（有限乘法子群循环、有限域非零元的幂，现为源码注释）}
+\registerref{c3minimal}{原笔记第3章“整环上的一元多项式环”节（极小多项式定义与商环刻画，现为源码注释）}
+\registerref{c3irred}{原笔记第3章“整环上的一元多项式环”节（不可约定义与极大理想、商域的等价性，现为源码注释）}
+\registerref{c3nilideal}{原笔记第3章“整环上的一元多项式环”节（幂零理想定义，现为源码注释）}
+\registerref{c3functions1}{原笔记第3章“多项式函数”节（一元多项式函数与形式多项式的对应，现为源码注释）}
+\registerref{c3functionsN}{原笔记第3章“多项式函数”节（无限域的多元零函数判据及有限域低次数代表的唯一性，现为源码注释）}
+
+\registerref{c4div}{原笔记第4章“主理想整环”节（整除、相伴、不可约元与素元的定义）}
+\registerref{c4gcd}{原笔记第4章“主理想整环”节（最大公因子与最小公倍数的定义）}
+\registerref{c4pidprime}{原笔记第4章“主理想整环”节（主理想整环的不可约元为素元及非零素理想极大）}
+\registerref{c4bezout}{原笔记第4章“主理想整环”节（主理想整环的贝祖表示）}
+\registerref{c4chain}{原笔记第4章“主理想整环”节（因子降链与链终止的定义）}
+\registerref{c4euclid}{原笔记第4章“欧几里得整环”节（欧几里得整环的除法定义）}
+\registerref{c4quadratic}{原笔记第4章“欧几里得整环”节（二次域、共轭、范数与代数整数环）}
+\registerref{c4gaussian}{原笔记第4章“欧几里得整环”节（高斯整数环的范数欧几里得除法）}
+\registerref{c4ufd}{原笔记第4章“唯一因子分解整环”节（唯一因子分解整环的定义）}
+\registerref{c4ufdcriterion}{原笔记第4章“唯一因子分解整环”节（素元与因子链条件的唯一分解判据）}
+\registerref{c4nonufd}{原笔记第4章“唯一因子分解整环”节（负五平方根整数环不唯一分解的例子）}
+\registerref{c4gauss}{原笔记第4章“高斯整环的多项式扩张”节（本原多项式乘积的高斯引理）}
+\registerref{c4primitive}{原笔记第4章“高斯整环的多项式扩张”节（本原多项式在商域上的相伴与不可约性）}
+\registerref{c4polynomial}{原笔记第4章“高斯整环的多项式扩张”节（唯一分解整环的多项式扩张）}
+\registerref{c4eisenstein}{原笔记第4章“高斯整环的多项式扩张”节（艾森斯坦不可约性判别）}
+\registerref{c4noeth}{原笔记第4章“希尔伯特基定理”节（诺特性、极大条件和理想有限生成的等价性）}
+\registerref{c4hilbert}{原笔记第4章“希尔伯特基定理”节（希尔伯特基定理及其系数理想证明）}
+\registerref{c4zprimes}{原笔记第4章“希尔伯特基定理”节（整数多项式环素理想分类与非零主素理想不极大）}
+
+\registerref{c7generated}{原笔记“域的基本概念·单扩张”（生成子域、子环与复合生成的性质）}
+\registerref{c7simple}{原笔记“域的基本概念·单扩张”（代数单扩张与超越单扩张的表示）}
+\registerref{c7minimal}{原笔记“域的基本概念·单扩张”（极小多项式与元素次数的定义）}
+\registerref{c7finite}{原笔记“域的基本概念·有限扩张”（有限扩张必为代数扩张）}
+\registerref{c7simpledeg}{原笔记“域的基本概念·有限扩张”（单扩张次数与幂基）}
+\registerref{c7tower}{原笔记“域的基本概念·有限扩张”（次数乘法公式及乘积基证明）}
+\registerref{c7algtrans}{原笔记“域的基本概念·有限扩张”（代数扩张的传递性）}
+\registerref{c7splitting}{原笔记“域的基本概念·分裂域、正规扩张”（分裂域的定义、存在性及由根生成）}
+\registerref{c7rootiso}{原笔记“域的基本概念·分裂域、正规扩张”（单根扩张之间的同构延拓）}
+\registerref{c7splitiso}{原笔记“域的基本概念·分裂域、正规扩张”（分裂域的同构延拓定理）}
+\registerref{c7normal}{原笔记“域的基本概念·分裂域、正规扩张”（正规扩张的定义与有限正规扩张的分裂域判据）}
+\registerref{c7multiplicity}{原笔记“域的基本概念·可分扩张”（重根与形式导数）}
+\registerref{c7derivative}{原笔记“域的基本概念·可分扩张”（不可约多项式的导数与可分性）}
+\registerref{c7inseparable}{原笔记“域的基本概念·可分扩张”（不可分多项式的形式及共同根重数）}
+\registerref{c7pth}{原笔记“域的基本概念·可分扩张”（纯不可分二项式的不可约性）}
+\registerref{c7septower}{原笔记“域的基本概念·可分扩张”（可分扩张塔式定理及可分元组成子域）}
+\registerref{c7pure}{原笔记“域的基本概念·可分扩张”（纯不可分扩张与可分闭包的定义）}
+\registerref{c7finitefield}{原笔记“域的基本概念·有限域”（有限域分类、元素计数与乘法群循环性）}
+\registerref{c7frobenius}{原笔记“域的基本概念·有限域”（有限域弗罗贝尼乌斯自同构）}
+\registerref{c7cyclotomic}{原笔记“域的基本概念·分圆域”（分圆多项式、默比乌斯乘积公式与分圆域次数）}
+\registerref{c7primitive}{原笔记“域的基本概念·本原元素”（允许一个非可分生成元的本原元素定理及证明）}
+\registerref{c7norm}{原笔记“域的基本概念·迹与范数”（乘法映射、范数定义及乘法性）}
+\registerref{c7normconjugate}{原笔记“域的基本概念·迹与范数”（单扩张的共轭根乘积范数公式）}
+
+
+
+\expandafter\def\csname selected@1@1\endcsname{1}
+
+\expandafter\def\csname selected@1@2\endcsname{1}
+
+\expandafter\def\csname selected@1@4\endcsname{1}
+
+\expandafter\def\csname selected@1@6\endcsname{1}
+
+\expandafter\def\csname selected@1@7\endcsname{1}
+
+\expandafter\def\csname selected@1@8\endcsname{1}
+
+\expandafter\def\csname selected@1@9\endcsname{1}
+
+\expandafter\def\csname selected@1@10\endcsname{1}
+
+\expandafter\def\csname selected@1@12\endcsname{1}
+
+\expandafter\def\csname selected@1@18\endcsname{1}
+
+\expandafter\def\csname selected@1@21\endcsname{1}
+
+\expandafter\def\csname selected@1@22\endcsname{1}
+
+\expandafter\def\csname selected@1@29\endcsname{1}
+
+\expandafter\def\csname selected@1@30\endcsname{1}
+
+\expandafter\def\csname selected@1@32\endcsname{1}
+
+\expandafter\def\csname selected@1@34\endcsname{1}
+
+\expandafter\def\csname selected@1@39\endcsname{1}
+
+\expandafter\def\csname selected@1@43\endcsname{1}
+
+\expandafter\def\csname selected@1@44\endcsname{1}
+
+\expandafter\def\csname selected@2@7\endcsname{1}
+
+\expandafter\def\csname selected@2@8\endcsname{1}
+
+\expandafter\def\csname selected@2@10\endcsname{1}
+
+\expandafter\def\csname selected@2@11\endcsname{1}
+
+\expandafter\def\csname selected@2@12\endcsname{1}
+
+\expandafter\def\csname selected@2@15\endcsname{1}
+
+\expandafter\def\csname selected@2@29\endcsname{1}
+
+\expandafter\def\csname selected@2@30\endcsname{1}
+
+\expandafter\def\csname selected@2@31\endcsname{1}
+
+\expandafter\def\csname selected@2@32\endcsname{1}
+
+\expandafter\def\csname selected@2@36\endcsname{1}
+
+\expandafter\def\csname selected@2@38\endcsname{1}
+
+\expandafter\def\csname selected@2@39\endcsname{1}
+
+\expandafter\def\csname selected@2@40\endcsname{1}
+
+\expandafter\def\csname selected@2@41\endcsname{1}
+
+\expandafter\def\csname selected@2@42\endcsname{1}
+
+\expandafter\def\csname selected@2@43\endcsname{1}
+
+\expandafter\def\csname selected@2@44\endcsname{1}
+
+\expandafter\def\csname selected@2@45\endcsname{1}
+
+\expandafter\def\csname selected@2@46\endcsname{1}
+
+\expandafter\def\csname selected@2@47\endcsname{1}
+
+\expandafter\def\csname selected@2@49\endcsname{1}
+
+\expandafter\def\csname selected@3@1\endcsname{1}
+
+\expandafter\def\csname selected@3@2\endcsname{1}
+
+\expandafter\def\csname selected@3@3\endcsname{1}
+
+\expandafter\def\csname selected@3@8\endcsname{1}
+
+\expandafter\def\csname selected@3@14\endcsname{1}
+
+\expandafter\def\csname selected@3@15\endcsname{1}
+
+\expandafter\def\csname selected@3@16\endcsname{1}
+
+\expandafter\def\csname selected@3@19\endcsname{1}
+
+\expandafter\def\csname selected@3@21\endcsname{1}
+
+\expandafter\def\csname selected@3@23\endcsname{1}
+
+\expandafter\def\csname selected@3@24\endcsname{1}
+
+\expandafter\def\csname selected@3@30\endcsname{1}
+
+\expandafter\def\csname selected@3@31\endcsname{1}
+
+\expandafter\def\csname selected@3@35\endcsname{1}
+
+\expandafter\def\csname selected@3@37\endcsname{1}
+
+\expandafter\def\csname selected@3@39\endcsname{1}
+
+\expandafter\def\csname selected@3@51\endcsname{1}
+
+\expandafter\def\csname selected@3@58\endcsname{1}
+
+\expandafter\def\csname selected@3@59\endcsname{1}
+
+\expandafter\def\csname selected@3@60\endcsname{1}
+
+\expandafter\def\csname selected@3@62\endcsname{1}
+
+\expandafter\def\csname selected@4@1\endcsname{1}
+
+\expandafter\def\csname selected@4@2\endcsname{1}
+
+\expandafter\def\csname selected@4@4\endcsname{1}
+
+\expandafter\def\csname selected@4@5\endcsname{1}
+
+\expandafter\def\csname selected@4@9\endcsname{1}
+
+\expandafter\def\csname selected@4@25\endcsname{1}
+
+\expandafter\def\csname selected@4@33\endcsname{1}
+
+\expandafter\def\csname selected@4@34\endcsname{1}
+
+\expandafter\def\csname selected@4@35\endcsname{1}
+
+\expandafter\def\csname selected@4@37\endcsname{1}
+
+\expandafter\def\csname selected@7@1\endcsname{1}
+
+\expandafter\def\csname selected@7@2\endcsname{1}
+
+\expandafter\def\csname selected@7@3\endcsname{1}
+
+\expandafter\def\csname selected@7@6\endcsname{1}
+
+\expandafter\def\csname selected@1@20\endcsname{1}
+
+\expandafter\def\csname selected@1@25\endcsname{1}
+
+\expandafter\def\csname selected@1@38\endcsname{1}
+
+\expandafter\def\csname selected@2@6\endcsname{1}
+
+\expandafter\def\csname selected@2@20\endcsname{1}
+
+\expandafter\def\csname selected@2@25\endcsname{1}
+
+\expandafter\def\csname selected@3@20\endcsname{1}
+
+\expandafter\def\csname selected@3@38\endcsname{1}
+
+\title{抽象代数作业习题详解}
+
+\author{}\date{}
+
+\begin{document}\maketitle
+
+本册作业正文收录已提供清单中的76题，按章及原题号排列，题目与详解摘自现有完整版。调休补课的39、43、44题按第一章收录。各题保留全部子问；引用到的未布置习题及其完整证明另列于“引用习题补充”，共8题。补充证明引用的习题亦一并收入，引用链接均指向本册。
+
+\section*{作业清单}
+
+\begin{longtable}{p{3cm}p{11cm}}\toprule 批次 & 习题\\\midrule\endhead
+
+第二周 & 第1章：1、2、4、6、7、8、9、10\\
+
+第三周 & 第1章：12、18、21、22、29、30、32、34\\
+
+调休补课 & 第1章：39、43、44\\
+
+第四周 & 第2章：7、8、10、11、12、15\\
+
+第五周 & 第2章：40、42、45\\
+
+第六周 & 第2章：39、41、46、47\\
+
+第七周 & 第2章：29、30、31、32、36、49\\
+
+第八周 & 第2章：38、43、44；第3章：1、2、3、8\\
+
+第九周 & 第3章：14、15、16、21、23、24\\
+
+第十周 & 第3章：19、30、31、58、59、60\\
+
+第十一周 & 第3章：35、37、39\\
+
+第十二周 & 第3章：51、62；第4章：1、2、4\\
+
+2026.11.26 & 第4章：5、9、25\\
+
+2026.12.1 & 第4章：33、34、35、37\\
+
+2026.12.3 & 第7章：1、2、3、6\\
+
+\bottomrule\end{longtable}
+
+\tableofcontents\clearpage
+
+\input{chapter1}
+
+\input{chapter2}
+
+\input{chapter3}
+
+\input{chapter4}
+
+\input{chapter7}
+
+\input{supplementary}
+
+\clearpage\section*{原笔记引用定位}\addcontentsline{toc}{section}{原笔记引用定位}
+
+下表沿用完整版中各条目的原文定位。源码行号对应完整版整理时的版本。
+
+\small\begin{longtable}{p{6.3cm}p{8.0cm}}\toprule 原笔记条目 & 原文位置与内容范围\\\midrule\endhead
+
+\phantomsection\label{note:group}原笔记第1章第2节，定义 1.2.1 & 群的定义；第1章“群的定义和简单性质”。\newline\path{chapters/Part 2/chapter1.tex}，第51行起。\\
+
+\phantomsection\label{note:glaws}原笔记第1章第2节，命题 1.2.3 & 单位元、逆元与反序取逆；第1章“群的定义和简单性质”。\newline\path{chapters/Part 2/chapter1.tex}，第77行起。\\
+
+\phantomsection\label{note:cancel}原笔记第1章第2节，命题 1.2.4 & 方程、消去律；第1章“群的定义和简单性质”。\newline\path{chapters/Part 2/chapter1.tex}，第90行起。\\
+
+\phantomsection\label{note:powers}原笔记第1章第2节，命题 1.2.5 & 整数指数法则；第1章“群的定义和简单性质”。\newline\path{chapters/Part 2/chapter1.tex}，第109行起。\\
+
+\phantomsection\label{note:abelianpowers}原笔记第1章第2节，命题 1.2.7 & 交换元素的乘积幂；第1章“群的定义和简单性质”。\newline\path{chapters/Part 2/chapter1.tex}，第134行起。\\
+
+\phantomsection\label{note:dihedral}原笔记第1章第3节，定义 1.3.2 & 二面体群及其阶数与乘法关系；第1章“群的例子”。\newline\path{chapters/Part 2/chapter1.tex}，第163行起。\\
+
+\phantomsection\label{note:cycles}原笔记第1章第3节，定义 1.3.7 & 轮换与对换；第1章“群的例子”。\newline\path{chapters/Part 2/chapter1.tex}，第208行起。\\
+
+\phantomsection\label{note:subgroup}原笔记第1章第4节，定理 1.4.3 & 子群判别法；第1章“子群、陪集”。\newline\path{chapters/Part 2/chapter1.tex}，第260行起。\\
+
+\phantomsection\label{note:cosets}原笔记第1章第4节，命题 1.4.8 & 陪集相等的判据与陪集划分；第1章“子群、陪集”。\newline\path{chapters/Part 2/chapter1.tex}，第315行起。\\
+
+\phantomsection\label{note:lagrange}原笔记第1章第4节，定理 1.4.10 & 拉格朗日定理；第1章“子群、陪集”。\newline\path{chapters/Part 2/chapter1.tex}，第342行起。\\
+
+\phantomsection\label{note:iso}原笔记第1章第5节，定义 1.5.1 & 群同构及同构不变量；第1章“群的同构”。\newline\path{chapters/Part 2/chapter1.tex}，第387行起。\\
+
+\phantomsection\label{note:cayley}原笔记第1章第5节，定理 1.5.3 & 凯莱定理及左正则表示；第1章“群的同构”。\newline\path{chapters/Part 2/chapter1.tex}，第406行起。\\
+
+\phantomsection\label{note:sign}原笔记第1章第4节，命题 1.4.6 & 符号同态与交错群的阶；第1章“子群、陪集”。\newline\path{chapters/Part 2/chapter1.tex}，第293行起。\\
+
+\phantomsection\label{note:hom}原笔记第1章第6节，定义 1.6.1 & 群同态、像与核；第1章“同态、正规子群”。\newline\path{chapters/Part 2/chapter1.tex}，第481行起。\\
+
+\phantomsection\label{note:normal}原笔记第1章第6节，命题 1.6.5 & 正规子群的等价判据；第1章“同态、正规子群”。\newline\path{chapters/Part 2/chapter1.tex}，第577行起。\\
+
+\phantomsection\label{note:setproduct}原笔记第1章第7节，命题 1.7.2 & 集合乘积及取逆公式；第1章“商群”。\newline\path{chapters/Part 2/chapter1.tex}，第615行起。\\
+
+\phantomsection\label{note:quotient}原笔记第1章第7节，定义 1.7.4 & 商群及自然同态；第1章“商群”。\newline\path{chapters/Part 2/chapter1.tex}，第680行起。\\
+
+\phantomsection\label{note:firstiso}原笔记第1章第7节，定理 1.7.7 & 群同态基本定理；第1章“商群”。\newline\path{chapters/Part 2/chapter1.tex}，第730行起。\\
+
+\phantomsection\label{note:ring}原笔记第1章第8节，定义 1.8.1 & 环的定义；第1章“环、子环”。\newline\path{chapters/Part 2/chapter1.tex}，第780行起。\\
+
+\phantomsection\label{note:ringlaws}原笔记第1章第8节，命题 1.8.2 & 环中零元、负元和分配律的运算；第1章“环、子环”。\newline\path{chapters/Part 2/chapter1.tex}，第790行起。\\
+
+\phantomsection\label{note:subring}原笔记第1章第8节，定理 1.8.5 & 子环判别法；第1章“环、子环”。\newline\path{chapters/Part 2/chapter1.tex}，第889行起。\\
+
+\phantomsection\label{note:ringiso}原笔记第1章第8节，定义 1.8.7 & 环同构及其性质；第1章“环、子环”。\newline\path{chapters/Part 2/chapter1.tex}，第922行起。\\
+
+\phantomsection\label{note:unit}原笔记第1章第9节，定义 1.9.1 & 幺环、单位及双侧逆元；第1章“各种特殊类型的环”。\newline\path{chapters/Part 2/chapter1.tex}，第953行起。\\
+
+\phantomsection\label{note:zerodiv}原笔记第1章第9节，定义 1.9.3 & 左右零因子、无零因子的消去律；第1章“各种特殊类型的环”。\newline\path{chapters/Part 2/chapter1.tex}，第987行起。\\
+
+\phantomsection\label{note:field}原笔记第1章第9节，定义 1.9.6 & 域与体；第1章“各种特殊类型的环”。\newline\path{chapters/Part 2/chapter1.tex}，第1033行起。\\
+
+\phantomsection\label{note:ideal}原笔记第1章第10节，定义 1.10.3 & 理想的定义；第1章“环的同态、理想”。\newline\path{chapters/Part 2/chapter1.tex}，第1200行起。\\
+
+\phantomsection\label{note:idealunit}原笔记第1章第10节，命题 1.10.5 & 含有单位的理想；第1章“环的同态、理想”。\newline\path{chapters/Part 2/chapter1.tex}，第1234行起。\\
+
+\phantomsection\label{note:correspondence}原笔记第2章第1节，定理 2.1.1 & 子群对应定理；第2章“群的同态定理”。\newline\path{chapters/Part 2/chapter2.tex}，第18行起。\\
+
+\phantomsection\label{note:generated}原笔记第2章第1节 & 生成子群与有限生成群；第2章“群的同态定理”。\newline\path{chapters/Part 2/chapter2.tex}，第142行起。\\
+
+\phantomsection\label{note:derived}原笔记第2章第1节，定义 2.1.6 & 换位子与换位子群；第2章“群的同态定理”。\newline\path{chapters/Part 2/chapter2.tex}，第172行起。\\
+
+\phantomsection\label{note:cyclic}原笔记第2章第2节，定理 2.2.2 & 循环群及其子群分类；第2章“循环群”。\newline\path{chapters/Part 2/chapter2.tex}，第228行起。\\
+
+\phantomsection\label{note:threecycles}原笔记第2章第3节，引理 2.3.3 & 对换与3-轮换的生成结论；第2章“单群与交错群的单性”。\newline\path{chapters/Part 2/chapter2.tex}，第347行起。\\
+
+\phantomsection\label{note:conjugation}原笔记第2章第3节，命题 2.3.4 & 轮换的共轭公式；第2章“单群与交错群的单性”。\newline\path{chapters/Part 2/chapter2.tex}，第366行起。\\
+
+\phantomsection\label{note:derivedseries}原笔记第2章第4节，定义 2.4.1 & 导出列；第2章“可解群”。\newline\path{chapters/Part 2/chapter2.tex}，第503行起。\\
+
+\phantomsection\label{note:solvabledef}原笔记第2章第4节，定义 2.4.2 & 可解群的定义；第2章“可解群”。\newline\path{chapters/Part 2/chapter2.tex}，第521行起。\\
+
+\phantomsection\label{note:solvable}原笔记第2章第4节，命题 2.4.8 & 可解群的子群、像与扩张；第2章“可解群”。\newline\path{chapters/Part 2/chapter2.tex}，第681行起。\\
+
+\phantomsection\label{note:aut}原笔记第2章第5节，定义 2.5.1 & 自同构与自同构群；第2章“群的自同构群”。\newline\path{chapters/Part 2/chapter2.tex}，第717行起。\\
+
+\phantomsection\label{note:cyclicaut}原笔记第2章第5节，命题 2.5.3 & 循环群的自同构；第2章“群的自同构群”。\newline\path{chapters/Part 2/chapter2.tex}，第740行起。\\
+
+\phantomsection\label{note:inner}原笔记第2章第5节，定理 2.5.6 & 内自同构群与中心商群；第2章“群的自同构群”。\newline\path{chapters/Part 2/chapter2.tex}，第819行起。\\
+
+\phantomsection\label{note:center}原笔记第2章第5节，定义 2.5.5 & 群的中心；第2章“群的自同构群”。\newline\path{chapters/Part 2/chapter2.tex}，第807行起。\\
+
+\phantomsection\label{note:complete}原笔记第2章第5节，定义 2.5.9 & 完全群；第2章“群的自同构群”。\newline\path{chapters/Part 2/chapter2.tex}，第884行起。\\
+
+\phantomsection\label{note:orbit}原笔记第2章第6节，定理 2.6.11 & 轨道稳定子定理；第2章“群在集合上的作用”。\newline\path{chapters/Part 2/chapter2.tex}，第1060行起。\\
+
+\phantomsection\label{note:pcenter}原笔记第2章第6节，推论 2.6.16 & 有限$p$群的中心非平凡；第2章“群在集合上的作用”。\newline\path{chapters/Part 2/chapter2.tex}，第1140行起。\\
+
+\phantomsection\label{note:classeq}原笔记第2章第6节，定理 2.6.18 & 类方程；第2章“群在集合上的作用”。\newline\path{chapters/Part 2/chapter2.tex}，第1165行起。\\
+
+\phantomsection\label{note:normalizer}原笔记第2章第6节，定义 2.6.20 & 子群的正规化子；第2章“群在集合上的作用”。\newline\path{chapters/Part 2/chapter2.tex}，第1207行起。\\
+
+\phantomsection\label{note:sylow1}原笔记第2章第7节，定理 2.7.2 & 西罗第一定理；第2章“西罗定理”。\newline\path{chapters/Part 2/chapter2.tex}，第1259行起。\\
+
+\phantomsection\label{note:sylow2}原笔记第2章第7节，定理 2.7.4 & 西罗第二定理；第2章“西罗定理”。\newline\path{chapters/Part 2/chapter2.tex}，第1290行起。\\
+
+\phantomsection\label{note:sylow3}原笔记第2章第7节，定理 2.7.7 & 西罗第三定理；第2章“西罗定理”。\newline\path{chapters/Part 2/chapter2.tex}，第1341行起。\\
+
+\phantomsection\label{note:internal}原笔记第2章第8节，定理 2.8.3 & 内直和分解定理；第2章“群的直和”。\newline\path{chapters/Part 2/chapter2.tex}，第1542行起。\\
+
+\phantomsection\label{note:c3correspondence}原笔记第3章“环的同态定理”节 & 环的对应定理；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第130行起。\\
+
+\phantomsection\label{note:c3isomorphism}原笔记第3章“环的同态定理”节 & 第三同构定理及其证明；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第169行起。\\
+
+\phantomsection\label{note:c3direct}原笔记第3章“环的直和”节 & 直和定义、分量理想与内直和；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第254行起。\\
+
+\phantomsection\label{note:c3internal}原笔记第3章“环的直和”节 & 环的内直和判别定理及其证明；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第296行起。\\
+
+\phantomsection\label{note:c3product}原笔记第3章“环的直和”节 & 理想积的定义与分配律；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第332行起。\\
+
+\phantomsection\label{note:c3comaximal}原笔记第3章“环的直和”节 & 互素理想的积等于交；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第356行起。\\
+
+\phantomsection\label{note:c3principal}原笔记第3章“环的直和”节 & 生成理想与主理想的定义及表达式；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第442行起。\\
+
+\phantomsection\label{note:c3anti}原笔记第3章“环的反同构”节 & 反同构、反同态与反自同构定义；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第469行起。\\
+
+\phantomsection\label{note:c3prime}原笔记第3章“素理想和极大理想”节 & 素理想、极大理想及商环判据；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第564行起。\\
+
+\phantomsection\label{note:c3maxexists}原笔记第3章“素理想和极大理想”节 & 极大理想存在性与佐恩引理构造；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第708行起。\\
+
+\phantomsection\label{note:c3nil}原笔记第3章“素理想和极大理想”节 & 幂零元等于全部素理想之交；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第717行起。\\
+
+\phantomsection\label{note:c3fraction}原笔记第3章“商域和分式环”节 & 商域的存在与分式表示；当前正文。\newline\path{chapters/Part 2/chapter3.tex}，第758行起。\\
+
+\phantomsection\label{note:c3poly}原笔记第3章“交换环上的多项式环”节 & 多项式环的定义、系数唯一性和代入；当前正文。\newline\path{chapters/Part 2/chapter3.tex}，第1149行起。\\
+
+\phantomsection\label{note:c3polyquot}原笔记第3章“交换环上的多项式环”节 & 系数取商诱导的多项式商环同构；当前正文。\newline\path{chapters/Part 2/chapter3.tex}，第1366行起。\\
+
+\phantomsection\label{note:c3degree}原笔记第3章“整环上的一元多项式环”节 & 次数法则、整环性与单位；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1392行起。\\
+
+\phantomsection\label{note:c3division}原笔记第3章“整环上的一元多项式环”节 & 带余除法与因式定理；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1429行起。\\
+
+\phantomsection\label{note:c3roots}原笔记第3章“整环上的一元多项式环”节 & 非零多项式的根数上界；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1473行起。\\
+
+\phantomsection\label{note:c3finite}原笔记第3章“整环上的一元多项式环”节 & 有限乘法子群循环、有限域非零元的幂；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1517行起。\\
+
+\phantomsection\label{note:c3minimal}原笔记第3章“整环上的一元多项式环”节 & 极小多项式定义与商环刻画；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1569行起。\\
+
+\phantomsection\label{note:c3irred}原笔记第3章“整环上的一元多项式环”节 & 不可约定义与极大理想、商域的等价性；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1587行起。\\
+
+\phantomsection\label{note:c3functionsN}原笔记第3章“多项式函数”节 & 无限域的多元零函数判据及有限域低次数代表的唯一性；现为源码注释，按源码回查。\newline\path{chapters/Part 2/chapter3.tex}，第1802行起。\\
+
+\phantomsection\label{note:c4div}原笔记第4章“主理想整环”节 & 整除、相伴、不可约元与素元的定义。\newline\path{chapters/Part 2/chapter4.tex}，第11行起。\\
+
+\phantomsection\label{note:c4gcd}原笔记第4章“主理想整环”节 & 最大公因子与最小公倍数的定义。\newline\path{chapters/Part 2/chapter4.tex}，第26行起。\\
+
+\phantomsection\label{note:c4pidprime}原笔记第4章“主理想整环”节 & 主理想整环的不可约元为素元及非零素理想极大。\newline\path{chapters/Part 2/chapter4.tex}，第49行起。\\
+
+\phantomsection\label{note:c4bezout}原笔记第4章“主理想整环”节 & 主理想整环的贝祖表示。\newline\path{chapters/Part 2/chapter4.tex}，第85行起。\\
+
+\phantomsection\label{note:c4quadratic}原笔记第4章“欧几里得整环”节 & 二次域、共轭、范数与代数整数环。\newline\path{chapters/Part 2/chapter4.tex}，第143行起。\\
+
+\phantomsection\label{note:c4ufd}原笔记第4章“唯一因子分解整环”节 & 唯一因子分解整环的定义。\newline\path{chapters/Part 2/chapter4.tex}，第215行起。\\
+
+\phantomsection\label{note:c4nonufd}原笔记第4章“唯一因子分解整环”节 & 负五平方根整数环不唯一分解的例子。\newline\path{chapters/Part 2/chapter4.tex}，第312行起。\\
+
+\phantomsection\label{note:c4polynomial}原笔记第4章“高斯整环的多项式扩张”节 & 唯一分解整环的多项式扩张。\newline\path{chapters/Part 2/chapter4.tex}，第383行起。\\
+
+\phantomsection\label{note:c4noeth}原笔记第4章“希尔伯特基定理”节 & 诺特性、极大条件和理想有限生成的等价性。\newline\path{chapters/Part 2/chapter4.tex}，第432行起。\\
+
+\phantomsection\label{note:c4hilbert}原笔记第4章“希尔伯特基定理”节 & 希尔伯特基定理及其系数理想证明。\newline\path{chapters/Part 2/chapter4.tex}，第464行起。\\
+
+\phantomsection\label{note:c4zprimes}原笔记第4章“希尔伯特基定理”节 & 整数多项式环素理想分类与非零主素理想不极大。\newline\path{chapters/Part 2/chapter4.tex}，第526行起。\\
+
+\phantomsection\label{note:c7generated}原笔记“域的基本概念”章，“单扩张”节 & 生成子域、子环与复合生成的性质。\newline\path{chapters/Part 2/chapter5.tex}，第8行起；当前源码已启用。\\
+
+\phantomsection\label{note:c7simpledeg}原笔记“域的基本概念”章，“有限扩张”节 & 单扩张次数与幂基。\newline\path{chapters/Part 2/chapter5.tex}，第189行起；当前源码已启用。\\
+
+\phantomsection\label{note:c7tower}原笔记“域的基本概念”章，“有限扩张”节 & 次数乘法公式及乘积基证明。\newline\path{chapters/Part 2/chapter5.tex}，第206行起；当前源码已启用。\\
+
+\bottomrule\end{longtable}\normalsize
+
+\end{document}

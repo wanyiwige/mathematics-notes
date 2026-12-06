@@ -1,0 +1,151 @@
+% !TEX root = 抽象代数作业习题详解.tex
+\clearpage\section{第7章：域的基本概念}
+
+\subsection{习题1：素数次扩张的生成元}
+
+\label{ex:7:1}
+
+\paragraph{题目}
+
+设$K/F$为一个有限域扩张，且$[K:F]=p$为一素数。证明：任一元素$\alpha\in K\setminus F$在$F$上生成$K$，即$K=F(\alpha)$。
+
+\paragraph{考点与思路}
+
+在中间域链上使用次数乘法公式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7tower}；\noteref{c7simpledeg}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+由$\alpha\notin F$，$[F(\alpha):F]>1$。另一方面，
+\[
+p=[K:F]=[K:F(\alpha)][F(\alpha):F].
+\]
+两个因子都是正整数，故$[F(\alpha):F]=p$且$[K:F(\alpha)]=1$，即$K=F(\alpha)$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先排除中间域次数为1的可能。
+
+\subsection{习题2：元素次数整除扩张次数}
+
+\label{ex:7:2}
+
+\paragraph{题目}
+
+设$K/F$为一有限扩张，$\alpha\in K$是$F$上一个$n$次元素，证明$n\mid[K:F]$。
+
+\paragraph{考点与思路}
+
+将元素次数写成单扩张的次数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simpledeg}；\noteref{c7tower}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+$\alpha$的极小多项式次数为$n$，故$[F(\alpha):F]=n$。次数乘法公式给出
+\[
+[K:F]=[K:F(\alpha)]n,
+\]
+其中$[K:F(\alpha)]$为正整数，所以$n\mid[K:F]$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+元素次数与扩张次数通过极小多项式联系。
+
+\subsection{习题3：复合域与生成子域}
+
+\label{ex:7:3}
+
+\paragraph{题目}
+
+设$L,M$为域$K$的两个子域，$K$中包含$L$和$M$的一切子域的交叫做子域$L$和$M$在$K$中的复合域，记作$LM$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item 设$L\cap M=F$，若$L$和$M$分别由子集$S$和$T$在$F$上生成，即$L=F(S)$、$M=F(T)$，则$LM=F(S\cup T)$。
+\item 若$L$由子集$S$在$F$上生成，则$LM=M(S)$。
+\item $LM\supseteq L\cup M$。在什么条件下等号成立？
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+分别验证两边包含同一组生成元；第三问判定两个子域的并何时为域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7generated}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item $F(S\cup T)$包含$F(S)=L$与$F(T)=M$，故$LM\subseteq F(S\cup T)$。反之，$LM$包含$F,S,T$，故$F(S\cup T)\subseteq LM$。这里实际只需$F\subseteq L\cap M$。
+\item 这里$F$为$L,M$的公共子域。$M(S)$包含$M$与$F(S)=L$，故$LM\subseteq M(S)$；而$LM$包含$M$与$S$，故$M(S)\subseteq LM$。
+\item 定义已给出$LM\supseteq L\cup M$。若$L\subseteq M$或$M\subseteq L$，较大的域就是$LM$，等号成立。
+
+反之，若两个域互不包含，取$a\in L\setminus M$、$b\in M\setminus L$。假如$L\cup M$为域，则$a+b\in L\cup M$。若$a+b\in L$，则$b=(a+b)-a\in L$；若$a+b\in M$，则$a=(a+b)-b\in M$，均矛盾。因此等号成立当且仅当两个域之一包含另一个。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+复合域由最小性定义，并集通常不是域。
+
+\subsection{习题6：两个具体扩张的基}
+
+\label{ex:7:6}
+
+\paragraph{题目}
+
+求下列扩域的一基：
+\begin{enumerate}[label=(\roman*)]
+\item $K=\Q(\sqrt2,\sqrt3)$；
+\item $K=\Q(\sqrt3,\sqrt{-1},\omega)$，其中$\omega=\tfrac12(-1+\sqrt{-3})$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先确定逐次扩张的次数，再用乘积基。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7tower}；\noteref{c7simpledeg}。原题：《代数学引论》第三版，书页242，扫描PDF第252页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item $X^2-2$在$\Q$上不可约。若$\sqrt3=a+b\sqrt2$，$a,b\in\Q$，平方并比较$1,\sqrt2$的系数，得
+\[
+3=a^2+2b^2,\qquad 2ab=0.
+\]
+若$b=0$，则$a^2=3$；若$a=0$，则$b^2=3/2$，均不可能为有理数的平方（考察素因子3的指数）。故$\sqrt3\notin\Q(\sqrt2)$。两个逐次扩张均为二次，乘积基为
+\[
+1,\quad\sqrt2,\quad\sqrt3,\quad\sqrt6.
+\]
+\item 置$i=\sqrt{-1}$。因$\omega=(-1+i\sqrt3)/2$，所求域就是$\Q(\sqrt3,i)$。$\Q(\sqrt3)\subset\R$，故$i$不在其中，$[\Q(\sqrt3,i):\Q(\sqrt3)]=2$。又$[\Q(\sqrt3):\Q]=2$，故一组基为
+\[
+1,\quad\sqrt3,\quad i,\quad i\sqrt3.
+\]
+乘积基的线性无关性和生成性均由次数乘法公式证明中的基构造保证。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+生成元个数不能直接代替扩张次数。

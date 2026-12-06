@@ -1,0 +1,1053 @@
+% !TEX root = 抽象代数作业习题详解.tex
+\clearpage\section{第3章：环}
+
+\subsection{习题1：由\texorpdfstring{$1-ab$}{1-ab}可逆推出\texorpdfstring{$1-ba$}{1-ba}可逆}
+
+\label{ex:3:1}
+
+\paragraph{题目}
+
+证明在环$R$内，若$1-ab$有逆，则$1-ba$也有逆。
+
+\paragraph{考点与思路}
+
+在非交换环中，不能将 $ab$ 与 $ba$ 直接互换。先记 $c=(1-ab)^{-1}$，再尝试把原来的逆元嵌入 $bca$，构造 $1-ba$ 的逆元。必须分别验证左右两个乘积。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ringlaws}；\noteref{unit}。原题：《代数学引论》第三版，书页131，扫描PDF第141页。
+
+% 原题逐页视觉核对；扫描PDF第141页；本题证明为本册解答。
+
+\begin{proof}
+
+由 $c=(1-ab)^{-1}$ 的定义，
+\[
+(1-ab)c=1,\qquad c(1-ab)=1.
+\]
+把两式分别展开，得到
+\[
+c-abc=1,\qquad c-cab=1.
+\]
+令 $d=1+bca$。先计算 $(1-ba)d$，使用结合律把含 $b$ 和 $a$ 的项提取出来：
+\begin{align*}
+(1-ba)(1+bca)
+  &=1+bca-ba-babca\\
+  &=1+b(c-1-abc)a\\
+  &=1.
+\end{align*}
+最后一步用了 $c-abc=1$。
+
+另一方向需要使用另一条逆元等式：
+\begin{align*}
+(1+bca)(1-ba)
+  &=1-ba+bca-bcaba\\
+  &=1+b(c-1-cab)a\\
+  &=1,
+\end{align*}
+其中最后一步用了 $c-cab=1$。因此 $d$ 是 $1-ba$ 的双侧逆元，且
+\[
+\boxed{(1-ba)^{-1}=1+b(1-ab)^{-1}a.}
+\]
+
+\end{proof}
+
+\paragraph{复习提示}
+
+记住逆元的构造次序是 $1+bca$。证明中没有交换任意两个因子，因此适用于非交换幺环。将 $a,b$ 对换也得到逆命题，故 $1-ab$ 可逆当且仅当 $1-ba$ 可逆。
+
+\subsection{习题2：右逆不唯一、左零因子与非单位的等价性}
+
+\label{ex:3:2}
+
+\paragraph{题目}
+
+设在环$R$中元素$u$有右逆，证明下列三条等价：
+\begin{enumerate}[label=(\roman*)]
+\item $u$有多于一个的右逆；
+\item $u$是一个左零因子；
+\item $u$不是单位。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先固定一个右逆 $v$，即 $uv=1$。两个右逆相减后落入方程 $ut=0$ 的解集中；反过来，给 $v$ 加上这样的 $t$ 就能产生新的右逆。条件 $uv=1$ 还排除了非零元素在 $u$ 左侧乘出零的可能。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ringlaws}；\noteref{unit}。原题：《代数学引论》第三版，书页131，扫描PDF第141页。
+
+% 原题逐页视觉核对；扫描PDF第141页；本题证明为本册解答。
+
+\begin{proof}
+
+固定 $v\in R$ 满足 $uv=1$。若 $R$ 是只有一个元素的零环，则 $u$ 是单位，只有一个右逆且不是零因子，三个条件均不成立，等价性仍成立。以下设 $1\ne0$，于是 $u\ne0$。
+
+\begin{enumerate}\item 证明条件(1)与条件(2)等价。
+若另有 $w\ne v$ 满足 $uw=1$，则 $w-v\ne0$，且
+\[
+u(w-v)=uw-uv=1-1=0.
+\]
+因此 $u$ 是左零因子，特别是零因子。
+
+反过来，先注意到：对于任意 $x\in R$，若 $xu=0$，则
+\[
+x=x\cdot1=x(uv)=(xu)v=0.
+\]
+所以不存在非零 $x$ 使 $xu=0$。若 $u$ 是零因子，必有非零 $t$ 满足 $ut=0$。于是
+\[
+u(v+t)=uv+ut=1,
+\]
+而 $v+t\ne v$，故 $u$ 至少有两个右逆。
+
+\item 证明条件(1)与条件(3)等价。
+若 $u$ 是单位，任取右逆 $w$，由 $uw=1$ 得
+\[
+w=u^{-1}(uw)=u^{-1}.
+\]
+因而右逆唯一。所以右逆不唯一必推出 $u$ 不是单位。
+
+另一方面，设 $u$ 的右逆唯一。注意
+\[
+u(vu-1)=(uv)u-u=u-u=0.
+\]
+因此 $v+(vu-1)$ 也是右逆，因为
+\[
+u\bigl(v+vu-1\bigr)=uv+u(vu-1)=1.
+\]
+由右逆的唯一性，$v+vu-1=v$，在加法群中消去 $v$，得到 $vu=1$。结合 $uv=1$，可知 $u$ 是单位。
+
+取这条结论的逆否命题，$u$ 不是单位便推出其右逆不唯一。至此三个条件两两等价。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+这里的前提“已经有一个右逆”不可遗漏。一般幺环中“不是单位”未必是零因子，例如整数环中的 $2$。本题还证明：有右逆的非单位只能以 $ut=0$ 的形式成为零因子，不能有非零 $x$ 满足 $xu=0$。
+
+\subsection{习题3：右逆不唯一便有无穷多个右逆}
+
+\label{ex:3:3}
+
+\paragraph{题目}
+
+在环$R$内，若元素$u$有多于一个的右逆，证明它有无穷多个右逆。
+
+\paragraph{考点与思路}
+
+由 $uv=1$ 但 $vu\ne1$ 构造非零元素 $e=1-vu$。它满足 $ue=0$、$ev=0$，适合用来给已有的右逆 $v$ 添加不同的修正项。不能仅写 $v+ne$，因为正特征下这些元素可能重复。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ringlaws}；\noteref{unit}。原题：《代数学引论》第三版，书页131，扫描PDF第141页。
+
+% 原题逐页视觉核对；扫描PDF第141页；本题证明为本册解答。
+
+\begin{proof}
+
+取一个右逆 $v$，使 $uv=1$。由\exref{3}{2}，$u$ 不是单位。若 $vu=1$，则 $v$ 同时是左逆和右逆，$u$ 便是单位，矛盾。因此
+\[
+e=1-vu\ne0.
+\]
+由 $uv=1$，有
+\begin{align*}
+ue&=u(1-vu)=u-(uv)u=0,\\
+ev&=(1-vu)v=v-v(uv)=0.
+\end{align*}
+
+对每个整数 $k\ge0$，令
+\[
+x_k=v+eu^k,
+\]
+这里 $u^0=1$。因为 $ue=0$，
+\[
+ux_k=uv+(ue)u^k=1,
+\]
+所以每个 $x_k$ 都是 $u$ 的右逆。
+
+下面证明它们两两不同。先由 $uv=1$ 归纳得到，对每个整数 $m\ge0$，
+\[
+u^mv^m=1.
+\]
+归纳步骤为
+\[
+u^{m+1}v^{m+1}=u^m(uv)v^m=u^mv^m=1.
+\]
+于是当 $0\le i<j$ 时，
+\[
+u^iv^j=(u^iv^i)v^{j-i}=v^{j-i}.
+\]
+
+假设 $x_i=x_j$，其中 $i<j$。消去 $v$ 后，$eu^i=eu^j$。两边右乘 $v^j$，得到
+\[
+ev^{j-i}=e.
+\]
+但 $j-i\ge1$ 且 $ev=0$，所以
+\[
+ev^{j-i}=(ev)v^{j-i-1}=0,
+\]
+从而 $e=0$，与构造矛盾。因此 $x_0,x_1,x_2,\ldots$ 两两不同，$u$ 有无穷多个右逆。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+证明的核心是“构造右逆”和“证明构造出的元素互异”两个步骤。等式 $u^mv^m=1$ 来自逐对消去中间的 $uv$，绝不意味着 $u,v$ 可以交换。本题也说明有限幺环中，有右逆的元素必为单位。
+
+\subsection{习题8：满同态下的元素性质与整环性质}
+
+\label{ex:3:8}
+
+\paragraph{题目}
+
+设$\eta:R\to R'$是一个满的环同态而且将$R$的单位元素$1$映到单位元素$1'$。指出下列命题的正确和错误。正确的给以证明，错误的请举反例：
+\begin{enumerate}[label=(\roman*)]
+\item 若$a\in R$是幂零（幂等）元，则$\eta(a)$也是$R'$的幂零（幂等）元（如果环的元素$e$适合$e^2=e$，则$e$叫做幂等元）；
+\item 若$a\in R$是零因子，则$\eta(a)$也是$R'$的零因子；
+\item 若$R$为整环，则$\eta(R)=R'$也为整环；
+\item 若$\eta(R)=R'$为整环，则$R$也是整环；
+\item 若$u\in R$为单位，则$\eta(u)$也是$R'$的单位；
+\item 若$\eta(u)$是$R'$的单位，则$u$也是$R$的单位。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+同态保留由加法、乘法和 $0,1$ 写出的等式，却未必保留“非零”“不存在非零零乘积”等条件。零因子的定义涉及非零元素，所以不能只把 $ab=0$ 两边取像就认定像仍为零因子。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ringiso}；\noteref{ideal}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]\item 成立。
+若 $a$ 是幂零元，取正整数 $m$ 使 $a^m=0$。由同态保乘法，
+\[
+\eta(a)^m=\eta(a^m)=\eta(0)=0'.
+\]
+故 $\eta(a)$ 仍为幂零元。若 $e^2=e$，则
+\[
+\eta(e)^2=\eta(e^2)=\eta(e),
+\]
+故 $\eta(e)$ 仍为幂等元。两项结论都不要求满射或保幺。
+
+\item 不成立。
+考虑映射
+\[
+\eta:\Z/6\Z\longrightarrow\Z/3\Z,\qquad
+\overline{k}_{6}\longmapsto\overline{k}_{3}.
+\]
+若 $k\equiv\ell\pmod6$，则 $3\mid k-\ell$，所以像不依赖代表元，映射良定义。模运算保留加法和乘法，且 $\eta(\overline1_6)=\overline1_3$；每个 $\overline{k}_3$ 都是 $\overline{k}_6$ 的像，故这是保幺满同态。
+
+在源环中，$\overline4_6\ne0$、$\overline3_6\ne0$，且
+\[
+\overline4_6\,\overline3_6=\overline{12}_6=\overline0_6,
+\]
+所以 $\overline4_6$ 是零因子。它的像却是 $\overline1_3$。若 $\overline1_3 y=0$，则 $y=0$，故该像不是零因子。这一反例甚至将零因子映成了非零单位。
+
+\item 不成立。
+取自然映射
+\[
+\pi:\Z\twoheadrightarrow\Z/6\Z,\qquad k\longmapsto\overline{k}_6.
+\]
+该映射保加法、乘法和单位元，并且满射。源环 $\Z$ 是整环，但目标中
+\[
+\overline2_6\ne0,\qquad \overline3_6\ne0,\qquad
+\overline2_6\,\overline3_6=0,
+\]
+所以 $\Z/6\Z$ 不是整环。
+
+\item 不成立。
+取映射
+\[
+\rho:\Z/6\Z\twoheadrightarrow\Z/2\Z,\qquad
+\overline{k}_{6}\longmapsto\overline{k}_{2}.
+\]
+因为 $2\mid6$，同余模 $6$ 蕴含同余模 $2$，映射良定义；模运算说明它保加法、乘法及单位元，每个模 $2$ 的剩余类都有原像，所以满射。
+
+目标 $\Z/2\Z$ 只有两个元素，唯一非零元素是 $\overline1_2$，且 $\overline1_2\,\overline1_2=\overline1_2\ne0$，因此它是整环。源环却有上一项给出的非零零乘积，故不是整环。
+
+\item 成立。
+若 $u$ 是单位，令 $v=u^{-1}$，则 $uv=vu=1$。取像得
+\begin{align*}
+\eta(u)\eta(v)&=\eta(uv)=\eta(1)=1',\\
+\eta(v)\eta(u)&=\eta(vu)=\eta(1)=1'.
+\end{align*}
+因此 $\eta(u)$ 是单位，且
+\[
+\eta(u)^{-1}=\eta(u^{-1}).
+\]
+这一结论只需要保幺同态，不需要满射。
+
+\item 不成立。
+取自然保幺满同态
+\[
+\sigma:\Z\twoheadrightarrow\Z/5\Z,\qquad
+k\longmapsto\overline{k}_5.
+\]
+整数 $2$ 不是 $\Z$ 中的单位：若 $2m=1$，则偶数等于奇数，故没有整数解。它的像 $\overline2_5$ 却满足
+\[
+\overline2_5\,\overline3_5=\overline6_5=\overline1_5,
+\]
+因而是单位。这说明像可逆不保证原元素可逆。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+六项判断依次为：\textbf{对、错、错、错、对、错}。构造剩余类环之间的映射时，先检验模数之间的整除关系，确保“按原整数取剩余类”的规则良定义。证明零因子的反例时，须同时写明两个因子非零；证明单位的反例时，须给出像的实际逆元。
+
+\subsection{习题14：互素理想之积包含其交中的理想}
+
+\label{ex:3:14}
+
+\paragraph{题目}
+
+设$I,H,N$是交换环$R$的理想。若$H\supset I,N\supset I$而且$H,N$互素，证明$HN\supset I$。
+
+\paragraph{考点与思路}
+
+由$1=h+n$把$I$中的元素拆成两个属于$HN$的项。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3comaximal}；\noteref{c3product}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+这里$R$为交换幺环。由$H+N=R$，取$h\in H,n\in N$使$h+n=1$。任取$i\in I$。因$I\subseteq H\cap N$，有$i\in H$且$i\in N$，所以
+\[
+i=i(h+n)=ih+in=hi+in\in HN.
+\]
+其中$hi\in HN$使用$h\in H,i\in N$，$in\in HN$使用$i\in H,n\in N$。故$I\subseteq HN$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+对$I$中的元素乘以$1=h+n$，逐项检查属于$HN$的理由。
+
+\subsection{习题15：只有恒等反自同构的矩阵子环}
+
+\label{ex:3:15}
+
+\paragraph{题目}
+
+在域$F$上$n\times n$（$n>1$）全矩阵环$M_n(F)$内寻求一个子环$R$，使得$R$除恒等同构外没有其它反自同构。
+
+\paragraph{考点与思路}
+
+取素子域的标量矩阵环；先证明自同构必须固定幺元，再固定全部素域元素。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3anti}；\noteref{unit}；\noteref{field}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+令$F_0$为$F$的素子域，即$\operatorname{char}F=0$时的$\Q$，或特征为$p$时的$\F_p$，并取
+\[
+R=\{cE_n:c\in F_0\}\subseteq M_n(F).
+\]
+标量矩阵的加法、乘法对应于$F_0$的运算，故$R$是交换子环，单位元为$E_n$。
+
+设$\sigma:R\to R$为反自同构。因$R$交换，$\sigma(AB)=\sigma(B)\sigma(A)=\sigma(A)\sigma(B)$，故它也是自同构。即使不预设保幺，满射性也迫使$\sigma(E_n)=E_n$：对任意$B=\sigma(A)$，都有$\sigma(E_n)B=B\sigma(E_n)=B$，再利用单位元唯一性。
+
+加法性说明$\sigma$固定每个整数倍$mE_n$。正特征时这些就是全部$F_0$标量。零特征时，对非零整数$m$，由$\sigma$保乘法，$\sigma((mE_n)^{-1})=(mE_n)^{-1}$，继而固定每个有理数标量。因此两种情形都只有$\sigma=\mathrm{id}_R$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+题目只要求一个子环，素子域标量环已经满足要求；不必让子环等于整个矩阵环。
+
+\subsection{习题16：整数下三角矩阵环的全部理想}
+
+\label{ex:3:16}
+
+\paragraph{题目}
+
+设$R=\left\{\begin{pmatrix}a&0\\b&c\end{pmatrix}\middle|a,b,c\in\Z\right\}$，试决定$R$的全部理想。
+
+\paragraph{考点与思路}
+
+用对角矩阵单位分离三个位置，再用$E_{21}$比较对应的三个整数理想。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ideal}；\noteref{cyclic}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+设$J\lhd R$。对$A=\left(\begin{smallmatrix}a&0\\b&c\end{smallmatrix}\right)\in J$，有
+\[
+E_{11}AE_{11}=aE_{11},\quad E_{22}AE_{11}=bE_{21},\quad E_{22}AE_{22}=cE_{22},
+\]
+这些矩阵都在$J$中。分别令$A_1,B_1,C_1$为满足$aE_{11}\in J,bE_{21}\in J,cE_{22}\in J$的整数集合。它们都是$\Z$的加法子群，故分别唯一地形如$m\Z,k\Z,n\Z$，其中$m,k,n\ge0$。
+
+分离公式和加法封闭性共同说明
+\[
+J=I_{m,k,n}:=\left\{\begin{pmatrix}a&0\\b&c\end{pmatrix}:a\in m\Z,\ b\in k\Z,\ c\in n\Z\right\}.
+\]
+又因$E_{21}(aE_{11})=aE_{21}$、$(cE_{22})E_{21}=cE_{21}$，必有
+\[
+m\Z\subseteq k\Z,\qquad n\Z\subseteq k\Z.
+\]
+
+反过来，取任意满足上述两包含关系的$m,k,n$。$I_{m,k,n}$对减法封闭。对$X=\left(\begin{smallmatrix}r&0\\s&t\end{smallmatrix}\right)\in R$和$A\in I_{m,k,n}$，
+\[
+XA=\begin{pmatrix}ra&0\\sa+tb&tc\end{pmatrix},\qquad
+AX=\begin{pmatrix}ar&0\\br+cs&ct\end{pmatrix}.
+\]
+两个对角分量分别仍在$m\Z,n\Z$中；左下分量中$a,c\in k\Z$，故所有项均在$k\Z$中。因此$XA,AX\in I_{m,k,n}$，它确为双边理想。
+
+所以全部理想恰是上述$I_{m,k,n}$。参数条件也可写为$k\mid m$、$k\mid n$，其中$0\mid m$仅当$m=0$；用集合包含写法可统一涵盖零参数。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先取出各分量，才能排除不同位置的系数之间还存在额外耦合关系。
+
+\subsection{习题19：理想关系不具传递性}
+
+\label{ex:3:19}
+
+\paragraph{题目}
+
+设$N$为环$R$（不必有$1$）的理想，而且$I$又为$N$（作为一个环）的理想，问$I$是不是$R$的理想？
+
+\paragraph{考点与思路}
+
+沿用严格上三角矩阵的反例，写明每个乘积落在哪里及哪一个乘积破坏吸收性。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{ideal}。原题：《代数学引论》第三版，书页132，扫描PDF第142页。
+
+% 原题逐页视觉核对；扫描PDF第142页；本题证明为本册解答。
+
+\begin{proof}
+
+设$F$为域，取
+\[
+R=\left\{\begin{pmatrix}0&a&b\\0&0&c\\0&0&0\end{pmatrix}:a,b,c\in F\right\},\quad
+N=FE_{12}+FE_{13},\quad I=FE_{12}.
+\]
+对$X=aE_{12}+bE_{13}+cE_{23}\in R$和$Y=uE_{12}+vE_{13}\in N$，矩阵单位乘法$E_{ij}E_{k\ell}=\delta_{jk}E_{i\ell}$给出
+\[
+XY=0,\qquad YX=ucE_{13}\in N.
+\]
+加法与取负的封闭性由线性表达式得到，所以$N\lhd R$。同时$N^2=0$，因此$I$对$N$的左右乘法均吸收为零，又是加法子群，故$I\lhd N$。
+
+但是$E_{12}\in I$、$E_{23}\in R$，而
+\[
+E_{12}E_{23}=E_{13}\notin I.
+\]
+所以$I$不是$R$的理想。此处$R$没有幺元，符合一般环不预设幺元的约定。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+验证$I\lhd N$只检查$N$中元素，验证$I\lhd R$则必须检查整个$R$中的元素。
+
+\subsection{习题21：雅各布森根元素的可逆性性质}
+
+\label{ex:3:21}
+
+\paragraph{题目}
+
+设$R$为一交换环，$J(R)$表示$R$的全部极大理想的交，$J(R)$叫做环$R$的雅各布森（Jacobson）根。证明$J(R)$的每个元素$a$有如下性质：对所有$x\in R$，$1-ax$都是可逆元。（与第三章定理9推论2、第一章习题38作比较。）
+
+\paragraph{考点与思路}
+
+若$1-ax$不是单位，先把它放入极大理想，再与$ax$相加得到矛盾。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3prime}；\noteref{c3nil}；\exref{3}{20}；\exref{1}{38}。原题：《代数学引论》第三版，书页133，扫描PDF第143页。
+
+% 原题逐页视觉核对；扫描PDF第143页；本题证明为本册解答。
+
+\begin{proof}
+
+任取$a\in J(R)$和$x\in R$。反设$1-ax$不可逆。由\exref{3}{20}，存在极大理想$M$包含$1-ax$。由于$J(R)$是全部极大理想的交，$a\in M$；理想的吸收性给出$ax\in M$。于是
+\[
+1=(1-ax)+ax\in M.
+\]
+含$1$的理想等于整个环，与$M$是真理想矛盾。因此$1-ax$可逆。因$x$任意，题述性质对所有$x\in R$成立。
+
+与原书所指结论比较：第三章定理9推论2把诣零根表示为全部素理想的交，而这里取的是全部极大理想的交；第一章习题38从$a$幂零出发给出有限等比和逆元。此题把“对所有$x$，$1-ax$可逆”从幂零元推广到$J(R)$中的元素，但没有预先断言这些元素都幂零。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+本题先证$J(R)$中元素具有该性质；反方向正是下一题。
+
+\subsection{习题23：有限交换环的素理想必极大}
+
+\label{ex:3:23}
+
+\paragraph{题目}
+
+设$R$为一交换环。证明：若$R$有限，则$R$的素理想都是极大理想。
+
+\paragraph{考点与思路}
+
+取素理想的商整环，用有限集的消去律证明非零元素都有逆。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3prime}；\noteref{zerodiv}；\noteref{field}。原题：《代数学引论》第三版，书页133，扫描PDF第143页。
+
+% 原题逐页视觉核对；扫描PDF第143页；本题证明为本册解答。
+
+\begin{proof}
+
+设$P$为有限交换环$R$的素理想。由素理想的商环判据，$D=R/P$为整环；特别地，$D$非零，且是有限集合。
+
+任取$0\ne a\in D$。若$ax=ay$，无零因子性给出$x=y$，故$L_a:x\mapsto ax$为有限集合$D$上的单射，因而满射。于是存在$b\in D$使$ab=1_D$。交换性给出$ba=1_D$。因此每个非零元均有逆，$D$为域。
+
+由极大理想的商域判据，$P$为极大理想。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+本题用的是有限整环为域；不能引用原书第18题来代替，它讨论的是有有限多个零因子的环。
+
+\subsection{习题24：环的内直和定理与商环直和定理的等价性}
+
+\label{ex:3:24}
+
+\paragraph{题目}
+
+证明第三章$\S2$的定理4和定理$5'$等价。
+
+\paragraph{考点与思路}
+
+按原书§2书页107的说明，正向取其余理想的交，反向取其余直和分量的和，分别核对定理的条件。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3internal}；\noteref{c3direct}；\noteref{c3comaximal}；\noteref{c3isomorphism}。原题：《代数学引论》第三版，书页133，扫描PDF第143页。
+
+% 原题逐页视觉核对；扫描PDF第143页；本题证明为本册解答。
+
+\begin{proof}
+
+原书第三章§2的定理4（书页104）是环的内直和判别：若$R_i\lhd R$、$R=\sum_iR_i$，且
+\[
+R_i\cap\sum_{j\ne i}R_j=0\qquad(1\le i\le r),
+\]
+则$R\cong\bigoplus\limits_{i=1}^rR_i$。定理$5'$（书页107）是：若$N_i\lhd R$两两互素且$\bigcap\limits_{i=1}^rN_i=0$，则$R\cong\bigoplus\limits_{i=1}^rR/N_i$。以下证明二者互相推出，不使用待证的另一条作为前提。
+
+\begin{enumerate}
+\item 由定理4推出定理$5'$。设$N_i$两两互素，且交为零，令
+\[
+R_i=\bigcap_{j\ne i}N_j.
+\]
+当$r=1$时取$R_1=R$，结论即$R\cong R/0$。以下设$r\ge2$。理想的交仍是理想，故各$R_i\lhd R$。
+
+先证$R_i+N_i=R$。令$M_i$为除$N_i$外其余$N_j$按下标顺序的理想积。由原书§2的互素理想乘积引理反复应用，$M_i+N_i=R$；又$M_i\subseteq R_i$，故$R_i+N_i=R$。可取$e_i\in R_i$，使$1-e_i\in N_i$。
+
+对固定$k$，$i\ne k$时$e_i\in R_i\subseteq N_k$，因而$1-\sum_i e_i\in N_k$。此对每个$k$都成立，交为零使$1=\sum_i e_i$。任意$x\in R$有$x=\sum_i xe_i$，且$xe_i\in R_i$，故$R=\sum_iR_i$。
+
+又$\sum_{j\ne i}R_j\subseteq N_i$，所以
+\[
+R_i\cap\sum_{j\ne i}R_j\subseteq R_i\cap N_i=\bigcap_kN_k=0.
+\]
+定理4的全部条件成立，得到$R\cong\bigoplus_iR_i$。自然同态在$R_i$上的限制$R_i\to R/N_i$，核为$R_i\cap N_i=0$，且由$R_i+N_i=R$知它满射，故$R_i\cong R/N_i$。合并这些同构，即得定理$5'$。
+
+\item 由定理$5'$推出定理4。设$R_i$满足定理4的条件，令
+\[
+N_i=\sum_{j\ne i}R_j.
+\]
+每个$N_i$为理想。对$i\ne j$，$N_i+N_j$包含全部$R_k$，故等于$R$，所以这些理想两两互素。
+
+题设中的交为零条件先给出加法分解唯一性：若$\sum_i a_i=\sum_i b_i$且$a_i,b_i\in R_i$，则$a_i-b_i=-\sum_{j\ne i}(a_j-b_j)\in R_i\cap N_i=0$，故$a_i=b_i$。若$x\in\bigcap_iN_i$，在其唯一分解$x=\sum_i x_i$中，$x\in N_i$使第$i$分量为零；所有分量都为零，故$x=0$。
+
+由定理$5'$，$R\cong\bigoplus_iR/N_i$。对每个$i$，自然同态$R_i\to R/N_i$的核为$R_i\cap N_i=0$；又$R=R_i+N_i$，故满射，得到$R_i\cong R/N_i$。因此$R\cong\bigoplus_iR_i$，即定理4。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+题目中的“第三章§2”是环的直和；定理$5'$的撇号必须保留。
+
+\subsection{习题30：模素数幂环的单位、幂零元与唯一素理想}
+
+\label{ex:3:30}
+
+\paragraph{题目}
+
+设$p$为一素数，$n$为任一大于$1$的整数，$R=\Z/(p^n)$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $R$的元素不是单位便是零幂元；
+\item $R$恰有一个素理想，记作$P$；
+\item 商环$R/P$是一个域。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+按原题三项顺序，先用互素判别单位与幂零，再列出理想确定唯一素理想，最后求商域。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3correspondence}；\noteref{c3prime}；\noteref{unit}；\noteref{c3nil}。原题：《代数学引论》第三版，书页133，扫描PDF第143页。
+
+% 原题逐页视觉核对；扫描PDF第143页；本题证明为本册解答。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 将$a+(p^n)$记为$\bar a$。若$p\nmid a$，贝祖等式给出整数$s,t$使$sa+tp^n=1$，所以$\bar s\bar a=1$，$\bar a$为单位。
+
+若$p\mid a$，则$p^n\mid a^n$，故$\bar a^{\,n}=0$，$\bar a$为幂零元。这包括$\bar a=0$。因$n>1$，环非零；单位不可能幂零，否则乘以其逆的相应幂会得到$1=0$。因此两类穷尽全部元素。
+\item 由$\Z\to R$的理想对应，$R$的理想恰为$P_k=(p^k)/(p^n)$，其中$0\le k\le n$。$P_0=R$不是真理想，因而不素。对$2\le k\le n$，$\bar p\notin P_k$、$\overline{p^{k-1}}\notin P_k$，但二者乘积在$P_k$中，所以$P_k$不素。
+
+令$P=P_1$。若$\bar a\bar b\in P$，则$p\mid ab$，因$p$为素数，$p\mid a$或$p\mid b$，即$\bar a\in P$或$\bar b\in P$。又$P\ne R$，故$P$为素理想。由上面全部候选的排除，它是唯一素理想。
+\item 模$p$的约化映射
+\[
+\pi:R\longrightarrow\Z/(p),\qquad a+(p^n)\longmapsto a+(p)
+\]
+良定义且为满环同态，其核恰为$P$。由同态基本定理，$R/P\cong\Z/(p)$，后者为域。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+第一项原题说的是“单位或幂零元”，不是“单位或零因子”；零元也已被包含在幂零元一类。
+
+\subsection{习题31：模素数幂系数多项式的单位、零因子与幂零元}
+
+\label{ex:3:31}
+
+\paragraph{题目}
+
+设$p$为一素数，$n$为一整数，$R=\Z/(p^n)$，试具体指出多项式环$R[x]$中哪些元素是单位、零因子或是零幂元。
+
+\paragraph{考点与思路}
+
+保留模$p$与系数幂零的判别；为避免跨题缺口，在题内证明单位的必要条件，并展开最低赋值系数论证。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3polyquot}；\noteref{c3degree}；\exref{3}{30}。原题：《代数学引论》第三版，书页133，扫描PDF第143页。
+
+% 原题逐页视觉核对；扫描PDF第143页；本题证明为本册解答。
+
+\begin{proof}
+
+设$n\ge1$、$f=\sum_{i=0}^m a_ix^i\in(\Z/(p^n))[x]$。先求单位。若$fg=1$，比较常数项知$a_0$为单位。逐系数模$p$约化后，在整环$\F_p[x]$中有$\bar f\bar g=1$。次数可加，所以$\bar f$为非零常数；因此$p\nmid a_0$，而所有$i>0$的$a_i$均被$p$整除。
+
+反过来，若满足这些系数条件，$a_0$可逆，令$h=a_0^{-1}(f-a_0)$。$h$的每个系数被$p$整除，所以$h^n=0$。于是
+\[
+f^{-1}=a_0^{-1}\sum_{j=0}^{n-1}(-h)^j,
+\]
+左右相乘均由有限等比和得到$1$。故
+\[
+f\text{ 可逆}\ \Longleftrightarrow\ p\nmid a_0\text{ 且 }p\mid a_i\ (i>0).
+\]
+
+再求非零零因子。若$f\ne0$且全部系数均被$p$整除，则常数$\overline{p^{n-1}}\ne0$且$\overline{p^{n-1}}f=0$，故$f$为零因子（$n=1$时不存在这样的非零$f$）。
+
+反过来，设$f$有不被$p$整除的系数，取最小的这类下标$j$。对剩余类$r$，令$v(r)$为最大的$s\in\{0,\ldots,n\}$，使$r$被$p^s$整除，其中$v(0)=n$。任取非零$g=\sum b_kx^k$，令$s=\min_kv(b_k)<n$，再取达到该最小值的最小下标$k$。
+
+在$fg$的$x^{j+k}$项中，$a_jb_k$的赋值恰为$s$。其余乘积$a_ib_\ell$满足$i+\ell=j+k$。若$i<j$，则$v(a_i)\ge1$而$v(b_\ell)\ge s$；若$i>j$，则$\ell<k$，由$k$的选择有$v(b_\ell)\ge s+1$。故所有其他项都被$p^{s+1}$整除，$a_jb_k$却不被$p^{s+1}$整除。总和不能为零模$p^n$，因$s<n$。所以$fg\ne0$。
+
+因此非零零因子恰为全部系数被$p$整除的非零多项式。
+
+
+最后求幂零元。若$f$的全部系数均被$p$整除，则$f^n=0$，因为展开后的每项都含$n$个$p$的倍数。反过来，若$f^N=0$，逐系数模$p$约化后，$\bar f^N=0$在整环$\F_p[x]$中成立，故$\bar f=0$，即每个系数都被$p$整除。因此
+\[
+f\text{ 幂零}\quad\Longleftrightarrow\quad p\mid a_i\text{ 对全部 }i.
+\]
+所以零因子为上述幂零多项式中的非零元素，而幂零元一类还包括零多项式。这里按$p^n$为正素数幂即$n\ge1$理解；若取$n=0$，系数环为零环，唯一多项式为零，它是幂零元并按$0=1$的约定为单位，没有非零零因子。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+单位、零因子、幂零元是原题要求的三类；后两类在此仅相差是否包含零多项式。
+
+\subsection{习题35：两个平方根之和的极小多项式}
+
+\label{ex:3:35}
+
+\paragraph{题目}
+
+在复数域内，$u=\sqrt2+\sqrt3$是有理数域$\Q$上的代数元，求$u$的极小多项式。
+
+\paragraph{考点与思路}
+
+先求四次关系，再从$u$恢复两个平方根，并用线性无关性证明极小次数恰为四。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3minimal}；\noteref{c3division}。原题：《代数学引论》第三版，书页134，扫描PDF第144页。
+
+% 原题逐页视觉核对；扫描PDF第144页；本题证明为本册解答。
+
+\begin{proof}
+
+令$u=\sqrt2+\sqrt3$。有
+\[
+u^2=5+2\sqrt6,\qquad (u^2-5)^2=24,
+\]
+故$u^4-10u^2+1=0$。候选多项式为$f=x^4-10x^2+1$。
+
+先验证$\sqrt3\notin\Q(\sqrt2)$。若$\sqrt3=r+s\sqrt2$，$r,s\in\Q$，平方并利用$\sqrt2$无理，得
+\[
+3=r^2+2s^2,
+\qquad 2rs=0.
+\]
+若$s=0$，则$r^2=3$；若$r=0$，则$s^2=3/2$。二者均不可能为有理数的平方，因为有理数平方的任一素因子指数均为偶数，而$3$在这两个数中的指数均为奇数。于是$1,\sqrt2,\sqrt3,\sqrt6$在$\Q$上线性无关：若
+\[
+(a+b\sqrt2)+(c+d\sqrt2)\sqrt3=0,
+\]
+且$c+d\sqrt2\ne0$，可在域$\Q(\sqrt2)$中相除得到$\sqrt3\in\Q(\sqrt2)$，矛盾；故$c=d=0$，继而$a=b=0$。
+
+又$(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$，所以$u^{-1}=\sqrt3-\sqrt2$，从而
+\[
+\sqrt3=\frac{u+u^{-1}}2,\qquad
+\sqrt2=\frac{u-u^{-1}}2.
+\]
+由$f(u)=0$还可得$u^{-1}=10u-u^3\in\Q[u]$，故$\Q[u]$含上述四个线性无关元素。另一方面，$u^4=10u^2-1$使每个$u$的高次幂都化为$1,u,u^2,u^3$的有理线性组合。
+
+若存在次数$d<4$的非零多项式$g$使$g(u)=0$，用其非零首项系数相除后，可以将$u^d$及全部更高幂降为$1,u,\ldots,u^{d-1}$的线性组合。这会使$\Q[u]$的维数至多$d<4$，与含四个线性无关元素矛盾。因此$f$是次数最小的首一关系，即极小多项式。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+找到一个四次关系只证明极小次数不超过四，还必须排除低次关系。
+
+\subsection{习题37：八元域的商环构造}
+
+\label{ex:3:37}
+
+\paragraph{题目}
+
+设$F_2=\Z/(2)$。证明：$f(x)=x^3+x^2+1$在$F_2[x]$内不可约，并且证明商环$R=F_2[x]/(x^3+x^2+1)$是$8$个元素的域。
+
+\paragraph{考点与思路}
+
+先在两个元素上检验三次式无根，再以带余除法数出商环的全部代表元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3irred}；\noteref{c3division}。原题：《代数学引论》第三版，书页134，扫描PDF第144页。
+
+% 原题逐页视觉核对；扫描PDF第144页；本题证明为本册解答。
+
+\begin{proof}
+
+令$h=x^3+x^2+1\in\F_2[x]$。有$h(0)=1$、$h(1)=1+1+1=1$，所以$h$在$\F_2$中无根。
+若域上的三次多项式可约，则可分成两个正次数因子，次数和为$3$，必有一个因子的次数为$1$；一次因子的根也是原多项式的根。因此三次多项式无根即不可约，$h$不可约。
+
+由不可约多项式的商环判据，$\F_2[x]/(h)$为域。用$h$作带余除法，每个剩余类有代表元$a+bx+cx^2$，$a,b,c\in\F_2$。若两个这样的代表元同余，其差是次数小于$3$的$h$的倍式，只能为零，所以表示唯一。三系数独立各取两值，因此恰有$2^3=8$个元素。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+无根等价于不可约仅适用于二次或三次式，不能推广到任意次数。
+
+\subsection{习题39：二十五元域的构造}
+
+\label{ex:3:39}
+
+\paragraph{题目}
+
+造一个$25$个元素的域。
+
+\paragraph{考点与思路}
+
+直接使用上一题的不可约二次式，并给出商环中的运算和唯一表示。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3irred}；\noteref{c3division}；\exref{3}{38}。原题：《代数学引论》第三版，书页134，扫描PDF第144页。
+
+% 原题逐页视觉核对；扫描PDF第144页；本题证明为本册解答。
+
+\begin{proof}
+
+由\exref{3}{38}，$x^2+2$在$\F_5[x]$中不可约。令
+\[
+F=\F_5[x]/(x^2+2),\qquad \alpha=x+(x^2+2).
+\]
+不可约判据保证$F$是域。带余除法说明每个元素唯一写为$a+b\alpha$，其中$a,b\in\F_5$，因此共有$5^2=25$个元素。
+
+其运算由$\alpha^2=-2=3$确定：
+\begin{align*}
+(a+b\alpha)+(c+d\alpha)&=(a+c)+(b+d)\alpha,\\
+(a+b\alpha)(c+d\alpha)&=(ac+3bd)+(ad+bc)\alpha.
+\end{align*}
+为核对非零元可逆，若$(a,b)\ne(0,0)$，则
+\[
+(a+b\alpha)(a-b\alpha)=a^2+2b^2\ne0.
+\]
+若$b\ne0$而右端为零，则$(a/b)^2=-2=3$，与$3$非平方矛盾；若$b=0$，则$a\ne0$也使右端非零。因此逆元为$(a-b\alpha)/(a^2+2b^2)$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+不能用$\Z/(25)$代替该域；后者有非零零因子$\bar5$。
+
+\subsection{习题51：布尔环的特征、素商与有限生成理想}
+
+\label{ex:3:51}
+
+\paragraph{题目}
+
+如果一个交换环$R$的每个元素$a$满足$a^2=a$，那$R$叫做一个布尔（Boole）环。证明布尔环$R$有如下性质：
+\begin{enumerate}[label=(\roman*)]
+\item $2a=0$，对所有的$a\in R$；
+\item 每个素理想$I$都极大而且$R/I$是特征$2$的素域；
+\item $R$的每个有限生成的理想都可由一个元素生成。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+由$(a+a)^2$得到$2a=0$，再展开$(a+b)^2$得到交换性，最后合并两个理想生成元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3prime}；\noteref{c3principal}；\noteref{ringlaws}。原题：《代数学引论》第三版，书页134，扫描PDF第144页。
+
+% 原题逐页视觉核对；扫描PDF第144页；本题证明为本册解答。
+
+\begin{proof}
+
+\begin{enumerate}
+\item 对任意$a\in R$，布尔条件给出$a^2=a$及$(a+a)^2=a+a$。分配律展开后有$4a^2=2a$，即$4a=2a$，在加法群中相减得$2a=0$。特别地，$-a=a$。
+
+对$a+b$再用布尔条件，得$a^2+ab+ba+b^2=a+b$，故$ab+ba=0$。由$-ba=ba$，得到$ab=ba$，所以$R$交换。
+\item 在本组素理想题目的约定下，$R$有幺元。设$P$为素理想，则$D=R/P$是非零整环，且每个元素$z$仍满足$z^2=z$。由$z(z-1)=0$，每个$z$只能为$0$或$1$。二者因商环非零而不同，所以$D$恰有两个元素，其加法、乘法分别由$1+1=0$和$1\cdot1=1$确定。因此$D\cong\F_2$，且$P$极大。
+\item 任取$a,b\in R$，令$c=a+b+ab$。交换性、$a^2=a,b^2=b$及$2ab=0$给出
+\[
+ac=a^2+ab+a^2b=a,\qquad bc=ab+b^2+ab^2=b.
+\]
+所以$a,b\in(c)$，得到$(a,b)\subseteq(c)$。另一方面$c\in(a,b)$，故$(c)\subseteq(a,b)$，于是$(a,b)=(c)$。
+
+对生成元个数归纳：一个生成元的理想已是主理想；若$(a_1,\ldots,a_k)=(d)$，则$(a_1,\ldots,a_{k+1})=(d,a_{k+1})$可按上述公式再合并成一个生成元。零理想为$(0)$，所以全部有限生成理想均为主理想。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先得到$2a=0$再推出交换性，不能在尚未证明交换时把$(a+b)^2$写成$a^2+2ab+b^2$。
+
+\subsection{习题58：无限域上非零多项式的非零点集}
+
+\label{ex:3:58}
+
+\paragraph{题目}
+
+设$F$为一个无限域，在多项式环$F[x_1,\ldots,x_n]$中任给两个多项式
+\[
+f(x_1,\ldots,x_n)\quad\text{和}\quad g(x_1,\ldots,x_n),
+\]
+而且$g(x_1,\ldots,x_n)\ne0$。证明：如果使$g(c_1,\ldots,c_n)\ne0$的所有点$(c_1,\ldots,c_n)$都使得$f(c_1,\ldots,c_n)=0$，则$f(x_1,\ldots,x_n)=0$。
+
+\paragraph{考点与思路}
+
+先看乘积$fg$的路线，并展开无限域上多元零函数只能来自零多项式的归纳。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3functionsN}；\noteref{c3degree}；\noteref{c3roots}。原题：《代数学引论》第三版，书页135，扫描PDF第145页。
+
+% 原题逐页视觉核对；扫描PDF第145页；本题证明为本册解答。
+
+\begin{proof}
+
+设$f,g\in F[x_1,\ldots,x_n]$，$g\ne0$。任取$a\in F^n$。若$g(a)\ne0$，题设给出$f(a)=0$；若$g(a)=0$，乘积值也为零。因此
+\[
+(fg)(a)=0\qquad(a\in F^n).
+\]
+下面沿原笔记按变量个数归纳，说明无限域上的多项式若处处取零值，则为零多项式。$n=1$时，非零多项式的根数至多为次数，不可能有无限多个根。
+
+设结论对$n-1$成立，写$h=\sum_{j=0}^m h_j(x_1,\ldots,x_{n-1})x_n^j$，并假设$h$处处为零。固定前$n-1$个坐标，得到关于$x_n$的一元多项式，在无限个点上为零，故各系数值$h_j(a_1,\ldots,a_{n-1})$全为零。因前$n-1$个坐标任意，由归纳假设各$h_j=0$，所以$h=0$。
+
+将该结论用于$h=fg$，得$fg=0$作为多项式恒等式。域上的多元多项式环是整环（逐次将一个变量加到整环上，非零首项系数的乘积保持非零）。因$g\ne0$，得到$f=0$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+“处处取零值”和“零多项式”的等价性依赖无限域，须先证明再用于乘积。
+
+\subsection{习题59：有限域上原点的指示多项式}
+
+\label{ex:3:59}
+
+\paragraph{题目}
+
+设$F$为$q$个元素的有限域（注意$F$的每个非零元素$a$有$a^{q-1}=1$）。在多项式环$R=F[x_1,\ldots,x_n]$内，多项式$g_0(x_1,\ldots,x_n)=(1-x_1^{q-1})(1-x_2^{q-1})\cdots(1-x_n^{q-1})$具有性质
+\[
+g_0(a_1,\ldots,a_n)=\begin{cases}
+1,&(a_1,\ldots,a_n)=(0,\ldots,0),\\
+0,&(a_1,\ldots,a_n)\ne(0,\ldots,0).
+\end{cases}\tag{1}
+\]
+
+\paragraph{考点与思路}
+
+逐个因子判断，并交代$q-1$次幂公式来自有限乘法群。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{lagrange}；\noteref{c3finite}。原题：《代数学引论》第三版，书页135，扫描PDF第145页。
+
+% 原题逐页视觉核对；扫描PDF第145页；本题证明为本册解答。
+
+\begin{proof}
+
+有限域$F$的非零元素构成$q-1$阶乘法群，所以由拉格朗日定理，对每个$a\ne0$都有$a^{q-1}=1$。又$q\ge2$，故$q-1>0$，$0^{q-1}=0$。
+
+在原点，$g_0$的每个因子$1-x_i^{q-1}$均取$1$，所以
+\[
+g_0(0,\ldots,0)=1.
+\]
+在任意非零点$(a_1,\ldots,a_n)$，至少有一个$a_i\ne0$，则其对应因子$1-a_i^{q-1}=0$，整个乘积为零。
+
+因此$g_0$恰在原点取$1$，在$F^n\setminus\{0\}$上取$0$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+这里$n\ge1$，且有限域至少两个元素，因而所有出现的$q-1$次幂均为正次幂。
+
+\subsection{习题60：原点指示函数代表多项式的次数下界}
+
+\label{ex:3:60}
+
+\paragraph{题目}
+
+$F,R$设如习题59。若多项式$f(x_1,\ldots,x_n)\in R$具有性质
+\[
+f(a_1,\ldots,a_n)=\begin{cases}
+0,&(a_1,\ldots,a_n)=(0,\ldots,0),\\
+\text{非零元},&(a_1,\ldots,a_n)\ne(0,\ldots,0),
+\end{cases}
+\]
+则$g(x_1,\ldots,x_n)=1-f(x_1,\ldots,x_n)^{q-1}$具有59题中的$g_0(x_1,\ldots,x_n)$一样具有性质(1)。由此进一步证明$g(x_1,\ldots,x_n)$的次数$\ge n(q-1)$。
+
+\paragraph{考点与思路}
+
+先验证$g$与$g_0$表示同一函数，再用逐变量降次和低次数代表唯一性比较总次数。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3functionsN}；\noteref{c3finite}；\exref{3}{59}。原题：《代数学引论》第三版，书页135，扫描PDF第145页。
+
+% 原题逐页视觉核对；扫描PDF第145页；本题证明为本册解答。
+
+\begin{proof}
+
+在原点，$f$取值为零，故$g=1-f^{q-1}$取值为$1$；在其他点，$f$的值非零，故其$q-1$次幂为$1$，$g$取值为零。因此$g$具有\exref{3}{59}中$g_0$的性质(1)。
+
+现将$g$逐变量降次。对任何$e\ge q$，
+\[
+x_i^e-x_i^{e-q+1}=x_i^{e-q}(x_i^q-x_i).
+\]
+右侧在$F^n$上处处为零。因此在保持函数值的前提下，每个高于或等于$q$的变量指数都可降低$q-1$，并不增加总次数。逐一处理有限多个单项式和变量，得到$r$，满足每个变量的次数小于$q$，且$\deg r\le\deg g$。
+
+为说明低次数代表唯一，设$h$对每个变量的次数均小于$q$且在$F^n$上恒为零。对$n$归纳。$n=1$时，非零多项式次数小于$q$却有$q$个根，与根数定理矛盾。若$n>1$，写
+\[
+h=\sum_{j=0}^{q-1}h_j(x_1,\ldots,x_{n-1})x_n^j.
+\]
+固定前$n-1$个坐标，用一元情形得各$h_j$的值都为零；再对$h_j$使用归纳假设，得所有$h_j=0$，故$h=0$。所以同一函数的两个低次数代表必相等。
+
+$r$与$g_0$表示同一函数，而$g_0$对每个变量的次数也小于$q$，因此$r=g_0$。在$g_0$中，单项式$x_1^{q-1}\cdots x_n^{q-1}$的系数为$(-1)^n\ne0$，所以
+\[
+\boxed{\deg g\ge\deg r=\deg g_0=n(q-1).}
+\]
+这就是原题要求的次数下界，所有次数均为总次数。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+原题最后要求的是$g$的次数下界；不能把它替换成$f$的次数下界作为题面。
+
+\subsection{习题62：形式幂级数的逆、整环性与商域表示}
+
+\label{ex:3:62}
+
+\paragraph{题目}
+
+设$R$为交换环，$(a_0,a_1,a_2,\ldots)\in R[[x]]$，$a_i\in R$。令$x=(0,1,0,0,\ldots)$。$(a_0,a_1,a_2,\ldots)$可写成$f=\sum\limits_{i=0}^{\infty}a_ix^i$。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $f$是$R[[x]]$的单位当且仅当$a_0$是$R$的单位；
+\item $R[[x]]$为整环当且仅当$R$为整环；
+\item 设$R$为整环，$R[[x]]$的商域记成$F\{x\}$，其中$F$为$R$的商域。则$F\{x\}$的元素$g$可表成
+\[
+g=x^\nu(a_0+a_1x+a_2x^2+\cdots),\qquad a_i\in F,\ a_0\ne0,\ \nu\in\Z.
+\]
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+递推逆元系数，再以最低非零项检验整环性，最后直接展开任意两个幂级数之商。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c3fraction}；\noteref{c3poly}；\noteref{unit}。原题：《代数学引论》第三版，书页136，扫描PDF第146页。
+
+% 原题逐页视觉核对；扫描PDF第146页；本题证明为本册解答。
+
+\begin{proof}
+
+先说明形式幂级数的运算。$R[[x]]$由全部序列$(a_0,a_1,\ldots)$组成，写成$\sum_{i\ge0}a_ix^i$；相等是逐系数相等，加法逐系数进行，乘法的$x^m$系数定义为$\sum_{i=0}^m a_ib_{m-i}$。每个系数仅用有限次运算，不涉及解析收敛。交换幺环$R$的运算律逐系数保证$R[[x]]$仍为交换幺环。
+
+\begin{enumerate}
+\item 若$fg=1$，比较常数项得$a_0b_0=1$，所以$a_0$可逆。反过来，若$a_0$为单位，递推定义
+\[
+b_0=a_0^{-1},\qquad
+b_m=-a_0^{-1}\sum_{i=1}^m a_i b_{m-i}\quad(m\ge1).
+\]
+当定义$b_m$时，右侧只涉及已定义的$b_0,\ldots,b_{m-1}$，故此序列存在且唯一。令$g=\sum b_mx^m$，则$fg$的常数项为$1$，其余第$m$项系数为
+\[
+a_0b_m+\sum_{i=1}^m a_i b_{m-i}=0.
+\]
+因此$fg=1$；交换性使$gf=1$，故$f$可逆。
+\item 若$R$为整环，设非零$f,g$的最低非零项分别为$a_rx^r,b_sx^s$。$fg$中低于$r+s$次的系数全零，第$r+s$次系数恰为$a_rb_s\ne0$，因此$fg\ne0$。常数$1$非零，所以$R[[x]]$为整环。
+
+反过来，常数嵌入$R\hookrightarrow R[[x]]$为单射，保加法、乘法和单位元。若$R[[x]]$是整环，则其常数子环非零且无零因子，故$R$为整环。
+\item 设$F$为$R$的商域，逐系数嵌入$R[[x]]\hookrightarrow F[[x]]$。任取非零分式$f/g$，其中$f,g\in R[[x]]\setminus\{0\}$。分离最低非零项，写成$f=x^r u$、$g=x^s v$，其中$u,v\in R[[x]]$的常数项非零。在$F[[x]]$中，这两个常数项都是单位，故由第一项，$u,v$均可逆。于是
+\[
+\frac fg=x^{r-s}uv^{-1}=x^\nu(a_0+a_1x+a_2x^2+\cdots),
+\]
+其中$\nu=r-s\in\Z$，$a_i\in F$，且$a_0=u(0)/v(0)\ne0$。
+
+这可在形式洛朗级数域$F((x))$中理解；它由仅有有限个负次幂项的级数组成。非零洛朗级数分离最低次幂后，其余因子常数项非零，可按第一项求逆，所以确实构成域。上述分式嵌入良定义且单射：$f/g=f'/g'$等价于$fg'=f'g$，而逐系数嵌入保此等式；其像为零只可能$f=0$。
+
+因此证明的是$R[[x]]$商域的每个非零元都有上述表示，并非任意$F$系数洛朗级数都必来自该商域。当$R=F$时，任一洛朗级数均可写为$x^{-m}h$，$h\in F[[x]]$，故$\operatorname{Frac}(F[[x]])=F((x))$。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+形式级数不需要收敛；一般$R$时只得到其商域嵌入$F((x))$，不能无条件宣称二者相等。
