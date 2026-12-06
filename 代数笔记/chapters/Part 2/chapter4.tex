@@ -8,7 +8,7 @@
 
 本章的整环均为交换幺环，且$1\ne0$。记$R$的单位群为$U$。
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-divisibility}
 对$a,b\in R$，若存在$c\in R$使$a=bc$，称$b$整除$a$，记为$b\mid a$；称$b$为$a$的因子，$a$为$b$的倍数。
 
 若$a\mid b$且$b\mid a$，称$a,b$相伴，记为$a\sim b$。若$b\mid a$而$a\nmid b$，称$b$为$a$的真因子。
@@ -20,9 +20,9 @@
 \[
 a\sim b\quad\Longleftrightarrow\quad b=ua\text{ 对某个 }u\in U\text{ 成立}.
 \]
-事实上，若$a\ne0$、$b=va$、$a=wb$，消去$a$得$wv=1$；$a=0$时，相伴迫使$b=0$。因此$a$的相伴类为$Ua$，非零元的因子按相伴分类，$U$和$Ua$中的因子为平凡因子。
+\phantomsection\label{p2:concept:c4-associates}事实上，若$a\ne0$、$b=va$、$a=wb$，消去$a$得$wv=1$；$a=0$时，相伴迫使$b=0$。因此$a$的相伴类为$Ua$，非零元的因子按相伴分类，$U$和$Ua$中的因子为平凡因子。
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-gcd-lcm}
 若$d\mid a,d\mid b$，且任一公因子$c$均满足$c\mid d$，则称$d$为$a,b$的最大公因子。若$a\mid m,b\mid m$，且对任一公倍数$c$都有$m\mid c$，则称$m$为最小公倍数。它们若存在，都只在相伴意义下唯一。
 \end{definition}
 
@@ -62,7 +62,7 @@ d=ua+vb.
 由$(a),(b)\subseteq(d)$可知$d\mid a,d\mid b$。若$c\mid a,c\mid b$，则$(a),(b)\subseteq(c)$，故$(d)\subseteq(c)$，即$c\mid d$。而$d\in(a)+(b)$恰给出所列线性组合。有限多个元素的情形用同样的包含关系即可证明。
 \end{proof}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-chains}
 理想列$N_1\subseteq N_2\subseteq\cdots$称为理想升链。若元素列满足$a_{i+1}\mid a_i$，称为因子降链；若从某项起$a_m\sim a_{m+1}\sim\cdots$，称此降链终止。理想链从某项起相等，也称终止。
 \end{definition}
 
@@ -137,7 +137,7 @@ $\Z[x]$不是主理想整环。考虑$I=(2,x^2+1)$，若$I=(g)$，由$2\in(g)$�
 
 \section{欧几里得整环}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-euclidean-ring}
 设$R$为整环。若存在函数$d:R\setminus\{0\}\to\N$，使对任意$a,b\in R$、$b\ne0$，存在$q,r\in R$满足
 \[
 a=qb+r,\qquad r=0\text{ 或 }d(r)<d(b),
@@ -158,7 +158,7 @@ a=qb+r,\qquad r=0\text{ 或 }d(r)<d(b),
 
 在欧几里得整环中可逐次作带余除法。非零余数的$d$值严格下降，因此算法有限步终止；利用$(a,b)=(b,r)$所对应的公因子相同关系，最后一个非零余数为最大公因子，回代可得到它的线性组合表示。
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-quadratic-field}
 设$m\ne0,1$为无平方因子的整数，即不存在素数$p$使$p^2\mid m$。称
 \[
 \Q(\sqrt m)=\{s+t\sqrt m:s,t\in\Q\}
@@ -172,7 +172,7 @@ N(\alpha)=\alpha\overline\alpha=s^2-mt^2
 为$\alpha$的\textbf{范数}。若$\alpha$在$\Q$上的首一极小多项式的系数均为整数，则称$\alpha$为\textbf{代数整数}。
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\phantomsection\label{p2:concept:c4-integer-ring}
 $\Q(\sqrt m)$的代数整数全体为
 \[
 R_m=\begin{cases}
@@ -282,7 +282,7 @@ $m\equiv1\pmod4$时，仍记$h=(m-1)/4\in\Z$。由$\omega^2=\omega+h$，
 两式仍为$\omega$的整数线性组合，并且$\Z[\omega]$含有$0$和$1$，故也为子环。
 \end{proof}
 
-\begin{example}
+\begin{example}\phantomsection\label{p2:concept:c4-gaussian-integers}
 高斯整数环$R_{-1}=\Z[\sqrt{-1}]$是欧几里得整环，取$d(\alpha)=N(\alpha)$。对$\beta\ne0$，写$\alpha/\beta=t+s\sqrt{-1}$，选整数$u,v$使$|t-u|,|s-v|\le1/2$，令
 \[
 q=u+v\sqrt{-1},\qquad r=\alpha-q\beta.
@@ -322,7 +322,7 @@ N(r)=N(\beta)\left[\left(\frac{2t-u}{2}\right)^2
 
 \section{唯一因子分解整环}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-unique-factorization}
 若整环$R$满足下列条件，称它为唯一因子分解整环，也称高斯整环：
 \begin{enumerate}
 \item 每个非零非单位元可写成有限个不可约元之积；
@@ -446,7 +446,7 @@ P_3=(2,1-\sqrt{-5}),\ P_4=(3,1-\sqrt{-5}).
 
 \section{高斯整环的多项式扩张}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-content}
 设$R$为高斯整环。非零多项式$f=\sum_{i=0}^na_ix^i$的系数最大公因子称为$f$的容度，记为$c(f)$，只在相伴意义下确定。若$c(f)\sim1$，称$f$为本原多项式。
 \end{definition}
 
@@ -512,7 +512,7 @@ q_1\cdots q_r\sim q_1'\cdots q_{r'}'.
 \end{proof}
 
 \begin{theorem}[艾森斯坦判别法]\label{p2:eisenstein}
-设$R$为高斯整环，$F$为其商域，$f=a_0+\cdots+a_nx^n$，$n>1$。若存在不可约元$p$满足
+\phantomsection\label{p2:concept:c4-eisenstein-polynomial}设$R$为高斯整环，$F$为其商域，$f=a_0+\cdots+a_nx^n$，$n>1$。若存在不可约元$p$满足
 \[
 p\mid a_i\ (0\le i<n),\qquad p^2\nmid a_0,\qquad p\nmid a_n,
 \]
@@ -536,7 +536,7 @@ a_j=b_0c_j+b_1c_{j-1}+\cdots+b_jc_0.
 
 \section{希尔伯特基定理}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-noetherian}
 交换环的每条理想升链都终止时，称其为诺特环。若其理想构成的每个非空集合按包含关系都有极大元，称其满足理想的极大条件。这里的极大元只要求在所考察集合内极大。
 \end{definition}
 
@@ -778,7 +778,7 @@ I=\{f:f(u_1,\ldots,u_n)=0\}
 \end{enumerate}
 \end{proof}
 
-\begin{definition}
+\begin{definition}\phantomsection\label{p2:concept:c4-ideal-factors}
 设$R$为诺特环，$A,B$为理想。若$A\subseteq B$，称$B$为$A$的因子；若严格包含，称为真因子。若$A$不能写成两个真因子的交，称$A$为不可约理想。
 \end{definition}
 
