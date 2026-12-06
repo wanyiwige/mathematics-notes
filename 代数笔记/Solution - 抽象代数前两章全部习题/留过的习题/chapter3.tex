@@ -90,7 +90,7 @@ u(w-v)=uw-uv=1-1=0.
 \]
 因此 $u$ 是左零因子，特别是零因子。
 
-反过来，先注意到：对于任意 $x\in R$，若 $xu=0$，则
+反过来，对于任意 $x\in R$，若 $xu=0$，则
 \[
 x=x\cdot1=x(uv)=(xu)v=0.
 \]
@@ -288,7 +288,7 @@ ev^{j-i}=(ev)v^{j-i-1}=0,
 \sigma:\Z\twoheadrightarrow\Z/5\Z,\qquad
 k\longmapsto\overline{k}_5.
 \]
-整数 $2$ 不是 $\Z$ 中的单位：若 $2m=1$，则偶数等于奇数，故没有整数解。它的像 $\overline2_5$ 却满足
+若整数 $m$ 满足 $2m=1$，则偶数等于奇数，矛盾。因此 $2$ 不是 $\Z$ 中的单位。它的像 $\overline2_5$ 却满足
 \[
 \overline2_5\,\overline3_5=\overline6_5=\overline1_5,
 \]
@@ -359,7 +359,7 @@ R=\{cE_n:c\in F_0\}\subseteq M_n(F).
 \]
 标量矩阵的加法、乘法对应于$F_0$的运算，故$R$是交换子环，单位元为$E_n$。
 
-设$\sigma:R\to R$为反自同构。因$R$交换，$\sigma(AB)=\sigma(B)\sigma(A)=\sigma(A)\sigma(B)$，故它也是自同构。即使不预设保幺，满射性也迫使$\sigma(E_n)=E_n$：对任意$B=\sigma(A)$，都有$\sigma(E_n)B=B\sigma(E_n)=B$，再利用单位元唯一性。
+设$\sigma:R\to R$为反自同构。因$R$交换，$\sigma(AB)=\sigma(B)\sigma(A)=\sigma(A)\sigma(B)$，故它也是自同构。对任意$B$，由满射性可写$B=\sigma(A)$，于是$\sigma(E_n)B=B\sigma(E_n)=B$。由单位元唯一性得$\sigma(E_n)=E_n$，这里不必预设$\sigma$保幺。
 
 加法性说明$\sigma$固定每个整数倍$mE_n$。正特征时这些就是全部$F_0$标量。零特征时，对非零整数$m$，由$\sigma$保乘法，$\sigma((mE_n)^{-1})=(mE_n)^{-1}$，继而固定每个有理数标量。因此两种情形都只有$\sigma=\mathrm{id}_R$。
 
@@ -577,7 +577,7 @@ N_i=\sum_{j\ne i}R_j.
 \]
 每个$N_i$为理想。对$i\ne j$，$N_i+N_j$包含全部$R_k$，故等于$R$，所以这些理想两两互素。
 
-题设中的交为零条件先给出加法分解唯一性：若$\sum_i a_i=\sum_i b_i$且$a_i,b_i\in R_i$，则$a_i-b_i=-\sum_{j\ne i}(a_j-b_j)\in R_i\cap N_i=0$，故$a_i=b_i$。若$x\in\bigcap_iN_i$，在其唯一分解$x=\sum_i x_i$中，$x\in N_i$使第$i$分量为零；所有分量都为零，故$x=0$。
+若$\sum_i a_i=\sum_i b_i$且$a_i,b_i\in R_i$，则$a_i-b_i=-\sum_{j\ne i}(a_j-b_j)\in R_i\cap N_i=0$，故$a_i=b_i$，加法分解唯一。若$x\in\bigcap_iN_i$，在其唯一分解$x=\sum_i x_i$中，$x\in N_i$使第$i$分量为零；所有分量都为零，故$x=0$。
 
 由定理$5'$，$R\cong\bigoplus_iR/N_i$。对每个$i$，自然同态$R_i\to R/N_i$的核为$R_i\cap N_i=0$；又$R=R_i+N_i$，故满射，得到$R_i\cong R/N_i$。因此$R\cong\bigoplus_iR_i$，即定理4。
 \end{enumerate}
@@ -716,11 +716,11 @@ u^2=5+2\sqrt6,\qquad (u^2-5)^2=24,
 3=r^2+2s^2,
 \qquad 2rs=0.
 \]
-若$s=0$，则$r^2=3$；若$r=0$，则$s^2=3/2$。二者均不可能为有理数的平方，因为有理数平方的任一素因子指数均为偶数，而$3$在这两个数中的指数均为奇数。于是$1,\sqrt2,\sqrt3,\sqrt6$在$\Q$上线性无关：若
+若$s=0$，则$r^2=3$；若$r=0$，则$s^2=3/2$。有理数平方的任一素因子指数均为偶数，而$3$在这两个数中的指数均为奇数，因此二者均不可能为有理数的平方。若
 \[
 (a+b\sqrt2)+(c+d\sqrt2)\sqrt3=0,
 \]
-且$c+d\sqrt2\ne0$，可在域$\Q(\sqrt2)$中相除得到$\sqrt3\in\Q(\sqrt2)$，矛盾；故$c=d=0$，继而$a=b=0$。
+且$c+d\sqrt2\ne0$，可在域$\Q(\sqrt2)$中相除得到$\sqrt3\in\Q(\sqrt2)$，矛盾；故$c=d=0$，继而$a=b=0$。因此$1,\sqrt2,\sqrt3,\sqrt6$在$\Q$上线性无关。
 
 又$(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$，所以$u^{-1}=\sqrt3-\sqrt2$，从而
 \[
@@ -1041,7 +1041,7 @@ a_0b_m+\sum_{i=1}^m a_i b_{m-i}=0.
 \]
 其中$\nu=r-s\in\Z$，$a_i\in F$，且$a_0=u(0)/v(0)\ne0$。
 
-这可在形式洛朗级数域$F((x))$中理解；它由仅有有限个负次幂项的级数组成。非零洛朗级数分离最低次幂后，其余因子常数项非零，可按第一项求逆，所以确实构成域。上述分式嵌入良定义且单射：$f/g=f'/g'$等价于$fg'=f'g$，而逐系数嵌入保此等式；其像为零只可能$f=0$。
+这可在形式洛朗级数域$F((x))$中理解；它由仅有有限个负次幂项的级数组成。非零洛朗级数分离最低次幂后，其余因子常数项非零，可按第一项求逆，所以确实构成域。因为$f/g=f'/g'$等价于$fg'=f'g$，而逐系数嵌入保持此等式，所以上述分式映射良定义。又因其像为零只可能$f=0$，所以该映射为单射。
 
 因此证明的是$R[[x]]$商域的每个非零元都有上述表示，并非任意$F$系数洛朗级数都必来自该商域。当$R=F$时，任一洛朗级数均可写为$x^{-m}h$，$h\in F[[x]]$，故$\operatorname{Frac}(F[[x]])=F((x))$。
 \end{enumerate}

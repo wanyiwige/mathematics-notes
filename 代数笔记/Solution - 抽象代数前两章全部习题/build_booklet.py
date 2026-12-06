@@ -518,7 +518,7 @@ add(2,20,'先由中心非平凡证明交换，再按是否存在$p^2$阶元素�
 \end{align*}
 所以$G$仍交换。
 
-若有$p^2$阶元素，则它生成$G$，故$G\cong C_{p^2}$。否则每个非单位元的阶都是$p$。选$a\ne e$，再选$b\notin\langle a\rangle$。两个$p$阶子群$\langle a\rangle,\langle b\rangle$的交只能为$\{e\}$：若交非平凡，任一非单位元便生成两个子群，使它们相等，与$b$的选取矛盾。
+若有$p^2$阶元素，则它生成$G$，故$G\cong C_{p^2}$。否则每个非单位元的阶都是$p$。选$a\ne e$，再选$b\notin\langle a\rangle$。若两个$p$阶子群$\langle a\rangle,\langle b\rangle$的交非平凡，交中的任一非单位元便生成两个子群，使它们相等，与$b\notin\langle a\rangle$矛盾。因此它们的交只能为$\{e\}$。
 
 因为$G$交换，由第一章习题21，$|\langle a\rangle\langle b\rangle|=p^2$，故乘积等于$G$。映射$C_p\times C_p\to G$，$(\bar i,\bar j)\mapsto a^ib^j$为同态且满射；核平凡，因为$a^i=b^{-j}$必须属于两个因子的交。故$G\cong C_p\times C_p$。
 

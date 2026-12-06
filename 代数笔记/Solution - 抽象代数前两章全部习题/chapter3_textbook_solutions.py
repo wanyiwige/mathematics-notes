@@ -132,7 +132,7 @@ N_i=\sum_{j\ne i}R_j.
 \]
 每个$N_i$为理想。对$i\ne j$，$N_i+N_j$包含全部$R_k$，故等于$R$，所以这些理想两两互素。
 
-题设中的交为零条件先给出加法分解唯一性：若$\sum_i a_i=\sum_i b_i$且$a_i,b_i\in R_i$，则$a_i-b_i=-\sum_{j\ne i}(a_j-b_j)\in R_i\cap N_i=0$，故$a_i=b_i$。若$x\in\bigcap_iN_i$，在其唯一分解$x=\sum_i x_i$中，$x\in N_i$使第$i$分量为零；所有分量都为零，故$x=0$。
+若$\sum_i a_i=\sum_i b_i$且$a_i,b_i\in R_i$，则$a_i-b_i=-\sum_{j\ne i}(a_j-b_j)\in R_i\cap N_i=0$，故$a_i=b_i$，加法分解唯一。若$x\in\bigcap_iN_i$，在其唯一分解$x=\sum_i x_i$中，$x\in N_i$使第$i$分量为零；所有分量都为零，故$x=0$。
 
 由定理$5'$，$R\cong\bigoplus_iR/N_i$。对每个$i$，自然同态$R_i\to R/N_i$的核为$R_i\cap N_i=0$；又$R=R_i+N_i$，故满射，得到$R_i\cong R/N_i$。因此$R\cong\bigoplus_iR_i$，即定理4。
 \end{enumerate}
