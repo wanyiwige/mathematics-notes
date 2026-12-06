@@ -3,7 +3,7 @@
 \problem{2.1.1}{25}{对 $y'=h(x)g(y)$，没有假设 $g(y)\ne0$ 时，怎样用分离变量法求解？}
 \begin{proof}
 先求 $g$ 的所有实零点 $a$，每个零点给出 $y\equiv a$。在 $g(y)\ne0$ 的开区间内，原方程等价于 $\dd y/g(y)=h(x)\dd x$，积分后取可微分支。
-若 $g$ 在零点附近满足局部 Lipschitz 条件，唯一性使非常值解不能在有限时刻接触相应常值解；若只有连续性，还须检查非常值分支能否在有限时刻到达 $a$ 并与常值段拼接。拼接时函数及其导数都须连续，且原方程处处成立。只把方程除以 $g(y)$ 而不检查这些情况会漏解。
+还须检查分离所得的非常值分支能否在有限时刻到达某个零点 $a$，并与常值段拼接。是否能到达，须依据所得积分关系及端点极限逐题判断。拼接时函数及其导数都须连续，且原方程处处成立。只把方程除以 $g(y)$ 而不检查这些情况会漏解。
 例如在一个 $g(y)\ne0$ 的区间内，先选定 $a_*$，定义 $\displaystyle G(y)=\int_{a_*}^y\dd\eta/g(\eta)$。链式法则给 $(G(y(x)))'=y'/g(y)=h(x)$，所以 $\displaystyle G(y)=\int h(x)\dd x+C$。反向求导也恢复原方程，这说明分离步骤的等价性只在所选非零区间内成立。
 \end{proof}
 \problem{2.1.2(1)}{25}{用分离变量法解 $y'=-x/y$。}
@@ -152,15 +152,15 @@ y^3+\e^y&=\sin x+C.
 \ans{y^3+\e^y=\sin x+C.}
 左端严格递增，故每个 $C$ 都在全实轴上唯一确定 $y(x)$。
 \problem{2.1.2(13)}{25}{解 $x(y^2-1)\,\dd x+y(x^2-1)\,\dd y=0$。}
-用乘积微分公式检查原式：
+先检查 $y=1,-1$，它们均满足原式。在 $x^2\ne1,y^2\ne1$ 的局部区间，将两端除以 $(x^2-1)(y^2-1)$，分离变量：
 \[
 \begin{aligned}
-\dd[(x^2-1)(y^2-1)]
- &=(y^2-1)\,\dd(x^2-1)+(x^2-1)\,\dd(y^2-1)\\
- &=2x(y^2-1)\,\dd x+2y(x^2-1)\,\dd y.
+\frac{x}{x^2-1}\dd x+\frac{y}{y^2-1}\dd y&=0,\\
+\frac12\ln|x^2-1|+\frac12\ln|y^2-1|&=C_0,\\
+(x^2-1)(y^2-1)&=C.
 \end{aligned}
 \]
-因此原式等价于上述乘积的微分为零。沿每一条积分曲线积分，乘积就是常数。这种做法没有除以 $x^2-1$ 或 $y^2-1$，故不需在计算中把其零点分支排除。
+最后一步把指数产生的正数和乘积的符号收入常数。非零分支给 $C\ne0$，另查的 $y=\pm1$ 可用 $C=0$ 并入。若函数解的区间经过 $x=\pm1$，原式在该点要求 $y=\pm1$，而各侧的常数关系迫使其仍为上述常值解，不增加其他分支。
 \ans{(x^2-1)(y^2-1)=C.}
 $C=0$ 的函数解为 $y=\pm1$；竖直直线 $x=\pm1$ 是微分形式的积分曲线，但不是 $y(x)$。
 \problem{2.1.3(1)}{25}{化为分离变量方程并解 $y'=y/x+\tan(y/x)$。}
@@ -209,34 +209,42 @@ x(u-1)u'&=u,\\
 \ans{\dfrac yx-\ln|y|=C\quad(xy\ne0),\qquad y=0.}
 原式在 $x=0$ 退化；上述公式描述非零的局部函数分支。
 \problem{2.1.3(4)}{25}{解 $y'=1/(x+y)$。}
-原式在 $x+y\ne0$ 时有 $y'\ne0$，可局部把 $x$ 看作 $y$ 的函数。取倒数后成为一阶线性方程：
+令 $z=x+y$，原方程要求 $z\ne0$，并且
 \[
-\dfrac{\dd x}{\dd y}-x=y.
+z'=1+y'=1+\dfrac1z=\dfrac{z+1}{z}.
 \]
-积分因子为 $\e^{-y}$，因此
+先检查 $z=-1$，它给出直线解 $y=-x-1$。在 $z\ne-1$ 的分支上分离变量：
 \[
 \begin{aligned}
-\dfrac{\dd}{\dd y}(x\e^{-y})&=y\e^{-y},\\
-x\e^{-y}&=\int y\e^{-y}\,\dd y
-=-(y+1)\e^{-y}+C.
+\dfrac{z}{z+1}\,\dd z&=\dd x,\\
+\int\left(1-\dfrac1{z+1}\right)\dd z&=x+C_0,\\
+z-\ln|z+1|&=x+C_0,\\
+y-\ln|x+y+1|&=C_0.
 \end{aligned}
 \]
-其中原函数用分部积分得到。两端乘 $\e^y$，再移项，便得隐式关系。
+取指数并把符号收入常数，得到 $x+y+1=C\e^y$。允许 $C=0$ 后，先前单独记录的直线解也被包括；原方程的条件 $x+y\ne0$ 仍须保留。
 \ans{x+y+1=C\e^y,\qquad x+y\ne0.}
 \problem{2.1.3(5)}{25}{解 $(2x+y-4)\,\dd x+(x+y-1)\,\dd y=0$。}
-令 $2x+y-4=0,x+y-1=0$，交点为 $(3,-2)$。以它为新原点，取 $X=x-3,Y=y+2$，则
+先求 $2x+y-4=0,x+y-1=0$ 的交点 $(3,-2)$，令 $X=x-3,Y=y+2$，原式化为
 \[
 (2X+Y)\dd X+(X+Y)\dd Y=0.
 \]
-展开并配成两个完整微分：
+在 $X\ne0$ 的局部区间令 $Y=Xu$，由 $\dd Y=(u+Xu')\dd X$ 得
 \[
 \begin{aligned}
-(2X+Y)\dd X+(X+Y)\dd Y
- &=X\dd X+(X+Y)(\dd X+\dd Y)\\
- &=\dfrac12\dd(X^2)+\dfrac12\dd[(X+Y)^2].
+2+u+(1+u)(u+Xu')&=0,\\
+X(1+u)u'&=-(u^2+2u+2).
 \end{aligned}
 \]
-积分得到 $X^2+(X+Y)^2=C$。由于 $X+Y=x+y-1$，逐一回代即得所求曲线。
+由于 $u^2+2u+2=(u+1)^2+1>0$，没有常值比例解。将变量分离并积分：
+\[
+\begin{aligned}
+\dfrac{u+1}{u^2+2u+2}\,\dd u&=-\dfrac{\dd X}{X},\\
+\dfrac12\ln(u^2+2u+2)&=-\ln|X|+C_0,\\
+X^2[(u+1)^2+1]&=C,\qquad C>0.
+\end{aligned}
+\]
+回代 $Xu=Y$，得 $X^2+(X+Y)^2=C$。在 $X=0$ 附近仍可用这个关系描述函数分支，但必须代回原式检查；$X+Y=0$ 的非原点处不能取为可微的 $Y(X)$ 分支。
 \ans{(x-3)^2+(x+y-1)^2=C.}
 非退化积分曲线要求 $C>0$，写成函数时选取非竖直分支。
 \problem{2.1.3(6)}{26}{解 $(x^3+y^3)\,\dd x-3xy^2\,\dd y=0$。}
@@ -378,110 +386,125 @@ x^2u'&=|x|\sqrt{1-u^2},\\
 \ans{\arcsin(y/x)=\operatorname{sgn}(x)\ln|x|+C,\qquad y=\pm x.}
 反正弦相位在 $[-\pi/2,\pi/2]$ 内；到达边界时可与相应直线段拼接。原式在 $(0,0)$ 退化，跨越原点时须另外检查可微性。
 \problem{2.1.4(1)}{26}{解 $y'-2y/(x+1)=(x+1)^{5/2}$。}
-将方程与 $y'+p(x)y=q(x)$ 对照，$p=-2/(x+1)$。在 $x>-1$ 上，积分因子为
+在 $x>-1$ 上先解对应齐次方程。分离变量得
 \[
-\mu=\exp\left(\int-\dfrac2{x+1}\dd x\right)=(x+1)^{-2}.
+\dfrac{\dd y}{y}=\dfrac{2\,\dd x}{x+1},\qquad
+\ln|y|=2\ln(x+1)+C_0,
 \]
-乘因子并积分：
+并入零解后为 $y=C(x+1)^2$。用常数变易法，设 $y=c(x)(x+1)^2$，则
 \[
 \begin{aligned}
-\dfrac{y'}{(x+1)^2}-\dfrac{2y}{(x+1)^3}&=(x+1)^{1/2},\\
-\left[\dfrac y{(x+1)^2}\right]'&=(x+1)^{1/2},\\
-\dfrac y{(x+1)^2}&=\dfrac23(x+1)^{3/2}+C.
+y'&=c'(x)(x+1)^2+2c(x)(x+1),\\
+y'-\dfrac{2y}{x+1}&=c'(x)(x+1)^2=(x+1)^{5/2},\\
+c'(x)&=(x+1)^{1/2},\\
+c(x)&=\dfrac23(x+1)^{3/2}+C.
 \end{aligned}
 \]
-两端乘 $(x+1)^2$ 即得结果，幂指数相加为 $3/2+2=7/2$。
+将 $c(x)$ 代回所设的 $y$，幂指数相加为 $3/2+2=7/2$。
 \ans{y=\dfrac23(x+1)^{7/2}+C(x+1)^2.}
 \problem{2.1.4(2)}{26}{解 $y'+y/x=\sin x/x$。}
-原方程要求 $x\ne0$。可取积分因子 $\mu=x$；它在每个不跨零的区间上非零。乘后，左端由乘积求导合并：
+原方程要求 $x\ne0$。对应齐次方程 $y'+y/x=0$ 经分离变量得
+\[
+\ln|y|=-\ln|x|+C_0,\qquad y=\dfrac Cx,
+\]
+其中 $C=0$ 也给出齐次零解。在一个不跨零的区间上，令 $y=c(x)/x$，代入非齐次方程：
 \[
 \begin{aligned}
-xy'+y&=\sin x,\\
-(xy)'&=\sin x,\\
-xy&=\int\sin x\dd x=-\cos x+C.
+y'&=\dfrac{c'}x-\dfrac c{x^2},\\
+y'+\dfrac yx&=\dfrac{c'}x=\dfrac{\sin x}{x},\\
+c'&=\sin x,\\
+c(x)&=-\cos x+C.
 \end{aligned}
 \]
-最后除以 $x$。用所得表达式再乘 $x$ 求导，可以直接恢复原方程。
+再以 $y=c(x)/x$ 回代。
 \ans{y=\dfrac{C-\cos x}{x},\quad x\ne0.}
 \problem{2.1.4(3)}{26}{解 $xy'+y=\e^x$，$x>0$。}
-这里 $xy'+y$ 正是 $xy$ 的导数，故不必先把方程展开为积分因子形式：
+由 $x>0$，先把齐次方程写为 $y'=-y/x$。分离变量得 $y=C/x$，其中包括 $C=0$。将常数换成函数，令 $y=c(x)/x$，则
 \[
 \begin{aligned}
-\dfrac\dd{\dd x}(xy)&=\e^x,\\
-xy&=\int\e^x\dd x=\e^x+C.
+y'&=\dfrac{c'}x-\dfrac c{x^2},\\
+xy'+y&=c'-\dfrac cx+\dfrac cx=c',\\
+c'&=\e^x,\\
+c(x)&=\e^x+C.
 \end{aligned}
 \]
-由题设 $x>0$，可直接除以 $x$。等价地，规范式中 $p(x)=1/x$ 的积分因子是 $\displaystyle \exp(\int\dd x/x)=x$。
+代回 $y=c(x)/x$ 即得通解。
 \ans{y=\dfrac{\e^x+C}{x},\quad x>0.}
 \problem{2.1.4(4)}{26}{解 $x^2\,\dd y+(3xy+x-4)\,\dd x=0$。}
-先写成 $x^2y'+3xy=4-x$，在 $x\ne0$ 上除以 $x^2$：
+先写成 $x^2y'+3xy=4-x$。在 $x\ne0$ 上，规范式为
 \[
 y'+\dfrac3xy=\dfrac4{x^2}-\dfrac1x.
 \]
-取非零积分因子 $\mu=x^3$，乘后逐步计算：
+对应齐次方程分离变量得 $\ln|y|=-3\ln|x|+C_0$，故其通解为 $y=Cx^{-3}$。令 $y=c(x)x^{-3}$，代入后同类项抵消：
 \[
 \begin{aligned}
-x^3y'+3x^2y&=4x-x^2,\\
-(x^3y)'&=4x-x^2,\\
-x^3y&=\int(4x-x^2)\dd x=2x^2-\dfrac{x^3}{3}+C.
+y'&=c'x^{-3}-3cx^{-4},\\
+y'+\dfrac3xy&=c'x^{-3}=\dfrac4{x^2}-\dfrac1x,\\
+c'&=4x-x^2,\\
+c(x)&=2x^2-\dfrac{x^3}{3}+C.
 \end{aligned}
 \]
-分别把右端三项除以 $x^3$，便得到最终式。
+将 $c(x)$ 代回，再把三项分别除以 $x^3$。
 \ans{y=-\dfrac13+\dfrac2x+\dfrac C{x^3}.}
 $x=0$ 时原式要求 $-4=0$，故函数解不能经过该点。
 \problem{2.1.4(5)}{26}{解 $(x+1)y'-y=x$，$x>-1$。}
-在 $x>-1$ 上，规范式为 $y'-y/(x+1)=x/(x+1)$，积分因子 $\mu=(x+1)^{-1}$。于是
+在 $x>-1$ 上，对应齐次方程为 $(x+1)y'-y=0$，分离变量得 $y=C(x+1)$。令 $y=c(x)(x+1)$，代回非齐次方程：
 \[
 \begin{aligned}
-\left(\dfrac y{x+1}\right)'&=\dfrac x{(x+1)^2},\\
-\dfrac y{x+1}
- &=\int\left(\dfrac1{x+1}-\dfrac1{(x+1)^2}\right)\dd x\\
- &=\ln(x+1)+\dfrac1{x+1}+C.
+y'&=c'(x)(x+1)+c(x),\\
+(x+1)y'-y&=c'(x)(x+1)^2=x,\\
+c'(x)&=\dfrac{x}{(x+1)^2}
+=\dfrac1{x+1}-\dfrac1{(x+1)^2},\\
+c(x)&=\ln(x+1)+\dfrac1{x+1}+C.
 \end{aligned}
 \]
-两端乘 $x+1$，第二项变为1；这一步容易漏掉该常数项。
+回代时将每一项乘 $x+1$；其中第二项变为1，不能漏掉。
 \ans{y=(x+1)[\ln(x+1)+C]+1.}
 \problem{2.1.4(6)}{26}{解 $y'-2xy=x$。}
-$y$ 的系数为 $-2x$，积分因子是 $\mu=\e^{-x^2}$。相乘后有
+对应齐次方程 $y'=2xy$ 分离变量得 $y=C\e^{x^2}$。令 $y=c(x)\e^{x^2}$，则
 \[
 \begin{aligned}
-(y\e^{-x^2})'&=x\e^{-x^2},\\
-y\e^{-x^2}&=\int x\e^{-x^2}\dd x.
+y'&=c'\e^{x^2}+2xc\e^{x^2},\\
+y'-2xy&=c'\e^{x^2}=x,\\
+c'&=x\e^{-x^2},\\
+c(x)&=-\dfrac12\e^{-x^2}+C.
 \end{aligned}
 \]
-令 $u=-x^2$，$\dd u=-2x\dd x$，故该积分等于 $-\e^{-x^2}/2+C$。再乘 $\e^{x^2}$，得到通解。
+最后一次积分令 $u=-x^2$，$\dd u=-2x\dd x$。将 $c(x)$ 代回原设式，即得到通解。
 \ans{y=C\e^{x^2}-\dfrac12.}
 \problem{2.1.5(1)}{26}{求 $y'=y/(2x-y^2)$ 的通解。}
-先记录 $y=0$：在 $x\ne0$ 上它满足原式。对 $y\ne0$ 的非恒定分支，局部反置自变量：
+先记录零解：在 $x\ne0$ 上，$y=0$ 满足原式。对 $y\ne0$ 的分支，原式给 $y'\ne0$，可局部把 $x$ 看作 $y$ 的函数：
 \[
 \dfrac{\dd x}{\dd y}=\dfrac{2x-y^2}{y},\qquad
 \dfrac{\dd x}{\dd y}-\dfrac2y x=-y.
 \]
-这是关于 $x(y)$ 的线性方程，取积分因子 $y^{-2}$：
+对应齐次方程分离变量得 $x=Cy^2$。令 $x=c(y)y^2$，代入可得
 \[
 \begin{aligned}
-\dfrac\dd{\dd y}\left(\dfrac x{y^2}\right)&=-\dfrac1y,\\
-\dfrac x{y^2}&=-\ln|y|+C,\\
-x&=y^2(C-\ln|y|).
+\dfrac{\dd x}{\dd y}&=c'(y)y^2+2c(y)y,\\
+\dfrac{\dd x}{\dd y}-\dfrac2y x&=c'(y)y^2=-y,\\
+c'(y)&=-\dfrac1y,\\
+c(y)&=-\ln|y|+C.
 \end{aligned}
 \]
-最后只选取能局部反解为 $y(x)$ 且 $2x-y^2\ne0$ 的分支。
+代回 $x=c(y)y^2$。最后只选取能局部反解为 $y(x)$ 且 $2x-y^2\ne0$ 的分支。
 \ans{x=y^2(C-\ln|y|),\qquad y=0.}
 第一式取 $y\ne0$ 的函数分支，原方程还要求 $2x-y^2\ne0$；零解需取 $x\ne0$。
 \problem{2.1.5(2)}{26}{求 $y\,\dd x+(x-y^3)\,\dd y=0$ 的通解。}
-对 $y\ne0$ 的分支，把 $x$ 作为未知函数，得到
+在 $y\ne0$ 的分支上，原微分式可写成关于 $x(y)$ 的线性方程
 \[
 \dfrac{\dd x}{\dd y}+\dfrac xy=y^2.
 \]
-乘积分因子 $y$ 后：
+齐次方程分离变量得 $x=C/y$。令 $x=c(y)/y$，代入非齐次式：
 \[
 \begin{aligned}
-y\dfrac{\dd x}{\dd y}+x&=y^3,\\
-\dfrac\dd{\dd y}(yx)&=y^3,\\
-yx&=\dfrac{y^4}{4}+C.
+\dfrac{\dd x}{\dd y}&=\dfrac{c'}y-\dfrac c{y^2},\\
+\dfrac{\dd x}{\dd y}+\dfrac xy&=\dfrac{c'}y=y^2,\\
+c'&=y^3,\\
+c(y)&=\dfrac{y^4}{4}+C.
 \end{aligned}
 \]
-把最后一式移项即可。原方程中的 $y=0$ 也成立，作为 $C=0$ 的一个分支单独保留，不因先前的除法而舍去。
+回代后 $xy=y^4/4+C$。原微分式还允许 $y=0$，它是所得关系在 $C=0$ 时的一个分支，需保留。
 \ans{xy-\dfrac{y^4}{4}=C.}
 $y=0$ 是 $C=0$ 的一个函数分支，已经包括。
 \problem{2.1.5(3)}{26}{求 $y\,\dd x-(x+\sqrt{x^2+y^2})\,\dd y=0$ 的通解。}
@@ -564,48 +587,54 @@ x>\ln(2\e^{-1/2}-1).
 \ans{y=\ln\left(\dfrac{x^2}{2}+\dfrac{x^4}{4}+\e-\dfrac34\right),\quad x\in\R.}
 括号恒正。
 \problem{2.1.6(6)}{27}{解 $y'+2xy=x$，$y(1)=2$。}
-积分因子为 $\displaystyle \exp(\int2x\dd x)=\e^{x^2}$。乘后积分：
+先解齐次方程 $y'+2xy=0$，分离变量得 $y=C\e^{-x^2}$。用常数变易法设 $y=c(x)\e^{-x^2}$，则
 \[
 \begin{aligned}
-(y\e^{x^2})'&=x\e^{x^2},\\
-y\e^{x^2}&=\dfrac12\e^{x^2}+C,\\
+y'&=c'\e^{-x^2}-2xc\e^{-x^2},\\
+y'+2xy&=c'\e^{-x^2}=x,\\
+c'&=x\e^{x^2},\\
+c(x)&=\dfrac12\e^{x^2}+C,\\
 y&=\dfrac12+C\e^{-x^2}.
 \end{aligned}
 \]
-把 $y(1)=2$ 代入，得 $2=1/2+C\e^{-1}$，故 $C=3\e/2$；再把常数并入指数。
+由 $y(1)=2$ 得 $2=1/2+C\e^{-1}$，所以 $C=3\e/2$。代入并合并指数。
 \ans{y=\dfrac12+\dfrac32\e^{1-x^2}.}
 \problem{2.1.7(1)}{27}{解 Bernoulli 方程 $y'=6y/x-xy^2$。}
-先保留零解。对 $y\ne0$ 令 $z=y^{-1}$，有 $z'=-y^{-2}y'$。原式乘 $-y^{-2}$ 得
+先保留零解。在 $x\ne0,y\ne0$ 的分支令 $z=y^{-1}$，由 $z'=-y^{-2}y'$ 得
 \[
 z'+\dfrac6x z=x.
 \]
-在 $x\ne0$ 处取积分因子 $x^6$，于是
+其齐次方程 $z'=-6z/x$ 分离变量得 $z=Cx^{-6}$。令 $z=c(x)x^{-6}$，代入后：
 \[
 \begin{aligned}
-(x^6z)'&=x^7,\\
-x^6z&=\dfrac{x^8}{8}+C_0,\\
+z'&=c'x^{-6}-6cx^{-7},\\
+z'+\dfrac6x z&=c'x^{-6}=x,\\
+c'&=x^7,\\
+c(x)&=\dfrac{x^8}{8}+C_0,\\
 z&=\dfrac{x^8+8C_0}{8x^6}.
 \end{aligned}
 \]
-令 $C=8C_0$，再由 $y=1/z$ 回代。分母为零的点必须从所取区间中排除。
+令 $C=8C_0$，最后用 $y=1/z$ 回代，排除分母为零的点。
 \ans{y=\dfrac{8x^6}{x^8+C}\ (x\ne0),\qquad y=0.}
 \problem{2.1.7(2)}{27}{解 $y'+y/x=y^2\ln x$。}
-这里的非线性项是 $y^2\ln x$，并且 $x>0$。保留零解后，在非零分支令 $z=1/y$，由 $z'=-y'/y^2$ 得
+原式要求 $x>0$。先保留零解，再在非零分支令 $z=1/y$，由 $z'=-y'/y^2$ 得
 \[
 z'-\dfrac zx=-\ln x.
 \]
-乘积分因子 $1/x$ 后计算：
+对应齐次方程分离变量得 $z=Cx$。令 $z=c(x)x$，代入并积分：
 \[
 \begin{aligned}
-\left(\dfrac zx\right)'&=-\dfrac{\ln x}{x},\\
-\dfrac zx&=-\dfrac12(\ln x)^2+C,\\
+z'&=c'x+c,\\
+z'-\dfrac zx&=c'x=-\ln x,\\
+c'&=-\dfrac{\ln x}{x},\\
+c(x)&=-\dfrac12(\ln x)^2+C,\\
 z&=x\left[C-\dfrac12(\ln x)^2\right].
 \end{aligned}
 \]
-最后取倒数。积分用替换 $u=\ln x$，$\dd u=\dd x/x$。
+积分中令 $u=\ln x$，$\dd u=\dd x/x$；最后取倒数恢复 $y$，要求 $z\ne0$。
 \ans{y=\dfrac1{x[C-\dfrac12(\ln x)^2]}\ (x>0),\qquad y=0.}
 \problem{2.1.7(3)}{27}{解 $xy'-4y=2x^2\sqrt y$，$x\ne0,y>0$。}
-题设 $y>0$，故可以令 $u=\sqrt y>0$，并用 $y'=2uu'$。代入后除以 $2u$：
+由题设 $y>0$，令 $u=\sqrt y>0$，则 $y'=2uu'$。代入并除以 $2u$ 得
 \[
 \begin{aligned}
 2xuu'-4u^2&=2x^2u,\\
@@ -613,29 +642,41 @@ xu'-2u&=x^2,\\
 u'-\dfrac2xu&=x.
 \end{aligned}
 \]
-积分因子为 $x^{-2}$，所以
+齐次方程分离变量得 $u=Cx^2$。令 $u=c(x)x^2$，代入非齐次式：
 \[
-\left(\dfrac u{x^2}\right)'=\dfrac1x,
-\qquad \dfrac u{x^2}=\ln|x|+C.
+\begin{aligned}
+u'&=c'x^2+2cx,\\
+u'-\dfrac2xu&=c'x^2=x,\\
+c'&=\dfrac1x,\\
+c(x)&=\ln|x|+C,\\
+u&=x^2(\ln|x|+C).
+\end{aligned}
 \]
-得到 $u=x^2(\ln|x|+C)$ 后再平方。因为 $x^2>0,u>0$，必须保留 $\ln|x|+C>0$。
+最后平方恢复 $y$。由于 $u>0,x^2>0$，必须保留 $\ln|x|+C>0$。
 \ans{y=x^4(\ln|x|+C)^2,\quad \ln|x|+C>0.}
 由于原题要求 $y>0$，不加入零解，也不能允许相位为负。
 \problem{2.1.7(4)}{27}{解 $y'-2xy=2x^3y^2$。}
-先记录零解。在 $y\ne0$ 上令 $z=1/y$，原方程乘 $-1/y^2$ 后变为
+先记录零解。对 $y\ne0$ 的分支令 $z=1/y$，原式乘 $-1/y^2$ 后成为
 \[
 z'+2xz=-2x^3.
 \]
-乘积分因子 $\e^{x^2}$，并令 $v=x^2$ 计算原函数：
+齐次方程分离变量得 $z=C\e^{-x^2}$。令 $z=c(x)\e^{-x^2}$，则
 \[
 \begin{aligned}
-(z\e^{x^2})'&=-2x^3\e^{x^2},\\
-z\e^{x^2}&=-\int v\e^v\dd v
+z'&=c'\e^{-x^2}-2xc\e^{-x^2},\\
+z'+2xz&=c'\e^{-x^2}=-2x^3,\\
+c'&=-2x^3\e^{x^2}.
+\end{aligned}
+\]
+令 $v=x^2$，$\dd v=2x\dd x$，再分部积分：
+\[
+\begin{aligned}
+c(x)&=-\int v\e^v\dd v+C
 =(1-v)\e^v+C,\\
 z&=1-x^2+C\e^{-x^2}.
 \end{aligned}
 \]
-其中 $\displaystyle \int v\e^v\dd v=(v-1)\e^v$ 由分部积分得到。最后以 $y=1/z$ 回代。
+这里 $\displaystyle\int v\e^v\dd v=v\e^v-\int\e^v\dd v=(v-1)\e^v$。最后用 $y=1/z$ 回代。
 \ans{y=\dfrac1{1-x^2+C\e^{-x^2}},\qquad y=0.}
 \problem{2.1.8}{27}{过原点的曲线在各点的切线斜率为 $\sqrt{1-y^2}/(1+x^2)$，求曲线方程。}
 由几何条件与过原点条件，所求函数满足
@@ -1303,18 +1344,31 @@ y=\int\dfrac{(x-a)^2}{4}\dd x=\dfrac{(x-a)^3}{12}+b.
 \ans{y=1+A\e^{Bx},\quad A\ne0.}
 $B=0$ 包括除1以外的全部常值解；$y=1$ 不是原方程的解。
 \problem{2.4.3(7)}{59}{解 $4y^{(4)}=y''$。}
-最低阶导数是 $y''$，令 $u=y''$ 后有 $4u''-u=0$。其特征方程 $4r^2-1=0$ 给出 $r=\pm1/2$，故
+令 $u=y''$，原式降为 $4u''-u=0$。为继续降为一阶方程，令 $v=u'-u/2$，则
 \[
-u=A\e^{x/2}+B\e^{-x/2}.
+v'=u''-\dfrac12u'=\dfrac14u-\dfrac12u'=-\dfrac12v.
 \]
-再积分两次，注意负指数的积分系数：
+分离变量并包含零解，得 $v=B_0\e^{-x/2}$。于是
+\[
+u'-\dfrac12u=B_0\e^{-x/2}.
+\]
+对应齐次方程的通解为 $u=A\e^{x/2}$。令 $u=c(x)\e^{x/2}$，由常数变易法得
+\[
+\begin{aligned}
+c'\e^{x/2}&=B_0\e^{-x/2},\\
+c'&=B_0\e^{-x},\\
+c&=A-B_0\e^{-x},\\
+u&=A\e^{x/2}+B\e^{-x/2},\qquad B=-B_0.
+\end{aligned}
+\]
+再由 $y''=u$ 连续积分两次：
 \[
 \begin{aligned}
 y'&=2A\e^{x/2}-2B\e^{-x/2}+C,\\
 y&=4A\e^{x/2}+4B\e^{-x/2}+Cx+D.
 \end{aligned}
 \]
-把 $4A,4B,C,D$ 重记为四个常数即得通解。
+将四个独立系数重记为 $C_1,C_2,C_3,C_4$。
 \ans{y=C_1\e^{x/2}+C_2\e^{-x/2}+C_3x+C_4.}
 \problem{2.4.3(8)}{59}{解 $(1+x^2)y''+(y')^2+1=0$。}
 令 $p=y'$，则 $(1+x^2)p'=-(1+p^2)$。分离并积分：
@@ -1362,8 +1416,25 @@ y(0)=1,\qquad y'(0)=\left.(\e^{-x})'\right|_{x=0}=-1.
 \ans{y=1-x.}
 \problem{2.4.6}{59}{若 $p(x)$ 在 $\R$ 连续，$\varphi$ 为 $y'=p(x)\sin y$ 满足 $\varphi(0)=0$ 的解，证明 $\varphi\equiv0$。}
 \begin{proof}
-零函数满足原方程。任取解的存在区间内包含0的紧区间 $J$，$|p|$ 在 $J$ 上有上界 $M$。由 $|\sin u-\sin v|\le|u-v|$，右端关于 $y$ 的 Lipschitz 常数可取 $M$，故初值解在 $J$ 上唯一，必须与零解相同。沿存在区间逐段使用局部唯一性，即得 $\varphi=0$。
-零解本身可定义在全实轴上，所以最大初值解就是全实轴上的零函数。
-也可直接看见误差如何归零：在 $t\ge0$ 的紧区间上，积分式给 $\displaystyle |\varphi(t)|\le M\int_0^t|\varphi(s)|\dd s$，Gronwall 不等式取初始常数0即得 $|\varphi(t)|\le0$。负向区间把积分方向反过来，得到同样结论。
+设 $I$ 为 $\varphi$ 的连通存在区间，$0\in I$。由连续性，在0附近有 $|\varphi(x)|<\pi$。取集合 $\{x\in I:|\varphi(x)|<\pi\}$ 中含0的连通分支 $J$，在其上令
+\[
+z(x)=\tan\dfrac{\varphi(x)}2.
+\]
+利用半角公式 $\sin\varphi=2z/(1+z^2)$，得到
+\[
+\begin{aligned}
+z'&=\dfrac12\sec^2\dfrac\varphi2\,\varphi'
+=\dfrac12(1+z^2)p(x)\dfrac{2z}{1+z^2}
+=p(x)z,\\
+z(0)&=0.
+\end{aligned}
+\]
+这是一阶齐次线性方程。由第2.1节的通解公式，
+\[
+z(x)=C\exp\left(\int_0^x p(s)\dd s\right).
+\]
+指数恒正，$z(0)=0$ 给 $C=0$，所以 $\varphi=0$ 在 $J$ 上成立。
+
+若 $J$ 在 $I$ 内有端点 $b$，由连续性 $\varphi(b)=0$，故在 $b$ 的某邻域仍有 $|\varphi|<\pi$，这与 $J$ 是连通分支矛盾。因此 $J=I$，即 $\varphi\equiv0$。零函数在全实轴上满足原方程，故最大初值解为全实轴上的零函数。
 \end{proof}
 \checknote{本章隐式结果可通过对势函数或第一积分求导恢复原式。分离变量与 Bernoulli 题另查零因子和平方根符号；高阶题另查积分常数个数。}

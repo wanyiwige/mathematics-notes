@@ -15,10 +15,16 @@
 对线性分式 $y'=F((a_1x+b_1y+c_1)/(a_2x+b_2y+c_2))$，两直线相交时平移交点为原点；两组系数成比例时，用 $u=ax+by$。对 $y'=F(ax+by+c)$，同样令 $u=ax+by+c$，得到 $u'=a+bF(u)$。
 \subsection{一阶线性、反置变量与 Bernoulli 方程}
 \basis{第2.1节，第17--22页。}
-对 $y'+p(x)y=q(x)$，乘积分因子 $\mu=\exp(\displaystyle\int p(x)\,\dd x)$，得
+对 $y'+p(x)y=q(x)$，先解齐次方程 $y'+p(x)y=0$。令 $P(x)=\displaystyle\int p(x)\dd x$，由分离变量得 $y=C\e^{-P(x)}$。将常数换成待定函数，设 $y=c(x)\e^{-P(x)}$，则
 \[
- (\mu y)'=\mu q,\qquad y=\mu^{-1}\left(C+\int\mu q\,\dd x\right).
+\begin{aligned}
+y'+p(x)y&=c'(x)\e^{-P(x)}=q(x),\\
+c'(x)&=q(x)\e^{P(x)},\\
+c(x)&=C+\int q(x)\e^{P(x)}\dd x,\\
+y&=\e^{-P(x)}\left(C+\int q(x)\e^{P(x)}\dd x\right).
+\end{aligned}
 \]
+这是第2.1节的常数变易法。第2.1节线性方程以及反置变量、Bernoulli 换元后出现的线性方程均按此过程计算。
 若方程关于 $y(x)$ 非线性而关于 $x(y)$ 线性，交换自变量与因变量。反置过程只能用于导数非零的分支，另查常值解。
 
 对 $y'=a(x)y+b(x)y^\alpha$，$\alpha\ne0,1$，在非零分支令 $z=y^{1-\alpha}$：

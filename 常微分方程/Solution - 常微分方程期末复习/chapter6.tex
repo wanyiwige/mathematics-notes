@@ -1,0 +1,322 @@
+\section{第六章：定性理论初步（指定习题）}
+\basis{习题6.2见教材第171--172页，习题6.4见第190页；题号及小问按课堂照片选取。稳定性使用第6.2节的定义和线性近似判据，相图分类使用第6.4节。}
+
+\problem{6.2.2}{171--172}{设 $f(t,x)$ 在 $G=\{(t,x)\in\R^2:t\ge0,|x|\le H\}$ 上连续，$f(t,0)=0$，方程 $x'=f(t,x)$ 满足解的存在唯一性条件。其零解稳定，并且存在 $x_1>0,x_2<0$，使由 $x(0)=x_1$ 和 $x(0)=x_2$ 确定的解在 $t\to+\infty$ 时均趋于零。证明零解渐近稳定。}
+\method{利用一维解的保序性，以两条趋零解夹住所考察的解，再结合已知稳定性。}
+\begin{proof}
+记两条已知解为 $a(t),b(t)$，其中 $a(0)=x_1>0,b(0)=x_2<0$。由唯一性，不同初值的解不能在同一时刻相交：若在 $t_*$ 相交，则在该点附近必相同，再沿共同存在区间延续，便与初值不同矛盾。将它们分别与零解比较，得
+\[
+b(t)<0<a(t),\qquad t\ge0.
+\]
+先在初始时刻0证明。由零解稳定，可取 $\delta_s>0$，使 $|x(0)|<\delta_s$ 的解始终留在 $|x|<H/2$，并在所有 $t\ge0$ 存在。令
+\[
+\delta_0=\frac12\min\{\delta_s,x_1,-x_2\}>0.
+\]
+当 $|x(0)|<\delta_0$ 时，初始值严格位于 $b(0)$ 和 $a(0)$ 之间。由不相交性，
+\[
+b(t)<x(t)<a(t),\qquad t\ge0.
+\]
+已知 $a(t),b(t)\to0$，由夹逼原理 $x(t)\to0$。这给出了零解的一个吸引邻域；结合题设的稳定性，零解渐近稳定。
+
+若固定的初始时刻为任意 $t_0\ge0$，只需改取
+\[
+\delta_0(t_0)=\frac12\min\{\delta_s(t_0),a(t_0),-b(t_0)\},
+\]
+并从 $t_0$ 起比较，证明相同。这里不要求所取邻域与 $t_0$ 无关。
+\end{proof}
+
+\problem{6.2.3}{172}{设 $\mu>0,b>0$，$p,q$ 均为正整数且 $q\ge2$。对方程组
+\[
+x'=1-\mu x-x^p y^q,\qquad y'=b(x^p y^{q-1}-y),
+\]
+作变量变换，使定常解 $(x,y)\equiv(1/\mu,0)$ 对应于新方程组的零解，并讨论其稳定性。}
+\method{先平移定常解，再计算线性部分；线性近似出现零特征根时，用原方程的微分不等式另作判断。}
+令 $u=x-1/\mu,v=y$，得到
+\[
+\begin{cases}
+u'=-\mu u-(u+1/\mu)^p v^q,\\
+v'=b[(u+1/\mu)^p v^{q-1}-v].
+\end{cases}
+\]
+因为 $q\ge2$，第一式的非线性项没有一次项。第二式在 $q=2$ 和 $q\ge3$ 时的一次项不同：
+\[
+A=\begin{cases}
+\operatorname{diag}(-\mu,b(\mu^{-p}-1)),&q=2,\\
+\operatorname{diag}(-\mu,-b),&q\ge3.
+\end{cases}
+\]
+余项为多项式且在原点至少二阶，满足第6.2节线性近似判据的条件。因此：
+\begin{enumerate}
+\item $q\ge3$ 时两个特征根均负，零解渐近稳定。
+\item $q=2,\mu>1$ 时，$\mu^{-p}-1<0$，两个特征根均负，零解渐近稳定。
+\item $q=2,0<\mu<1$ 时，$b(\mu^{-p}-1)>0$，存在正特征根，零解不稳定。
+\item $q=2,\mu=1$ 时，特征根为 $-1,0$，线性近似判据不作结论。下面直接分析原方程，证明此时仍渐近稳定。
+\end{enumerate}
+临界情形的原方程为
+\[
+x'=1-x-x^p y^2,\qquad y'=b(x^p-1)y.
+\]
+只需在 $x=1$ 附近讨论，故取 $x>0$。令 $w=|y|$；非零解的 $y$ 由一阶齐次线性方程保持符号，零解则保持为零，因此
+\[
+w'=b(x^p-1)w.
+\]
+先证稳定。给定 $0<\rho<1/2$，记 $K=p2^{p-1}$。取充分小的 $\delta>0$，使
+\[
+\delta<\rho,\qquad \delta\e^{bK\delta}<\rho.
+\]
+考虑 $|x(0)-1|<\delta,w(0)<\delta$ 的解。当 $x>1$ 时，
+\[
+x'\le-(x-1),\qquad x^p-1\le K(x-1)
+\]
+在 $1\le x\le2$ 上成立，故在首次到达 $x=1$ 之前，
+\[
+\begin{aligned}
+0<x(t)-1&\le\delta\e^{-t},\\
+\int_0^t(x(s)-1)\dd s&\le\delta,\\
+w(t)&=w(0)\exp\left(b\int_0^t(x(s)^p-1)\dd s\right)
+\le\delta\e^{bK\delta}<\rho.
+\end{aligned}
+\]
+若初始 $x\le1$，则直接从以下步骤开始。在边界 $x=1$ 上有 $x'=-y^2\le0$，故进入 $x\le1$ 后不能向上穿出；在 $0<x\le1$ 内又有 $w'\le0$，所以 $w<\rho$ 持续成立。在下边界 $x=1-\rho$ 上，
+\[
+x'=\rho-(1-\rho)^p w^2\ge\rho-w^2>\rho-\rho^2>0,
+\]
+故解也不能向下穿出。于是对所有 $t\ge0$，
+\[
+|x(t)-1|<\rho,\qquad |y(t)|<\rho.
+\]
+解始终在紧矩形内，利用第五章的延拓结论可知它向前全局存在。取 $\sqrt2\rho<\varepsilon$ 即得到欧氏范数意义下的稳定性。
+
+再证吸引性。若 $y(0)=0$，则 $y\equiv0$ 且 $x=1+(x(0)-1)\e^{-t}\to1$。若 $y(0)\ne0$ 且开始时 $x>1$，在未到达 $x=1$ 之前 $w\ge w(0)>0$，因而
+\[
+x'=1-x-x^p w^2\le-w(0)^2.
+\]
+这迫使解在有限时间内进入 $x\le1$。此后 $w$ 单调不增，有极限 $L\ge0$。
+
+若 $L>0$，可取 $0<\eta<\rho$，使 $\eta<(1-\eta)^pL^2$。在 $1-\eta\le x\le1$ 内，
+\[
+x'\le\eta-(1-\eta)^p L^2<0.
+\]
+因此解最终进入并停留于 $x\le1-\eta$。此后
+\[
+w'\le-b[1-(1-\eta)^p]w,
+\]
+从而 $w\to0$，与 $L>0$ 矛盾。故 $y\to0$。
+
+最后令 $u=x-1$，从任一固定时刻 $T$ 起，由常数变易法得
+\[
+u(t)=\e^{-(t-T)}u(T)-\int_T^t\e^{-(t-s)}x(s)^p y(s)^2\dd s.
+\]
+被积式中的 $x(s)^py(s)^2$ 有界且趋零。对任意 $\varepsilon_1>0$，选 $S\ge T$ 使其在 $s\ge S$ 小于 $\varepsilon_1$；积分的 $[T,S]$ 部分随 $t\to\infty$ 趋零，$[S,t]$ 部分的绝对值不超过 $\varepsilon_1$。故积分趋零，$u(t)\to0$。临界情形也渐近稳定。
+\ans{q\ge3:\ \text{渐近稳定};\qquad
+q=2:\ \begin{cases}\mu\ge1:&\text{渐近稳定},\\0<\mu<1:&\text{不稳定}.\end{cases}}
+\checknote{$\mu=1,q=2$ 的结论由原非线性方程推出，不能由特征根 $-1,0$ 单独推出。}
+
+\problem{6.2.4}{172}{设 $A$ 为常矩阵，$B(t)$ 为 $t\ge0$ 上的连续矩阵函数，且 $\displaystyle\int_0^{+\infty}\|B(t)\|\dd t<\infty$。证明：若 $x'=Ax$ 的所有解在 $t\ge0$ 有界，则 $x'=(A+B(t))x$ 的所有解在 $t\ge0$ 也有界。}
+\method{先把齐次解的逐个有界性化为基本解矩阵的一致上界，再用常数变易和第五章的 Gronwall 不等式。}
+\begin{proof}
+采用一个固定向量范数及其诱导矩阵范数。$\Phi(t)=\e^{At}$ 的第 $j$ 列是初值为第 $j$ 个单位向量的齐次解。题设使每一列在 $[0,\infty)$ 上有界，而列数有限，故存在 $M\ge1$ 使
+\[
+\|\e^{At}\|\le M,\qquad t\ge0.
+\]
+常系数方程的转移矩阵为 $\e^{A(t-s)}$。当 $0\le s\le t$ 时 $t-s\ge0$，故同一上界仍适用；这里没有假设 $\e^{-At}$ 在正半轴有界。
+
+把 $B(t)x$ 当作非齐次项，常数变易公式给
+\[
+x(t)=\e^{At}x(0)+\int_0^t\e^{A(t-s)}B(s)x(s)\dd s.
+\]
+取范数并使用次乘性，得
+\[
+\|x(t)\|\le M\|x(0)\|+M\int_0^t\|B(s)\|\,\|x(s)\|\dd s.
+\]
+在任意有限区间上使用 Gronwall 不等式：
+\[
+\|x(t)\|\le M\|x(0)\|\exp\left(M\int_0^t\|B(s)\|\dd s\right)
+\le M\|x(0)\|\exp\left(M\int_0^\infty\|B(s)\|\dd s\right).
+\]
+右端为与 $t$ 无关的有限常数，所以所有解有界。系数连续保证线性方程的解在任意有限时间可延拓，上述估计因而对整个正半轴成立。
+\end{proof}
+
+\problem{6.2.6}{172}{设 $\alpha,\beta,\gamma,\delta,\varepsilon$ 均为正数，$x\ge0,y\ge0$，求方程组
+\[
+x'=-\alpha x+\beta x^2-\gamma xy,\qquad
+y'=-\delta y+\varepsilon xy
+\]
+的所有定常解并讨论其稳定性。}
+\method{先完整求出非负象限内的平衡点，再计算 Jacobian；含零特征根的边界情形沿不变坐标轴直接判断。}
+把右端因式分解，平衡点满足
+\[
+x(-\alpha+\beta x-\gamma y)=0,\qquad y(-\delta+\varepsilon x)=0.
+\]
+若 $x=0$，第二式给 $y=0$。若 $y=0$，第一式给 $x=0$ 或 $x=\alpha/\beta$。若 $x,y>0$，则
+\[
+x_*=\frac\delta\varepsilon,\qquad
+ y_*=\frac{\beta\delta-\alpha\varepsilon}{\gamma\varepsilon}.
+\]
+因此总有 $E_0=(0,0),E_1=(\alpha/\beta,0)$；仅当 $\beta\delta>\alpha\varepsilon$ 时另有内部平衡点 $E_*=(x_*,y_*)$。等号时该表达式与 $E_1$ 重合，不另计一个平衡点。
+
+Jacobian 矩阵为
+\[
+J(x,y)=\begin{pmatrix}
+-\alpha+2\beta x-\gamma y&-\gamma x\\
+\varepsilon y&-\delta+\varepsilon x
+\end{pmatrix}.
+\]
+\begin{enumerate}
+\item 在 $E_0$，$J=\operatorname{diag}(-\alpha,-\delta)$，两根均负，故渐近稳定。
+\item 在 $E_1$，
+\[
+J(E_1)=\begin{pmatrix}
+\alpha&-\gamma\alpha/\beta\\0&\varepsilon\alpha/\beta-\delta
+\end{pmatrix}.
+\]
+第一根恒为 $\alpha>0$。第二根非零时，由线性近似判据不稳定。即使 $\varepsilon\alpha/\beta=\delta$ 使第二根为零，也可在不变边界 $y=0$ 上直接证明不稳定。此时
+\[
+x'=\beta x(x-\alpha/\beta).
+\]
+取任意接近 $\alpha/\beta$ 的初值 $x(0)>\alpha/\beta$，则 $z=x-\alpha/\beta>0$ 满足
+\[
+z'=\beta xz\ge\alpha z,\qquad z(t)\ge z(0)\e^{\alpha t}.
+\]
+所以解必离开一个固定小邻域。所取初值仍在非负象限内，故 $E_1$ 在题定区域内也不稳定。
+\item 当内部点 $E_*$ 存在时，利用平衡条件化简得
+\[
+J(E_*)=\begin{pmatrix}\beta x_*&-\gamma x_*\\\varepsilon y_*&0\end{pmatrix},
+\quad T=\operatorname{tr}J=\beta x_*>0,\quad
+D=\det J=\gamma\varepsilon x_*y_*>0.
+\]
+其特征方程为 $\lambda^2-T\lambda+D=0$。若 $T^2-4D\ge0$，两实根之和、积均正，故两根均正；若 $T^2-4D<0$，共轭根实部为 $T/2>0$。因此 $E_*$ 总不稳定。这一步仅需第6.2节的稳定性判据，无须先作平衡点的相图分类。
+\end{enumerate}
+\ans{E_0=(0,0):\ \text{渐近稳定};\qquad
+E_1=(\alpha/\beta,0):\ \text{不稳定};\\
+\beta\delta>\alpha\varepsilon\text{ 时另有 }
+E_*=\left(\frac\delta\varepsilon,\frac{\beta\delta-\alpha\varepsilon}{\gamma\varepsilon}\right):\ \text{不稳定}.}
+\checknote{坐标轴为不变集合，因而非负象限向前不变；稳定性在此区域内理解。}
+
+\problem{6.4.1(1)}{190}{求线性系统 $x'=-x+y-2,y'=-2x-y-1$ 的平衡点，判断类型和稳定性，并画相图。}
+平衡方程给 $y=x+2$，代入第二式有 $-3x-3=0$，所以平衡点为 $(-1,1)$。令 $X=x+1,Y=y-1$，则
+\[
+\binom{X'}{Y'}=\begin{pmatrix}-1&1\\-2&-1\end{pmatrix}\binom XY.
+\]
+特征方程为
+\[
+\det(\lambda I-A)=(\lambda+1)^2+2=0,
+\qquad\lambda=-1\pm\sqrt2\,\ii.
+\]
+两根实部负且虚部非零，故是渐近稳定焦点。进一步令 $U=X,V=Y/\sqrt2$，得到
+\[
+U'=-U+\sqrt2V,\qquad V'=-\sqrt2U-V.
+\]
+在 $U=r\cos\theta,V=r\sin\theta$ 下，
+\[
+r'=\frac{UU'+VV'}r=-r,\qquad
+\theta'=\frac{UV'-VU'}{r^2}=-\sqrt2.
+\]
+所以 $r=r_0\e^{-t}$，角度按顺时针减小；变回原坐标是向平衡点收缩的椭圆形螺旋。显式通解为
+\[
+\begin{aligned}
+x&=-1+\e^{-t}(C_1\cos\sqrt2t+C_2\sin\sqrt2t),\\
+y&=1+\sqrt2\e^{-t}(-C_1\sin\sqrt2t+C_2\cos\sqrt2t).
+\end{aligned}
+\]
+\ans{(-1,1)\text{ 为顺时针旋入的渐近稳定焦点}.}
+\input{phase-6411}
+
+\problem{6.4.1(3)}{190}{求线性系统 $x'=7x+3y-7,y'=6x+4y-6$ 的平衡点，判断类型和稳定性，并画相图。}
+联立 $7x+3y=7,6x+4y=6$，消元得平衡点 $(1,0)$。令 $X=x-1,Y=y$，系数矩阵为
+\[
+A=\begin{pmatrix}7&3\\6&4\end{pmatrix},\qquad
+\det(\lambda I-A)=\lambda^2-11\lambda+10=(\lambda-1)(\lambda-10).
+\]
+特征根为 $1,10$，均正；对应特征向量可取 $(1,-2)^T,(1,1)^T$。于是
+\[
+\begin{aligned}
+x&=1+C_1\e^t+C_2\e^{10t},\\
+y&=-2C_1\e^t+C_2\e^{10t}.
+\end{aligned}
+\]
+两条特征直线为 $y=-2(x-1)$、$y=x-1$，其上的箭头均背离平衡点。令 $X=U+V,Y=-2U+V$，则 $U'=U,V'=10V$，非轴轨道满足 $V=C U^{10}$（在 $U>0,U<0$ 两侧分别取常数）。因此一般轨道在接近平衡点时切于慢方向 $y=-2(x-1)$；随时间增加向外运动。
+\ans{(1,0)\text{ 为不稳定结点，特征根为 }1,10.}
+\input{phase-6413}
+
+\problem{6.4.2}{190}{设 $\alpha,\beta,\gamma$ 都为实数且 $\alpha\gamma\ne0$，讨论线性系统
+\[
+x'=\alpha x+\beta y,\qquad y'=\gamma y
+\]
+的平衡点类型和稳定性，并画出参数在各种不同情况下的相图。}
+平衡点方程先给 $y=0$，再由 $\alpha\ne0$ 得 $x=0$，故原点是唯一平衡点。系数矩阵为 $A=\begin{pmatrix}\alpha&\beta\\0&\gamma\end{pmatrix}$，特征根为 $\alpha,\gamma$。
+\begin{enumerate}
+\item $\alpha\ne\gamma$。令
+\[
+u=x+\frac\beta{\alpha-\gamma}y,\qquad v=y.
+\]
+该变换行列式为1，可逆；直接求导得
+\[
+u'=\alpha u,\qquad v'=\gamma v.
+\]
+故 $u=C_1\e^{\alpha t},v=C_2\e^{\gamma t}$，变回原坐标有
+\[
+y=C_2\e^{\gamma t},\qquad
+x=C_1\e^{\alpha t}+\frac\beta{\gamma-\alpha}C_2\e^{\gamma t}.
+\]
+两条特征直线为 $y=0$ 和 $(\gamma-\alpha)x-\beta y=0$。非轴轨道由消去 $t$ 得
+\[
+v=C|u|^{\gamma/\alpha},
+\]
+各半平面分支分别取常数，另加两坐标轴轨道。分类如下：
+\[
+\begin{array}{c|c|c}
+\text{参数条件}&\text{类型}&\text{稳定性}\\\hline
+\alpha<0,\gamma<0&\text{结点}&\text{渐近稳定}\\
+\alpha>0,\gamma>0&\text{结点}&\text{不稳定}\\
+\alpha\gamma<0&\text{鞍点}&\text{不稳定}
+\end{array}
+\]
+结点在接近原点时切于绝对值较小的特征根方向；鞍点沿负根方向趋向原点、沿正根方向离开。下图以 $(u,v)$ 为坐标，列出同号根的两种大小关系和异号根的两种符号次序。任意 $\beta$ 的原相图，由剪切变换 $x=u-\beta v/(\alpha-\gamma),y=v$ 恢复；轨道及时间箭头均随该可逆变换对应。
+\input{phase-642-distinct}
+\item $\alpha=\gamma=a\ne0$。先解 $y'=ay$ 得 $y=C_2\e^{at}$，再令 $x=c(t)\e^{at}$，代入得 $c'=\beta C_2$。所以
+\[
+x=\e^{at}(C_1+\beta C_2t),\qquad y=C_2\e^{at}.
+\]
+若 $\beta=0$，每一条过原点的直线都是特征直线，非零轨道为射线，原点是星形结点；$a<0$ 时渐近稳定，$a>0$ 时不稳定。
+
+若 $\beta\ne0$，唯一的特征直线是 $y=0$，原点为退化结点。$a<0$ 时，$\e^{at}$ 与 $t\e^{at}$ 均趋零，故渐近稳定；$a>0$ 时不稳定。对 $y\ne0$ 的轨道，
+\[
+\frac{x}{y}=\frac{C_1}{C_2}+\beta t,
+\qquad \ln|y|=\ln|C_2|+at,
+\]
+消去 $t$ 得
+\[
+x=y\left(C+\frac\beta a\ln|y|\right).
+\]
+靠近原点时 $|x/y|\to\infty$，所以非轴轨道均切于 $x$ 轴。$\beta$ 的符号使上下半平面的弯曲方向互换。下图分别列出 $a$ 和 $\beta$ 的符号情形；$|\beta|$ 的改变可由非零纵坐标缩放实现，不另产生类型。
+\input{phase-642-repeated}
+\end{enumerate}
+\ans{\alpha,\gamma<0:\ \text{渐近稳定结点};\quad
+\alpha,\gamma>0:\ \text{不稳定结点};\\
+\alpha\gamma<0:\ \text{不稳定鞍点};\\
+\alpha=\gamma:\ \beta=0\text{ 为星形结点，}\beta\ne0\text{ 为退化结点}.}
+
+\problem{6.4.4(2)}{190}{求非线性系统
+\[
+x'=-x+\e^{-y}-1,\qquad y'=1-\e^{x+y}
+\]
+的平衡点，判断是否为双曲平衡点；对双曲平衡点判断类型和稳定性，并画出其附近相图。}
+第二个平衡方程给 $\e^{x+y}=1$，所以 $y=-x$。代入第一个得
+\[
+\e^x-1-x=0.
+\]
+令 $h(x)=\e^x-1-x$，则 $h'(x)=\e^x-1$：在 $x<0$ 时为负，在 $x>0$ 时为正，而 $h(0)=0$。故0为唯一极小点及唯一零点，系统仅有平衡点 $(0,0)$。
+
+对 $F=-x+\e^{-y}-1,G=1-\e^{x+y}$ 求偏导：
+\[
+J(x,y)=\begin{pmatrix}-1&-\e^{-y}\\-\e^{x+y}&-\e^{x+y}\end{pmatrix},
+\qquad J(0,0)=\begin{pmatrix}-1&-1\\-1&-1\end{pmatrix}.
+\]
+特征方程为
+\[
+\det(\lambda I-J)=(\lambda+1)^2-1=\lambda(\lambda+2)=0,
+\]
+所以特征根为 $0,-2$。双曲平衡点要求全部特征根的实部非零；这里有零根，故原点不是双曲平衡点。
+\ans{(0,0)\text{ 是唯一平衡点；特征根为 }0,-2,\quad\text{非双曲}.}
+本题后半要求只针对双曲平衡点，因此此小问没有需要按双曲分类画图的平衡点。不能根据线性系统的一个负根和一个零根，断言原非线性系统是稳定结点。

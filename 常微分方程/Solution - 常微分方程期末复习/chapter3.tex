@@ -213,7 +213,13 @@ x''+\dfrac2t x'+x
 &=\dfrac{u''+u}{t}.
 \end{aligned}
 \]
-$u=\sin t$ 满足 $u''+u=0$，验证了给定解。该简谐方程的全部解为 $u=C_1\cos t+C_2\sin t$；乘回 $1/t$ 即得到全部 $x$。
+直接求导可见 $u=\sin t$ 和 $u=\cos t$ 均满足 $u''+u=0$，故 $x_1=\cos t/t$、$x_2=\sin t/t$ 都满足原方程，其中第二个就是题给解。再计算
+\[
+W=\frac{\cos t}{t}\left(\frac{\cos t}{t}-\frac{\sin t}{t^2}\right)
+-\left(-\frac{\sin t}{t}-\frac{\cos t}{t^2}\right)\frac{\sin t}{t}
+=\frac1{t^2}\ne0.
+\]
+由本节二阶齐次线性方程的解空间定理，两者组成基本解组，通解为它们的任意常数线性组合。
 \ans{x=\dfrac{C_1\cos t+C_2\sin t}{t},\quad t\ne0.}
 两基解 Wronski 行列式为 $1/t^2$，在所取区间非零。
 \problem{3.4.4}{79}{不使用 Liouville 公式，直接令 $x=x_1(t)y$，对二阶齐次方程降阶并求通解，其中 $x_1$ 为已知非零解。}

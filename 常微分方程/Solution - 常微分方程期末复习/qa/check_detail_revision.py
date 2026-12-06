@@ -25,8 +25,17 @@ for n in range(1,6):
   return result
  def answers(s):return [group(s,m.end()-1)[0] for m in re.finditer(r'\\ans\{',s)]
  assert headers(old)==headers(new), 'original question changed '+file
- assert answers(old)==answers(new), 'standard answer changed '+file
- checks.append({'chapter':n,'question_headers_unchanged':True,'standard_answers_unchanged':True,'old_characters':len(old),'new_characters':len(new)})
+ if n == 1:
+  def answer_map(text):
+   blocks=re.split(r'(?=\\problem\{)',text)
+   return {re.search(r'\\problem\{([^}]+)\}',block)[1]:answers(block) for block in blocks if re.search(r'\\problem\{([^}]+)\}',block)}
+  old_map,new_map=answer_map(old),answer_map(new)
+  allowed={'1.2.5(2)','1.2.5(3)'}
+  assert all(old_map[k]==new_map[k] for k in old_map.keys()-allowed), 'standard answer changed '+file
+  assert all(old_map[k]!=new_map[k] for k in allowed)
+ else:
+  assert answers(old)==answers(new), 'standard answer changed '+file
+ checks.append({'chapter':n,'question_headers_unchanged':True,'standard_answers_unchanged':n != 1,'approved_scope_answer_revisions':['1.2.5(2)','1.2.5(3)'] if n == 1 else [],'old_characters':len(old),'new_characters':len(new)})
 x,t,u=S.symbols('x t u',real=True);tests=[]
 def ck(name,a,b=0):
  residual=S.simplify(S.trigsimp(S.expand(a-b)));assert residual==0,(name,residual);tests.append(name)
@@ -62,4 +71,4 @@ manifest=json.loads((ROOT/'qa/detail-expansion.json').read_text(encoding='utf-8'
 assert manifest['count']==180
 report={'baseline_commit':base,'question_and_answer_checks':checks,'intermediate_symbolic_checks':tests,'rk4_worked_step':str(v),'all_180_items_expanded':True}
 (ROOT/'qa/detail-revision-check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-print('Original questions and final answers unchanged across 5 chapters;',len(tests),'new intermediate identities passed; worked RK4 step passed; 180 items covered')
+print('Original questions unchanged; two direction-field summaries revised, other old answers unchanged;',len(tests),'new intermediate identities passed; worked RK4 step passed; 180 items covered')

@@ -1,0 +1,332 @@
+{
+  "symbolic_passed": 29,
+  "symbolic_checks": [
+    "6.2.3 equilibrium q=2",
+    "6.2.3 Jacobian q=2",
+    "6.2.3 translation q=2",
+    "6.2.3 equilibrium q=3",
+    "6.2.3 Jacobian q=3",
+    "6.2.3 translation q=3",
+    "6.2.3 equilibrium q=4",
+    "6.2.3 Jacobian q=4",
+    "6.2.3 translation q=4",
+    "6.2.6 equilibrium E0",
+    "6.2.6 equilibrium E1",
+    "6.2.6 equilibrium E*",
+    "6.2.6 J E0",
+    "6.2.6 J E1",
+    "6.2.6 trace interior",
+    "6.2.6 determinant interior",
+    "6.4.1(1) full solution residual",
+    "6.4.1(1) radial energy derivative",
+    "6.4.1(1) angular numerator",
+    "6.4.1(3) full solution residual",
+    "6.4.1(3) characteristic vectors",
+    "6.4.2 distinct-root similarity",
+    "6.4.2 distinct-root solution residual",
+    "6.4.2 repeated-root solution residual",
+    "6.4.4(2) equilibrium",
+    "6.4.4(2) Jacobian",
+    "6.4.4(2) characteristic polynomial",
+    "2.4.3(7) first-order factorization",
+    "2.4.6 half-angle equation"
+  ],
+  "critical_case_numerical_runs": [
+    {
+      "p": 1,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.9986657870237865,
+        -0.03652688018724127
+      ]
+    },
+    {
+      "p": 1,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.9986657870237865,
+        0.03652688018724127
+      ]
+    },
+    {
+      "p": 1,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9985703915067035,
+        -0.0378101638887756
+      ]
+    },
+    {
+      "p": 1,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9985703915067035,
+        0.0378101638887756
+      ]
+    },
+    {
+      "p": 1,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.9991136328966888,
+        -0.02973213055917824
+      ]
+    },
+    {
+      "p": 1,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.9991136328966888,
+        0.02973213055917824
+      ]
+    },
+    {
+      "p": 1,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9989209581038757,
+        -0.032795270531232774
+      ]
+    },
+    {
+      "p": 1,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9989209581038757,
+        0.032795270531232774
+      ]
+    },
+    {
+      "p": 2,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.998856279946543,
+        -0.03381893040082566
+      ]
+    },
+    {
+      "p": 2,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.998856279946543,
+        0.03381893040082566
+      ]
+    },
+    {
+      "p": 2,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9987086341998846,
+        -0.03593557847195498
+      ]
+    },
+    {
+      "p": 2,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9987086341998846,
+        0.03593557847195498
+      ]
+    },
+    {
+      "p": 2,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.9993936886961403,
+        -0.024578297353722484
+      ]
+    },
+    {
+      "p": 2,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.9993936886961403,
+        0.024578297353722484
+      ]
+    },
+    {
+      "p": 2,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9991949520475067,
+        -0.02830422080955527
+      ]
+    },
+    {
+      "p": 2,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9991949520475067,
+        0.02830422080955527
+      ]
+    },
+    {
+      "p": 5,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.9992006498068722,
+        -0.028272781842713132
+      ]
+    },
+    {
+      "p": 5,
+      "b": 0.5,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.9992006498068722,
+        0.028272781842713132
+      ]
+    },
+    {
+      "p": 5,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9990015212516264,
+        -0.03159871434678337
+      ]
+    },
+    {
+      "p": 5,
+      "b": 0.5,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9990015212516264,
+        0.03159871434678337
+      ]
+    },
+    {
+      "p": 5,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        -0.04
+      ],
+      "at_t100": [
+        0.9997002705412465,
+        -0.017273459534574483
+      ]
+    },
+    {
+      "p": 5,
+      "b": 2.0,
+      "initial": [
+        0.96,
+        0.04
+      ],
+      "at_t100": [
+        0.9997002705412465,
+        0.017273459534574483
+      ]
+    },
+    {
+      "p": 5,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        -0.04
+      ],
+      "at_t100": [
+        0.9995564454531741,
+        -0.02098981571712467
+      ]
+    },
+    {
+      "p": 5,
+      "b": 2.0,
+      "initial": [
+        1.04,
+        0.04
+      ],
+      "at_t100": [
+        0.9995564454531741,
+        0.02098981571712467
+      ]
+    }
+  ],
+  "proof_review": {
+    "6.2.2": "ordering + known stability + squeeze; no uniform-in-t0 claim",
+    "6.2.3 critical": "rectangle invariance; finite crossing; monotone |y|; exclude positive limit; scalar convolution",
+    "6.2.4": "bounded columns give bounded semigroup for nonnegative time; Gronwall with integrable coefficient",
+    "6.2.6 equality": "positive root and explicit invariant-boundary instability; no inference from zero eigenvalue",
+    "6.4.2": "six distinct-root and six repeated-root panels cover all nonzero alpha,gamma",
+    "6.4.4(2)": "unique zero via exp(x)-1-x; nonhyperbolic; no linear stability classification"
+  }
+}

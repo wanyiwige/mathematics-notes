@@ -4,7 +4,7 @@
   "edition": 2,
   "pdf_pages": 239,
   "printed_to_pdf_offset": 10,
-  "scope": "chapters 1-5, printed pages 1-159",
+  "scope": "chapters 1-5, plus selected exercises 6.2 and 6.4",
   "question_pages_pdf": [
     16,
     21,
@@ -42,6 +42,44 @@
     153,
     162,
     163,
-    169
-  ]
+    169,
+    181,
+    182,
+    200
+  ],
+  "chapter6_question_verification": {
+    "printed_pages": [
+      171,
+      172,
+      190
+    ],
+    "pdf_pages": [
+      181,
+      182,
+      200
+    ],
+    "method": "rendered source pages visually compared; photographs supply selection only",
+    "selected": [
+      "6.2.2",
+      "6.2.3",
+      "6.2.4",
+      "6.2.6",
+      "6.4.1(1)",
+      "6.4.1(3)",
+      "6.4.2",
+      "6.4.4(2)"
+    ]
+  },
+  "method_revision_sources": {
+    "textbook_printed_pages": [
+      19,
+      20
+    ],
+    "pdf_pages": [
+      29,
+      30
+    ],
+    "notes": "常微分方程/chapters/chapter2.tex，一阶线性与Bernoulli小节",
+    "policy": "use methods introduced by the current section; direct proofs for critical cases"
+  }
 }
