@@ -1,0 +1,474 @@
+% !TEX root = ../../../main.tex
+% 第二部分第五章第三节：Euler 积分
+% 来源：用户提供的“Page1等3项文件/Page2.png、Page3.png”。
+\section{Euler 积分}
+
+\subsection*{Beta 函数}
+\begin{definition}
+第一类 Euler 积分
+\[
+B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\dd x
+\]
+称为 \textbf{Beta 函数}。
+\end{definition}
+
+\begin{proposition}
+Beta 积分的收敛域为 $p>0,q>0$，并且 $B(p,q)$ 在 $(0,+\infty)^2$ 上连续。
+\end{proposition}
+\begin{proof}
+积分可能的瑕点为 $0,1$。将其分为
+\[
+B(p,q)=\int_0^{1/2}x^{p-1}(1-x)^{q-1}\,\dd x
++\int_{1/2}^1x^{p-1}(1-x)^{q-1}\,\dd x.
+\]
+在 $x\to0^+$ 时，$(1-x)^{q-1}\to1$，故第一项与 $\displaystyle\int_0^{1/2}x^{p-1}\,\dd x$ 同敛散，当且仅当 $p>0$ 时收敛。同理，第二项与 $\displaystyle\int_{1/2}^1(1-x)^{q-1}\,\dd x$ 同敛散，当且仅当 $q>0$ 时收敛。所以收敛域为 $(0,+\infty)^2$。
+
+任取闭矩形 $[p_0,p_1]\times[q_0,q_1]\subset(0,+\infty)^2$。对于 $0<x<1$，有
+\[
+0\le x^{p-1}(1-x)^{q-1}
+\le x^{p_0-1}(1-x)^{q_0-1}.
+\]
+右端在 $(0,1)$ 上可积，其两端的尾积分可以同时控制所有 $(p,q)$，所以 Beta 积分在该参数矩形上一致收敛。每个截断积分都是 $(p,q)$ 的连续函数，故其一致极限 $B(p,q)$ 连续。由参数矩形的任意性，$B$ 在 $(0,+\infty)^2$ 上连续。
+\end{proof}
+
+\begin{proposition}[对称性]
+当 $p,q>0$ 时，$B(p,q)=B(q,p)$。
+\end{proposition}
+\begin{proof}
+作换元 $t=1-x$，有
+\[
+B(p,q)=\int_0^1(1-t)^{p-1}t^{q-1}\,\dd t=B(q,p).
+\]
+\end{proof}
+
+\begin{proposition}[递推关系]
+当 $p>0,q>1$ 时，
+\[
+B(p,q)=\frac{q-1}{p+q-1}B(p,q-1).
+\]
+由对称性，当 $p>1,q>0$ 时，
+\[
+B(p,q)=\frac{p-1}{p+q-1}B(p-1,q).
+\]
+进一步，当 $p,q>1$ 时，
+\[
+B(p,q)=\frac{(p-1)(q-1)}{(p+q-1)(p+q-2)}B(p-1,q-1).
+\]
+\end{proposition}
+\begin{proof}
+先设 $p>0,q>1$。分部积分时，端点项 $x^p(1-x)^{q-1}$ 在 $0,1$ 两端都趋于零，因此
+\begin{align*}
+B(p,q)
+&=\frac1p\int_0^1(1-x)^{q-1}\,\dd(x^p)\\
+&=\frac{q-1}p\int_0^1x^p(1-x)^{q-2}\,\dd x\\
+&=\frac{q-1}p\int_0^1x^{p-1}[1-(1-x)](1-x)^{q-2}\,\dd x\\
+&=\frac{q-1}p[B(p,q-1)-B(p,q)].
+\end{align*}
+移项便得第一式。交换 $p,q$，再用对称性，得到第二式。
+
+当 $p,q>1$ 时，对 $B(p,q-1)$ 使用第二式，得到
+\[
+B(p,q)=\frac{q-1}{p+q-1}\cdot\frac{p-1}{p+q-2}B(p-1,q-1).
+\]
+\end{proof}
+
+\begin{proposition}[其他表示]
+对 $p,q>0$，有
+\begin{enumerate}
+\item $\displaystyle B(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\varphi\sin^{2q-1}\varphi\,\dd\varphi$，特别地 $B(1/2,1/2)=\pi$；
+\item $\displaystyle B(p,q)=\int_0^{+\infty}\frac{t^{p-1}}{(1+t)^{p+q}}\,\dd t
+=\int_0^1\frac{t^{p-1}+t^{q-1}}{(1+t)^{p+q}}\,\dd t$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item 作换元 $x=\cos^2\varphi$，$\dd x=-2\sin\varphi\cos\varphi\,\dd\varphi$，并将积分限反向，得到
+\[
+B(p,q)=2\int_0^{\pi/2}\cos^{2p-1}\varphi\sin^{2q-1}\varphi\,\dd\varphi.
+\]
+令 $p=q=1/2$，便有 $\displaystyle B(1/2,1/2)=2\int_0^{\pi/2}1\,\dd\varphi=\pi$。
+\item 在定义式中作换元 $x=1/(1+t)$，先得到
+\[
+B(p,q)=\int_0^{+\infty}\frac{t^{q-1}}{(1+t)^{p+q}}\,\dd t.
+\]
+再用对称性，得到以 $t^{p-1}$ 为分子的表示。将这个积分在 $t=1$ 处分开，在后一项中令 $t=1/u$，有
+\[
+\int_1^{+\infty}\frac{t^{p-1}}{(1+t)^{p+q}}\,\dd t
+=\int_0^1\frac{u^{q-1}}{(1+u)^{p+q}}\,\dd u.
+\]
+与前一项相加即得第二种表示。
+\end{enumerate}
+\end{proof}
+
+\subsection*{Gamma 函数}
+\begin{definition}
+第二类 Euler 积分
+\[
+\Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,\dd x
+\]
+称为 \textbf{Gamma 函数}。
+\end{definition}
+
+\begin{proposition}
+Gamma 积分的收敛域为 $s>0$。
+\end{proposition}
+\begin{proof}
+在 $x=1$ 处分开积分。在 $x\to0^+$ 时，$e^{-x}\to1$，所以第一部分与 $\displaystyle\int_0^1x^{s-1}\,\dd x$ 同敛散，当且仅当 $s>0$ 时收敛。
+
+对于无穷远处的积分，写成
+\[
+\int_1^{+\infty}x^{s-1}e^{-x}\,\dd x
+=\int_1^{+\infty}\frac1{x^2}\,g_s(x)\,\dd x,
+\qquad g_s(x)=x^{s+1}e^{-x}.
+\]
+固定 $s$ 后，$g_s(x)\to0$，且 $g_s'(x)=x^se^{-x}(s+1-x)$，故它在充分大的 $x$ 处单调且有界。由于 $\displaystyle\int_1^{+\infty}x^{-2}\,\dd x$ 收敛，由 Abel 判别法，无穷远处的积分收敛。因此整个积分的收敛域为 $(0,+\infty)$。
+\end{proof}
+
+\begin{proposition}[连续性与可导性]
+$\Gamma$ 在 $(0,+\infty)$ 上具有任意阶连续导数，而且对任意非负整数 $n$，
+\[
+\Gamma^{(n)}(s)=\int_0^{+\infty}x^{s-1}e^{-x}(\ln x)^n\,\dd x,
+\qquad s>0.
+\]
+\end{proposition}
+\begin{proof}
+固定任意闭区间 $[s_0,s_1]\subset(0,+\infty)$。在 $0<x\le1$ 时，
+\[
+0\le x^{s-1}e^{-x}\le x^{s_0-1};
+\]
+在 $x\ge1$ 时，有 $0\le x^{s-1}e^{-x}\le x^{s_1-1}e^{-x}$。两个控制函数分别在对应区间上可积，所以两部分积分关于 $s$ 都一致收敛，$\Gamma$ 连续。
+
+对于任意固定的 $n\ge0$，当 $0<x\le1$ 时，
+\[
+|x^{s-1}e^{-x}(\ln x)^n|\le x^{s_0-1}|\ln x|^n.
+\]
+作 $x=e^{-t}$，其控制函数的积分为
+\[
+\int_0^1x^{s_0-1}|\ln x|^n\,\dd x
+=\int_0^{+\infty}e^{-s_0t}t^n\,\dd t<+\infty.
+\]
+最后的收敛性由刚证明的 Gamma 积分收敛域及线性换元得到。
+
+当 $x\ge1$ 时，由 $\ln x\le x$，有
+\[
+|x^{s-1}e^{-x}(\ln x)^n|
+\le x^{s_1+n-1}e^{-x},
+\]
+右端也可积。因此各阶参数导数对应的积分都在 $[s_0,s_1]$ 上一致收敛。在 $(0,1]$ 上可先令 $x=1/t$，把瑕积分化为无穷限积分，再用同一求导定理。反复使用积分号下求导定理，得到所述导数公式；再由一致收敛积分的连续性，各阶导数连续。
+\end{proof}
+
+\begin{proposition}[递推公式]
+对于 $s>0$，有 $\Gamma(s+1)=s\Gamma(s)$。特别地，对非负整数 $n$，
+\[
+\Gamma(n+1)=n!.
+\]
+并且 $\displaystyle\lim_{s\to0^+}\Gamma(s)=+\infty$。
+\end{proposition}
+\begin{proof}
+分部积分，得到
+\begin{align*}
+\Gamma(s+1)
+&=-\int_0^{+\infty}x^s\,\dd(e^{-x})\\
+&=\left[-x^se^{-x}\right]_0^{+\infty}
++s\int_0^{+\infty}x^{s-1}e^{-x}\,\dd x\\
+&=s\Gamma(s).
+\end{align*}
+这里 $s>0$ 保证两端的边界项都为零。又因为 $\displaystyle \Gamma(1)=\int_0^{+\infty}e^{-x}\,\dd x=1$，递推可得 $\Gamma(n+1)=n!$。
+
+由 $\Gamma$ 在 $1$ 处连续，$\Gamma(s+1)\to1$，故
+\[
+\Gamma(s)=\frac{\Gamma(s+1)}s\longrightarrow+\infty
+\qquad(s\to0^+).
+\]
+\end{proof}
+
+\begin{proposition}[其他表示]
+对 $s>0$，有
+\begin{enumerate}
+\item $\displaystyle\Gamma(s)=2\int_0^{+\infty}t^{2s-1}e^{-t^2}\,\dd t$，特别地 $\Gamma(1/2)=\sqrt\pi$；
+\item 对 $\alpha>0$，$\displaystyle\Gamma(s)=\alpha^s\int_0^{+\infty}t^{s-1}e^{-\alpha t}\,\dd t$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item 在定义式中作 $x=t^2$，即得第一式。令 $s=1/2$，由前面重积分一章中求得的 Poisson 积分，
+\[
+\Gamma\left(\frac12\right)=2\int_0^{+\infty}e^{-t^2}\,\dd t=\sqrt\pi.
+\]
+\item 作换元 $x=\alpha t$，有 $x^{s-1}\dd x=\alpha^st^{s-1}\dd t$，代入即得。
+\end{enumerate}
+\end{proof}
+
+\subsection*{Gamma 函数的实变量延拓}
+对于 $s\notin\{0,-1,-2,\ldots\}$，选取整数 $m\ge1$，使 $s+m>0$，定义
+\[
+\Gamma(s)=\frac{\Gamma(s+m)}{s(s+1)\cdots(s+m-1)}.
+\]
+这里分子已经由 Euler 积分定义。由正参数处的递推公式，将 $m$ 换成 $m+1$ 时分子、分母同时多出因子 $s+m$，故结果不变。因此这个定义与 $m$ 的选取无关，并在 $s>0$ 时与原定义一致。
+
+这样把 Gamma 函数延拓到 $\mathbb R\setminus\{0,-1,-2,\ldots\}$ 上；在这个定义域内它仍光滑，并满足 $\Gamma(s+1)=s\Gamma(s)$。对于每个非负整数 $n$，由递推公式及 $\Gamma(1)=1$，
+\[
+\lim_{s\to-n}(s+n)\Gamma(s)=\frac{(-1)^n}{n!}.
+\]
+所以非正整数都是竖直渐近线所在位置，趋近方向不同时，函数值的无穷符号应由上式判断。
+\begin{center}
+\includegraphics[width=0.76\linewidth]{figure/P2/gamma_real_extension.png}
+\end{center}
+
+\subsection*{Beta 函数与 Gamma 函数的关系}
+\begin{theorem}\label{thm:p2c5-beta-gamma}
+对于 $p,q>0$，
+\[
+B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\]
+\end{theorem}
+\begin{proof}
+由 Gamma 函数的平方换元表示，
+\[
+\Gamma(p)=2\int_0^{+\infty}u^{2p-1}e^{-u^2}\,\dd u,
+\qquad
+\Gamma(q)=2\int_0^{+\infty}v^{2q-1}e^{-v^2}\,\dd v.
+\]
+两个积分均收敛，且被积函数非负，所以将乘积化为第一象限上的反常二重积分，并作极坐标变换 $u=r\cos\theta,v=r\sin\theta$，得到
+\begin{align*}
+\Gamma(p)\Gamma(q)
+&=4\iint_{u>0,\,v>0}u^{2p-1}v^{2q-1}e^{-(u^2+v^2)}\,\dd u\dd v\\
+&=4\int_0^{\pi/2}\int_0^{+\infty}
+r^{2(p+q)-1}e^{-r^2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\dd r\dd\theta\\
+&=\left[2\int_0^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\dd\theta\right]
+\left[2\int_0^{+\infty}r^{2(p+q)-1}e^{-r^2}\,\dd r\right]\\
+&=B(p,q)\Gamma(p+q).
+\end{align*}
+由于 $\Gamma(p+q)>0$，两边除以它即得结论。
+\end{proof}
+
+\begin{theorem}[Legendre 公式]
+当 $s>0$ 时，
+\[
+\Gamma(s)\Gamma\left(s+\frac12\right)
+=\frac{\sqrt\pi}{2^{2s-1}}\Gamma(2s).
+\]
+\end{theorem}
+\begin{proof}
+将 $B(s,s)$ 的积分在 $1/2$ 处分开，再用对称性，得到
+\begin{align*}
+B(s,s)
+&=2\int_0^{1/2}[x(1-x)]^{s-1}\,\dd x\\
+&=2\int_0^{1/2}\left[\frac14-\left(\frac12-x\right)^2\right]^{s-1}\,\dd x.
+\end{align*}
+作换元 $\frac12-x=\frac12\sqrt t$，有
+\[
+B(s,s)=\frac1{2^{2s-1}}\int_0^1t^{-1/2}(1-t)^{s-1}\,\dd t
+=\frac1{2^{2s-1}}B\left(\frac12,s\right).
+\]
+利用定理~\ref{thm:p2c5-beta-gamma}，得到
+\[
+\frac{\Gamma(s)^2}{\Gamma(2s)}
+=\frac1{2^{2s-1}}\frac{\Gamma(1/2)\Gamma(s)}{\Gamma(s+1/2)}.
+\]
+将 $\Gamma(1/2)=\sqrt\pi$ 代入并整理，即得结论。
+\end{proof}
+
+\subsection*{余元公式}
+\begin{lemma}\label{lem:p2c5-endpoint-limit-integral}
+设连续函数列 $u_n$ 在 $[a,b)$ 上逐点收敛于 $u$，并满足：
+\begin{enumerate}
+\item 存在可积的非负函数 $\varphi$，使 $0\le u_n(x)\le\varphi(x)$；
+\item 对每个 $0<\eta<b-a$，$u_n$ 在 $[a,b-\eta]$ 上一致收敛于 $u$。
+\end{enumerate}
+则 $u$ 的瑕积分收敛，且
+\[
+\lim_{n\to\infty}\int_a^b u_n(x)\,\dd x=\int_a^b u(x)\,\dd x.
+\]
+左端为瑕点或两端均为瑕点时，相应结论也成立。
+\end{lemma}
+\begin{proof}
+由逐点极限，$0\le u\le\varphi$。又由每个内截区间上的一致收敛，$u$ 在这些区间上连续。因此由比较判别法，$u$ 的瑕积分收敛。
+
+给定 $\varepsilon>0$，由 $\varphi$ 可积，取 $\eta>0$，使
+\[
+\int_{b-\eta}^b\varphi(x)\,\dd x<\frac\varepsilon3.
+\]
+于是 $u_n$ 与 $u$ 在该尾部的积分都小于 $\varepsilon/3$。固定这个 $\eta$，再由内截区间上的一致收敛，取 $N$，使当 $n>N$ 时，
+\[
+\left|\int_a^{b-\eta}[u_n(x)-u(x)]\,\dd x\right|<\frac\varepsilon3.
+\]
+将积分分成两段，得到
+\begin{align*}
+\left|\int_a^b u_n-\int_a^b u\right|
+&\le\left|\int_a^{b-\eta}(u_n-u)\right|
++\int_{b-\eta}^b u_n+\int_{b-\eta}^b u\\
+&<\varepsilon.
+\end{align*}
+所以积分与极限可以交换。若瑕点在左端，反向截取区间即可；若两端均为瑕点，先截去两端，使两端控制函数的积分之和小于 $\varepsilon/3$，再在中间闭区间使用同一估计。
+\end{proof}
+
+\begin{theorem}[余元公式]
+当 $0<s<1$ 时，
+\[
+\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s}.
+\]
+\end{theorem}
+\begin{proof}
+由 Beta 函数与 Gamma 函数的关系，
+\[
+\Gamma(s)\Gamma(1-s)=B(s,1-s)
+=\int_0^{+\infty}\frac{t^{s-1}}{1+t}\,\dd t.
+\]
+先看 $0<t<1$，令
+\[
+u_N(t)=t^{s-1}\sum_{n=0}^N(-t)^n
+=t^{s-1}\frac{1-(-t)^{N+1}}{1+t}.
+\]
+几何级数的部分和满足 $0\le u_N(t)\le t^{s-1}$；$t^{s-1}$ 在 $(0,1)$ 上可积，而且 $u_N$ 在任意闭区间 $[\eta,1-\eta]\subset(0,1)$ 上一致收敛于 $t^{s-1}/(1+t)$。由引理~\ref{lem:p2c5-endpoint-limit-integral} 的两端瑕积分形式，
+\begin{align*}
+\int_0^1\frac{t^{s-1}}{1+t}\,\dd t
+&=\lim_{N\to\infty}\sum_{n=0}^N(-1)^n\int_0^1t^{s+n-1}\,\dd t\\
+&=\sum_{n=0}^{\infty}\frac{(-1)^n}{s+n}.
+\end{align*}
+在另一段中作 $t=1/u$，得到
+\[
+\int_1^{+\infty}\frac{t^{s-1}}{1+t}\,\dd t
+=\int_0^1\frac{u^{-s}}{1+u}\,\dd u
+=\sum_{n=0}^{\infty}\frac{(-1)^n}{1-s+n}.
+\]
+后一等式将前面的论证中的 $s$ 换成 $1-s$ 即得。将第二列重编号后，在有限部分和中合并；重编号产生的末项趋于零，所以取极限得到
+\begin{align*}
+\Gamma(s)\Gamma(1-s)
+&=\frac1s+\sum_{n=1}^{\infty}(-1)^n
+\left(\frac1{s+n}+\frac1{s-n}\right)\\
+&=\frac\pi{\sin\pi s}.
+\end{align*}
+最后一步使用下面的引理；合并后的括号项为 $2s/(s^2-n^2)$，其级数绝对收敛。
+\end{proof}
+
+\begin{lemma}\label{lem:p2c5-cosecant-expansion}
+对 $0<x<1$，有
+\[
+\frac\pi{\sin\pi x}
+=\frac1x+\sum_{n=1}^{\infty}(-1)^n
+\left(\frac1{x-n}+\frac1{x+n}\right).
+\]
+\end{lemma}
+\begin{proof}
+由第一部分无穷乘积一节已经证明的正弦函数乘积公式，
+\[
+\sin u=u\prod_{n=1}^{\infty}\left(1-\frac{u^2}{n^2\pi^2}\right).
+\]
+在 $0<u<\pi$ 时各因子为正，可以取对数：
+\[
+\ln\sin u=\ln u+\sum_{n=1}^{\infty}\ln\left(1-\frac{u^2}{n^2\pi^2}\right).
+\]
+在任意内闭区间 $[\delta,\pi-\delta]$ 上，右侧各项导数从 $n\ge2$ 起可被 $C/n^2$ 控制，故导数级数一致收敛。由函数项级数的逐项求导定理，
+\begin{align*}
+\cot u
+&=\frac1u+\sum_{n=1}^{\infty}\frac{2u}{u^2-n^2\pi^2}\\
+&=\frac1u+\sum_{n=1}^{\infty}
+\left(\frac1{u-n\pi}+\frac1{u+n\pi}\right).
+\end{align*}
+对 $0<v<\pi/2$，将 $u=\pi/2-v$ 代入，利用 $\tan v=\cot(\pi/2-v)$，按有限部分和整理后得到
+\[
+\tan v=\sum_{n=1}^{\infty}
+\left[\frac1{(2n-1)\pi/2-v}-\frac1{(2n-1)\pi/2+v}\right].
+\]
+这里有限部分和整理时多出的一项为 $1/((N+1/2)\pi-v)$，它在 $N\to\infty$ 时趋于零。
+
+再用恒等式 $\displaystyle\frac1{\sin u}=\frac12\left(\tan\frac u2+\cot\frac u2\right)$，有
+\begin{align*}
+\frac1{\sin u}
+&=\frac1u+\sum_{n=1}^{\infty}
+\left(\frac1{u-2n\pi}+\frac1{u+2n\pi}\right)\\
+&\quad-\sum_{n=1}^{\infty}
+\left(\frac1{u-(2n-1)\pi}+\frac1{u+(2n-1)\pi}\right)\\
+&=\frac1u+\sum_{n=1}^{\infty}(-1)^n
+\left(\frac1{u-n\pi}+\frac1{u+n\pi}\right).
+\end{align*}
+两列括号项的级数均绝对收敛，故可以这样交错合并。最后令 $u=\pi x$，两边乘以 $\pi$，即得所需公式。
+\end{proof}
+
+\subsection*{Stirling 公式}
+\begin{theorem}[Stirling 公式]
+对任意 $s>0$，存在 $\theta=\theta(s)\in(0,1)$，使
+\[
+\Gamma(s+1)=\sqrt{2\pi s}\left(\frac se\right)^s
+e^{\theta/(12s)}.
+\]
+特别地，对正整数 $n$，有
+\[
+n!=\sqrt{2\pi n}\left(\frac ne\right)^n e^{\theta_n/(12n)},
+\qquad0<\theta_n<1.
+\]
+\end{theorem}
+% 原图只列出 Stirling 公式。以下补写余项积分证明，使用第一部分已证明的整数 Stirling 渐近式。
+\begin{proof}
+先将整数的 Stirling 渐近式推广到实参数。令 $h(s)=\ln\Gamma(s)$。由 Gamma 导数公式和 Cauchy--Schwarz 不等式，
+\[
+\Gamma'(s)^2
+\le\left[\int_0^{+\infty}x^{s-1}e^{-x}\,\dd x\right]
+\left[\int_0^{+\infty}x^{s-1}e^{-x}(\ln x)^2\,\dd x\right]
+=\Gamma(s)\Gamma''(s).
+\]
+因此 $h''\ge0$，$h$ 是凸函数。对 $n\ge1$、$0\le u\le1$，由凸函数割线斜率的单调性及递推公式，
+\[
+\ln(n!)+u\ln n
+\le\ln\Gamma(n+u+1)
+\le\ln(n!)+u\ln(n+1).
+\]
+记
+\[
+M(s)=\left(s+\frac12\right)\ln s-s+\frac12\ln(2\pi).
+\]
+由于 $M'(s)=\ln s+1/(2s)$，当 $0\le u\le1$ 时，$M(n+u)-M(n)=u\ln n+O(1/n)$，且误差关于 $u$ 一致。结合第一部分的整数 Stirling 公式，得到
+\[
+\ln\Gamma(s+1)-M(s)\longrightarrow0
+\qquad(s\to+\infty).
+\]
+
+为估计余项，定义
+\[
+q(t)=\frac1t\left(\frac1{e^t-1}-\frac1t+\frac12\right),
+\qquad t>0.
+\]
+下面两个正项级数给出所需界：
+\begin{align*}
+(t-2)e^t+t+2
+&=\sum_{n=3}^{\infty}\frac{n-2}{n!}t^n>0,\\
+(t^2-6t+12)e^t-(t^2+6t+12)
+&=\sum_{n=5}^{\infty}\frac{(n-3)(n-4)}{n!}t^n>0.
+\end{align*}
+分别除以相应的正分母并整理，便得
+\[
+0<q(t)<\frac1{12}.
+\]
+所以对 $s>0$，积分
+\[
+R(s)=\int_0^{+\infty}e^{-st}q(t)\,\dd t
+\]
+收敛，且 $0<R(s)<1/(12s)$。
+
+令 $\varphi(t)=(1-e^{-t})/t$。直接求导可得
+\[
+(e^{-t}-1)q(t)=-\varphi'(t)-\frac12\varphi(t).
+\]
+又因为 $\varphi(0^+)=1$，分部积分得到
+\begin{align*}
+R(s+1)-R(s)
+&=1-\left(s+\frac12\right)\int_0^{+\infty}e^{-st}\varphi(t)\,\dd t.
+\end{align*}
+由 $\displaystyle \varphi(t)=\int_0^1e^{-vt}\,\dd v$，可在积分号下积分，算得
+\[
+\int_0^{+\infty}e^{-st}\varphi(t)\,\dd t
+=\int_0^1\frac{\dd v}{s+v}=\ln\left(1+\frac1s\right).
+\]
+因此
+\[
+R(s+1)-R(s)=1-\left(s+\frac12\right)\ln\left(1+\frac1s\right).
+\]
+另一方面，直接计算 $M(s+1)-M(s)$，结合 Gamma 递推公式可知
+\[
+D(s):=\ln\Gamma(s+1)-M(s)-R(s)
+\]
+满足 $D(s+1)=D(s)$。由于前面已证 $\ln\Gamma(s+1)-M(s)\to0$，而 $R(s)\to0$，故 $D(s)\to0$（$s\to+\infty$）。对任意固定的 $s>0$，令整数 $n\to\infty$，有 $D(s)=D(s+n)\to0$，所以 $D(s)=0$。
+
+于是 $\ln\Gamma(s+1)=M(s)+R(s)$。取 $\theta(s)=12sR(s)\in(0,1)$，两边取指数即得所述公式；令 $s=n$，再用 $\Gamma(n+1)=n!$，便得整数形式。
+\end{proof}

@@ -196,7 +196,8 @@
 章入口：[chapter5.tex](part2/chapter5.tex)
 
 - 5.1 含参变量的常义积分 — [section01.tex](part2/chapter05/section01.tex)
-- 5.2 含参变量的反常积分 — [section02.tex](part2/chapter05/section02.tex)（已录至一致收敛判别法及连续性）
+- 5.2 含参变量的反常积分 — [section02.tex](part2/chapter05/section02.tex)（含一致收敛判别、连续性、积分与求导）
+- 5.3 Euler 积分 — [section03.tex](part2/chapter05/section03.tex)
 
 ## 第四部分：Fourier 分析 / chapter1：Fourier级数的基本性质
 

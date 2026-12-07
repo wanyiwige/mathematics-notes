@@ -1,6 +1,7 @@
 % !TEX root = ../../../main.tex
 % 第二部分第五章第二节：含参变量的反常积分
 % 来源：“数学题解题过程/Page2.png”及“Page1等2项文件/Page1.png、Page2.png”。
+% 续写来源：“Page1等3项文件/Page1.png”。
 \section{含参变量的反常积分}
 
 \subsection*{收敛与收敛域}
@@ -487,3 +488,197 @@ I(y)=\sum_{n=1}^{\infty}u_n(y)
 \]
 在 $[c,d]$ 上连续。
 \end{proof}
+
+\subsection*{积分号下积分}
+\begin{theorem}
+设 $f(x,y)$ 在 $[a,+\infty)\times[c,d]$ 上连续，且
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上一致收敛，则 $I$ 在 $[c,d]$ 上可积，并且
+\[
+\int_c^d\left[\int_a^{+\infty}f(x,y)\,\dd x\right]\,\dd y
+=\int_a^{+\infty}\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
+\]
+\end{theorem}
+\begin{proof}
+取 $a_0=a<a_1<a_2<\cdots$，使 $a_n\to+\infty$，令
+\[
+u_n(y)=\int_{a_{n-1}}^{a_n}f(x,y)\,\dd x.
+\]
+由引理~\ref{lem:p2c5-integral-to-series}，级数 $\displaystyle\sum_{n=1}^{\infty}u_n(y)$ 在 $[c,d]$ 上一致收敛于 $I(y)$，而每个 $u_n$ 都连续。因此 $I$ 连续、可积，并可逐项积分，得到
+\begin{align*}
+\int_c^d I(y)\,\dd y
+&=\int_c^d\sum_{n=1}^{\infty}u_n(y)\,\dd y\\
+&=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\dd y\\
+&=\sum_{n=1}^{\infty}\int_{a_{n-1}}^{a_n}
+\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
+\end{align*}
+还需说明最后的分段级数确实给出反常积分。由一致收敛的 Cauchy 条件，对任意 $\varepsilon>0$，当 $B>A>A_0$ 时，对所有 $y\in[c,d]$ 有
+\[
+\left|\int_A^B f(x,y)\,\dd x\right|<\frac\varepsilon{d-c}.
+\]
+在有限矩形上交换积分次序，便有
+\begin{align*}
+\left|\int_A^B\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x\right|
+&=\left|\int_c^d\left[\int_A^B f(x,y)\,\dd x\right]\,\dd y\right|\\
+&<\varepsilon.
+\end{align*}
+所以右端反常积分收敛。沿截断点 $a_n$ 取极限，其值正是上面的级数之和，故等式成立。
+\end{proof}
+
+\begin{theorem}[两个无穷积分限的积分次序交换]
+设 $f$ 在 $[a,+\infty)\times[c,+\infty)$ 上连续，并满足：
+\begin{enumerate}
+\item 对每个有限的 $C>c$，$\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 关于 $y\in[c,C]$ 一致收敛；
+\item 对每个有限的 $A>a$，$\displaystyle\int_c^{+\infty}f(x,y)\,\dd y$ 关于 $x\in[a,A]$ 一致收敛；
+\item 下列两个累次积分中至少一个存在且有限：
+\[
+\int_a^{+\infty}\left[\int_c^{+\infty}|f(x,y)|\,\dd y\right]\,\dd x,
+\qquad
+\int_c^{+\infty}\left[\int_a^{+\infty}|f(x,y)|\,\dd x\right]\,\dd y.
+\]
+\end{enumerate}
+则两个有符号的累次反常积分都收敛，且
+\[
+\int_c^{+\infty}\left[\int_a^{+\infty}f(x,y)\,\dd x\right]\,\dd y
+=\int_a^{+\infty}\left[\int_c^{+\infty}f(x,y)\,\dd y\right]\,\dd x.
+\]
+\end{theorem}
+\begin{proof}
+不妨设第三条中的第一个绝对值累次积分有限。记
+\[
+F(A,C)=\int_a^A\left[\int_c^C f(x,y)\,\dd y\right]\,\dd x.
+\]
+在有限矩形上也有 $\displaystyle F(A,C)=\int_c^C\int_a^A f(x,y)\,\dd x\dd y$。
+
+由前一定理及第一、二条，分别得到
+\begin{align*}
+G(C)&:=\int_c^C\left[\int_a^{+\infty}f(x,y)\,\dd x\right]\,\dd y
+=\lim_{A\to+\infty}F(A,C),\\
+H(A)&:=\int_a^A\left[\int_c^{+\infty}f(x,y)\,\dd y\right]\,\dd x
+=\lim_{C\to+\infty}F(A,C).
+\end{align*}
+又因为
+\[
+\left|\int_c^{+\infty}f(x,y)\,\dd y\right|
+\le\int_c^{+\infty}|f(x,y)|\,\dd y,
+\]
+由比较判别法，$H(A)$ 在 $A\to+\infty$ 时有有限极限，记为 $I$。
+
+给定 $\varepsilon>0$，取 $A$ 充分大，使
+\[
+|H(A)-I|<\varepsilon,
+\qquad
+\int_A^{+\infty}\left[\int_c^{+\infty}|f(x,y)|\,\dd y\right]\,\dd x<\varepsilon.
+\]
+对任意 $C>c$ 和 $A'>A$，有
+\[
+|F(A',C)-F(A,C)|
+\le\int_A^{A'}\int_c^C|f(x,y)|\,\dd y\dd x<\varepsilon.
+\]
+令 $A'\to+\infty$，得到 $|G(C)-F(A,C)|\le\varepsilon$。固定这个 $A$，再由 $F(A,C)\to H(A)$，取 $C_0$，使当 $C>C_0$ 时 $|F(A,C)-H(A)|<\varepsilon$。于是
+\begin{align*}
+|G(C)-I|
+&\le|G(C)-F(A,C)|+|F(A,C)-H(A)|+|H(A)-I|\\
+&<3\varepsilon.
+\end{align*}
+故 $G(C)\to I$，两个累次积分相等。若第三条中有限的是另一个绝对值累次积分，交换 $x,y$ 的地位作同样的论证。
+\end{proof}
+
+\subsection*{积分号下求导}
+\begin{theorem}\label{thm:p2c5-improper-differentiation}
+设 $f,f_y$ 在 $[a,+\infty)\times[c,d]$ 上连续。若 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 对每个 $y\in[c,d]$ 都收敛，而 $\displaystyle\int_a^{+\infty}f_y(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛，则
+\[
+I(y)=\int_a^{+\infty}f(x,y)\,\dd x
+\]
+在 $[c,d]$ 上可导，且
+\[
+I'(y)=\int_a^{+\infty}f_y(x,y)\,\dd x.
+\]
+端点处取相应的单侧导数。
+\end{theorem}
+\begin{proof}
+令 $\displaystyle\varphi(y)=\int_a^{+\infty}f_y(x,y)\,\dd x$。由一致收敛积分的连续性，$\varphi$ 在 $[c,d]$ 上连续。再由积分号下积分定理，
+\begin{align*}
+\int_c^y\varphi(t)\,\dd t
+&=\int_c^y\left[\int_a^{+\infty}f_y(x,t)\,\dd x\right]\,\dd t\\
+&=\int_a^{+\infty}\left[\int_c^y f_y(x,t)\,\dd t\right]\,\dd x\\
+&=\int_a^{+\infty}[f(x,y)-f(x,c)]\,\dd x\\
+&=I(y)-I(c).
+\end{align*}
+最后一步使用了两个反常积分都收敛。由于 $\varphi$ 连续，对上式关于 $y$ 求导，由 Newton--Leibniz 公式得到 $I'(y)=\varphi(y)$。
+\end{proof}
+
+\begin{example}
+确定函数 $\displaystyle I(\alpha)=\int_0^{+\infty}\frac{\ln(1+x^3)}{x^\alpha}\,\dd x$ 的定义域和连续范围。
+\end{example}
+\begin{solution}
+在 $x=1$ 处分开积分，记
+\[
+I_1(\alpha)=\int_0^1\frac{\ln(1+x^3)}{x^\alpha}\,\dd x,
+\qquad I_2(\alpha)=\int_1^{+\infty}\frac{\ln(1+x^3)}{x^\alpha}\,\dd x.
+\]
+当 $x\to0^+$ 时，$\ln(1+x^3)\sim x^3$，所以 $I_1$ 收敛当且仅当 $3-\alpha>-1$，即 $\alpha<4$。
+
+当 $x\ge1$ 时，$3\ln x\le\ln(1+x^3)\le\ln2+3\ln x$。若 $\alpha>1$，右侧除以 $x^\alpha$ 后可积；若 $\alpha\le1$，左侧除以 $x^\alpha$ 后的积分发散。因此 $I_2$ 收敛当且仅当 $\alpha>1$，$I$ 的定义域为 $(1,4)$。
+
+取任意闭区间 $[\alpha_0,\alpha_1]\subset(1,4)$。在 $0<x\le1$ 时，
+\[
+0\le\frac{\ln(1+x^3)}{x^\alpha}
+\le\frac{\ln(1+x^3)}{x^{\alpha_1}},
+\]
+而右端在 $(0,1]$ 上可积，所以由 Weierstrass 判别法，$I_1$ 关于 $\alpha\in[\alpha_0,\alpha_1]$ 一致收敛。其有限截断积分连续，一致极限也连续，故 $I_1$ 连续。
+
+在 $x\ge1$ 时，有
+\[
+0\le\frac{\ln(1+x^3)}{x^\alpha}
+\le\frac{\ln(1+x^3)}{x^{\alpha_0}},
+\]
+右端在 $[1,+\infty)$ 上可积，故 $I_2$ 也在该参数闭区间上一致收敛，并且连续。于是 $I=I_1+I_2$ 在 $(1,4)$ 内的任意闭子区间上连续，即在整个 $(1,4)$ 上连续。
+\end{solution}
+
+\begin{example}[Dirichlet 积分]
+计算 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\dd x$。
+\end{example}
+\begin{solution}
+引入收敛因子，令
+\[
+I(\alpha)=\int_0^{+\infty}e^{-\alpha x}\frac{\sin x}{x}\,\dd x,
+\qquad\alpha\ge0.
+\]
+被积函数在 $x=0$ 处补定义为 $1$ 后连续。对于 $x\ge1$，$\sin x$ 的截断积分有统一的界 $2$，而 $g(x,\alpha)=e^{-\alpha x}/x$ 关于 $x$ 单调不增，且
+\[
+0\le g(x,\alpha)\le\frac1x\longrightarrow0
+\]
+关于所有 $\alpha\ge0$ 一致成立。由 Dirichlet 判别法，积分的尾部关于 $\alpha\ge0$ 一致收敛；有限区间上的积分连续。因此 $I$ 在 $[0,+\infty)$ 上连续，特别地
+\[
+\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=I(0)=\lim_{\alpha\to0^+}I(\alpha).
+\]
+为求 $I(\alpha)$，先固定任意 $\alpha_0>0$。当 $\alpha\ge\alpha_0$ 时，
+\[
+\left|\frac\partial{\partial\alpha}
+\left(e^{-\alpha x}\frac{\sin x}{x}\right)\right|
+=|e^{-\alpha x}\sin x|\le e^{-\alpha_0 x}.
+\]
+右端在 $[0,+\infty)$ 上可积，故导数的反常积分一致收敛。由定理~\ref{thm:p2c5-improper-differentiation}，对于 $\alpha>0$，
+\begin{align*}
+I'(\alpha)
+&=-\int_0^{+\infty}e^{-\alpha x}\sin x\,\dd x\\
+&=\left.\frac{e^{-\alpha x}(\alpha\sin x+\cos x)}{1+\alpha^2}\right|_0^{+\infty}
+=-\frac1{1+\alpha^2}.
+\end{align*}
+对 $\alpha$ 积分，得到 $I(\alpha)=-\arctan\alpha+C$。又因为
+\[
+|I(\alpha)|\le\int_0^{+\infty}e^{-\alpha x}\,\dd x=\frac1\alpha,
+\]
+故 $I(\alpha)\to0$（$\alpha\to+\infty$），从而 $C=\pi/2$。最后令 $\alpha\to0^+$，得到
+\[
+\boxed{\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=\frac\pi2.}
+\]
+\end{solution}
+定义符号函数为 $\operatorname{sgn}(x)=1$（$x>0$）、$0$（$x=0$）、$-1$（$x<0$）。当 $x>0$ 时作换元 $u=xt$，当 $x<0$ 时再使用正弦函数的奇性，得到
+\[
+\operatorname{sgn}(x)=\frac2\pi\int_0^{+\infty}\frac{\sin(xt)}t\,\dd t,
+\qquad x\in\mathbb R.
+\]
