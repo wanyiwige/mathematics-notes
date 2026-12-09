@@ -2340,3 +2340,333 @@ P(A\cap B)=0<P(A)P(B).
 这与独立性要求矛盾，所以 $X,Y$ 不独立。
 \end{proof}
 \end{example}
+
+\subsection*{高阶矩}
+
+\begin{mydefinition}{原点矩与中心矩}{higher-moments}
+设 $X$ 为实值随机变量，$k$ 为正整数。若 $E[X^k]$ 存在，则称它为 $X$ 的 $k$ 阶\textbf{原点矩}，简称 $k$ 阶矩。若 $EX$ 有限且 $E[(X-EX)^k]$ 存在，则称后者为 $X$ 的 $k$ 阶\textbf{中心矩}。
+\end{mydefinition}
+
+\begin{mytheorem}{Hölder 不等式}{holder-inequality}
+设 $p,q>1$，$1/p+1/q=1$，且 $E|\xi|^p<+\infty$、$E|\eta|^q<+\infty$。则
+\[
+E|\xi\eta|\leq(E|\xi|^p)^{1/p}(E|\eta|^q)^{1/q}.
+\]
+特别地，当 $p=q=2$ 时，
+\[
+E|\xi\eta|\leq(E|\xi|^2)^{1/2}(E|\eta|^2)^{1/2}.
+\]
+\end{mytheorem}
+
+\begin{proof}
+记 $A=E|\xi|^p$、$B=E|\eta|^q$。若 $A=0$ 或 $B=0$，则相应变量几乎处处为零，故 $E|\xi\eta|=0$，结论成立。
+
+若 $A,B>0$，由对数函数的凹性，对 $x,y>0$，
+\[
+\frac1p\log x+\frac1q\log y
+\leq\log\left(\frac{x}{p}+\frac{y}{q}\right).
+\]
+取指数并由连续性推广至 $x,y\geq0$，得到
+\[
+x^{1/p}y^{1/q}\leq\frac{x}{p}+\frac{y}{q}.
+\]
+代入 $x=|\xi|^p/A$、$y=|\eta|^q/B$，得
+\[
+\frac{|\xi\eta|}{A^{1/p}B^{1/q}}
+\leq\frac{|\xi|^p}{pA}+\frac{|\eta|^q}{qB}.
+\]
+两边取期望，右侧为 $1/p+1/q=1$，因此
+\[
+E|\xi\eta|\leq A^{1/p}B^{1/q}.
+\]
+\end{proof}
+
+\begin{example}[二阶矩与可积性]
+若 $E[X^2]<+\infty$，由 Hölder 不等式取 $\xi=X$、$\eta=1$，得
+\[
+E|X|\leq(E[X^2])^{1/2}(E1)^{1/2}=(E[X^2])^{1/2}<+\infty.
+\]
+所以 $X$ 可积。结合方差计算公式及其证明，$X$ 可积时，方差有限当且仅当 $E[X^2]<+\infty$。
+\end{example}
+\subsection*{条件期望}
+
+\begin{mydefinition}{条件期望}{conditional-expectation-given-value}
+设 $X,Y$ 为随机变量。
+\begin{enumerate}
+\item 若 $(X,Y)$ 为二维离散型随机变量，$X$ 的可能取值为 $x_i$，$Y$ 的可能取值为 $y_j$，则当 $P(Y=y_j)>0$ 且下面的级数绝对收敛时，定义
+\[
+E(X\mid Y=y_j):=\sum_i x_iP(X=x_i\mid Y=y_j).
+\]
+同样，当 $P(X=x_i)>0$ 且相应级数绝对收敛时，定义
+\[
+E(Y\mid X=x_i):=\sum_j y_jP(Y=y_j\mid X=x_i).
+\]
+\item 若 $(X,Y)$ 有联合密度 $f(x,y)$，边缘密度分别为 $f_X,f_Y$，则当 $f_Y(y)>0$ 且相应积分绝对收敛时，定义
+\[
+E(X\mid Y=y):=\int_{\mathbb R}x f_{X\mid Y}(x\mid y)\,\mathrm dx,
+\qquad f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}.
+\]
+同样，当 $f_X(x)>0$ 且相应积分绝对收敛时，定义
+\[
+E(Y\mid X=x):=\int_{\mathbb R}y f_{Y\mid X}(y\mid x)\,\mathrm dy,
+\qquad f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}.
+\]
+\end{enumerate}
+\end{mydefinition}
+
+\textbf{注：}\quad 当 $X$ 可积时，上述关于 $X$ 的条件期望在 $Y$ 的分布意义下几乎处处存在。连续型情形中单点条件概率通常不能用概率之比定义；条件密度及其积分只需在 $Y$ 的分布意义下几乎处处确定。非负随机变量的条件期望也可取 $+\infty$。
+
+\begin{example}[讲义例4.83]
+设 $X,Y$ 相互独立，分别服从参数为 $\lambda_1,\lambda_2>0$ 的泊松分布。求 $E(X\mid X+Y=n)$，其中 $n=0,1,2,\ldots$。
+\begin{proof}
+由独立性，$X+Y$ 服从参数为 $\lambda_1+\lambda_2$ 的泊松分布。对 $k=0,\ldots,n$，
+\begin{align*}
+P(X=k\mid X+Y=n)
+&=\frac{P(X=k)P(Y=n-k)}{P(X+Y=n)}\\
+&=\binom nk\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\end{align*}
+因此条件分布为二项分布，其期望为
+\[
+E(X\mid X+Y=n)=\frac{n\lambda_1}{\lambda_1+\lambda_2}.
+\]
+\end{proof}
+\end{example}
+
+\begin{example}[讲义例4.84]
+设 $X_1,X_2$ 独立同分布于参数为 $\lambda>0$ 的指数分布。求给定 $X_1+X_2=t>0$ 时 $X_1$ 的条件密度与条件期望。
+\begin{proof}
+记 $T=X_1+X_2$。作变换 $(X_1,X_2)\mapsto(X_1,T)$，其逆变换的雅可比行列式绝对值为 $1$，故
+\[
+f_{X_1,T}(u,t)=\lambda^2e^{-\lambda t},\quad 0<u<t,
+\qquad f_T(t)=\lambda^2te^{-\lambda t},\quad t>0.
+\]
+于是，对 $t>0$，
+\[
+f_{X_1\mid T}(u\mid t)=\begin{cases}1/t,&0<u<t,\\0,&\text{其他},\end{cases}
+\qquad E(X_1\mid T=t)=\int_0^t\frac ut\,\mathrm du=\frac t2.
+\]
+即条件分布为 $U(0,t)$。
+\end{proof}
+\end{example}
+
+\begin{mydefinition}{给定随机变量的条件期望}{conditional-expectation-random-variable}
+设 $X$ 可积。若可积随机变量 $Z$ 是 $Y$ 的博雷尔函数，即 $Z=m(Y)$，并且对每个博雷尔集 $B\subseteq\mathbb R$ 都有
+\[
+E\bigl[Z\mathbf 1_{\{Y\in B\}}\bigr]
+=E\bigl[X\mathbf 1_{\{Y\in B\}}\bigr],
+\]
+则称 $Z$ 为给定 $Y$ 条件下 $X$ 的\textbf{条件期望}，记作 $E(X\mid Y)$。
+\end{mydefinition}
+
+\textbf{注：}\quad 条件期望存在且在几乎处处相等的意义下唯一；这是条件期望的存在唯一性定理。对非负 $X$，亦可通过截断 $X\wedge n$ 的条件期望的极限定义，允许取 $+\infty$。前述离散型或联合密度情形中，取 $m(y)=E(X\mid Y=y)$ 得到上述意义的条件期望；在无关的零概率取值上可任意指定 $m$。计算时先求 $m(y)$，再以 $Y$ 代入，所得等式均理解为几乎处处成立。
+
+\begin{example}[讲义例4.87]
+由例4.83和例4.84，分别有
+\[
+E(X\mid X+Y)=\frac{\lambda_1}{\lambda_1+\lambda_2}(X+Y),
+\qquad
+E(X_1\mid X_1+X_2)=\frac{X_1+X_2}{2},\quad\mathrm{a.e.}
+\]
+\end{example}
+
+\begin{proposition}{条件期望的基本性质}{conditional-expectation-properties}
+下列等式均在几乎处处意义下成立。
+\begin{enumerate}
+\item 若 $X_1,\ldots,X_n$ 可积，$a_1,\ldots,a_n,b$ 为常数，则
+\[
+E\left(\sum_{i=1}^na_iX_i+b\,\middle|\,Y\right)
+=\sum_{i=1}^na_iE(X_i\mid Y)+b.
+\]
+\item 若 $g,h$ 为博雷尔函数，$g(X)$ 与 $g(X)h(Y)$ 均可积，则
+\[
+E(g(X)h(Y)\mid Y)=h(Y)E(g(X)\mid Y).
+\]
+\item 若 $X$ 与 $Y$ 独立且 $g(X)$ 可积，则
+\[
+E(g(X)\mid Y)=E g(X).
+\]
+特别地，$X$ 可积时 $E(X\mid Y)=EX$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item 右端是 $Y$ 的可积函数。对任意博雷尔集 $B$，由期望的线性性与条件期望的定义，
+\begin{align*}
+E\left[\left(\sum_{i=1}^na_iE(X_i\mid Y)+b\right)\mathbf 1_{\{Y\in B\}}\right]
+&=\sum_{i=1}^na_iE[X_i\mathbf 1_{\{Y\in B\}}]+bP(Y\in B)\\
+&=E\left[\left(\sum_{i=1}^na_iX_i+b\right)\mathbf 1_{\{Y\in B\}}\right].
+\end{align*}
+由唯一性得到结论。
+\item 记 $Z=E(g(X)\mid Y)$。先设 $h$ 为有界简单函数，由定义对各指标函数逐项计算，可得对任意博雷尔集 $B$，
+\[
+E[h(Y)Z\mathbf 1_{\{Y\in B\}}]
+=E[h(Y)g(X)\mathbf 1_{\{Y\in B\}}].
+\]
+由有界简单函数逼近及支配收敛，此式对任意有界博雷尔函数 $h$ 成立。
+
+对一般 $h$，令 $A_k=\{|h(Y)|\leq k\}$。对非负可积变量 $|g(X)|$ 的条件期望应用上述有界情形，并用 $|Z|\leq E(|g(X)|\mid Y)$，有
+\[
+E[|h(Y)Z|\mathbf 1_{A_k}]
+\leq E[|h(Y)g(X)|\mathbf 1_{A_k}]
+\leq E|h(Y)g(X)|<\infty.
+\]
+由单调收敛，$h(Y)Z$ 可积。对截断函数 $h\mathbf 1_{\{|h|\leq k\}}$ 使用上式中的等式，再令 $k\to\infty$，由支配收敛得到定义中的积分恒等式，故结论成立。这里的界 $|E(W\mid Y)|\leq E(|W|\mid Y)$ 可由 $-|W|\leq W\leq|W|$ 和条件期望的保序性得到；保序性直接由定义对其为负的 $Y$ 事件取期望得到。
+\item 对任意博雷尔集 $B$，由独立性，
+\[
+E[g(X)\mathbf 1_{\{Y\in B\}}]
+=E g(X)\,P(Y\in B)
+=E[(E g(X))\mathbf 1_{\{Y\in B\}}].
+\]
+常量 $E g(X)$ 是 $Y$ 的可积函数，故由定义及唯一性得到结论。
+\end{enumerate}
+\end{proof}
+
+\begin{mytheorem}{全期望公式}{law-of-total-expectation}
+若 $X$ 可积，则
+\[
+EX=E[E(X\mid Y)].
+\]
+若 $m(Y)=E(X\mid Y)$，则当 $Y$ 为离散型变量，取值为 $y_j$ 时，
+\[
+EX=\sum_jm(y_j)P(Y=y_j);
+\]
+当 $Y$ 有密度 $f_Y$ 时，
+\[
+EX=\int_{\mathbb R}m(y)f_Y(y)\,\mathrm dy.
+\]
+这里级数或积分绝对收敛。对非负 $X$，公式也成立，等式两端允许为 $+\infty$。
+\end{mytheorem}
+
+\begin{proof}
+在条件期望的定义中取 $B=\mathbb R$，得到 $EX=E[E(X\mid Y)]$。条件期望可积，故对 $m(Y)$ 按其分布计算期望，分别得到上述级数和积分，且它们绝对收敛。
+
+若 $X\geq0$，对截断变量 $X\wedge n$ 应用已证公式，再令 $n\to\infty$，由单调收敛定理及非负条件期望的截断定义，得到扩展实数意义下的公式。
+\end{proof}
+
+\begin{example}[讲义例4.90]
+矿工身陷有三个门的矿井。走第一条通道需两小时后到达安全地；走第二、第三条通道分别需三小时、五小时后回到原地。设每次回到原地后重新独立地等概率选择一个门，求到达安全地所需的平均时间。
+\begin{proof}
+设 $K$ 为首次选择第一扇门的次数。由各次选择独立，
+\[
+P(K>k)=\left(\frac23\right)^k,\qquad k=0,1,2,\ldots,
+\qquad EK=\sum_{k=0}^\infty P(K>k)=3.
+\]
+故 $K<\infty$ 几乎处处。记所需时间为 $T$，则 $0\leq T\leq5K$，因此 $ET<\infty$。
+
+设 $Y$ 为第一次选择的门。若选第二或第三扇门，回到原地后的独立选择过程与初始过程同分布，故
+\[
+E(T\mid Y=1)=2,\qquad E(T\mid Y=2)=3+ET,\qquad E(T\mid Y=3)=5+ET.
+\]
+由全期望公式，
+\[
+ET=\frac13\bigl[2+(3+ET)+(5+ET)\bigr],
+\qquad ET=10.
+\]
+故平均需要 $10$ 小时。
+\end{proof}
+\end{example}
+
+\begin{example}[讲义例4.91]
+设某超市一天的顾客总数为非负整数值随机变量 $N$，且 $EN^2<\infty$。各顾客消费额 $X_1,X_2,\ldots$ 独立同分布，$EX_i=\mu$，$\operatorname{Var}(X_i)=\sigma^2<\infty$。假设 $N$ 与整个序列 $(X_i)_{i\geq1}$ 独立，记全天营业额 $S=\sum_{i=1}^NX_i$，当 $N=0$ 时令 $S=0$。求 $ES$ 和 $\operatorname{Var}(S)$。
+\begin{proof}
+由序列独立性，对每个 $P(N=n)>0$ 的 $n$，$(X_1,\ldots,X_n)$ 在 $N=n$ 条件下的分布与原分布相同。因此
+\begin{align*}
+E(S\mid N=n)&=\sum_{i=1}^nEX_i=n\mu,\\
+E(S^2\mid N=n)
+&=\sum_{i=1}^nEX_i^2+2\sum_{1\leq i<j\leq n}EX_iX_j\\
+&=n(\sigma^2+\mu^2)+n(n-1)\mu^2
+=n\sigma^2+n^2\mu^2.
+\end{align*}
+这些公式也适用于 $n=0$。由非负变量的全期望公式，
+\[
+ES^2=\sigma^2EN+\mu^2EN^2<\infty.
+\]
+故 $S$ 可积。再用全期望公式，
+\begin{align*}
+ES&=E[E(S\mid N)]=\mu EN,\\
+\operatorname{Var}(S)
+&=ES^2-(ES)^2
+=\sigma^2EN+\mu^2\operatorname{Var}(N).
+\end{align*}
+\end{proof}
+\end{example}
+
+\begin{example}[讲义例4.92]
+设 $U_1,U_2,\ldots$ 独立同分布于 $U(0,1)$，令
+\[
+N=\min\{n\geq1:U_1+\cdots+U_n>1\}.
+\]
+求 $EN$。
+\begin{proof}
+对 $0\leq x\leq1$，令
+\[
+N(x)=\min\{n\geq1:U_1+\cdots+U_n>x\},\qquad m(x)=EN(x).
+\]
+先验证 $m(x)$ 有限。若 $N(x)>n$，则前 $n$ 项之和不超过 $1$，其中大于 $1/2$ 的项至多一项。因此，对 $n\geq1$，
+\[
+P(N(x)>n)\leq P\left(\#\{1\leq i\leq n:U_i>1/2\}\leq1\right)
+=\frac{n+1}{2^n}.
+\]
+右端级数收敛，所以 $N(x)<\infty$ 几乎处处，且由尾和公式，
+\[
+1\leq m(x)=\sum_{n=0}^\infty P(N(x)>n)
+\leq 1+\sum_{n=1}^\infty\frac{n+1}{2^n}<\infty.
+\]
+此上界对 $x\in[0,1]$ 一致成立。
+
+再证明 $m$ 连续。对每个 $n\geq1$，$U_1+\cdots+U_n$ 无原子：由 $U_1$ 与其余各项独立，对其余各项条件化即可知它等于任意固定实数的概率为零。因此 $P(U_1+\cdots+U_n\leq x)$ 关于 $x$ 连续。尾和公式写成
+\[
+m(x)=1+\sum_{n=1}^\infty P(U_1+\cdots+U_n\leq x).
+\]
+由前述一致收敛的级数上界，此级数在 $[0,1]$ 上一致收敛，故 $m$ 连续。
+
+给定 $U_1=y$，当 $y>x$ 时 $N(x)=1$；当 $0<y<x$ 时，余下的独立序列与原序列同分布，故条件期望为 $1+m(x-y)$。端点不影响积分。由全期望公式，
+\begin{align*}
+m(x)&=\int_0^x[1+m(x-y)]\,\mathrm dy+\int_x^1 1\,\mathrm dy\\
+&=1+\int_0^x m(u)\,\mathrm du.
+\end{align*}
+由于 $m$ 连续，微积分基本定理给出 $m'(x)=m(x)$（$0<x<1$），且 $m(0)=1$。因此
+\[
+m(x)=e^x,\quad 0\leq x\leq1,\qquad EN=m(1)=e.
+\]
+\end{proof}
+\end{example}
+
+\begin{mycorollary}{条件期望形式的全概率公式}{conditional-total-probability}
+设 $A$ 为事件，$\mathbf 1_A$ 为其指标变量。若 $Y$ 为离散型随机变量，可能取值为 $y_j$，则
+\[
+P(A)=\sum_{j:P(Y=y_j)>0}P(A\mid Y=y_j)P(Y=y_j).
+\]
+若 $Y$ 有密度 $f_Y$，令 $p(Y)=E(\mathbf 1_A\mid Y)$，则
+\[
+P(A)=\int_{\mathbb R}p(y)f_Y(y)\,\mathrm dy.
+\]
+其中 $p(y)$ 可记为 $P(A\mid Y=y)$，它只需在 $Y$ 的分布意义下几乎处处确定。
+\end{mycorollary}
+
+\begin{proof}
+指标变量有界，故可积。由全期望公式，
+\[
+P(A)=E\mathbf 1_A=E[E(\mathbf 1_A\mid Y)].
+\]
+按 $Y$ 的分布计算即得两式；离散情形中，条件期望定义给出 $p(y_j)=P(A\mid Y=y_j)$，对所有正概率取值成立。
+\end{proof}
+
+\begin{example}[讲义例4.94]
+设 $Y$ 的密度为 $f_Y(y)=ye^{-y}$，$y>0$，其他处为零；给定 $Y=y>0$ 时，$X$ 服从参数为 $y$ 的泊松分布。求 $P(X=n)$，其中 $n$ 为非负整数。
+\begin{proof}
+由全概率公式及条件泊松分布，
+\begin{align*}
+P(X=n)
+&=\int_0^\infty \frac{y^n}{n!}e^{-y}\,ye^{-y}\,\mathrm dy\\
+&=\frac1{n!}\int_0^\infty y^{n+1}e^{-2y}\,\mathrm dy\\
+&=\frac1{n!2^{n+2}}\int_0^\infty u^{n+1}e^{-u}\,\mathrm du\\
+&=\frac{\Gamma(n+2)}{n!2^{n+2}}
+=\frac{n+1}{2^{n+2}}.
+\end{align*}
+其中第三步令 $u=2y$，最后用 $\Gamma(n+2)=(n+1)!$。
+\end{proof}
+\end{example}
+
