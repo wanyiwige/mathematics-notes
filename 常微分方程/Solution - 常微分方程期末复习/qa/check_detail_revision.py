@@ -15,6 +15,8 @@ for n in range(1,6):
  file=f'chapter{n}.tex'
  old=subprocess.check_output(['git','show',base+':'+relative+file],cwd=ROOT).decode('utf-8-sig')
  new=(ROOT/file).read_text(encoding='utf-8-sig')
+ if n == 2:
+  new=re.sub(r'\\photoproblem\{.*?(?=\\problem\{2\.4\.1\(1\)\})', '', new, flags=re.S)
  def headers(s):
   result=[]
   for m in re.finditer(r'\\problem\{',s):

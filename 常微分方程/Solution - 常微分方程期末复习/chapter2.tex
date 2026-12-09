@@ -1073,8 +1073,85 @@ F=\dfrac{x^4}{4}+\dfrac{x^2y}{2}+g(y).
 \]
 因此该方括号沿积分曲线为常数。
 \ans{a=1,\qquad \e^{-x}\sin y+x=C,\quad\cos y\ne0.}
-\subsection*{第二版第2.3节的题号说明}
-第二版第37--44页为隐式方程的方法与例题，没有单独的“习题2.3”。下一组“习题2.4”中的全部计算题列在下面；不另编造第三版习题2.3的题面。
+\subsection*{照片所列习题2.3}
+本组题面来自用户提供的照片；题号按照片对应的第三版习题2.3标记，不推定与第二版题号逐项对应。所用参数法见第二版教材第37--44页。
+\photoproblem{2.3.1(1)}{求解方程 $x(y')^2-2yy'+9x=0$。}
+令 $p=y'$。在 $p\ne0$ 的分支上解出 $y$：
+\[
+y=\frac{x}{2}\left(p+\frac9p\right).
+\]
+两端求微分并用 $\dd y=p\dd x$，得
+\[
+\frac{p^2-9}{2p}\dd x=\frac{x(p^2-9)}{2p^2}\dd p.
+\]
+若 $p^2\ne9$，分离得 $\dd x/x=\dd p/p$，因此 $x=Cp$。代回后
+\[
+x=Cp,\qquad y=\frac C2(p^2+9).
+\]
+这里 $C\ne0$ 才能用 $p$ 在局部表示函数图像。被除去的 $p=\pm3$ 分别给出 $y=\pm3x$。若 $p=0$，原方程要求 $x=0$；它不能在一个非退化区间上恒成立。参数分支与直线分支可在相切处拼接。
+\ans{x=Cp,\quad y=\frac C2(p^2+9)\ (C\ne0);\qquad y=\pm3x.}
+\photoproblem{2.3.1(2)}{求解方程 $y=x^2+2xy'+\frac12(y')^2$。}
+令 $p=y'$，对原式求微分：
+\[
+p\dd x=(2x+2p)\dd x+(2x+p)\dd p,
+\qquad (2x+p)(\dd x+\dd p)=0.
+\]
+当 $\dd p=-\dd x$ 时，$p=C-x$。代回原式并展开：
+\[
+\begin{aligned}
+y&=x^2+2x(C-x)+\frac12(C-x)^2\\
+ &=-\frac{x^2}{2}+Cx+\frac{C^2}{2}.
+\end{aligned}
+\]
+另一分支 $p=-2x$ 代回得到 $y=-x^2$，求导确为 $-2x$。两族在相切处可作可微拼接。
+\ans{y=-\frac{x^2}{2}+Cx+\frac{C^2}{2};\qquad y=-x^2.}
+\photoproblem{2.3.1(3)}{求解方程 $(y')^3\cos^2y+2\tan y-2xy'=0$。}
+原式要求 $\cos y\ne0$。令 $u=\sin y$，$q=u'=y'\cos y$。原式乘以 $\cos y$ 后化为
+\[
+q^3+2u-2xq=0,\qquad u=xq-\frac12q^3.
+\]
+求微分并使用 $\dd u=q\dd x$：
+\[
+\left(x-\frac32q^2\right)\dd q=0.
+\]
+若 $q=C$，得到 $\sin y=Cx-C^3/2$。若 $x=3q^2/2$，则 $\sin y=q^3$。分别选取 $|\sin y|<1$ 且参数式能局部表示 $y(x)$ 的分支。第二族在 $q=0$ 处另检查：$q=(2x/3)^{1/2}$ 在 $x\ge0$ 的两支给出 $u=\pm(2x/3)^{3/2}$，在原点导数均为零，故可与 $u=0$ 等相切分支拼接。
+\ans{\sin y=Cx-\frac{C^3}{2};\qquad x=\frac32q^2,\quad\sin y=q^3,\quad |q|<1.}
+\photoproblem{2.3.2(1)}{求解方程 $y=y'+\ln y'$。}
+令 $p=y'>0$，则 $y=p+\ln p$。对 $p$ 求微分并用 $\dd y=p\dd x$：
+\[
+\dd x=\left(\frac1p+\frac1{p^2}\right)\dd p,
+\qquad x=\ln p-\frac1p+C.
+\]
+因为 $\dd x/\dd p=(p+1)/p^2>0$，每个 $p>0$ 都给出局部函数分支。
+\ans{x=\ln p-\frac1p+C,\qquad y=p+\ln p,\qquad p>0.}
+\photoproblem{2.3.2(2)}{求解方程 $x=\sin y'+\exp(y')$。}
+令 $p=y'$，则 $x=\sin p+\e^p$，由 $\dd y=p\dd x$ 得
+\[
+\begin{aligned}
+\dd y&=p(\cos p+\e^p)\dd p,\\
+y&=p\sin p+\cos p+(p-1)\e^p+C.
+\end{aligned}
+\]
+取 $\cos p+\e^p\ne0$ 的局部参数区间，此时 $\dd y/\dd x=p$。在其零点处须以相邻分支的可微延拓检查，不能将整条参数曲线当作函数解。
+\ans{x=\sin p+\e^p,\qquad y=p\sin p+\cos p+(p-1)\e^p+C.}
+\photoproblem{2.3.2(3)}{求解方程 $\displaystyle\frac{y-xy'}{\sqrt{1+(y')^2}}=f\bigl(\sqrt{x^2+y^2}\bigr)$。}
+设 $f$ 在所考察半径区间连续。对 $r=\sqrt{x^2+y^2}>0$，局部取极角 $x=r\cos\theta,y=r\sin\theta$。记 $p=y'$，并设切线方向角 $\alpha=\arctan p\in(-\pi/2,\pi/2)$，则原式化为
+\[
+r\sin(\theta-\alpha)=f(r).
+\]
+因此必须 $|f(r)|\le r$。在 $|f(r)|<r$ 且 $r$ 沿曲线不为常数的局部段，令 $\sigma=\operatorname{sgn}\cos(\theta-\alpha)\in\{1,-1\}$，则
+\[
+\begin{aligned}
+\frac{\dd r}{\dd x}&=\frac{\cos(\theta-\alpha)}{\cos\alpha},\\
+\frac{\dd\theta}{\dd x}&=-\frac{\sin(\theta-\alpha)}{r\cos\alpha},\\
+\frac{\dd\theta}{\dd r}
+&=-\sigma\frac{f(r)}{r\sqrt{r^2-f(r)^2}}.
+\end{aligned}
+\]
+积分后得到参数表达式；取能使 $\cos\alpha>0$ 的局部弧，并代回原方程检查符号。若某个 $R>0$ 满足 $f(R)=\pm R$，圆 $x^2+y^2=R^2$ 上相应满足符号的非竖直局部弧也需单独保留，因为上述推导除以了 $\dd r/\dd x$。$r=0$ 及 $|f(r)|=r$ 的过渡点须按具体 $f$ 直接回代检查；一般情形不能预先断定全部拼接方式。
+\ans{\theta=C-\sigma\int\frac{f(r)}{r\sqrt{r^2-f(r)^2}}\dd r,\quad
+x=r\cos\theta,\ y=r\sin\theta,\quad |f(r)|<r,\ \sigma=\pm1.}
+该公式须满足原式的符号条件，圆弧情形另见正文。
 \problem{2.4.1(1)}{58}{求 $(y')^2+2y'-x=0$ 的通解。}
 原式没有直接出现 $y$，令 $p=y'$ 作为参数。先解出自变量，再用 $\dd y=p\dd x$：
 \[
