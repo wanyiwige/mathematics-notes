@@ -199,6 +199,13 @@
 - 5.2 含参变量的反常积分 — [section02.tex](part2/chapter05/section02.tex)（含一致收敛判别、连续性、积分与求导）
 - 5.3 Euler 积分 — [section03.tex](part2/chapter05/section03.tex)
 
+## 第二部分：多变量分析学 / chapter6：Fourier 级数
+
+章入口：[chapter6.tex](part2/chapter6.tex)
+
+- 6.1 正交系的 Fourier 展开 — [section01.tex](part2/chapter06/section01.tex)
+- 6.2 Fourier 级数的收敛性 — [section02.tex](part2/chapter06/section02.tex)（整理至部分和的积分极限判据）
+
 ## 第四部分：Fourier 分析 / chapter1：Fourier级数的基本性质
 
 章入口：[chapter1.tex](part4/chapter1.tex)

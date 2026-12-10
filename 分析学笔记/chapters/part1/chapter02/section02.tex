@@ -278,6 +278,34 @@
 \end{proof}
 
 
+\begin{proposition}[有限余弦和]\label{prop:p1-finite-cosine-sum}
+对于非负整数 $m$ 和 $\theta\notin2\pi\mathbb Z$，有
+\[
+\frac12+\sum_{n=1}^{m}\cos n\theta
+=\frac{\sin\frac{2m+1}{2}\theta}{2\sin\frac\theta2}.
+\]
+当 $\theta\in2\pi\mathbb Z$ 时，左端等于 $m+\frac12$，右端可按此值连续延拓。
+\end{proposition}
+\begin{proof}
+当 $m=0$ 时公式直接成立。对于 $m\geq1$，由积化和差公式，
+\[
+2\sin\frac\theta2\cos n\theta
+=\sin\left(n+\frac12\right)\theta
+-\sin\left(n-\frac12\right)\theta.
+\]
+对 $n=1,\ldots,m$ 求和，相邻项抵消，得到
+\[
+2\sin\frac\theta2\sum_{n=1}^{m}\cos n\theta
+=\sin\left(m+\frac12\right)\theta-\sin\frac\theta2.
+\]
+故
+\[
+2\sin\frac\theta2\left(\frac12+\sum_{n=1}^{m}\cos n\theta\right)
+=\sin\frac{2m+1}{2}\theta.
+\]
+由于 $\theta\notin2\pi\mathbb Z$，可以除以 $2\sin\frac\theta2$，即得公式。左端是处处连续的有限和，且在 $\theta\in2\pi\mathbb Z$ 时等于 $m+\frac12$，这也给出了右端在这些点的连续延拓。
+\end{proof}
+
 \begin{proposition}[万能公式]
 	令 $t = \tan\dfrac{x}{2}$，则
 	\[

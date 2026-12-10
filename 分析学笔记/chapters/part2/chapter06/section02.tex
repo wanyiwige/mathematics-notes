@@ -1,0 +1,77 @@
+% !TEX root = ../../../main.tex
+% 本节目前整理至用户图片中的积分极限判据。
+\section{Fourier 级数的收敛性}
+
+设 $f$ 是周期为 $2\pi$ 的实值函数，在 $[-\pi,\pi]$ 上 Riemann 可积。它的 Fourier 级数的第 $m$ 个部分和为
+\[
+S_m(x)=\frac{a_0}{2}+\sum_{n=1}^{m}(a_n\cos nx+b_n\sin nx).
+\]
+代入 Fourier 系数，并将有限求和移入积分，得到
+\begin{align*}
+S_m(x)
+&=\frac1{2\pi}\int_{-\pi}^{\pi}f(t)\,\dd t
++\frac1\pi\int_{-\pi}^{\pi}f(t)
+\sum_{n=1}^{m}(\cos nt\cos nx+\sin nt\sin nx)\,\dd t\\
+&=\frac1\pi\int_{-\pi}^{\pi}f(t)
+\left[\frac12+\sum_{n=1}^{m}\cos n(t-x)\right]\,\dd t.
+\end{align*}
+由命题~\ref{prop:p1-finite-cosine-sum} 的有限余弦和公式，
+\[
+\frac12+\sum_{n=1}^{m}\cos n\theta
+=\frac{\sin\frac{2m+1}{2}\theta}{2\sin\frac\theta2}
+\quad(\theta\notin2\pi\mathbb Z).
+\]
+当 $\theta\in2\pi\mathbb Z$ 时，右端按连续延拓取值 $m+\frac12$。因此
+\[
+S_m(x)=\frac1\pi\int_{-\pi}^{\pi}f(t)
+\frac{\sin\frac{2m+1}{2}(t-x)}{2\sin\frac{t-x}{2}}\,\dd t.
+\]
+
+令 $u=t-x$，则
+\[
+S_m(x)=\frac1\pi\int_{-\pi-x}^{\pi-x}f(x+u)
+\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u.
+\]
+被积函数是 $2\pi$ 周期的 Riemann 可积函数，所以可以将积分区间移为 $[-\pi,\pi]$。事实上，对任意周期为 $2\pi$ 的可积函数 $h$，当 $0\leq r<2\pi$ 时，利用周期性有
+\begin{align*}
+\int_{a+r}^{a+r+2\pi}h(u)\,\dd u
+&=\int_{a+r}^{a+2\pi}h(u)\,\dd u
++\int_{a+2\pi}^{a+2\pi+r}h(u)\,\dd u\\
+&=\int_{a+r}^{a+2\pi}h(u)\,\dd u
++\int_a^{a+r}h(u)\,\dd u\\
+&=\int_a^{a+2\pi}h(u)\,\dd u.
+\end{align*}
+任意实数的平移量都可写成 $2\pi$ 的整数倍加上这样的 $r$，故一整周期上的积分与起点无关。
+
+于是
+\[
+S_m(x)=\frac1\pi\int_{-\pi}^{\pi}f(x+u)
+\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u.
+\]
+正弦之比是 $u$ 的偶函数。在负半区间中作代换 $u\mapsto-u$，得到
+\[
+S_m(x)=\frac1\pi\int_0^\pi[f(x+u)+f(x-u)]
+\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u.
+\]
+又由同一有限余弦和公式，
+\begin{align*}
+\frac2\pi\int_0^\pi\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u
+&=\frac2\pi\int_0^\pi\left(\frac12+\sum_{n=1}^{m}\cos nu\right)\,\dd u\\
+&=\frac2\pi\cdot\frac\pi2=1.
+\end{align*}
+
+因此，对任意给定的实值函数 $\sigma(x)$，固定 $x$ 后有
+\[
+S_m(x)-\sigma(x)
+=\frac1\pi\int_0^\pi[f(x+u)+f(x-u)-2\sigma(x)]
+\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u.
+\]
+记
+\[
+\varphi_\sigma(u,x)=f(x+u)+f(x-u)-2\sigma(x).
+\]
+则 $f$ 的 Fourier 级数在点 $x$ 收敛于 $\sigma(x)$，当且仅当
+\[
+\lim_{m\to\infty}\int_0^\pi\varphi_\sigma(u,x)
+\frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u=0.
+\]
