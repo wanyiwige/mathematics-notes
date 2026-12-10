@@ -241,33 +241,20 @@ E=K_1(\alpha_{r+1},\ldots,\alpha_n)=F(\alpha_1,\ldots,\alpha_n),
 且$\overline\sigma(x)=y$。该同构保持不可约性。
 \end{lemma}
 \begin{proof}
-根据定理\ref{p2:poly-universal}，将$\sigma:F\to F'$看作从$F$到$F'[y]$的环同态，并指定$x$的像为$y$，则$\sigma$唯一地扩充为环同态
+由定理\ref{p2:poly-universal}，$\sigma$唯一地扩充为环同态
 \[
 \overline\sigma:F[x]\longrightarrow F'[y],\qquad
-\overline\sigma\left(\sum_{i=0}^n a_ix^i\right)
-=\sum_{i=0}^n\sigma(a_i)y^i=f^\sigma(y).
+\sum_i a_ix^i\longmapsto\sum_i\sigma(a_i)y^i,
 \]
-其中$\overline\sigma|_F=\sigma$，且$\overline\sigma(x)=y$.
+使$\overline\sigma|_F=\sigma$且$\overline\sigma(x)=y$.因为$\sigma(F)=F'$，其像包含$F'$与$y$，故$\overline\sigma$满射.
 
-因为$\sigma(F)=F'$，所以$\overline\sigma$的像包含$F'$，又包含$y$，因而包含由$F'$与$y$生成的整个环$F'[y]$.因此$\overline\sigma$是满同态.
-
-由于$y$为$F'$上的未定元，若$f(x)=\sum_{i=0}^n a_ix^i\in\ker\overline\sigma$，则
+又因为$y$为$F'$上的未定元，而$\sigma$单射，所以
 \[
-\sum_{i=0}^n\sigma(a_i)y^i=0
-\quad\Longrightarrow\quad
-\sigma(a_i)=0\quad(0\le i\le n).
+\overline\sigma(f)=0
+\quad\Longrightarrow\quad\sigma(a_i)=0\text{ 对所有 }i
+\quad\Longrightarrow\quad f=0.
 \]
-又因为$\sigma$单射，所以所有$a_i=0$，即$f=0$.故
-\[
-\ker\overline\sigma=(0),
-\]
-从而$\overline\sigma$为环同构.扩充的唯一性也由定理\ref{p2:poly-universal}保证.
-
-最后，$\overline\sigma$及其逆映射都保持多项式的次数，因为非零首项系数在系数同构下仍非零.若$f^\sigma=gh$且$\deg g,\deg h>0$，则
-\[
-f=\overline\sigma^{-1}(g)\,\overline\sigma^{-1}(h)
-\]
-是$f$的正次数分解.反过来，对$f$的正次数分解应用$\overline\sigma$，也得到$f^\sigma$的正次数分解.因此该环同构保持不可约性.
+因此$\ker\overline\sigma=(0)$，$\overline\sigma$为环同构.它及其逆映射均保持次数，故将正次数分解相互对应，因而保持不可约性.
 \end{proof}
 
 \begin{lemma}\label{p2:root-isomorphism-extension}
@@ -277,91 +264,43 @@ F(\alpha)\longrightarrow F'(\alpha'),\qquad\alpha\longmapsto\alpha'.
 \]
 \end{lemma}
 \begin{proof}
-先考虑代入同态
+考虑两个代入同态
 \[
-\eta_\alpha:F[x]\longrightarrow F(\alpha),\qquad
-f(x)\longmapsto f(\alpha).
+\begin{aligned}
+\eta_\alpha:F[x]&\longrightarrow F(\alpha),&f(x)&\longmapsto f(\alpha),\\
+\eta_{\alpha'}:F'[y]&\longrightarrow F'(\alpha'),&h(y)&\longmapsto h(\alpha').
+\end{aligned}
 \]
-因为$\alpha$在$F$上代数，所以$F[\alpha]=F(\alpha)$，故$\eta_\alpha$满射.又因为$p$不可约且$p(\alpha)=0$，所以$p$与$\alpha$在$F$上的极小多项式相伴.因此
+因为$\alpha,\alpha'$分别为不可约多项式$p,p^\sigma$的根，故它们的极小多项式分别与$p,p^\sigma$相伴.又$F[\alpha]=F(\alpha)$、$F'[\alpha']=F'(\alpha')$，所以这两个同态都满射，且
 \[
-f\in\ker\eta_\alpha
-\quad\Longleftrightarrow\quad f(\alpha)=0
-\quad\Longleftrightarrow\quad p\mid f,
+\ker\eta_\alpha=(p),\qquad\ker\eta_{\alpha'}=(p^\sigma).
 \]
-即$\ker\eta_\alpha=(p)$.由环同态基本定理，得到同构
+由环同态基本定理，得到同构
 \[
-\theta:F[x]/(p)\longrightarrow F(\alpha),\qquad
-f(x)+(p)\longmapsto f(\alpha).
+\begin{aligned}
+\theta:F[x]/(p)&\longrightarrow F(\alpha),&f+(p)&\longmapsto f(\alpha),\\
+\theta':F'[y]/(p^\sigma)&\longrightarrow F'(\alpha'),&h+(p^\sigma)&\longmapsto h(\alpha').
+\end{aligned}
 \]
-这里商结构中的元素是多项式的陪集.若$f+(p)=g+(p)$，则$p\mid(f-g)$，故$f(\alpha)=g(\alpha)$，所以该映射不依赖陪集代表元的选择.其满射性来自$\eta_\alpha$满射；若$\theta(f+(p))=0$，则$f\in(p)$，故$f+(p)$就是零陪集，所以$\theta$也单射.
+特别地，$\theta(x+(p))=\alpha$、$\theta'(y+(p^\sigma))=\alpha'$.所谓将两个陪集与相应的根等同，正是通过这两个同构作上述对应.
 
-特别地，
-\[
-\theta\bigl(x+(p)\bigr)=\alpha,\qquad
-\theta\bigl(a+(p)\bigr)=a\quad(a\in F).
-\]
-因此，把$x+(p)$与$\alpha$等同，是指通过同构$\theta$把这个陪集对应为$\alpha$；更一般地，把$f(x)+(p)$对应为$f(\alpha)$.反向同构满足
-\[
-\theta^{-1}(\alpha)=x+(p),\qquad
-\theta^{-1}\bigl(f(\alpha)\bigr)=f(x)+(p).
-\]
-
-同样，由前一引理，$p^\sigma(y)$在$F'[y]$中不可约.考虑代入同态
-\[
-\eta_{\alpha'}:F'[y]\longrightarrow F'(\alpha'),\qquad
-h(y)\longmapsto h(\alpha').
-\]
-由于$p^\sigma(\alpha')=0$，其核为$(p^\sigma)$，且它满射，因而诱导同构
-\[
-\theta':F'[y]/(p^\sigma)\longrightarrow F'(\alpha'),\qquad
-h(y)+(p^\sigma)\longmapsto h(\alpha').
-\]
-特别地，
-\[
-\theta'\bigl(y+(p^\sigma)\bigr)=\alpha',\qquad
-\theta'\bigl(b+(p^\sigma)\bigr)=b\quad(b\in F').
-\]
-这就是把$y+(p^\sigma)$与$\alpha'$等同的具体含义.
-
-再由前一引理，把$\sigma$扩充为系数环同构
-\[
-\overline\sigma:F[x]\longrightarrow F'[y],\qquad
-f(x)\longmapsto f^\sigma(y).
-\]
-它将$(p)$恰好映为$(p^\sigma)$：任一$pq$的像为$p^\sigma q^\sigma$，而$F'[y]$中的每个多项式都是某个$q$的像.因此它诱导两个商域之间的同构
+由前一引理，系数同构$\overline\sigma:F[x]\to F'[y]$将$(p)$映为$(p^\sigma)$，故诱导商域同构
 \[
 \widetilde\sigma:F[x]/(p)\longrightarrow F'[y]/(p^\sigma),\qquad
-f(x)+(p)\longmapsto f^\sigma(y)+(p^\sigma).
+f+(p)\longmapsto f^\sigma+(p^\sigma).
 \]
-若两个代表元之差属于$(p)$，则它们的像之差属于$(p^\sigma)$，所以此映射良好定义；$\overline\sigma^{-1}$诱导其逆映射，故它确为同构.特别地，
-\[
-\widetilde\sigma\bigl(x+(p)\bigr)=y+(p^\sigma),\qquad
-\widetilde\sigma\bigl(a+(p)\bigr)=\sigma(a)+(p^\sigma).
-\]
-
-现在将上述三个同构复合，定义
+于是复合同构
 \[
 \sigma'=\theta'\circ\widetilde\sigma\circ\theta^{-1}:
-F(\alpha)\longrightarrow F'(\alpha').
+F(\alpha)\longrightarrow F'(\alpha')
 \]
-它对生成元的作用逐步为
+将生成元依次对应为
 \[
 \alpha\ \overset{\theta^{-1}}{\longmapsto}\ x+(p)
 \ \overset{\widetilde\sigma}{\longmapsto}\ y+(p^\sigma)
 \ \overset{\theta'}{\longmapsto}\ \alpha'.
 \]
-而对任意$a\in F$，有
-\[
-a\ \overset{\theta^{-1}}{\longmapsto}\ a+(p)
-\ \overset{\widetilde\sigma}{\longmapsto}\ \sigma(a)+(p^\sigma)
-\ \overset{\theta'}{\longmapsto}\ \sigma(a).
-\]
-因此$\sigma'(\alpha)=\alpha'$且$\sigma'|_F=\sigma$，即$\sigma'$是所需的扩充同构.一般地，其作用公式为
-\[
-\sigma'\left(\sum_{i=0}^n a_i\alpha^i\right)
-=\sum_{i=0}^n\sigma(a_i)(\alpha')^i.
-\]
-任一扩充同构在$F$上的作用已由$\sigma$确定，且必须将$\alpha$映为$\alpha'$，所以只能满足这个公式.又因为$F(\alpha)=F[\alpha]$，其中每个元素都有上述多项式表达式，故扩充唯一.
+对$a\in F$，同一复合将$a$映为$\sigma(a)$，所以$\sigma'|_F=\sigma$.一般地，$\sigma'(f(\alpha))=f^\sigma(\alpha')$.系数与生成元的像都已确定，故扩充唯一.
 \end{proof}
 
 \begin{theorem}\label{p2:splitting-isomorphism}
@@ -377,29 +316,20 @@ a\ \overset{\theta^{-1}}{\longmapsto}\ a+(p)
 $E$与$E'$仍分别是$f$与$f^{\sigma_1}=f^\sigma$在这两个新基域上的分裂域。因为$[F(\alpha):F]>1$，所以$[E:F(\alpha)]<[E:F]$。应用归纳假设，$\sigma_1$扩充为同构$E\to E'$。
 \end{proof}
 
-\par\noindent\textbf{注记：}在定理\ref{p2:splitting-isomorphism}中，记$\sigma$的扩充同构为$\tau:E\to E'$.所谓扩充，是指
-\[
-\tau|_F=\sigma,
-\]
-即对每个$a\in F$，$\tau(a)=\sigma(a)$.若以$\iota:F\hookrightarrow E$、$\iota':F'\hookrightarrow E'$表示包含映射，则有交换图
+\par\noindent\textbf{注记：}记定理\ref{p2:splitting-isomorphism}中的扩充同构为$\tau:E\to E'$，则$\tau|_F=\sigma$，即有交换图
 \begin{center}
 \begin{tikzcd}[row sep=large, column sep=large]
 E \arrow[r, "\tau"] & E' \\
-F \arrow[u, hook, "\iota"] \arrow[r, "\sigma"'] & F' \arrow[u, hook, "\iota'"']
+F \arrow[u, hook] \arrow[r, "\sigma"'] & F' \arrow[u, hook]
 \end{tikzcd}
 \end{center}
-图的交换性就是$\tau\circ\iota=\iota'\circ\sigma$.
-\begin{enumerate}
-\item 若$E=E'$，则$\tau$是从域$E$到自身的同构，因而是$E$的一个自同构.
-\item 进一步，若$E=E'$且$F=F'$，并取$\sigma=\mathrm{id}_F$，则$\tau|_F=\mathrm{id}_F$，所以$\tau$保持$F$的每个元素不变，是$E$的一个$F$自同构.此时交换图为
+若$E=E'$，则$\tau$为$E$的自同构.进一步，若$F=F'$且取$\sigma=\mathrm{id}_F$，则$\tau|_F=\mathrm{id}_F$，所以$\tau$为$E$的$F$自同构，此时交换图为
 \begin{center}
 \begin{tikzcd}[row sep=large, column sep=large]
 E \arrow[r, "\tau"] & E \\
-F \arrow[u, hook, "\iota"] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook, "\iota"']
+F \arrow[u, hook] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook]
 \end{tikzcd}
 \end{center}
-这里$F=F'$表示源、目标的基域相同；要得到$F$自同构，还须取$\sigma=\mathrm{id}_F$，不能仅由$F=F'$推出$\sigma$为恒等映射.
-\end{enumerate}
 
 \begin{corollary}
 同一个多项式在$F$上的任意两个分裂域，在$F$同构意义下唯一。
@@ -417,52 +347,25 @@ F \arrow[u, hook, "\iota"] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook, "\iot
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item 设$\deg f=n$.因为$E$与$E'$都是$f$在$F$上的分裂域，所以分别有
+\item 分别写出$f$在$E[x]$与$E'[x]$中的分解
 \[
-f(x)=c(x-\alpha_1)\cdots(x-\alpha_n)\quad\text{在 }E[x]\text{ 中},
+\begin{aligned}
+f(x)&=c(x-\alpha_1)\cdots(x-\alpha_n),\\
+f(x)&=c'(x-\alpha_1')\cdots(x-\alpha_n'),
+\end{aligned}
 \]
-\[
-f(x)=c'(x-\alpha_1')\cdots(x-\alpha_n')\quad\text{在 }E'[x]\text{ 中},
-\]
-其中根按重数列出，并且
-\[
-E=F(\alpha_1,\ldots,\alpha_n),\qquad
-E'=F(\alpha_1',\ldots,\alpha_n').
-\]
-由于$E,E'\subseteq K$，这两式也都是同一个多项式$f$在$K[x]$中的分解.比较首项系数，先得$c=c'$.各个一次因式都是$K[x]$中的首一不可约多项式，由$K[x]$中因式分解的唯一性，两组一次因式只差排列.
-
-这里唯一分解先给出对应因式相伴；但它们都首一，所以相伴的两个因式必相等.因此重新排列下标后，可以使
-\[
-x-\alpha_i=x-\alpha_i',\qquad\text{即 }\alpha_i=\alpha_i'\quad(1\le i\le n).
-\]
-根若有重复，重复的次数也由因式分解的唯一性保证相同.于是两组根在$F$上生成同一个子域，故
+其中根按重数列出.由于$E,E'\subseteq K$，这也是$f$在$K[x]$中的两种分解.比较首项系数得$c=c'$；再由$K[x]$中因式分解的唯一性，两组首一一次因式只差排列.因此重新排列后$\alpha_i=\alpha_i'$，从而
 \[
 E=F(\alpha_1,\ldots,\alpha_n)
 =F(\alpha_1',\ldots,\alpha_n')=E'.
 \]
 
-\item 仍写
+\item 写$f(x)=c\prod_i(x-\alpha_i)$、$E=F(\alpha_1,\ldots,\alpha_n)$.对系数作用$\sigma$，得到
 \[
-f(x)=c\prod_{i=1}^n(x-\alpha_i),\qquad
-E=F(\alpha_1,\ldots,\alpha_n).
-\]
-因为$\sigma$是$K$的$F$自同构，$\sigma(E)$是$K$的子域，且包含$\sigma(F)=F$.对上述分解的系数作用$\sigma$，得到
-\[
-f^\sigma(x)=\sigma(c)\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr).
-\]
-$f$的系数均属于$F$，而$\sigma|_F=\mathrm{id}_F$，所以$f^\sigma=f$、$\sigma(c)=c$，因而
-\[
-f(x)=c\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr)
-\quad\text{在 }\sigma(E)[x]\text{ 中}.
-\]
-
-又因为$E$由$F$及$\alpha_1,\ldots,\alpha_n$生成，其元素都可写为这些根的$F$系数有理表达式.作用$\sigma$后，系数不变，根分别换为$\sigma(\alpha_i)$，且非零分母的像仍非零.因此
-\[
+f^\sigma(x)=\sigma(c)\prod_i\bigl(x-\sigma(\alpha_i)\bigr),\qquad
 \sigma(E)=F\bigl(\sigma(\alpha_1),\ldots,\sigma(\alpha_n)\bigr).
 \]
-这说明$f$在$\sigma(E)$中完全分裂，且$\sigma(E)$由全部根在$F$上生成，所以$\sigma(E)$也是$f$在$F$上的分裂域.
-
-于是$E$与$\sigma(E)$是同一个域扩张$K/F$中的两个中间域，并且都是$f$的分裂域.由第一条，得到$\sigma(E)=E$.
+所以$\sigma(E)$是$f^\sigma$在$F$上的分裂域.又因为$\sigma$为$F$自同构，保持$f$的系数不变，故$f^\sigma=f$.于是$E$与$\sigma(E)$都是$K$中同一多项式$f$的分裂域，由第一条得$\sigma(E)=E$.
 \end{enumerate}
 \end{proof}
 
@@ -478,54 +381,20 @@ f(x)=c\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr)
 
 设$f$的全部根为$\beta_1,\ldots,\beta_n$，则$F(\beta_1,\ldots,\beta_n)\subseteq K$。每个$\alpha_i$都是$f$的根，反向包含也成立，故$K=F(\beta_1,\ldots,\beta_n)$。
 
-反过来，设$K/F$为$f\in F[x]$的分裂域.取任一不可约多项式$p\in F[x]$，设它在$K$中有一个根$\alpha$.下面证明$p$在$K$中完全分裂.
+反过来，设$K/F$为$f\in F[x]$的分裂域，$p\in F[x]$不可约且在$K$中有根$\alpha$.取$p$在$K$上的分裂域$E$，则$E/F$为$fp$的分裂域：$f$的根在$F$上生成$K$，再添加$p$的全部根便生成$E$.
 
-取$p$在$K$上的分裂域$E$.因为$f$已在$K$中分裂，$p$在$E$中分裂，所以$fp$在$E$中分裂.设$f$的全部根为$\gamma_1,\ldots,\gamma_m$，$p$的全部根为$\delta_1,\ldots,\delta_s$，则
-\[
-K=F(\gamma_1,\ldots,\gamma_m),\qquad
-E=K(\delta_1,\ldots,\delta_s)
-=F(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s).
-\]
-因此$E/F$正是$fp$的分裂域.
-
-任取$p$在$E$中的一个根$\beta$.由于$\alpha,\beta$是同一个不可约多项式$p\in F[x]$的根，由定理\ref{p2:root-adjoining}，存在同构
+任取$p$在$E$中的根$\beta$.由定理\ref{p2:root-adjoining}，存在同构
 \[
 \sigma:F(\alpha)\longrightarrow F(\beta),\qquad
 h(\alpha)\longmapsto h(\beta)\quad(h\in F[x]).
 \]
-特别地，$\sigma(\alpha)=\beta$.对任意$a\in F$，取常数多项式$h(x)=a$，即得$\sigma(a)=a$.所以
-\[
-\sigma|_F=\mathrm{id}_F,
-\]
-即这个同构是$F$同构，并且有交换图
-\begin{center}
-\begin{tikzcd}[row sep=large, column sep=large]
-F(\alpha) \arrow[r, "\sigma"] & F(\beta) \\
-F \arrow[u, hook] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook]
-\end{tikzcd}
-\end{center}
+取常数多项式即知$\sigma(a)=a$对$a\in F$成立，所以$\sigma|_F=\mathrm{id}_F$，该同构是$F$同构.
 
-这里$F(\alpha)$与$F(\beta)$都是$E$的子域：$\alpha\in K\subseteq E$，而$\beta\in E$.下面将这两个子域分别作为基域，应用定理\ref{p2:splitting-isomorphism}.
-
-令$g=fp\in F[x]$.因为$\sigma$在$F$上恒等，所以$g^\sigma=g$.另一方面，$E$分别是$g$在$F(\alpha)$及$F(\beta)$上的分裂域.事实上，$g$已经在$E$中完全分裂，而它的全部根在$F$上生成$E$，因此
-\[
-\begin{aligned}
-F(\alpha)(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s)&=E,\\
-F(\beta)(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s)&=E.
-\end{aligned}
-\]
-两个等式都来自$F\subseteq F(\alpha),F(\beta)\subseteq E$：添加全部根后所得域既包含这些根在$F$上生成的$E$，又包含于$E$.
-
-于是由定理\ref{p2:splitting-isomorphism}，同构$\sigma:F(\alpha)\to F(\beta)$可以扩充为同构
+这里的两个子域是$E$中的$F(\alpha)$与$F(\beta)$.因为$fp$的全部根在$F$上生成$E$，故在这两个子域上也生成$E$；又$\sigma$保持$F$不变，所以$(fp)^\sigma=fp$.因此由定理\ref{p2:splitting-isomorphism}，$\sigma$扩充为同构
 \[
 \tau:E\longrightarrow E,\qquad \tau|_{F(\alpha)}=\sigma.
 \]
-这里源、目标都是$E$，所以$\tau$为$E$的自同构.又因为$F\subseteq F(\alpha)$，有
-\[
-\tau|_F=\bigl(\tau|_{F(\alpha)}\bigr)|_F
-=\sigma|_F=\mathrm{id}_F.
-\]
-因此$\tau$实际上是$E$的一个$F$自同构，且整个延拓关系可写成交换图
+其延拓关系为交换图
 \begin{center}
 \begin{tikzcd}[row sep=large, column sep=large]
 E \arrow[r, "\tau"] & E \\
@@ -533,17 +402,11 @@ F(\alpha) \arrow[u, hook] \arrow[r, "\sigma"] & F(\beta) \arrow[u, hook] \\
 F \arrow[u, hook] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook]
 \end{tikzcd}
 \end{center}
-图中所有竖直箭头都是包含映射.
-
-现在把命题\ref{p2:splitting-inside}中的母域取为$E$，其中的分裂域取为$K$.由于$K/F$为$f$的分裂域，而$\tau$为$E$的$F$自同构，该命题给出
-\[
-\tau(K)=K.
-\]
-由$\alpha\in K$及$\tau|_{F(\alpha)}=\sigma$，得到
+因为$\tau|_F=\sigma|_F=\mathrm{id}_F$，$\tau$是$E$的$F$自同构.而$K$是$E/F$中$f$的分裂域，由命题\ref{p2:splitting-inside}得$\tau(K)=K$.于是
 \[
 \beta=\sigma(\alpha)=\tau(\alpha)\in\tau(K)=K.
 \]
-$\beta$是$p$在$E$中的任意一个根，而$E$已包含$p$的全部根，所以$p$的全部根都属于$K$.这就证明$p$在$K[x]$中完全分裂，因而$K/F$正规.
+$\beta$为$p$在$E$中的任意一个根，故$p$的全部根都属于$K$，即$p$在$K[x]$中完全分裂.所以$K/F$正规.
 \end{proof}
 
 \begin{corollary}
