@@ -149,3 +149,160 @@ $\alpha$的极小多项式次数为$n$，故$[F(\alpha):F]=n$。次数乘法公�
 \paragraph{复习提示}
 
 生成元个数不能直接代替扩张次数。
+
+\subsection{习题10：三个多项式的分裂域}
+
+\label{ex:7:10}
+
+\paragraph{题目}
+
+决定下列多项式在有理数域上的分裂域：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)=x^4-2$；
+\item $f(x)=x^3-2x-2$；
+\item $f(x)=x^3-3x-1$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+先添加一个根，再利用剩余二次因子的判别式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7splitting}；\noteref{c7simpledeg}；\noteref{c4eisenstein}。原题：《代数学引论》第三版，书页242--243，扫描PDF第252--253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+\begin{enumerate}[label=(\roman*)]
+\item 取$r=\sqrt[4]2>0$。四个根为$r,-r,ir,-ir$，所以分裂域为$E=\Q(r,i)$：它包含全部根，而任一包含全部根的域均包含$r$和$ir/r=i$。$X^4-2$由素数2的艾森斯坦判别不可约，$[\Q(r):\Q]=4$。$\Q(r)\subset\R$，$i$不在其中，故$[E:\Q]=8$。
+\item $X^3-2X-2$同样由素数2的艾森斯坦判别不可约。取一个实根$\alpha$，则
+\[
+f(X)=(X-\alpha)(X^2+\alpha X+\alpha^2-2),
+\]
+另外两个根为$(-\alpha\pm\sqrt{8-3\alpha^2})/2$。利用$\alpha^3=2\alpha+2$，逐次约去高次幂得
+\[
+(3\alpha^2-2)^2(8-3\alpha^2)=-76.
+\]
+所以$3\alpha^2-2\ne0$，且
+\[
+\Q(\alpha,\sqrt{8-3\alpha^2})=\Q(\alpha,\sqrt{-19}).
+\]
+前者正是由三个根生成的域。因$\Q(\alpha)$为实域，$\sqrt{-19}$不在其中，分裂域次数为$3\cdot2=6$。
+\item $X^3-3X-1$若可约，必有有理根；可能的有理根$1,-1$均不是根，故不可约。取实根$\alpha$，剩余因子为$X^2+\alpha X+\alpha^2-3$。由$\alpha^3=3\alpha+1$得到
+\[
+(3\alpha^2-3)^2(12-3\alpha^2)=81.
+\]
+因此$3\alpha^2-3\ne0$，二次因子的判别式在$\Q(\alpha)$中有平方根$9/(3\alpha^2-3)$。全部根已在$\Q(\alpha)$内，分裂域就是$\Q(\alpha)$，次数为3。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+写出全部根，并同时证明所得域的最小性。
+
+\subsection{习题12：特征3中的六次多项式}
+
+\label{ex:7:12}
+
+\paragraph{题目}
+
+决定$x^6+2x^3+2$在$F_3=\Z/(3)$上的分裂域。
+
+\paragraph{考点与思路}
+
+先取三次幂，再添加不可约二次因子的根。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7simple}；\noteref{c7splitting}；\noteref{c7multiplicity}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+在$F_3[X]$中，
+\[
+X^6+2X^3+2=(X^2+2X+2)^3,\qquad
+X^2+2X+2=(X+1)^2+1.
+\]
+$X^2+1$在$F_3$上没有根，因为平方只能为0或1。因此令
+\[
+E=F_3[i]=F_3[T]/(T^2+1),\qquad i^2=2,
+\]
+便得到一个9元域。原多项式的两个不同的根为$-1+i,-1-i$，各有重数3。它们生成$E$，故分裂域就是$E$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+先处理不可分重数，再处理不同的根。
+
+\subsection{习题13：提高基域后的分裂域}
+
+\label{ex:7:13}
+
+\paragraph{题目}
+
+设$E$是多项式$f(x)\in F[x]$在$F$上的分裂域，$K$为$E/F$的一个中间域，证明$E$也是$f(x)$在$K$上的分裂域。
+
+\paragraph{考点与思路}
+
+分裂性与由根生成这两个条件均需核对。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7splitting}；\noteref{c7generated}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+设$f$的全部不同的根为$\alpha_1,\ldots,\alpha_s$。已知
+\[
+E=F(\alpha_1,\ldots,\alpha_s),\qquad F\subseteq K\subseteq E.
+\]
+$f$在$E$中仍分裂，且
+\[
+E=F(\alpha_1,\ldots,\alpha_s)\subseteq
+K(\alpha_1,\ldots,\alpha_s)\subseteq E.
+\]
+所以$E=K(\alpha_1,\ldots,\alpha_s)$，符合$f$在$K$上的分裂域定义。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+包含全部根的域不一定是分裂域，还必须由根生成。
+
+\subsection{习题14：正规性不具有传递性}
+
+\label{ex:7:14}
+
+\paragraph{题目}
+
+设$F\subset K\subset L$是代数扩张链。如果$L/K$和$K/F$都是正规的，问$L/F$是否是正规的？
+
+\paragraph{考点与思路}
+
+用两个二次正规扩张组成一个非正规扩张。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7normal}；\noteref{c4eisenstein}。原题：《代数学引论》第三版，书页243，扫描PDF第253页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+取$F=\Q$，$K=\Q(\sqrt2)$，$L=\Q(\sqrt[4]2)$。$K$是$X^2-2$在$F$上的分裂域；$L$是$X^2-\sqrt2$在$K$上的分裂域，故这两个扩张均正规。
+
+但$X^4-2$在$\Q$上不可约，在$L$中有根$\sqrt[4]2$，却有根$i\sqrt[4]2$不在实域$L$中。因此$L/F$不正规。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+代数性、可分性的传递性不能直接用于正规性。
