@@ -417,8 +417,52 @@ F \arrow[u, hook, "\iota"] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook, "\iot
 \end{proposition}
 \begin{proof}
 \begin{enumerate}
-\item $f$在$E[x]$与$E'[x]$中的一次因式分解，也都是$K[x]$中的分解。由$K[x]$中分解的唯一性，两组根只差排列。因此它们在$F$上生成相同子域。
-\item $\sigma$保持$f$的系数，故将$f$的根映为$f$的根。其逆映射也有此性质，所以$\sigma$置换全部根，进而保持它们生成的子域$E$。
+\item 设$\deg f=n$.因为$E$与$E'$都是$f$在$F$上的分裂域，所以分别有
+\[
+f(x)=c(x-\alpha_1)\cdots(x-\alpha_n)\quad\text{在 }E[x]\text{ 中},
+\]
+\[
+f(x)=c'(x-\alpha_1')\cdots(x-\alpha_n')\quad\text{在 }E'[x]\text{ 中},
+\]
+其中根按重数列出，并且
+\[
+E=F(\alpha_1,\ldots,\alpha_n),\qquad
+E'=F(\alpha_1',\ldots,\alpha_n').
+\]
+由于$E,E'\subseteq K$，这两式也都是同一个多项式$f$在$K[x]$中的分解.比较首项系数，先得$c=c'$.各个一次因式都是$K[x]$中的首一不可约多项式，由$K[x]$中因式分解的唯一性，两组一次因式只差排列.
+
+这里唯一分解先给出对应因式相伴；但它们都首一，所以相伴的两个因式必相等.因此重新排列下标后，可以使
+\[
+x-\alpha_i=x-\alpha_i',\qquad\text{即 }\alpha_i=\alpha_i'\quad(1\le i\le n).
+\]
+根若有重复，重复的次数也由因式分解的唯一性保证相同.于是两组根在$F$上生成同一个子域，故
+\[
+E=F(\alpha_1,\ldots,\alpha_n)
+=F(\alpha_1',\ldots,\alpha_n')=E'.
+\]
+
+\item 仍写
+\[
+f(x)=c\prod_{i=1}^n(x-\alpha_i),\qquad
+E=F(\alpha_1,\ldots,\alpha_n).
+\]
+因为$\sigma$是$K$的$F$自同构，$\sigma(E)$是$K$的子域，且包含$\sigma(F)=F$.对上述分解的系数作用$\sigma$，得到
+\[
+f^\sigma(x)=\sigma(c)\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr).
+\]
+$f$的系数均属于$F$，而$\sigma|_F=\mathrm{id}_F$，所以$f^\sigma=f$、$\sigma(c)=c$，因而
+\[
+f(x)=c\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr)
+\quad\text{在 }\sigma(E)[x]\text{ 中}.
+\]
+
+又因为$E$由$F$及$\alpha_1,\ldots,\alpha_n$生成，其元素都可写为这些根的$F$系数有理表达式.作用$\sigma$后，系数不变，根分别换为$\sigma(\alpha_i)$，且非零分母的像仍非零.因此
+\[
+\sigma(E)=F\bigl(\sigma(\alpha_1),\ldots,\sigma(\alpha_n)\bigr).
+\]
+这说明$f$在$\sigma(E)$中完全分裂，且$\sigma(E)$由全部根在$F$上生成，所以$\sigma(E)$也是$f$在$F$上的分裂域.
+
+于是$E$与$\sigma(E)$是同一个域扩张$K/F$中的两个中间域，并且都是$f$的分裂域.由第一条，得到$\sigma(E)=E$.
 \end{enumerate}
 \end{proof}
 
