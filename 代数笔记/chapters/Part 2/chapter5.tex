@@ -478,9 +478,72 @@ f(x)=c\prod_{i=1}^n\bigl(x-\sigma(\alpha_i)\bigr)
 
 设$f$的全部根为$\beta_1,\ldots,\beta_n$，则$F(\beta_1,\ldots,\beta_n)\subseteq K$。每个$\alpha_i$都是$f$的根，反向包含也成立，故$K=F(\beta_1,\ldots,\beta_n)$。
 
-反过来，设$K/F$为$f$的分裂域，$p\in F[x]$不可约且在$K$中有根$\alpha$。取$p$在$K$上的分裂域$E$，则$E/F$为$fp$的分裂域。任取$p$在$E$中的根$\beta$。由根的同构定理，存在$F$同构$F(\alpha)\to F(\beta)$将$\alpha$映为$\beta$。
+反过来，设$K/F$为$f\in F[x]$的分裂域.取任一不可约多项式$p\in F[x]$，设它在$K$中有一个根$\alpha$.下面证明$p$在$K$中完全分裂.
 
-$E$分别是$fp$在这两个子域上的分裂域，所以该同构可以扩充为$E$的一个$F$自同构$\tau$。由于$K$是$f$的分裂域，命题\ref{p2:splitting-inside}给出$\tau(K)=K$。因此$\beta=\tau(\alpha)\in K$。$p$的每个根都属于$K$，所以$K/F$正规。
+取$p$在$K$上的分裂域$E$.因为$f$已在$K$中分裂，$p$在$E$中分裂，所以$fp$在$E$中分裂.设$f$的全部根为$\gamma_1,\ldots,\gamma_m$，$p$的全部根为$\delta_1,\ldots,\delta_s$，则
+\[
+K=F(\gamma_1,\ldots,\gamma_m),\qquad
+E=K(\delta_1,\ldots,\delta_s)
+=F(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s).
+\]
+因此$E/F$正是$fp$的分裂域.
+
+任取$p$在$E$中的一个根$\beta$.由于$\alpha,\beta$是同一个不可约多项式$p\in F[x]$的根，由定理\ref{p2:root-adjoining}，存在同构
+\[
+\sigma:F(\alpha)\longrightarrow F(\beta),\qquad
+h(\alpha)\longmapsto h(\beta)\quad(h\in F[x]).
+\]
+特别地，$\sigma(\alpha)=\beta$.对任意$a\in F$，取常数多项式$h(x)=a$，即得$\sigma(a)=a$.所以
+\[
+\sigma|_F=\mathrm{id}_F,
+\]
+即这个同构是$F$同构，并且有交换图
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=large]
+F(\alpha) \arrow[r, "\sigma"] & F(\beta) \\
+F \arrow[u, hook] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook]
+\end{tikzcd}
+\end{center}
+
+这里$F(\alpha)$与$F(\beta)$都是$E$的子域：$\alpha\in K\subseteq E$，而$\beta\in E$.下面将这两个子域分别作为基域，应用定理\ref{p2:splitting-isomorphism}.
+
+令$g=fp\in F[x]$.因为$\sigma$在$F$上恒等，所以$g^\sigma=g$.另一方面，$E$分别是$g$在$F(\alpha)$及$F(\beta)$上的分裂域.事实上，$g$已经在$E$中完全分裂，而它的全部根在$F$上生成$E$，因此
+\[
+\begin{aligned}
+F(\alpha)(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s)&=E,\\
+F(\beta)(\gamma_1,\ldots,\gamma_m,\delta_1,\ldots,\delta_s)&=E.
+\end{aligned}
+\]
+两个等式都来自$F\subseteq F(\alpha),F(\beta)\subseteq E$：添加全部根后所得域既包含这些根在$F$上生成的$E$，又包含于$E$.
+
+于是由定理\ref{p2:splitting-isomorphism}，同构$\sigma:F(\alpha)\to F(\beta)$可以扩充为同构
+\[
+\tau:E\longrightarrow E,\qquad \tau|_{F(\alpha)}=\sigma.
+\]
+这里源、目标都是$E$，所以$\tau$为$E$的自同构.又因为$F\subseteq F(\alpha)$，有
+\[
+\tau|_F=\bigl(\tau|_{F(\alpha)}\bigr)|_F
+=\sigma|_F=\mathrm{id}_F.
+\]
+因此$\tau$实际上是$E$的一个$F$自同构，且整个延拓关系可写成交换图
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=large]
+E \arrow[r, "\tau"] & E \\
+F(\alpha) \arrow[u, hook] \arrow[r, "\sigma"] & F(\beta) \arrow[u, hook] \\
+F \arrow[u, hook] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook]
+\end{tikzcd}
+\end{center}
+图中所有竖直箭头都是包含映射.
+
+现在把命题\ref{p2:splitting-inside}中的母域取为$E$，其中的分裂域取为$K$.由于$K/F$为$f$的分裂域，而$\tau$为$E$的$F$自同构，该命题给出
+\[
+\tau(K)=K.
+\]
+由$\alpha\in K$及$\tau|_{F(\alpha)}=\sigma$，得到
+\[
+\beta=\sigma(\alpha)=\tau(\alpha)\in\tau(K)=K.
+\]
+$\beta$是$p$在$E$中的任意一个根，而$E$已包含$p$的全部根，所以$p$的全部根都属于$K$.这就证明$p$在$K[x]$中完全分裂，因而$K/F$正规.
 \end{proof}
 
 \begin{corollary}
