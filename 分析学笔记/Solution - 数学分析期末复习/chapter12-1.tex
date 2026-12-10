@@ -1,0 +1,185 @@
+\section{第十二章：多元函数的微分学}
+\subsection*{12.1 偏导数与全微分}
+\problem{12.1.1}{135}{求偏导数：
+\begin{enumerate}
+\item $z=x^5-6x^4y^2+y^6$；\item $z=x^2\ln(x^2+y^2)$；
+\item $z=xy+x/y$；\item $z=\sin(xy)+\cos^2(xy)$；
+\item $z=\e^x(\cos y+x\sin y)$；\item $z=\tan(x^2/y)$；
+\item $z=\sin(x/y)\cos(y/x)$；\item $z=(1+xy)^y$；
+\item $z=\ln(x+\ln y)$；\item $z=\arctan((x+y)/(1-xy))$；
+\item $u=\e^{x(x^2+y^2+z^2)}$；\item $u=x^{y/z}$；
+\item $u=(x^2+y^2+z^2)^{-1/2}$；\item $u=x^{y^z}$；
+\item $u=\sum_{i=1}^n a_ix_i$；\item $u=\sum_{i,j=1}^n a_{ij}x_ix_j$，$a_{ij}=a_{ji}$。
+\end{enumerate}}
+\basis{定义2.1.1（偏导数）、定理2.2.1（链式法则）}
+求某个偏导时，其余自变量固定。以下公式在原函数具有相应实数意义且可微的开集内成立；含任意实指数的幂取正底数。
+\begin{enumerate}
+\item $z_x=5x^4-24x^3y^2$，$z_y=-12x^4y+6y^5$。
+\item 乘积法则给出
+\[z_x=2x\ln(x^2+y^2)+\frac{2x^3}{x^2+y^2},\qquad z_y=\frac{2x^2y}{x^2+y^2}.\]
+\item $z_x=y+1/y$，$z_y=x-x/y^2$，$y\ne0$。
+\item 令 $t=xy$，有 $(\sin t+\cos^2t)'=\cos t-2\sin t\cos t$，故
+\[(z_x,z_y)=(y,x)\bigl(\cos(xy)-\sin(2xy)\bigr).\]
+\item $z_x=\e^x[\cos y+(x+1)\sin y]$，$z_y=\e^x[-\sin y+x\cos y]$。
+\item $z_x=(2x/y)\sec^2(x^2/y)$，$z_y=-(x^2/y^2)\sec^2(x^2/y)$。
+\item 对两个因子分别求导，得
+\begin{align*}
+z_x&=\frac1y\cos\frac xy\cos\frac yx+\frac y{x^2}\sin\frac xy\sin\frac yx,\\
+z_y&=-\frac x{y^2}\cos\frac xy\cos\frac yx-\frac1x\sin\frac xy\sin\frac yx.
+\end{align*}
+\item 由 $\ln z=y\ln(1+xy)$，
+\[z_x=y^2(1+xy)^{y-1},\quad z_y=(1+xy)^y\left[\ln(1+xy)+\frac{xy}{1+xy}\right].\]
+\item $z_x=1/(x+\ln y)$，$z_y=1/[y(x+\ln y)]$。
+\item 对商先求导，并用 $(1-xy)^2+(x+y)^2=(1+x^2)(1+y^2)$，得
+\[z_x=\frac1{1+x^2},\qquad z_y=\frac1{1+y^2},\qquad xy\ne1.\]
+无需把原反正切全局写成两个反正切的和，避免分支错误。
+\item 设 $H=x(x^2+y^2+z^2)$，则 $u_j=\e^H H_j$，即
+\[(u_x,u_y,u_z)=\e^H(3x^2+y^2+z^2,2xy,2xz).\]
+\item 由 $u=\exp((y/z)\ln x)$，
+\[u_x=\frac yz x^{y/z-1},\quad u_y=\frac{\ln x}{z}u,\quad u_z=-\frac{y\ln x}{z^2}u.\]
+\item 令 $r=\sqrt{x^2+y^2+z^2}>0$，则 $(u_x,u_y,u_z)=-(x,y,z)/r^3$。
+\item 在 $x>0,y>0$ 上，$\ln u=y^z\ln x$，故
+\[u_x=y^zx^{y^z-1},\quad u_y=uzy^{z-1}\ln x,\quad u_z=uy^z\ln y\ln x.\]
+\item $u_{x_k}=a_k$，$k=1,\ldots,n$。
+\item 对 $x_k$ 求导，来自第一因子和第二因子的项分别为 $\sum_j a_{kj}x_j$、$\sum_i a_{ik}x_i$。由对称性，
+\[u_{x_k}=2\sum_{j=1}^n a_{kj}x_j.\]
+\end{enumerate}
+\problem{12.1.3}{135}{设 $z=\e^{x/y^2}$，验证 $2xz_x+yz_y=0$。}
+\basis{定义2.1.1、定理2.2.1}
+有 $z_x=z/y^2$，$z_y=-2xz/y^3$，所以 $2xz_x+yz_y=2xz/y^2-2xz/y^2=0$，其中 $y\ne0$。
+\problem{12.1.6}{135}{求全微分：$(1)\ z=y^x$；$(2)\ z=xy\e^{xy}$；$(3)\ z=(x+y)/(x-y)$；$(4)\ z=y/\sqrt{x^2+y^2}$；$(5)\ u=\sqrt{x^2+y^2+z^2}$；$(6)\ u=\ln(x^2+y^2+z^2)$。}
+\basis{定义2.1.5、命题2.1.6（全微分公式）}
+先分别求一阶偏导，再按 $\dd f=\sum f_{x_i}\dd x_i$ 相加：
+\begin{enumerate}
+\item $\dd z=y^x\ln y\,\dd x+xy^{x-1}\dd y$，$y>0$。
+\item 令 $s=xy$，则 $\dd(s\e^s)=(1+s)\e^s\dd s$，所以 $\dd z=\e^{xy}(1+xy)(y\dd x+x\dd y)$。
+\item 商法则给出 $\dd z=(-2y\dd x+2x\dd y)/(x-y)^2$，$x\ne y$。
+\item 令 $r^2=x^2+y^2>0$，$\dd z=-xy\dd x/r^3+x^2\dd y/r^3$。
+\item $r=\sqrt{x^2+y^2+z^2}>0$ 时，$\dd u=(x\dd x+y\dd y+z\dd z)/r$。原点不可微：沿 $x$ 轴为 $|x|$，甚至偏导不存在。
+\item $r>0$ 时 $\dd u=2(x\dd x+y\dd y+z\dd z)/r^2$。
+\end{enumerate}
+\problem{12.1.7}{135}{求 $z=x\e^{2y}$ 在 $P=(1,0)$ 沿 $P$ 指向 $Q=(2,-1)$ 的方向导数。}
+\basis{命题2.1.7、定义2.1.9}
+先单位化：$v=(Q-P)/|Q-P|=(1,-1)/\sqrt2$。梯度为 $(\e^{2y},2x\e^{2y})$，在 $P$ 为 $(1,2)$，故 $D_vf(P)=(1-2)/\sqrt2=-1/\sqrt2$。
+\problem{12.1.8}{135}{求 $z=x^2-xy+y^2$ 在 $(1,1)$ 沿 $v=(\cos\alpha,\sin\alpha)$ 的方向导数，并求其最大、最小和为零的方向。}
+\basis{命题2.1.7、定义2.1.9；命题1.1.2的 Schwarz 不等式}
+梯度 $\nabla f=(2x-y,2y-x)$，故在给定点为 $(1,1)$，方向导数为 $\cos\alpha+\sin\alpha$。由 Schwarz 不等式，最大值 $\sqrt2$ 对应 $v=(1,1)/\sqrt2$，最小值 $-\sqrt2$ 对应反方向；为零当且仅当 $\cos\alpha+\sin\alpha=0$，即 $v=\pm(1,-1)/\sqrt2$。
+\problem{12.1.9}{135}{可微函数在 $(1,2)$ 沿指向 $(2,2)$ 的方向导数为2，沿指向 $(1,1)$ 的方向导数为$-2$。求梯度及沿指向 $(4,6)$ 的方向导数。}
+\basis{命题2.1.7、定义2.1.9}
+两已知单位方向分别为 $(1,0)$、$(0,-1)$，故 $f_x=2$、$-f_y=-2$，得 $\nabla f(1,2)=(2,2)$。所求方向为 $(3,4)/5$，所以方向导数为 $2\cdot3/5+2\cdot4/5=14/5$。
+\problem{12.1.10}{136}{求梯度：$(1)\ z=x^2+y^2\sin(xy)$；$(2)\ z=1-x^2/a^2-y^2/b^2$；$(3)\ u=x^2+2y^2+3z^2+3xy+4yz+6x-2y-5z$ 在 $(1,1,1)$。}
+\basis{定义2.1.9}
+\begin{enumerate}
+\item $\nabla z=(2x+y^3\cos(xy),\ 2y\sin(xy)+xy^2\cos(xy))$。
+\item $\nabla z=(-2x/a^2,-2y/b^2)$，$a,b\ne0$。
+\item $\nabla u=(2x+3y+6,4y+3x+4z-2,6z+4y-5)$；代入得 $(11,9,5)$。
+\end{enumerate}
+\problem{12.1.11}{136}{对 $f(x,y)=xy$，在第一象限（包括边界）每一点指出函数值增加最快的方向。}
+\basis{命题2.1.7、定义2.1.9}
+除原点外梯度 $(y,x)\ne0$，最快增加的单位方向是 $(y,x)/\sqrt{x^2+y^2}$，对应导数 $\sqrt{x^2+y^2}$。该方向在边界上也指向闭第一象限。在原点梯度为零，各方向的一阶方向导数都为0，没有唯一的最快方向。若比较有限小步的二阶增长，$xy$ 沿 $x=y>0$ 增长最快，但这不能当成非零梯度方向。
+\problem{12.1.12}{136}{验证 $f(x,y)=\sqrt[3]{xy}$ 在原点连续且可偏导，但除 $\pm e_1,\pm e_2$ 外，其余方向导数均不存在。}
+\basis{定义2.1.1、2.1.3；定义1.4.10}
+\begin{proof}
+由 $|xy|\le(x^2+y^2)/2$，$|f|\le((x^2+y^2)/2)^{1/3}\to0$。在两坐标轴上函数恒零，所以两偏导都为0。
+
+设单位方向 $v=(a,b)$。若 $ab=0$，方向导数为0。若 $ab\ne0$，则对 $t>0$，
+\[\frac{f(ta,tb)-f(0,0)}t=\sqrt[3]{ab}\,t^{-1/3},\]
+没有有限极限，因而方向导数不存在。
+\end{proof}
+\problem{12.1.13}{136}{设 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。证明原点连续且可偏导，但不可微。}
+\basis{定义2.1.1、2.1.5；命题2.1.6}
+\begin{proof}
+令 $r=\sqrt{x^2+y^2}$。$|f|\le r/2\to0$，所以连续。因坐标轴上恒零，两偏导为0。若可微，则应有 $f=o(r)$。但沿 $x=y=t\ne0$，
+\[\frac{f(t,t)}{\sqrt{2t^2}}=\frac12,\]
+不趋于0，故不可微。
+\end{proof}
+\problem{12.1.14}{136}{设 $f(x,y)=(x^2+y^2)\sin(1/(x^2+y^2))$（非原点），$f(0,0)=0$。验证两偏导在原点不连续，但函数在原点可微。}
+\basis{定义2.1.5、命题2.1.6；定理2.1.8仅是充分条件}
+\begin{proof}
+$|f|\le r^2=o(r)$，故在原点可微且微分为0，两偏导为0。在非原点
+\[f_x=2x\sin(1/r^2)-\frac{2x}{r^2}\cos(1/r^2),\quad
+f_y=2y\sin(1/r^2)-\frac{2y}{r^2}\cos(1/r^2).\]
+取 $x_k=(2k\pi)^{-1/2},y_k=0$，则 $f_x(x_k,0)=-2/x_k$ 不趋0；交换两坐标得到 $f_y$ 也不连续。这说明可微并不要求偏导连续。
+\end{proof}
+\problem{12.1.15}{136}{设 $f(x,y)=2xy^2/(x^2+y^4)$（非原点），$f(0,0)=0$。证明原点处所有方向导数存在，但函数不连续，因而不可微。}
+\basis{定义2.1.3、2.1.5}
+\begin{proof}
+设单位方向 $(a,b)$。若 $a=0$，直线上函数为0，导数为0。若 $a\ne0$，
+\[\frac{f(ta,tb)}t=\frac{2ab^2}{a^2+t^2b^4}\to\frac{2b^2}{a}.\]
+所以所有方向的导数存在。然而沿 $x=y^2\ne0$，$f(y^2,y)=1$，不趋 $f(0,0)=0$，故不连续，更不可微。方向导数逐方向存在，并不对变化的方向作统一控制。
+\end{proof}
+\problem{12.1.16}{136}{计算高阶偏导：
+\begin{enumerate}
+\item $z=\arctan(y/x)$，求 $z_{xx},z_{xy},z_{yy}$；
+\item $z=x\sin(x+y)+y\cos(x+y)$，求同样三项；
+\item $z=x\e^{xy}$，求 $z_{xxy},z_{xyy}$；
+\item $u=\ln(ax+by+cz)$，求 $u_{xxxx},u_{xxyy}$（教材第二项分子误印为 $z$）；
+\item $z=(x-a)^p(y-b)^q$，求 $\partial^{p+q}z/(\partial x^p\partial y^q)$；
+\item $u=xyz\e^{x+y+z}$，求 $\partial^{p+q+r}u/(\partial x^p\partial y^q\partial z^r)$。
+\end{enumerate}}
+\basis{定义2.1.1、定理2.1.11（连续混合偏导可交换）}
+\begin{enumerate}
+\item 先有 $z_x=-y/(x^2+y^2)$、$z_y=x/(x^2+y^2)$；再求导得
+\[z_{xx}=\frac{2xy}{(x^2+y^2)^2},\quad z_{xy}=\frac{y^2-x^2}{(x^2+y^2)^2},\quad z_{yy}=-\frac{2xy}{(x^2+y^2)^2}.\]
+\item 记 $s=x+y$，$z_x=\sin s+x\cos s-y\sin s$、$z_y=x\cos s+\cos s-y\sin s$。于是
+\begin{align*}
+z_{xx}&=(2-y)\cos s-x\sin s,\\
+z_{xy}&=(1-y)\cos s-(x+1)\sin s,\\
+z_{yy}&=-y\cos s-(x+2)\sin s.
+\end{align*}
+\item 由 $z_{xx}=\e^{xy}(2y+xy^2)$、$z_{yy}=x^3\e^{xy}$，得到
+\[z_{xxy}=\e^{xy}(2+4xy+x^2y^2),\quad z_{xyy}=\e^{xy}(3x^2+x^3y).\]
+\item 令 $s=ax+by+cz>0$，因 $\ln s$ 的四阶导数为 $-6/s^4$，每次链式求导再乘对应系数，故 $u_{xxxx}=-6a^4/s^4$、$u_{xxyy}=-6a^2b^2/s^4$。
+\item $p,q$ 为非负整数时，分别求导 $p$ 次和 $q$ 次得 $p!q!$。
+\item 写为 $(x\e^x)(y\e^y)(z\e^z)$。由 Leibniz 公式
+\[\frac{\dd^p}{\dd x^p}(x\e^x)=\e^x(x+p),\]
+因为 $x$ 的二阶及更高导数均为0。分别应用于三因子，结果为 $\e^{x+y+z}(x+p)(y+q)(z+r)$。
+\end{enumerate}
+\problem{12.1.17}{136}{计算高阶微分：$(1)\ z=x\ln(xy)$，求 $\dd^2z$；$(2)\ z=\sin^2(ax+by)$，求 $\dd^3z$；$(3)\ u=\e^{x+y+z}(x^2+y^2+z^2)$，求 $\dd^3u$；$(4)\ z=\e^x\sin y$，求 $\dd^kz$。}
+\basis{命题2.3.5中的高阶微分算子；定理2.2.1}
+以下微分符号 $\dd x,\dd y,\dd z$ 视为固定增量。
+\begin{enumerate}
+\item $z_{xx}=1/x,z_{xy}=1/y,z_{yy}=-x/y^2$，所以
+\[\dd^2z=\frac{(\dd x)^2}{x}+\frac{2\dd x\dd y}{y}-\frac{x(\dd y)^2}{y^2}.\]
+\item 令 $s=ax+by$，$\dd s=a\dd x+b\dd y$，因 $(\sin^2s)'''=-4\sin2s$，得到 $\dd^3z=-4\sin(2ax+2by)(a\dd x+b\dd y)^3$。
+\item 令 $s=x+y+z,q=x^2+y^2+z^2$，$h=\dd x+\dd y+\dd z$，$l=x\dd x+y\dd y+z\dd z$，$m=(\dd x)^2+(\dd y)^2+(\dd z)^2$。有 $\dd q=2l,\dd^2q=2m,\dd^3q=0$。由三阶乘积法则，
+\[\dd^3u=\e^s(qh^3+6lh^2+6mh).\]
+\item 每次对 $x$ 求导不变，每次对 $y$ 求导使正弦相位增加 $\pi/2$。二项展开给出
+\[\dd^kz=\e^x\sum_{j=0}^k\binom kj\sin\left(y+\frac{j\pi}2\right)(\dd x)^{k-j}(\dd y)^j.\]
+\end{enumerate}
+\problem{12.1.18}{137}{已知 $f_x(x,y)=-\sin y+1/(1-xy)$，$f(0,y)=2\sin y+y^3$，求 $f(x,y)$。}
+\basis{定义2.1.1；第一部分微积分基本定理}
+固定 $y$，在含 $x=0$ 且 $1-xy\ne0$ 的连通区间内积分：
+\[f(x,y)=f(0,y)-x\sin y+\int_0^x\frac{\dd t}{1-ty}.\]
+故 $y\ne0$ 时
+\[f(x,y)=(2-x)\sin y+y^3-\frac{\ln(1-xy)}y,\quad 1-xy>0.\]
+当 $y=0$，直接积分得 $f(x,0)=x$。由 $-\ln(1-xy)/y\to x$，两表达式连续相接。若定义域还含与 $x=0$ 不连通的分支，所给边值不约束那些分支的积分常数。
+\problem{12.1.20}{137}{设 $f(r,t)=t^\alpha\e^{-r^2/(4t)}$，确定 $\alpha$ 使 $f_t=r^{-2}\partial_r(r^2f_r)$。}
+\basis{定义2.1.1、定理2.2.1}
+在 $t>0,r>0$ 上，
+\begin{align*}
+f_t&=f\left(\frac\alpha t+\frac{r^2}{4t^2}\right),\qquad f_r=-\frac r{2t}f,\\
+\frac1{r^2}\partial_r(r^2f_r)&=\frac1{r^2}\left(-\frac{3r^2}{2t}f+\frac{r^4}{4t^2}f\right)
+=f\left(-\frac3{2t}+\frac{r^2}{4t^2}\right).
+\end{align*}
+比较得 $\alpha=-3/2$；此值也使两边直接相等。
+\problem{12.1.21}{137}{求向量值函数在指定点的导数：
+$(1)\ f(x)=(a\cos x,b\sin x,cx)^T$，$x=\pi/4$；
+$(2)\ f(x,y,z)=(3x+\e^y\cot z,x^3+y^3\tan z)^T$，$(1,2,\pi/4)$；
+$(3)\ g(u,v)=(u\cos v,u\sin v,v)^T$，$(1,\pi)$。}
+\basis{定义2.1.13、2.1.14（Jacobi 矩阵与向量导数）}
+按“每行一个输出分量、每列一个输入变量”排列一阶偏导：
+\begin{enumerate}
+\item $f'(\pi/4)=(-a/\sqrt2,b/\sqrt2,c)^T$。
+\item 一般矩阵为 $\begin{pmatrix}3&\e^y\cot z&-\e^y\csc^2z\\3x^2&3y^2\tan z&y^3\sec^2z\end{pmatrix}$，代入得 $\begin{pmatrix}3&\e^2&-2\e^2\\3&12&16\end{pmatrix}$。
+\item $J_g=\begin{pmatrix}\cos v&-u\sin v\\\sin v&u\cos v\\0&1\end{pmatrix}$，代入得 $\begin{pmatrix}-1&0\\0&-1\\0&1\end{pmatrix}$。
+\end{enumerate}
+\problem{12.1.22}{137}{设 $f:\R^3\to\R^3$。证明恒等映射导数为单位阵；求导数为单位阵的一般形式；若导数为 $\operatorname{diag}(p(x),q(y),r(z))$，求分量的一般形式。}
+\basis{定义2.1.13、2.1.14；命题2.3.3的零梯度结论}
+\begin{enumerate}
+\item $f=(x,y,z)^T$ 时，第 $i$ 分量对第 $j$ 坐标的偏导为 $\delta_{ij}$，故 $J_f=I_3$。
+\item 若 $J_f=I_3$，则 $h=f-(x,y,z)^T$ 的全部偏导均为零。逐坐标应用一元中值定理可知各分量恒定，故 $f=(x+A,y+B,z+C)^T$。反过来对此式求导即得 $I_3$。
+\item 非对角偏导为零，所以 $f_1$ 与 $y,z$ 无关，$f_2$ 与 $x,z$ 无关，$f_3$ 与 $x,y$ 无关。故
+\[f=(P(x)+A,Q(y)+B,R(z)+C)^T,\qquad P'=p,\ Q'=q,\ R'=r.\]
+若 $p,q,r$ 连续，可分别取它们从0到自变量的积分作为原函数。仅假设导数存在时，应以原函数表示，不能无条件把任意导函数当作连续函数积分。
+\end{enumerate}

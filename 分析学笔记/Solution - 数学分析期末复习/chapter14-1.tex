@@ -1,0 +1,97 @@
+\section{第十四章：曲线积分、曲面积分与场论}
+\subsection*{14.1 第一类曲线积分与第一类曲面积分}
+\problem{14.1.1}{263}{计算第一类曲线积分：
+\begin{enumerate}
+\item $\displaystyle\int_L(x+y)\dd s$，$L$ 为 $(0,0),(1,0),(0,1)$ 三角形周界；
+\item $\displaystyle\int_L|y|\dd s$，$L$ 为单位圆；
+\item $\displaystyle\int_L|x|^{1/3}\dd s$，$L:x^{2/3}+y^{2/3}=a^{2/3}$；
+\item $\displaystyle\int_L|x|\dd s$，$L:(x^2+y^2)^2=x^2-y^2$；
+\item $\displaystyle\int_L(x^2+y^2+z^2)\dd s$，$L=(a\cos t,a\sin t,bt),0\le t\le2\pi$；
+\item $\displaystyle\int_Lxyz\dd s$，$L=(t,2\sqrt{2t^3}/3,t^2/2),0\le t\le1$；
+\item $\displaystyle\int_L(xy+yz+zx)\dd s$，$L$ 为球 $x^2+y^2+z^2=a^2$ 与平面 $x+y+z=0$ 的交圆。
+\end{enumerate}}
+\basis{定理4.1.3（第一类曲线积分参数公式）}
+第一类积分不随方向反转变号，使用 $\dd s=|r'(t)|\dd t$。
+\begin{enumerate}
+\item 两坐标轴边的积分各为 $\displaystyle\int_0^1t\dd t=1/2$；斜边 $x+y=1$、长 $\sqrt2$，贡献 $\sqrt2$，总计 $1+\sqrt2$。
+\item 单位圆 $y=\sin t,\dd s=\dd t$，故 $I=\displaystyle\int_0^{2\pi}|\sin t|\dd t=4$。
+\item 第一象限用 $x=a\cos^3t,y=a\sin^3t$，$\dd s=3a\sin t\cos t\dd t$。四象限对称，故
+\[I=12a^{4/3}\int_0^{\pi/2}\sin t\cos^2t\dd t=4a^{4/3}.\]
+\item 极坐标 $r^2=\cos2\theta$，右叶 $|\theta|\le\pi/4$，有 $\dd s=\dd\theta/r$，所以右叶 $|x|\dd s=\cos\theta\dd\theta$。两叶合计 $2\displaystyle\int_{-\pi/4}^{\pi/4}\cos\theta\dd\theta=2\sqrt2$。
+\item 速度为 $\sqrt{a^2+b^2}$，函数为 $a^2+b^2t^2$，故 $I=\sqrt{a^2+b^2}(2\pi a^2+8\pi^3b^2/3)$。
+\item 速度为 $\sqrt{1+2t+t^2}=1+t$，$xyz=\sqrt2t^{9/2}/3$。故 $I=(\sqrt2/3)(2/11+2/13)=16\sqrt2/143$。
+\item 由 $(x+y+z)^2=0$，有 $xy+yz+zx=-a^2/2$；交圆为半径 $a$ 的大圆，故 $I=-\pi a^3$。
+\end{enumerate}
+\problem{14.1.2}{264}{椭圆 $x=a\cos t,y=b\sin t$ 的线密度为 $|y|$，求质量。}
+\basis{定理4.1.3、定义4.1.1的线密度积分}
+四象限对称，令 $u=\cos t$，得到
+\[M=4b\int_0^{\pi/2}\sin t\sqrt{a^2\sin^2t+b^2\cos^2t}\dd t
+=4b\int_0^1\sqrt{a^2+(b^2-a^2)u^2}\dd u.\]
+当 $a>b>0$，令 $d=\sqrt{a^2-b^2}$，积分得 $M=2b^2+(2a^2b/d)\arcsin(d/a)$；当 $b>a>0$，令 $d=\sqrt{b^2-a^2}$，得 $M=2b^2+(2a^2b/d)\operatorname{arsinh}(d/a)$；当 $a=b$，得 $M=4a^2$。
+\problem{14.1.3}{264}{求曲面面积：(1) $z=axy$ 在 $x^2+y^2\le a^2$ 内；(2) 锥面 $x^2+y^2=z^2/3,z\ge0$ 被 $x+y+z=2a$ 截下的有限部分；(3) 球面 $x^2+y^2+z^2=a^2$ 在锥面 $z=\sqrt{x^2+y^2}$ 内；(4) 圆柱 $x^2+y^2=a^2$ 被 $x+z=0,x-z=0$ 在 $x>0,y>0$ 截下部分；(5) 抛物面 $x^2+y^2=2az$ 在柱面 $(x^2+y^2)^2=2a^2xy$ 内部分；(6) 环面 $((b+a\cos\theta)\cos\varphi,(b+a\cos\theta)\sin\varphi,a\sin\theta)$，$0<a<b$。}
+\basis{定理4.1.4（曲面面积元）、定理3.3.2}
+\begin{enumerate}
+\item $\dd S=\sqrt{1+a^2r^2}\,r\dd r\dd\theta$，故 $S=2\pi[(1+a^4)^{3/2}-1]/(3a^2)$（$a>0$）。
+\item $z=\sqrt3r$，$\dd S=2r\dd r\dd\theta$，上界 $r=2a/(\sqrt3+\cos\theta+\sin\theta)$。所以
+\[S=4a^2\int_0^{2\pi}\frac{\dd\theta}{(\sqrt3+\sqrt2\cos\theta)^2}=8\sqrt3\pi a^2.\]
+用 $\displaystyle\int_0^{2\pi}(A+B\cos\theta)^{-1}\dd\theta=2\pi/\sqrt{A^2-B^2}$ 对 $A$ 求导可得最后一式；也可用半角代换直接积分。
+\item 取北极为极轴，锥内部分 $0\le\varphi\le\pi/4$，故 $S=2\pi a^2(1-1/\sqrt2)$。
+\item 参数 $(a\cos\theta,a\sin\theta,z)$，$0<\theta<\pi/2$，上下限分别为 $z=-a\cos\theta$ 与 $z=a\cos\theta$。面积元 $a\dd\theta\dd z$，故 $S=2a^2\displaystyle\int_0^{\pi/2}\cos\theta\dd\theta=2a^2$。去掉参数端点不改变面积。
+\item 抛物面为 $z=r^2/(2a)$，面积元 $r\sqrt{1+r^2/a^2}\dd r\dd\theta$。柱内 $r^2\le a^2\sin2\theta$，角度位于第一、第三象限，两片面积相等。因此
+\begin{align*}
+S&=2\int_0^{\pi/2}\dd\theta\int_0^{a\sqrt{\sin2\theta}}r\sqrt{1+r^2/a^2}\dd r\\
+&=\frac{2a^2}3\int_0^{\pi/2}[(1+\sin2\theta)^{3/2}-1]\dd\theta
+=\frac{a^2}{9}(20-3\pi).
+\end{align*}
+末步用 $(1+\sin2\theta)^{3/2}=(\sin\theta+\cos\theta)^3$，展开积分为 $10/3$。
+\item 参数切向量正交，长度分别为 $a,b+a\cos\theta$，故 $\dd S=a(b+a\cos\theta)\dd\theta\dd\varphi$，$S=4\pi^2ab$。
+\end{enumerate}
+\problem{14.1.4}{264}{计算第一类曲面积分：
+\begin{enumerate}
+\item $\displaystyle\iint_\Sigma(x+y+z)\dd S$，$\Sigma$ 为半球面 $x^2+y^2+z^2=a^2,y\le0$；
+\item $\displaystyle\iint_\Sigma(x^2+y^2)\dd S$，$\Sigma=\partial\{\sqrt{x^2+y^2}\le z\le1\}$；
+\item $\displaystyle\iint_\Sigma(xy+yz+zx)\dd S$，$\Sigma:z=\sqrt{x^2+y^2}$ 在柱 $x^2+y^2\le2ax$ 内；
+\item $\displaystyle\iint_\Sigma(x^2+y^2+z^2)^{-1}\dd S$，$\Sigma$ 为 $x^2+y^2=a^2,0\le z\le H$ 的侧面；
+\item $\displaystyle\iint_{S_a}(x^2/2+y^2/3+z^2/4)\dd S$；
+\item $\displaystyle\iint_\Sigma(x^3+y^2+z)\dd S$，$\Sigma:2z=x^2+y^2,0\le z\le8$；
+\item $\displaystyle\iint_\Sigma z\dd S$，$\Sigma=(u\cos v,u\sin v,v),0\le u\le a,0\le v\le2\pi$。
+\end{enumerate}}
+\basis{定义4.1.5、定理4.1.4}
+\begin{enumerate}
+\item $x,z$ 两项由对称性积分为0。以负 $y$ 轴为极轴，$y=-a\cos\varphi$，$0\le\varphi\le\pi/2$，所以结果为 $-2\pi a^3\displaystyle\int_0^{\pi/2}\cos\varphi\sin\varphi\dd\varphi=-\pi a^3$。
+\item 边界分为顶圆盘与锥侧面。顶面贡献 $2\pi\displaystyle\int_0^1r^3\dd r=\pi/2$；侧面 $\dd S=\sqrt2r\dd r\dd\theta$，贡献 $\pi/\sqrt2$。总计 $\pi(1+\sqrt2)/2$。
+\item 极坐标 $|\theta|\le\pi/2,r\le2a\cos\theta$，$z=r,\dd S=\sqrt2r\dd r\dd\theta$。$xy,yz$ 两项因 $y$ 奇对称而消失，故
+\[I=\frac{\sqrt2}4\int_{-\pi/2}^{\pi/2}\cos\theta(2a\cos\theta)^4\dd\theta=\frac{64\sqrt2a^4}{15}.\]
+\item $\dd S=a\dd\theta\dd z$，所以 $I=2\pi a\displaystyle\int_0^H(a^2+z^2)^{-1}\dd z=2\pi\arctan(H/a)$。
+\item 球面对称性给出 $\displaystyle\int x^2=\displaystyle\int y^2=\displaystyle\int z^2=4\pi a^4/3$。系数和为 $13/12$，故 $I=13\pi a^4/9$。
+\item $x^3$ 积分为0。角积分后 $y^2$ 与 $z=r^2/2$ 合起来贡献 $2\pi r^2$，所以
+\[I=2\pi\int_0^4r^3\sqrt{1+r^2}\dd r=\frac{4\pi}{15}(391\sqrt{17}+1).\]
+\item $|r_u\times r_v|=\sqrt{1+u^2}$，所以 $I=(\displaystyle\int_0^{2\pi}v\dd v)(\displaystyle\int_0^a\sqrt{1+u^2}\dd u)=\pi^2[a\sqrt{1+a^2}+\operatorname{arsinh}a]$。
+\end{enumerate}
+\problem{14.1.6}{264}{求密度 $\rho=z$ 的抛物面壳 $z=(x^2+y^2)/2,0\le z\le1$ 的质量和质心。}
+\basis{定义4.1.5、定理4.1.4；质心一阶矩公式}
+柱坐标 $0\le r\le\sqrt2$，面积元 $r\sqrt{1+r^2}\dd r\dd\theta$。因此
+\[M=\pi\int_0^{\sqrt2}r^3\sqrt{1+r^2}\dd r=\frac{2\pi}{15}(6\sqrt3+1).\]
+对称性给出 $\bar x=\bar y=0$。竖直一阶矩为
+\[M_z=\frac\pi2\int_0^{\sqrt2}r^5\sqrt{1+r^2}\dd r
+=\frac\pi4\int_1^3(u-1)^2\sqrt u\dd u=\frac{2\pi}{105}(33\sqrt3-2).\]
+所以 $\bar z=(33\sqrt3-2)/[7(6\sqrt3+1)]$。
+\problem{14.1.8}{264}{以 $M$ 为球心、$R$ 为半径的球面记为 $\Sigma_R$，$T(R)=(4\pi R^2)^{-1}\displaystyle\iint_{\Sigma_R}u\dd S$。设 $u$ 在 $M$ 附近 $C^2$，证明 $T(R)\to u(M)$；若 $\Delta u(M)\ne0$，求 $T(R)-u(M)$ 的主要部分。}
+\basis{定理2.3.6（Taylor）、定理4.1.4}
+\begin{proof}
+第一问由 $|T(R)-u(M)|\le\sup_{|h|=R}|u(M+h)-u(M)|\to0$ 得到。对第二问，在球面上作一致余项的二阶展开：
+\[u(M+h)=u(M)+\nabla u(M)\cdot h+\tfrac12\sum_{i,j}u_{ij}(M)h_ih_j+o(R^2).\]
+球面对称给出一次项、交叉项平均为0，而各平方项平均为 $R^2/3$。故
+\[T(R)-u(M)=\frac{R^2}{6}\Delta u(M)+o(R^2).\]
+若 Laplace 值非零，则主要部分为 $R^2\Delta u(M)/6$。
+\end{proof}
+\problem{14.1.9}{265}{上半椭球面 $x^2/2+y^2/2+z^2=1,z\ge0$ 在 $P$ 的切平面到原点距离为 $\rho(P)$，求 $\displaystyle\iint_\Sigma z/\rho\dd S$。}
+\basis{定理4.1.4、定理2.4.2；点面距离公式}
+切平面为 $xX/2+yY/2+zZ=1$，故 $1/\rho=\sqrt{(x^2+y^2)/4+z^2}$。记 $r^2=x^2+y^2$，$z=\sqrt{1-r^2/2}$，则 $\dd S=\sqrt{1+r^2/(4z^2)}\dd A=(1/\rho)\dd A/z$。所以
+\[\frac z\rho\dd S=(r^2/4+z^2)\dd A=(1-r^2/4)\dd A.\]
+在 $r\le\sqrt2$ 上积分，得 $I=2\pi\displaystyle\int_0^{\sqrt2}(1-r^2/4)r\dd r=3\pi/2$。
+\problem{14.1.10}{265}{证明单位球面上 $\displaystyle\iint_\Sigma f(ax+by+cz)\dd S=2\pi\displaystyle\int_{-1}^1 f(u\sqrt{a^2+b^2+c^2})\dd u$，系数不全为零且 $f$ 连续。}
+\basis{定理4.1.4；正交变换保持面积}
+\begin{proof}
+令 $A=\sqrt{a^2+b^2+c^2}>0$，选新坐标极轴沿 $(a,b,c)/A$。正交变换保持球面面积，且线性组合变成 $A\cos\varphi$。于是左侧为 $2\pi\displaystyle\int_0^\pi f(A\cos\varphi)\sin\varphi\dd\varphi$。令 $u=\cos\varphi$ 即得右侧。
+\end{proof}

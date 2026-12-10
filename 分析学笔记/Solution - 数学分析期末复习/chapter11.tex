@@ -1,0 +1,301 @@
+\section{第十一章：Euclid 空间上的极限和连续}
+\subsection*{11.1 Euclid 空间上的基本定理}
+\problem{11.1.2}{106}{证明：$\R^n$ 中收敛点列的极限唯一。}
+\basis{定义1.1.6（点列极限）、命题1.1.4（三角不等式）}
+\begin{proof}
+设 $x_k\to a$ 且 $x_k\to b$。对任意 $\eps>0$，存在 $K$，使 $k>K$ 时两距离均小于 $\eps/2$。于是
+\[|a-b|\le |a-x_k|+|x_k-b|<\eps.\]
+若 $a\ne b$，取 $\eps=|a-b|$ 即矛盾，故 $a=b$。
+\end{proof}
+\problem{11.1.3}{106}{设 $x_k,y_k\in\R^n$ 均收敛。证明对任意 $\alpha,\beta\in\R$，$\lim(\alpha x_k+\beta y_k)=\alpha\lim x_k+\beta\lim y_k$。}
+\basis{定义1.1.6、命题1.1.4}
+\begin{proof}
+记极限为 $a,b$。由范数的齐次性及三角不等式，
+\[|\alpha x_k+\beta y_k-(\alpha a+\beta b)|\le |\alpha|\,|x_k-a|+|\beta|\,|y_k-b|.\]
+对 $\eps>0$，令两距离均小于 $\eps/(1+|\alpha|+|\beta|)$，则右侧小于 $\eps$。这同时包括系数为零的情形。
+\end{proof}
+\problem{11.1.4}{106}{求下列 $\R^2$ 中点集的内部、边界与闭包：
+\begin{enumerate}
+\item $S=\{(x,y):x>0,y\ne0\}$；
+\item $S=\{(x,y):0<x^2+y^2\le1\}$；
+\item $S=\{(x,y):0<x\le1,y=\sin(1/x)\}$。
+\end{enumerate}}
+\basis{定义1.1.9（内点、边界点、聚点）、定义1.1.11（闭包）}
+\begin{enumerate}
+\item $S^\circ=S$，$\overline S=\{x\ge0\}$，
+\[\partial S=\{(0,y):y\in\R\}\cup\{(x,0):x\ge0\}.\]
+在 $S$ 内可取小于 $\min(x,|y|)$ 的球半径。上述边界上的每个球都同时含有 $S$ 与其补集的点；$x<0$ 的点则有球与 $S$ 不交。
+\item $S^\circ=\{0<x^2+y^2<1\}$，$\overline S=\{x^2+y^2\le1\}$，
+\[\partial S=\{(0,0)\}\cup\{x^2+y^2=1\}.\]
+原点可由 $(1/k,0)$ 逼近；单位圆上每个球都跨越圆内、圆外。其余内外点由到两条边界的正距离判断。
+\item $S^\circ=\varnothing$，因为任何二维球在固定横坐标上含有不止一个纵坐标，而图像只有一个。且
+\[\overline S=S\cup(\{0\}\times[-1,1]),\qquad \partial S=\overline S.\]
+若 $x_k\to x>0$，由连续性有 $\sin(1/x_k)\to\sin(1/x)$，所以不会产生别的新点。若 $x_k\to0$，纵坐标极限必在 $[-1,1]$ 内。反之，给定 $t\in[-1,1]$，取满足 $\sin u=t$ 的 $u$，令 $x_k=1/(u+2k\pi)$（舍去有限项），即得 $(x_k,\sin(1/x_k))\to(0,t)$。
+\end{enumerate}
+\problem{11.1.5}{106}{求全部聚点：
+\begin{enumerate}
+\item $S=\{(-1)^k k/(k+1):k=1,2,\ldots\}$；
+\item $S=\{(\cos(2k\pi/5),\sin(2k\pi/5)):k=1,2,\ldots\}$；
+\item $S=\{(x,y):(x^2+y^2)(y^2-x^4+1)\le0\}$。
+\end{enumerate}}
+\basis{定义1.1.9、命题1.1.10（聚点的点列刻画）}
+\begin{enumerate}
+\item $S'=\{-1,1\}$。偶数项趋于1，奇数项趋于$-1$。互不相同点构成的任何收敛列，其对应下标必无界，且有同奇偶性的子列，故极限只能是这两点。每个原有点与余下点有正距离，不是聚点。
+\item $S'=\varnothing$。这是仅含五个点的集合；每个点可取小于它到其他点的最小距离的邻域，球中没有其他集合点。注意“点列反复取同一点”不能用来判定聚点。
+\item 因第一因子非负，
+\[S=\{(0,0)\}\cup T,\quad T=\{(x,y):x^4-y^2\ge1\}.\]
+原点到 $T$ 距离至少1，是孤立点。$T$ 闭，故其聚点均在 $T$ 内。$T$ 中若为严格不等号，则是内点；在等号上，稍增大 $|x|$ 即得 $T$ 中互异点趋近于它。因此 $S'=T$。
+\end{enumerate}
+\problem{11.1.6}{106}{证明：$x$ 是 $S\subset\R^n$ 的聚点，当且仅当存在 $x_k\in S\setminus\{x\}$，使 $x_k\to x$。}
+\basis{定义1.1.9、命题1.1.10}
+\begin{proof}
+必要性：每个去心球 $B(x,1/k)\setminus\{x\}$ 与 $S$ 相交，取其中一点为 $x_k$，便有 $0<|x_k-x|<1/k$。
+
+充分性：任给 $r>0$，由收敛性，充分大的 $k$ 满足 $x_k\in B(x,r)\setminus\{x\}$，所以每个去心邻域都含有 $S$ 的点。
+\end{proof}
+\problem{11.1.7}{106}{若 $U\subset\R^2$ 是开集，$U$ 的每个点是否都是它的聚点？对闭集又如何？}
+\basis{定义1.1.9、1.1.11}
+开集的答案是肯定的。设 $x\in U$，取 $B(x,r)\subset U$；每个 $B(x,\eps)$ 都含有 $x+t(1,0)$，其中 $0<t<\min(r,\eps)$，故 $x$ 是聚点。闭集则未必，例如单点集 $\{(0,0)\}$ 没有聚点。闭性只要求聚点属于集合，并不要求集合中的每一点都是聚点。
+\problem{11.1.8}{106}{证明：$S\subset\R^n$ 的全部内点组成开集 $S^\circ$。}
+\basis{定义1.1.9、1.1.11}
+\begin{proof}
+若 $x\in S^\circ$，取 $B(x,r)\subset S$。任给 $y\in B(x,r)$，令 $\rho=r-|y-x|>0$。三角不等式给出 $B(y,\rho)\subset B(x,r)\subset S$，所以 $y\in S^\circ$。于是 $B(x,r)\subset S^\circ$，即 $S^\circ$ 中每一点都是内点。
+\end{proof}
+\problem{11.1.9}{106}{证明：$\overline S=S\cup S'$ 是闭集。}
+\basis{定义1.1.9、1.1.11；命题1.1.13（闭集与开补集）}
+\begin{proof}
+若 $x\notin\overline S$，则 $x\notin S$ 且不是聚点，因此有 $r>0$ 使 $B(x,r)\cap S=\varnothing$。任意 $y\in B(x,r/2)$ 的球 $B(y,r/2)$ 与 $S$ 不交，因而 $y\notin S\cup S'$。所以 $B(x,r/2)\subset(\overline S)^c$。补集为开集，故 $\overline S$ 闭。
+\end{proof}
+\problem{11.1.10}{107}{若 $E\subset\R^n$ 开，$F\subset\R^n$ 闭，证明 $E\setminus F$ 开，$F\setminus E$ 闭。}
+\basis{命题1.1.13、1.1.14（集合运算的开闭性）}
+\begin{proof}
+由 $F^c$ 开、有限个开集的交为开集，$E\setminus F=E\cap F^c$ 开。由 $E^c$ 闭、闭集的交为闭集，$F\setminus E=F\cap E^c$ 闭。
+\end{proof}
+\problem{11.1.12}{107}{举例说明 $|x_{k+1}-x_k|\to0$ 不保证点列 $\{x_k\}$ 收敛。}
+\basis{定理1.2.5（Cauchy 收敛原理）}
+取 $x_k=\sqrt{k}$（在 $\R^n$ 中可置于第一坐标轴）。则
+\[|x_{k+1}-x_k|=\frac1{\sqrt{k+1}+\sqrt{k}}\to0,\qquad x_k\to+\infty.\]
+相邻项之差趋零只控制一步的变化；Cauchy 条件要求所有充分靠后两项的距离同时小。
+\problem{11.1.13}{107}{若 $E,F\subset\R^n$ 紧，证明 $E\cap F$ 与 $E\cup F$ 紧。}
+\basis{定理1.3.2（Heine--Borel）、命题1.1.14}
+\begin{proof}
+紧集 $E,F$ 均有界闭。其交与并均有界，交为闭集、有限并也为闭集，所以均紧。空交情形 $E\cap F=\varnothing$ 仍成立，因为空集的任意开覆盖有空的有限子覆盖。
+\end{proof}
+\problem{11.1.14}{107}{直接用定义证明 $K=\{0\}\cup\{1/k:k=1,2,\ldots\}$ 是 $\R$ 中的紧集。}
+\basis{定义1.3.1（开覆盖紧性）}
+\begin{proof}
+设 $\{U_\alpha\}$ 是开覆盖。选 $U_{\alpha_0}\ni0$，取 $r>0$ 使 $(-r,r)\subset U_{\alpha_0}$。选 $N$ 使 $1/N<r$，则 $k\ge N$ 的各点均已被 $U_{\alpha_0}$ 覆盖。对于余下有限个点 $1,1/2,\ldots,1/(N-1)$，分别选覆盖它的一个开集。它们与 $U_{\alpha_0}$ 构成所需有限子覆盖。
+\end{proof}
+\problem{11.1.15}{107}{直接应用 Heine--Borel 定理证明：$\R^n$ 中有界无限点集必有聚点。}
+\basis{定理1.3.2、定义1.3.1}
+\begin{proof}
+把有界无限集 $S$ 放在一个闭球 $K$ 中，$K$ 紧。反设 $S$ 无聚点，则每个 $x\in K$ 都有球 $B(x,r_x)$，其中至多含 $S$ 中一个点（若 $x\notin S$ 则不含任何点）。这些球覆盖 $K$，可取有限子覆盖。有限个各含至多一个 $S$ 中点的球只能包含有限个 $S$ 中点，与 $S\subset K$ 无限矛盾。
+\end{proof}
+
+\subsection*{11.2 多元连续函数}
+\problem{11.2.1}{114}{求自然定义域：
+\begin{enumerate}
+\item $u=\ln(y-x)+x/\sqrt{1-x^2-y^2}$；
+\item $u=1/\sqrt x+1/\sqrt y+1/\sqrt z$；
+\item $u=\sqrt{R^2-x^2-y^2-z^2}+\sqrt{x^2+y^2+z^2-r^2}$，$R>r$；
+\item $u=\arcsin\bigl(z/(x^2+y^2)\bigr)$。
+\end{enumerate}}
+\basis{定义1.4.1（多元函数与定义域）}
+\begin{enumerate}
+\item 对数真数须正，分母根号须严格正，故 $D=\{y>x,\ x^2+y^2<1\}$。
+\item 每个分母根号须严格正，故 $D=\{x>0,y>0,z>0\}$。
+\item 两被开方数非负，故 $D=\{r^2\le x^2+y^2+z^2\le R^2\}$（沿用教材半径约定 $0\le r<R$）。
+\item 分母非零，反正弦自变量属于 $[-1,1]$，故 $D=\{x^2+y^2>0,\ |z|\le x^2+y^2\}$。
+\end{enumerate}
+\problem{11.2.2}{114}{设 $f(y/x)=x^3/(x^2+y^2)^{3/2}$（$x>0$），求 $f$。}
+\basis{定义1.4.1}
+令 $t=y/x$。因 $x>0$，$(x^2+y^2)^{3/2}=x^3(1+t^2)^{3/2}$，所以
+\[f(t)=(1+t^2)^{-3/2},\qquad t\in\R.\]
+每个实数 $t$ 都可以用 $x=1,y=t$ 取得，因而已确定全体自然定义域上的 $f$。
+\problem{11.2.4}{114}{讨论下列函数在原点的极限：
+\[(1)\ \frac{x-y}{x+y};\quad(2)\ \frac{xy}{x^2+y^2};\quad
+(3)\ \begin{cases}1,&0<y<x^2,\\0,&\text{其他};\end{cases}\quad
+(4)\ \frac{x^3y^3}{x^4+y^8}.\]}
+\basis{定义1.4.2、例1.4.4、1.4.5（路径判别）}
+\begin{enumerate}
+\item 沿 $y=0$ 得1，沿 $x=0$ 得$-1$，故极限不存在。
+\item 沿 $y=0$ 得0，沿 $y=x$ 得$1/2$，故不存在。
+\item 沿 $y=0$ 得0，沿 $y=x^2/2$ 得1，故不存在。各条固定直线所得极限均为0也不能推出二重极限存在。
+\item 令 $S=x^4+y^8$。因 $|x|^3\le S^{3/4}$、$|y|^3\le S^{3/8}$，有
+\[\left|\frac{x^3y^3}{x^4+y^8}\right|\le S^{1/8}\to0.\]
+所以极限为0；这个估计对所有路径同时成立。
+\end{enumerate}
+\problem{11.2.5}{114}{证明多元函数极限的唯一性、局部有界性、局部保序性与局部保号性。}
+\basis{定义1.4.2}
+\begin{proof}
+设 $f(x)\to A$。以下均在定义域的某个去心邻域中讨论。
+\begin{enumerate}
+\item 若又趋于 $B$，取邻域使 $|f-A|<\eps/2$、$|f-B|<\eps/2$，则 $|A-B|<\eps$，故 $A=B$。
+\item 取 $\eps=1$，得 $|f|\le |A|+|f-A|<|A|+1$，故局部有界。
+\item 若 $f\to A,g\to B$ 且 $A<B$，令 $\eps=(B-A)/3$，在共同邻域中
+\[f<A+\eps<B-\eps<g.\]
+另外，若邻域中 $f\le g$，则必有 $A\le B$，否则对 $g,f$ 应用刚证的严格保序性会产生矛盾。
+\item 若 $A>0$，取 $\eps=A/2$，得 $f>A/2>0$；若 $A<0$，取 $\eps=|A|/2$，得 $f<A/2<0$。
+\end{enumerate}
+\end{proof}
+\problem{11.2.6}{114}{若 $f(x)\to A,g(x)\to B$，证明和、积、商的极限法则（商要求 $B\ne0$）。}
+\basis{定义1.4.2、习题11.2.5的局部有界性与保号性}
+\begin{proof}
+\begin{enumerate}
+\item $|(f+g)-(A+B)|\le|f-A|+|g-B|$。分别控制为 $\eps/2$，即得和的法则。
+\item 取邻域使 $|g|\le |B|+1$，再用
+\[|fg-AB|=|(f-A)g+A(g-B)|\le(|B|+1)|f-A|+|A|\,|g-B|.\]
+把两个误差分别控制在 $\eps/[2(|B|+1)]$、$\eps/[2(1+|A|)]$ 内，右侧小于 $\eps$。
+\item 因 $B\ne0$，可令 $|g-B|<|B|/2$，从而 $|g|>|B|/2$，商局部有定义。且
+\[\left|\frac fg-\frac AB\right|\le\frac{2}{|B|}|f-A|+\frac{2|A|}{|B|^2}|g-B|.\]
+再按两项系数分别缩小误差，即得商的法则。
+\end{enumerate}
+\end{proof}
+\problem{11.2.7}{114}{求极限：
+\begin{enumerate}
+\item $\displaystyle\lim_{(x,y)\to(0,1)}\frac{1-xy}{x^2+y^2}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{1+x^2+y^2}{x^2+y^2}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sqrt{1+xy}-1}{xy}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2+y^2}{\sqrt{1+x^2+y^2}-1}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\ln(x^2+\e^{y^2})}{x^2+y^2}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x^3+y^3)}{x^2+y^2}$；
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{1-\cos(x^2+y^2)}{(x^2+y^2)x^2y^2}$；
+\item $\displaystyle\lim_{x\to+\infty,\,y\to+\infty}(x^2+y^2)\e^{-(x+y)}$。
+\end{enumerate}}
+\basis{定义1.4.2；一元基本极限及 Taylor 展开用于辅助计算（第一部分）}
+\begin{enumerate}
+\item 分母在目标点为1，直接代入得1。
+\item 令 $r^2=x^2+y^2$，原式 $=1+r^{-2}\to+\infty$。
+\item 在原定义域 $xy\ne0$ 内有理化，得 $1/(\sqrt{1+xy}+1)\to1/2$。
+\item 有理化后为 $\sqrt{1+x^2+y^2}+1\to2$。
+\item 记 $r^2=x^2+y^2$，则
+\[x^2+\e^{y^2}=1+r^2+O(y^4)=1+r^2+O(r^4),\quad
+\ln(x^2+\e^{y^2})=r^2+O(r^4).\]
+所以极限为1；这里余项由 $|y|\le r$ 对所有路径统一控制。
+\item $|\sin(x^3+y^3)|\le|x|^3+|y|^3\le r(x^2+y^2)$，故绝对值不超过 $r\to0$，极限为0。
+\item 因 $1-\cos(r^2)\sim r^4/2$，沿 $y=x\ne0$ 原式 $\sim1/x^2\to+\infty$。
+实际上对所有定义域内充分小的点，$1-\cos(r^2)\ge r^4/4$，且 $x^2y^2\le r^4/4$，故
+\[\frac{1-\cos(r^2)}{r^2x^2y^2}\ge\frac1{r^2}\to+\infty.\]
+因此极限为 $+\infty$。（单条路径的发散不能代替这一统一下界。）
+\item 分拆为 $x^2\e^{-x}\e^{-y}+y^2\e^{-y}\e^{-x}$。两项非负且分别不超过 $x^2\e^{-x}$、$y^2\e^{-y}$，均趋0，故极限为0。
+\end{enumerate}
+\problem{11.2.8}{114}{讨论原点的二重极限与两个二次极限：
+\[(1)\ \frac{x^2y^2}{x^2y^2+(x-y)^2};\quad
+(2)\ \frac{x^2(1+x^2)-y^2(1+y^2)}{x^2+y^2};\quad
+(3)\ x\sin\frac1y+y\sin\frac1x.\]}
+\basis{定义1.4.6、命题1.4.9；例1.4.7、1.4.8}
+\begin{enumerate}
+\item 固定 $y\ne0$ 令 $x\to0$ 得0，反向也得0，故两个二次极限均为0。但沿 $x=y\ne0$ 得1，沿 $y=0$ 得0，二重极限不存在。
+\item 沿 $y=0$ 趋于1，沿 $x=0$ 趋于$-1$，二重极限不存在。固定 $y\ne0$ 时，$x\to0$ 得 $-(1+y^2)$，再令 $y\to0$ 得$-1$；先 $y\to0$ 得 $1+x^2$，再令 $x\to0$ 得1。
+\item 在 $xy\ne0$ 内，$|f|\le|x|+|y|\to0$，二重极限为0。固定 $y\ne0$，$y\sin(1/x)$ 的振荡不能被趋0的 $x\sin(1/y)$ 消除，内层 $x$ 极限不存在；交换角色亦然，两个二次极限均不存在。
+\end{enumerate}
+\problem{11.2.9}{115}{验证
+\[f(x,y)=\begin{cases}
+\dfrac2{x^2}(y-\tfrac12x^2),&x>0,\ \tfrac12x^2<y\le x^2,\\
+\dfrac1{x^2}(2x^2-y),&x>0,\ x^2<y<2x^2,\\
+0,&\text{其他}
+\end{cases}\]
+仅在原点不连续。}
+\basis{定义1.4.10、命题1.4.17（复合连续性）}
+\begin{proof}
+在 $x>0$ 各片内部为连续有理式。在 $y=x^2/2$、$y=2x^2$ 两边界，非零表达式均趋0，与外侧相接；在 $y=x^2$ 两表达式均等于1，故也连续。$x<0$ 的点附近函数恒零。
+
+对 $(0,y_0)$，$y_0\ne0$，取足够小的邻域使 $|y|>|y_0|/2$ 且 $2x^2<|y_0|/2$，便不可能满足非零区域条件，所以邻域中恒零。最后沿 $(x,x^2)$、$x\downarrow0$，函数恒为1，而 $f(0,0)=0$，故原点不连续。
+\end{proof}
+\problem{11.2.10}{115}{讨论 $f(x,y)=x^2y/(x^2+y^2)$（非原点），$f(0,0)=0$ 的连续范围。}
+\basis{定义1.4.10、极限的四则运算}
+非原点分母非零，故连续。原点处
+\[|f(x,y)|\le |y|\le\sqrt{x^2+y^2}\to0=f(0,0),\]
+所以函数在全平面连续。
+\problem{11.2.11}{115}{设 $f\in C^1(a,b)$，在 $D=(a,b)^2$ 定义
+\[F(x,y)=\begin{cases}\dfrac{f(x)-f(y)}{x-y},&x\ne y,\\f'(x),&x=y.\end{cases}\]
+证明 $\lim_{(x,y)\to(c,c)}F(x,y)=f'(c)$。}
+\basis{定义1.4.2；一元 Lagrange 中值定理（第一部分）}
+\begin{proof}
+当 $x\ne y$，中值定理给出位于 $x,y$ 之间的 $\xi$，使 $F(x,y)=f'(\xi)$；当 $x=y$，令 $\xi=x$ 也有同式。总有 $|\xi-c|\le\max(|x-c|,|y-c|)$，所以 $(x,y)\to(c,c)$ 时 $\xi\to c$。由 $f'$ 在 $c$ 连续，即得结论。
+\end{proof}
+\problem{11.2.12}{115}{$f$ 在开集 $D\subset\R^2$ 中对 $x$ 连续，对 $y$ 满足统一 Lipschitz 条件 $|f(x,y')-f(x,y'')|\le L|y'-y''|$。证明 $f$ 在 $D$ 连续。}
+\basis{定义1.4.10}
+\begin{proof}
+固定 $(a,b)\in D$，先取矩形邻域完全落在 $D$ 内，确保 $(x,b)$ 及比较的两点都有定义。然后
+\[|f(x,y)-f(a,b)|\le L|y-b|+|f(x,b)-f(a,b)|.\]
+给定 $\eps>0$，由对 $x$ 的连续性，可在 $x$ 足够靠近 $a$ 时使第二项小于 $\eps/2$；再限制 $|y-b|<\eps/[2(L+1)]$，使第一项也小于 $\eps/2$。因此全增量趋0。
+\end{proof}
+\problem{11.2.13}{115}{若 $f,g:D\to\R^m$ 连续，证明 $f+g$ 与内积 $\langle f,g\rangle$ 连续。}
+\basis{定义1.4.14、命题1.4.15（分量连续性）}
+\begin{proof}
+各分量 $f_i,g_i$ 连续，故 $f_i+g_i$ 连续，由分量判别可知 $f+g$ 连续。而
+\[\langle f(x),g(x)\rangle=\sum_{i=1}^m f_i(x)g_i(x)\]
+是有限个连续函数乘积的和，故连续。
+\end{proof}
+\problem{11.2.14}{115}{证明复合映射的连续性定理。}
+\basis{命题1.4.17}
+\begin{proof}
+设 $g:D\to\Omega$ 在 $a$ 连续，$f:\Omega\to\R^m$ 在 $g(a)$ 连续。对 $\eps>0$，取 $\eta>0$ 使 $z\in\Omega$、$|z-g(a)|<\eta$ 时 $|f(z)-f(g(a))|<\eps$。由 $g$ 的连续性，取 $\delta>0$ 使 $x\in D$、$|x-a|<\delta$ 时 $|g(x)-g(a)|<\eta$。将 $z=g(x)$ 代入，便得 $|f(g(x))-f(g(a))|<\eps$。
+\end{proof}
+
+\subsection*{11.3 连续函数的性质（全部）}
+\problem{11.3.1}{118}{设 $f:D\subset\R^n\to\R^m$ 连续，$x_k\in D$、$x_k\to a\in D$，证明 $f(x_k)\to f(a)$。}
+\basis{定义1.5.1}
+\begin{proof}
+给定 $\eps>0$，由 $a$ 处连续性取 $\delta>0$。由 $x_k\to a$ 取 $K$，使 $k>K$ 时 $|x_k-a|<\delta$。因 $x_k\in D$，连续性保证 $|f(x_k)-f(a)|<\eps$，即得结论。
+\end{proof}
+\problem{11.3.2}{118}{设 $f:\R^n\to\R$ 连续。对实数 $c$，证明 $A_c=\{x:f(x)<c\}$ 开，$B_c=\{x:f(x)\le c\}$ 闭。}
+\basis{定义1.5.1、命题1.1.13}
+\begin{proof}
+若 $a\in A_c$，取 $\eps=(c-f(a))/2>0$，连续性给出球内 $f(x)<f(a)+\eps<c$，故 $A_c$ 开。对 $-f$ 应用此结论可知 $\{x:f(x)>c\}$ 开，它是 $B_c$ 的补集，所以 $B_c$ 闭。
+\end{proof}
+\problem{11.3.3}{118}{证明 $f(x,y)=1/(1-xy)$ 在 $D=[0,1)\times[0,1)$ 连续，但不一致连续。}
+\basis{定义1.5.1、1.5.5；引理1.5.6的点列判别方法}
+\begin{proof}
+$xy<1$，故分母非零，函数在 $D$ 相对连续。取
+\[p_k=(1-1/k,1-1/k),\quad q_k=(1-2/k,1-2/k),\qquad k>2.\]
+两点间距离为 $\sqrt2/k\to0$，但
+\[f(p_k)=\frac{k^2}{2k-1},\quad f(q_k)=\frac{k^2}{4k-4},\quad
+f(p_k)-f(q_k)=\frac{k^2(2k-3)}{(2k-1)(4k-4)}\to+\infty.\]
+若一致连续，距离趋0的两列点的像距也应趋0，与上式矛盾。
+\end{proof}
+\problem{11.3.4}{118}{对非空 $A\subset\R^n$，定义 $d_A(x)=\inf_{y\in A}|x-y|$。证明：(1) $d_A(x)=0\iff x\in\overline A$；(2) $|d_A(x')-d_A(x'')|\le|x'-x''|$；(3) 若 $A$ 紧，则对每个 $c>0$，$\{x:d_A(x)\le c\}$ 紧。}
+\basis{定义1.1.11、1.5.5；定理1.3.2}
+\begin{proof}
+\begin{enumerate}
+\item 若 $x\in\overline A$，每个球 $B(x,\eps)$ 与 $A$ 相交，故 $0\le d_A(x)<\eps$，即为0。反之若为0，则对每个 $\eps>0$ 有 $y\in A$ 使 $|x-y|<\eps$，所以 $x\in\overline A$。
+\item 对任意 $y\in A$，三角不等式给出 $|x'-y|\le |x'-x''|+|x''-y|$。两端对 $y$ 取下确界，得到 $d_A(x')\le|x'-x''|+d_A(x'')$。交换两点再合并，即得所求。因此可统一取 $\delta=\eps$，函数一致连续。
+\item 由(2)，$d_A$ 连续，所求集合是连续函数的闭次水平集，故闭。因 $A$ 有界，取 $M$ 使 $|y|\le M$。三角不等式给出 $d_A(x)\ge |x|-M$，故 $d_A(x)\le c$ 时 $|x|\le M+c$，即有界。由 Heine--Borel 定理知它紧。
+\end{enumerate}
+\end{proof}
+\problem{11.3.5}{118}{设 $f$ 在 $\R^2$ 连续。证明：(1) 若 $x^2+y^2\to\infty$ 时 $f(x,y)\to+\infty$，则全局最小值存在；(2) 若此时 $f(x,y)\to0$，则全局最大值与全局最小值至少一个存在。}
+\basis{定理1.5.4（紧集上的最值定理）}
+\begin{proof}
+\begin{enumerate}
+\item 取 $R>0$ 使 $|z|>R$ 时 $f(z)>f(0)$，并令闭球包含0。$f$ 在闭球上取得最小值 $m\le f(0)$，球外的值均大于 $f(0)\ge m$，故 $m$ 是全局最小值。
+\item 若 $f\equiv0$，两最值都存在。否则取 $z_0$ 使 $f(z_0)\ne0$。若 $f(z_0)>0$，取包含 $z_0$ 的大闭球，使球外 $|f(z)|<f(z_0)/2$；球上最大值 $M\ge f(z_0)$，球外更小，故 $M$ 为全局最大值。若 $f(z_0)<0$，同理取球外 $|f(z)|<-f(z_0)/2$，球内最小值即全局最小值。
+\end{enumerate}
+\end{proof}
+\problem{11.3.6}{119}{设 $f:\R^n\to\R$ 连续，$x\ne0$ 时 $f(x)>0$，且 $c>0$ 时 $f(cx)=cf(x)$。证明存在 $a,b>0$ 使 $a|x|\le f(x)\le b|x|$。}
+\basis{定理1.5.4、定理1.3.2}
+\begin{proof}
+单位球面 $S^{n-1}$ 非空紧，故 $f$ 在其上取得最小值 $a$ 与最大值 $b$。球面不含0，由正性 $0<a\le b$。若 $x\ne0$，则 $x=|x|(x/|x|)$，齐次性给出
+\[f(x)=|x|f(x/|x|),\qquad a|x|\le f(x)\le b|x|.\]
+由齐次性在 $x=0,c=2$ 时 $f(0)=2f(0)$，所以 $f(0)=0$，不等式在原点也成立。
+\end{proof}
+\problem{11.3.7}{119}{若 $f:\R^n\to\R^m$ 连续，证明 $f(\overline A)\subset\overline{f(A)}$，并举例说明可为真包含。}
+\basis{命题1.1.10、定义1.5.1}
+\begin{proof}
+取 $x\in\overline A$。若 $x\in A$，则 $f(x)\in f(A)$；否则取 $x_k\in A$ 趋于 $x$，连续性给出 $f(x_k)\to f(x)$，所以 $f(x)\in\overline{f(A)}$。
+
+取 $n=m=1,A=\R,f(x)=\arctan x$，则
+\[f(\overline A)=(-\pi/2,\pi/2)\subsetneq[-\pi/2,\pi/2]=\overline{f(A)}.\]
+\end{proof}
+\problem{11.3.8}{119}{设 $f$ 是有界开区域 $D\subset\R^2$ 上的一致连续函数。证明：(1) $f$ 可连续延拓到 $\overline D$；(2) $f$ 在 $D$ 上有界。}
+\basis{定义1.5.5、定理1.2.5、1.5.3}
+\begin{proof}
+\begin{enumerate}
+\item 对 $a\in\overline D$，选 $x_k\in D$ 使 $x_k\to a$。给定 $\eps>0$，一致连续性给出 $\delta>0$；因 $x_k$ 为 Cauchy 列，充分大的 $j,k$ 满足 $|x_j-x_k|<\delta$，于是 $|f(x_j)-f(x_k)|<\eps$。由实数完备性，其像列收敛。定义 $\widetilde f(a)=\lim f(x_k)$。
+
+若另取 $y_k\to a$，则 $|x_k-y_k|\to0$，一致连续性给出 $f(x_k)-f(y_k)\to0$，故定义与点列无关。对 $a\in D$，原函数连续，故 $\widetilde f(a)=f(a)$。
+
+验证延拓连续性：对 $\eps>0$，选择一致连续性的 $\delta$，使原定义域中距离小于 $\delta$ 时像距小于 $\eps/2$。若 $a,b\in\overline D$ 且 $|a-b|<\delta/3$，分别取 $x_k\to a,y_k\to b$，充分大时 $|x_k-y_k|<\delta$。取极限得 $|\widetilde f(a)-\widetilde f(b)|\le\eps/2<\eps$。所以延拓甚至一致连续。
+\item $D$ 有界，$\overline D$ 有界闭，故紧。由延拓函数的连续性及有界性定理，$\widetilde f$ 在 $\overline D$ 有界，其限制 $f$ 在 $D$ 也有界。
+\end{enumerate}
+\end{proof}

@@ -1,0 +1,171 @@
+\subsection*{13.3 重积分的变量代换}
+\problem{13.3.1}{233}{用极坐标计算：(1) $\displaystyle\iint_{x^2+y^2\le R^2}\e^{-(x^2+y^2)}\dd A$；(2) $\displaystyle\iint_{x^2+y^2\le x}\sqrt x\dd A$；(3) $\displaystyle\iint_{x^2+y^2\le x+y}(x+y)\dd A$；(4) 在第一象限单位圆盘上积分 $\sqrt{(1-x^2-y^2)/(1+x^2+y^2)}$。}
+\basis{定理3.3.2（变量代换）、例3.3.5（极坐标）}
+极坐标取 $x=r\cos\theta,y=r\sin\theta$，面积元 $r\dd r\dd\theta$。
+\begin{enumerate}
+\item $I=2\pi\displaystyle\int_0^R\e^{-r^2}r\dd r=\pi(1-\e^{-R^2})$。
+\item 区域 $-\pi/2\le\theta\le\pi/2,0\le r\le\cos\theta$，所以
+\[I=\int_{-\pi/2}^{\pi/2}\sqrt{\cos\theta}\dd\theta\int_0^{\cos\theta}r^{3/2}\dd r
+=\frac25\int_{-\pi/2}^{\pi/2}\cos^3\theta\dd\theta=\frac8{15}.\]
+\item 区域 $-\pi/4\le\theta\le3\pi/4,0\le r\le\cos\theta+\sin\theta$。故
+\[I=\frac13\int_{-\pi/4}^{3\pi/4}(\cos\theta+\sin\theta)^4\dd\theta=\frac\pi2,\]
+末步用 $\cos\theta+\sin\theta=\sqrt2\cos(\theta-\pi/4)$ 及一段长度 $\pi$ 上余弦四次积分 $3\pi/8$。
+\item $I=(\pi/2)\displaystyle\int_0^1r\sqrt{(1-r^2)/(1+r^2)}\dd r$。令 $u=r^2$，再令 $u=\cos t$，得
+\[I=\frac\pi4\int_0^1\sqrt{\frac{1-u}{1+u}}\dd u
+=\frac\pi4\int_0^{\pi/2}(1-\cos t)\dd t=\frac{\pi^2}8-\frac\pi4.\]
+\end{enumerate}
+\problem{13.3.2}{233}{求面积：(1) $(a_1x+b_1y+c_1)^2+(a_2x+b_2y+c_2)^2\le1$，$\delta=a_1b_2-a_2b_1\ne0$；(2) $y^2=mx,y^2=nx, y=\alpha x,y=\beta x$ 所围区域，$0<m<n,0<\alpha<\beta$；(3) 三叶玫瑰线 $(x^2+y^2)^2=a(x^3-3xy^2)$；(4) $(x/h+y/k)^4=x^2/a^2+y^2/b^2$ 在第一象限所围图形，参数均正。}
+\basis{定理3.3.2、例3.3.4}
+\begin{enumerate}
+\item 令 $u=a_1x+b_1y+c_1,v=a_2x+b_2y+c_2$，像域为单位圆盘，逆变换面积比 $1/|\delta|$，面积 $\pi/|\delta|$。
+\item 第一象限令 $u=y^2/x,v=y/x$，则 $x=u/v^2,y=u/v$，$|J|=u/v^4$。区域变成 $m\le u\le n,\alpha\le v\le\beta$，故
+\[A=\int_m^nu\dd u\int_\alpha^\beta v^{-4}\dd v=\frac{n^2-m^2}{6}(\alpha^{-3}-\beta^{-3}).\]
+\item 极坐标为 $r=a\cos3\theta$，$\cos3\theta\ge0$。一叶对应 $-\pi/6\le\theta\le\pi/6$，共三叶，故
+\[A=\frac{3a^2}2\int_{-\pi/6}^{\pi/6}\cos^23\theta\dd\theta=\frac{\pi a^2}4.\]
+\item 令 $x=ar\cos\theta,y=br\sin\theta$，$0\le\theta\le\pi/2$。记 $A=a/h,B=b/k$，边界为 $r=(A\cos\theta+B\sin\theta)^{-2}$，故面积
+\[\frac{ab}2\int_0^{\pi/2}\frac{\dd\theta}{(A\cos\theta+B\sin\theta)^4}
+=\frac{ab}2\int_0^\infty\frac{1+t^2}{(A+Bt)^4}\dd t
+=\frac{hk}6\left(\frac{h^2}{a^2}+\frac{k^2}{b^2}\right).\]
+最后一积分由 $s=A+Bt$ 展开为三个负整数幂积分得到。
+\end{enumerate}
+\problem{13.3.3}{233}{若 $f$ 在原点附近连续，求 $\displaystyle\lim_{\rho\to0^+}\frac1{\pi\rho^2}\displaystyle\iint_{x^2+y^2\le\rho^2}f(x,y)\dd A$。}
+\basis{定义1.4.10、命题3.2.4、3.2.6}
+减去 $f(0,0)$，所得绝对值不超过 $\sup_{x^2+y^2\le\rho^2}|f(x,y)-f(0,0)|$：因为积分区域面积恰为 $\pi\rho^2$。连续性使此上确界趋0，故极限为 $f(0,0)$。
+\problem{13.3.4}{233}{换元计算：
+\begin{enumerate}
+\item $\displaystyle\iint_D(\sqrt x+\sqrt y)\dd A$，$D=\{x,y\ge0,\sqrt x+\sqrt y\le1\}$；
+\item $\displaystyle\iint_D(x^2/a^2+y^2/b^2)\dd A$，分别取 $D$ 为椭圆盘 $x^2/a^2+y^2/b^2\le1$、圆盘 $x^2+y^2\le R^2$；
+\item $\displaystyle\iint_Dy\dd A$，$D$ 由 $x=-2,y=0,y=2,x=-\sqrt{2y-y^2}$ 围成；
+\item $\displaystyle\iint_{x,y\ge0,x+y\le2}\e^{(x-y)/(x+y)}\dd A$；
+\item $\displaystyle\iint_{|x|+|y|\le1}(x+y)^2/[1+(x-y)^2]\dd A$；
+\item $\displaystyle\iint_D\sqrt{x^2+y^2}/\sqrt{4a^2-x^2-y^2}\dd A$，$D$ 由 $y=\sqrt{a^2-x^2}-a$ 与 $y=-x$ 围成，$a>0$。
+\end{enumerate}}
+\basis{定理3.3.2}
+\begin{enumerate}
+\item $u=\sqrt x,v=\sqrt y$，Jacobian $4uv$，故
+\[I=4\int_0^1\dd u\int_0^{1-u}(u+v)uv\dd v=2/15.\]
+也可令 $s=u+v,t=u/(u+v)$，面积因子变为 $4s^3t(1-t)$，积分为 $4(1/5)(1/6)=2/15$。
+\item 椭圆换元得 $I=ab\displaystyle\int_0^{2\pi}\displaystyle\int_0^1r^3\dd r\dd\theta=\pi ab/2$。圆盘由坐标对称 $\displaystyle\int x^2=\displaystyle\int y^2=\pi R^4/4$，故结果为 $\pi R^4(a^{-2}+b^{-2})/4$。
+\item 移心 $Y=y-1$ 后，所求区域是 $[-2,0]\times[0,2]$ 减去左半单位圆盘。矩形上 $y$ 的积分为4；半圆盘关于 $y=1$ 对称，其 $y$ 积分等于面积 $\pi/2$，故 $I=4-\pi/2$。
+\item $u=x+y,v=(x-y)/(x+y)$，$0\le u\le2,-1\le v\le1$，$|J|=u/2$，故 $I=\displaystyle\int_0^2(u/2)\dd u\displaystyle\int_{-1}^1\e^v\dd v=\e-\e^{-1}$。
+\item $u=x+y,v=x-y$，像域 $[-1,1]^2$，$|J|=1/2$。结果 $I=\tfrac12(2/3)(\pi/2)=\pi/6$。
+\item 极坐标区域 $-\pi/4\le\theta\le0,0\le r\le-2a\sin\theta$。径向原函数为 $2a^2\arcsin(r/(2a))-(r/2)\sqrt{4a^2-r^2}$。代入上限再积分得
+\[I=\int_{-\pi/4}^0[-2a^2\theta+2a^2\sin\theta\cos\theta]\dd\theta
+=a^2(\pi^2/16-1/2).\]
+\end{enumerate}
+\problem{13.3.5}{234}{换元计算三重积分：
+\begin{enumerate}
+\item $\displaystyle\iiint_{B_1}(x^2+y^2+z^2)\dd V$；
+\item 在椭球 $x^2/a^2+y^2/b^2+z^2/c^2\le1$ 上积分 $\sqrt{1-x^2/a^2-y^2/b^2-z^2/c^2}$；
+\item $\displaystyle\iiint_\Omega z\sqrt{x^2+y^2}\dd V$，$\Omega$ 由 $y=\sqrt{2x-x^2},y=0,z=0,z=a$ 围成；
+\item 在上半单位球积分 $z\ln(1+x^2+y^2+z^2)/(1+x^2+y^2+z^2)$；
+\item 在 $x^2+y^2\le2az,\ x^2+y^2+z^2\le3a^2$ 积分 $(x+y)^2$；
+\item 在 $y^2=2z,x=0$ 绕 $z$ 轴旋转所得抛物面与 $z=8$ 围成体上积分 $x^2+y^2$；
+\item 在 $x^2+y^2+(z-1)^2\le1$ 上积分 $1/\sqrt{x^2+y^2+z^2}$；
+\item 在 $0\le x+y-z,x-y+z,y+z-x\le1$ 上积分 $(x+y-z)(x-y+z)(y+z-x)$。
+\end{enumerate}}
+\basis{定理3.3.9（多重积分换元）}
+球坐标使用 $z=r\cos\varphi$、体积元 $r^2\sin\varphi\dd r\dd\varphi\dd\theta$；柱坐标体积元 $r\dd r\dd\theta\dd z$。
+\begin{enumerate}
+\item $I=4\pi\displaystyle\int_0^1r^4\dd r=4\pi/5$。
+\item 缩放 $(x,y,z)=(au,bv,cw)$，再球坐标，得
+\[I=4\pi abc\int_0^1r^2\sqrt{1-r^2}\dd r=\pi^2abc/4,\]
+其中令 $r=\sin t$ 后积分为 $\displaystyle\int_0^{\pi/2}\sin^2t\cos^2t\dd t=\pi/16$。
+\item 先积分 $z$ 得 $a^2/2$，底面是上半圆盘 $x^2+y^2\le2x$。用 $0\le\theta\le\pi/2,0\le r\le2\cos\theta$，得到
+\[I=\frac{a^2}2\int_0^{\pi/2}\dd\theta\int_0^{2\cos\theta}r^2\dd r=8a^2/9.\]
+\item 角积分为 $2\pi\displaystyle\int_0^{\pi/2}\cos\varphi\sin\varphi\dd\varphi=\pi$，故
+\[I=\pi\int_0^1\frac{r^3\ln(1+r^2)}{1+r^2}\dd r
+=\frac\pi2\left(2\ln2-1-\frac{(\ln2)^2}2\right).\]
+\item 对圆截面，角积分 $\displaystyle\int_0^{2\pi}(\cos\theta+\sin\theta)^2\dd\theta=2\pi$。径向上限平方在 $z\in[0,a]$ 为 $2az$，在 $z\in[a,\sqrt3a]$ 为 $3a^2-z^2$，故
+\[I=\frac\pi2\left[\int_0^a(2az)^2\dd z+\int_a^{\sqrt3a}(3a^2-z^2)^2\dd z\right]
+=\frac{4\pi a^5}{15}(9\sqrt3-11).\]
+\item 截面为 $r^2\le2z$，故 $I=\displaystyle\int_0^8(\pi/2)(2z)^2\dd z=1024\pi/3$。
+\item 球坐标区域 $0\le\varphi\le\pi/2,0\le r\le2\cos\varphi$，所以
+\[I=2\pi\int_0^{\pi/2}\sin\varphi\dd\varphi\int_0^{2\cos\varphi}r\dd r=4\pi/3.\]
+原点奇性可先删除 $r<\eps$，所得被删积分 $O(\eps^2)$，故反常积分收敛。
+\item 令 $u=x+y-z,v=x-y+z,w=y+z-x$，逆变换 $x=(u+v)/2,y=(u+w)/2,z=(v+w)/2$，$|J|=1/4$。结果 $I=\tfrac14(\displaystyle\int_0^1t\dd t)^3=1/32$。
+\end{enumerate}
+\problem{13.3.6}{234}{求球面 $x^2+y^2+z^2=R^2$ 与圆柱面 $x^2+y^2=Rx$ 所围公共体积。}
+\basis{定理3.3.9、命题3.2.3}
+柱坐标 $-\pi/2\le\theta\le\pi/2,0\le r\le R\cos\theta$，高度 $2\sqrt{R^2-r^2}$，故
+\[V=\frac{2R^3}3\int_{-\pi/2}^{\pi/2}(1-|\sin\theta|^3)\dd\theta
+=\frac{2R^3}3(\pi-4/3).\]
+\problem{13.3.7}{234}{求 $z=6-x^2-y^2$ 与 $z=\sqrt{x^2+y^2}$ 所围体积。}
+\basis{定理3.3.9、命题3.2.3}
+交圈满足 $6-r^2=r$，正根 $r=2$。因此 $V=2\pi\displaystyle\int_0^2(6-r^2-r)r\dd r=32\pi/3$。
+\problem{13.3.8}{234}{求体积：(1) $(x^2/a^2+y^2/b^2+z^2/c^2)^2=ax$ 所围体；(2) $(x/a+y/b)^2+(z/c)^2\le1$ 在第一卦限的部分，参数均正。}
+\basis{定理3.3.9、命题3.2.3}
+\begin{enumerate}
+\item 缩放后以 $X$ 轴为球坐标极轴，边界为 $r^3=a^2\cos\varphi$，$0\le\varphi\le\pi/2$。于是
+\[V=\frac{abc}3\int_0^{2\pi}\dd\theta\int_0^{\pi/2}a^2\cos\varphi\sin\varphi\dd\varphi=\frac{\pi a^3bc}3.\]
+\item 令 $u=x/a+y/b,v=x/a$，面积元 $ab\dd u\dd v$。有 $0\le u\le1,0\le v\le u,0\le z\le c\sqrt{1-u^2}$，所以 $V=abc\displaystyle\int_0^1u\sqrt{1-u^2}\dd u=abc/3$。
+\end{enumerate}
+\problem{13.3.9}{234}{物体由 $4z^2=25(x^2+y^2)$ 与 $z=5$ 围成，密度 $\rho=x^2+y^2$，求质量。}
+\basis{例3.1.14、定理3.3.9}
+取包含锥顶的有限圆锥 $0\le z\le5,0\le r\le2z/5$，质量
+\[M=2\pi\int_0^5\dd z\int_0^{2z/5}r^3\dd r=\frac\pi2\int_0^5(2z/5)^4\dd z=8\pi.\]
+\problem{13.3.11}{235}{质量 $M$ 的均匀圆薄片 $x^2+y^2\le a^2,z=0$，求对轴上单位质点 $(0,0,c)$（$c>0$）的引力。}
+\basis{定理3.3.2；Newton 引力定律作为物理建模依据}
+面密度 $\sigma=M/(\pi a^2)$。对称性使水平分量抵消。距离为 $\sqrt{r^2+c^2}$ 的微元对竖直分量贡献 $-G\sigma c(r^2+c^2)^{-3/2}\dd A$，所以
+\[F_z=-2\pi G\sigma c\int_0^a\frac{r\dd r}{(r^2+c^2)^{3/2}}
+=-\frac{2GM}{a^2}\left(1-\frac c{\sqrt{a^2+c^2}}\right).\]
+故引力沿 $-z$ 方向，大小为上述括号式去掉负号；$G$ 为万有引力常数。
+\problem{13.3.12}{235}{球体 $x^2+y^2+z^2\le2Rz$ 内密度为点到原点距离的平方，求质量与质心。}
+\basis{例3.1.14、定理3.3.9；质量与一阶矩的定义}
+令 $w=z-R$，球变为半径 $R$ 的原点球，密度为 $s^2+2Rw+R^2$，$s^2=x^2+y^2+w^2$。对称性给出奇函数积分为0，且 $\displaystyle\int s^2=4\pi R^5/5,\displaystyle\int w^2=4\pi R^5/15$。因此
+\[M=\frac{4\pi R^5}5+R^2\frac{4\pi R^3}3=\frac{32\pi R^5}{15}.\]
+$\bar x=\bar y=0$，而
+\[\int z\rho\dd V=R\int s^2\dd V+2R\int w^2\dd V+R^3\operatorname{Vol}(B_R)=\frac{8\pi R^6}3.\]
+除以质量，得到质心 $(0,0,5R/4)$。
+\problem{13.3.13}{235}{证明 $2\pi(\sqrt{17}-4)\le\displaystyle\iint_{x^2+y^2\le1}(16+\sin^2x+\sin^2y)^{-1/2}\dd A\le\pi/4$。}
+\basis{命题3.2.4、定理3.3.2}
+\begin{proof}
+由 $0\le\sin^2x+\sin^2y\le x^2+y^2=r^2$，被积函数在 $(16+r^2)^{-1/2}$ 与 $1/4$ 之间。对下界用极坐标积分，得 $2\pi\displaystyle\int_0^1r/\sqrt{16+r^2}\dd r=2\pi(\sqrt{17}-4)$；上界为圆盘面积乘 $1/4$。
+\end{proof}
+\problem{13.3.14}{235}{若 $f\in C[-1,1]$，证明 $\displaystyle\iint_{|x|+|y|\le1}f(x+y)\dd A=\displaystyle\int_{-1}^1f(u)\dd u$。}
+\basis{定理3.3.2}
+\begin{proof}
+令 $u=x+y,v=x-y$，区域变为 $[-1,1]^2$，逆变换 Jacobian 绝对值 $1/2$。故左侧为 $\tfrac12\displaystyle\int_{-1}^1f(u)\dd u\displaystyle\int_{-1}^1\dd v$，即右侧。
+\end{proof}
+\problem{13.3.15}{235}{若 $f\in C[-1,1]$，证明 $\displaystyle\iiint_{B_1}f(z)\dd V=\pi\displaystyle\int_{-1}^1f(u)(1-u^2)\dd u$。}
+\basis{定理3.2.12（截面积分）}
+\begin{proof}
+固定 $z=u\in[-1,1]$，水平截面为半径 $\sqrt{1-u^2}$ 的圆盘，面积 $\pi(1-u^2)$。被积函数在截面上恒为 $f(u)$，先对截面积分再积分 $u$ 即得。
+\end{proof}
+\problem{13.3.16}{235}{计算：(1) $\displaystyle\int_\Omega\sqrt{x_1+\cdots+x_n}\dd V$，$\Omega=\{x_i\ge0,\sum x_i\le1\}$；(2) $\displaystyle\int_{B_n}\sum x_i^2\dd V$，$B_n$ 为单位 $n$ 维球。}
+\basis{定理3.2.12、3.3.9；高维球体积公式作为补充计算}
+\begin{enumerate}
+\item 令 $t=\sum x_i$，保留前 $n-1$ 个坐标，Jacobian 为1。固定 $t$ 的单纯形体积为 $t^{n-1}/(n-1)!$，由逐次积分归纳可得。因此
+\[I=\frac1{(n-1)!}\int_0^1t^{n-1/2}\dd t=\frac2{(2n+1)(n-1)!}.\]
+\item 半径 $r$ 的球体积为 $V_nr^n$，故对球壳积分
+\[I=nV_n\int_0^1r^{n+1}\dd r=\frac n{n+2}V_n
+=\frac{n\pi^{n/2}}{(n+2)\Gamma(n/2+1)}.\]
+这里 $V_n=\pi^{n/2}/\Gamma(n/2+1)$，也可保留成 $nV_n/(n+2)$。
+\end{enumerate}
+
+\subsection*{13.4 反常重积分（全部）}
+\problem{13.4.1}{243}{讨论敛散性：
+\begin{enumerate}
+\item $\displaystyle\iint_{\R^2}[(1+|x|^p)(1+|y|^q)]^{-1}\dd A$；
+\item $\displaystyle\iint_D\varphi(x,y)/(1+x^2+y^2)^p\dd A$，$D=\{0\le y\le1\}$；
+\item $\displaystyle\iint_{x^2+y^2<1}\varphi(x,y)/(1-x^2-y^2)^p\dd A$；
+\item $\displaystyle\iint_{[0,a]^2}|x-y|^{-p}\dd A$，$a>0$；
+\item $\displaystyle\iiint_{B_1}(x^2+y^2+z^2)^{-p}\dd V$。
+\end{enumerate}
+(2)(3) 假设 $0<m\le|\varphi|\le M$ 且在截域上可积；按教材反常重积分定义讨论。}
+\basis{定理3.4.3、3.4.4、3.4.8（比较、绝对收敛与换元）}
+\begin{enumerate}
+\item 非负积分可先在矩形截断，分为两个一元积分。无穷远的比较项分别为 $|x|^{-p},|y|^{-q}$，故当且仅当 $p>1,q>1$ 收敛。
+\item 因 $y\in[0,1]$，$(1+x^2+y^2)^{-p}$ 在无穷远与 $|x|^{-2p}$ 相当。由上下界比较，当且仅当 $p>1/2$ 绝对收敛，也即教材定义下收敛。
+\item 取极坐标，比较积分为 $2\pi\displaystyle\int_0^1r(1-r^2)^{-p}\dd r=\pi\displaystyle\int_0^1s^{-p}\dd s$，故当且仅当 $p<1$ 收敛。
+\item 按对角线分两片，积分等于 $2\displaystyle\int_0^a\dd x\displaystyle\int_0^x(x-y)^{-p}\dd y$。内层在对角奇性处收敛当且仅当 $p<1$；此时值为 $2a^{2-p}/[(1-p)(2-p)]$，否则发散。
+\item 球坐标后为 $4\pi\displaystyle\int_0^1r^{2-2p}\dd r$，故当且仅当 $p<3/2$ 收敛，值为 $4\pi/(3-2p)$。
+\end{enumerate}
+\problem{13.4.2}{243}{计算：(1) $\displaystyle\iint_Dx^{-p}y^{-q}\dd A$，$D=\{xy\ge1,x\ge1\}$，$p>q>1$；(2) 在 $x^2/a^2+y^2/b^2\ge1$ 上积分 $\e^{-(x^2/a^2+y^2/b^2)}$；(3) $\displaystyle\iiint_{\R^3}\e^{-(x^2+y^2+z^2)}\dd V$。}
+\basis{定理3.4.7、3.4.8、例3.4.9（Poisson 积分）}
+\begin{enumerate}
+\item 由 $y\ge1/x>0$，非负被积函数可作累次积分：
+\[I=\int_1^\infty x^{-p}\frac{x^{q-1}}{q-1}\dd x=\frac1{(q-1)(p-q)}.\]
+\item 椭圆极坐标，$r\ge1$，Jacobian $ab r$，得 $I=2\pi ab\displaystyle\int_1^\infty r\e^{-r^2}\dd r=\pi ab/\e$。
+\item 在立方体截断上乘积分离，再取极限，由 $\displaystyle\int_\R\e^{-t^2}\dd t=\sqrt\pi$，得到 $I=\pi^{3/2}$。非负性保证极限与选取耗尽方式一致。
+\end{enumerate}

@@ -1,0 +1,142 @@
+\subsection*{14.3 Green、Gauss 与 Stokes 公式}
+\problem{14.3.1}{290}{用 Green 公式计算：
+\begin{enumerate}
+\item $\displaystyle\oint_L(x^2+y^2)\dd x-(x^2+y^2)\dd y$，$L$ 为 $(1,1),(3,2),(2,5)$ 三角形边界，逆时针；
+\item $\displaystyle\oint_{x^2+y^2=a^2}xy^2\dd x-x^2y\dd y$，逆时针；
+\item $\displaystyle\oint_L(x^2y\cos x+2xy\sin x-y^2\e^x)\dd x+(x^2\sin x-2y\e^x)\dd y$，$L$ 为星形线 $x^{2/3}+y^{2/3}=a^{2/3}$，逆时针；
+\item $\displaystyle\int_L\e^x[(1-\cos y)\dd x-(y-\sin y)\dd y]$，$L:y=\sin x$，从 $(0,0)$ 到 $(\pi,0)$；
+\item $\displaystyle\int_L(x^2-y)\dd x-(x+\sin^2y)\dd y$，$L$ 为圆 $x^2+y^2=2x$ 上半圆，从 $(0,0)$ 到 $(2,0)$；
+\item $\displaystyle\int_L[\e^x\sin y-b(x+y)]\dd x+(\e^x\cos y-ax)\dd y$，$L$ 为上半圆 $y=\sqrt{2ax-x^2}$，从 $(2a,0)$ 到 $(0,0)$，$a,b>0$；
+\item $\displaystyle\oint_L(x\dd y-y\dd x)/(4x^2+y^2)$，$L:(x-1)^2+y^2=R^2,R>1$，逆时针；
+\item $\displaystyle\oint_{x^2+y^2=1}[(x-y)\dd x+(x+4y)\dd y]/(x^2+4y^2)$，逆时针；
+\item $\displaystyle\oint_L\e^x[(x\sin y-y\cos y)\dd x+(x\cos y-y\sin y)\dd y]/(x^2+y^2)$，$L$ 为包围原点的逆时针简单光滑闭曲线。
+\end{enumerate}}
+\basis{定理4.3.4、4.3.10；例4.3.12（挖去奇点）}
+\begin{enumerate}
+\item $Q_x-P_y=-2(x+y)$。三角形面积 $7/2$，重心 $(2,8/3)$，线性函数的积分为面积乘重心值，所以 $I=-2(7/2)(14/3)=-98/3$。
+\item $Q_x-P_y=-4xy$，圆盘关于两轴对称，积分为0。
+\item 直接求导有 $Q_x=P_y$，被积式也是 $\dd(x^2y\sin x-y^2\e^x)$，所以闭路积分为0。
+\item 补上从 $(\pi,0)$ 返回原点的 $x$ 轴线段，其积分为0，所得闭路为顺时针。$Q_x-P_y=-y\e^x$，故
+\[I=\int_0^\pi\dd x\int_0^{\sin x}y\e^x\dd y
+=\frac12\int_0^\pi\e^x\sin^2x\dd x=\frac{\e^\pi-1}5.\]
+\item $Q_x=P_y=-1$，全平面有势。取原函数 $U=x^3/3-xy-y/2+\sin(2y)/4$，两端相减得 $8/3$。
+\item 补上原点到 $(2a,0)$ 的底边，形成逆时针半圆边界。底边积分 $\displaystyle\int_0^{2a}-bx\dd x=-2ba^2$。旋度 $Q_x-P_y=b-a$，半圆面积 $\pi a^2/2$，所以 $I=(b-a)\pi a^2/2+2ba^2$。
+\item 令 $X=2x,Y=y$，形式变为 $\tfrac12(X\dd Y-Y\dd X)/(X^2+Y^2)$。变换后曲线仍正向包围原点一次，挖去小圆应用 Green 公式得角形式积分 $2\pi$，所以结果为 $\pi$。
+\item 形式拆成 $\tfrac12\dd\ln(x^2+4y^2)+(x\dd y-y\dd x)/(x^2+4y^2)$。前一项闭路积分0，后一项令 $X=x,Y=2y$，等于半个角形式，故结果为 $\pi$。
+\item \textbf{原题按印刷的负号不能得到与 $L$ 无关的常数。} 将 $\dd y$ 系数改为 $\e^x(x\cos y+y\sin y)/(x^2+y^2)$ 后，记新形式为 $\omega_+$。直接求偏导可验 $\dd\omega_+=0$（原点外）；小圆极限为 $2\pi$，故 $\displaystyle\oint_L\omega_+=2\pi$。原题则是
+\[I=2\pi-2\oint_L\frac{\e^xy\sin y}{x^2+y^2}\dd y.\]
+它一般依赖曲线。例如对圆 $x=R\cos t,y=R\sin t$，后一积分为
+\[\frac12\int_0^{2\pi}\e^{R\cos t}\sin(R\sin t)\sin2t\dd t=\frac{\pi R^2}4.\]
+最后一步来自 $\operatorname{Im}\e^{R\e^{it}}=\sum_{k\ge0}R^k\sin(kt)/k!$ 的一致收敛及三角正交性。因此圆上原题的值为 $2\pi-\pi R^2/2$，不同半径不同。若参考答案给出 $2\pi$，对应的是修正后的加号版本。
+\end{enumerate}
+\problem{14.3.2}{290}{用曲线积分求面积：(1) 星形线 $x=a\cos^3t,y=a\sin^3t$；(2) 抛物线 $(x+y)^2=ax$ 与 $x$ 轴；(3) 摆线一拱 $x=a(t-\sin t),y=a(1-\cos t)$ 与 $x$ 轴。}
+\basis{定理4.3.4，面积公式 $S=\tfrac12\displaystyle\oint(x\dd y-y\dd x)$}
+\begin{enumerate}
+\item $x y'-y x'=3a^2\sin^2t\cos^2t$，故 $S=(3a^2/2)\displaystyle\int_0^{2\pi}\sin^2t\cos^2t\dd t=3\pi a^2/8$。
+\item 参数 $u=x+y$，则 $x=u^2/a,y=u-u^2/a$。从 $u=0$ 到 $a$ 是上拱从 $(0,0)$ 到 $(a,0)$，为顺时针边界的一部分。面积 $S=\displaystyle\int_{\rm arch}y\dd x=(2/a)\displaystyle\int_0^a(u^2-u^3/a)\dd u=a^2/6$。
+\item 上拱从左到右也是顺时针，故 $S=\displaystyle\int y\dd x=a^2\displaystyle\int_0^{2\pi}(1-\cos t)^2\dd t=3\pi a^2$。
+\end{enumerate}
+\problem{14.3.3}{290}{先证明路径无关，再计算：(1) $\displaystyle\int_{(0,0)}^{(1,1)}(x-y)(\dd x-\dd y)$；(2) $\displaystyle\int_{(2,1)}^{(1,2)}\varphi(x)\dd x+\psi(y)\dd y$，两函数连续；(3) $\displaystyle\int_{(1,0)}^{(6,8)}(x\dd x+y\dd y)/\sqrt{x^2+y^2}$，路径不经原点。}
+\basis{定理4.3.11（原函数与路径无关）}
+\begin{enumerate}
+\item 原函数 $U=(x-y)^2/2$，两端值均0，结果0。
+\item 选原函数 $U=\displaystyle\int_0^x\varphi(t)\dd t+\displaystyle\int_0^y\psi(t)\dd t$，结果 $\displaystyle\int_2^1\varphi(t)\dd t+\displaystyle\int_1^2\psi(t)\dd t$。
+\item 在去心平面上存在单值原函数 $U=\sqrt{x^2+y^2}$，所以路径无关，即使定义域不是单连通也成立。积分为 $10-1=9$。
+\end{enumerate}
+\problem{14.3.4}{290}{证明 $(2x\cos y+y^2\cos x)\dd x+(2y\sin x-x^2\sin y)\dd y$ 是全平面上的全微分，求原函数。}
+\basis{定理4.3.10、4.3.11}
+\begin{proof}
+由 $U_x=P$ 对 $x$ 积分，得 $U=x^2\cos y+y^2\sin x+C(y)$。再求 $y$ 偏导，除 $C'(y)$ 外恰等于 $Q$，所以取 $C$ 为常数即可。因直接得到全平面上的原函数，已证明形式为全微分。
+\end{proof}
+\problem{14.3.5}{290}{证明 $(x\dd x+y\dd y)/(x^2+y^2)$ 在去掉负 $y$ 半轴及原点的裂缝平面上为全微分，并求原函数。}
+\basis{定理4.3.11}
+\begin{proof}
+取 $U=\tfrac12\ln(x^2+y^2)$，直接求导即得该形式。实际上这个原函数在整个去心平面已经单值存在，无须为它再作裂缝；裂缝条件不影响结论。
+\end{proof}
+\problem{14.3.8}{291}{证明 $F=(3x^2y+8xy^2,x^3+8x^2y+12y\e^y)$ 的作功与路径无关。}
+\basis{定理4.3.10、4.3.11}
+\begin{proof}
+两分量满足 $P_y=3x^2+16xy=Q_x$，且全平面单连通，故路径无关。为直接核验，可取
+\[U=x^3y+4x^2y^2+12(y-1)\e^y,\]
+其梯度正是 $F$；任意路径的功为 $U(B)-U(A)$。
+\end{proof}
+\problem{14.3.9}{291}{用 Gauss 公式计算：
+\begin{enumerate}
+\item $(x^2,y^2,z^2)$ 对立方体 $[0,a]^3$ 表面外通量；
+\item $(x-y+z,y-z+x,z-x+y)$ 对 $|x-y+z|+|y-z+x|+|z-x+y|=1$ 外通量；
+\item $(x^2,y^2,z^2)$ 对锥侧面 $z^2=x^2+y^2,0\le z\le h$ 的下侧通量；
+\item $(x,y,z)$ 对上半球 $z=\sqrt{R^2-x^2-y^2}$ 的上侧通量；
+\item $(2(1-x^2),8xy,-4xz)$ 对曲线 $x=\e^y,0\le y\le a$ 绕 $x$ 轴旋转所得曲面的通量，法向与正 $x$ 轴成锐角；
+\item $(2x+z,0,z)$ 对 $z=x^2+y^2,0\le z\le1$ 的上侧通量；
+\item $(ax,0,(a+z)^2)/\sqrt{x^2+y^2+z^2}$ 对下半球面半径 $a$ 的外通量；
+\item $\boldsymbol r/r^3$ 对 (i) 椭球 $x^2+2y^2+3z^2=1$ 外侧，(ii) 抛物面 $1-z/5=(x-2)^2/16+(y-1)^2/9,z\ge0$ 下侧的通量。
+\end{enumerate}}
+\basis{定理4.3.15（Gauss），例4.3.18的奇点检查方法}
+\begin{enumerate}
+\item 散度 $2(x+y+z)$，积分为 $3a^4$。
+\item 散度3。令 $u=x-y+z,v=y-z+x,w=z-x+y$，绝对行列式4，像域为单位正八面体，体积 $4/3$。原体积 $1/3$，通量为1。
+\item 补顶面 $z=h$ 取外侧，锥侧外侧即下侧。总体积分为 $2\displaystyle\int_0^h z\cdot\pi z^2\dd z=\pi h^4/2$，因为 $x,y$ 奇对称积分0。顶面通量 $h^2\cdot\pi h^2=\pi h^4$，故侧面为 $-\pi h^4/2$。
+\item 补底盘 $z=0$，该盘通量0。散度3，上半球体积 $2\pi R^3/3$，故结果 $2\pi R^3$。
+\item 场散度为0。补上 $x=1,x=\e^a$ 两盘，前者通量0，后者为 $2(1-\e^{2a})\pi a^2$。曲面通常外法向 $x$ 分量为负，题给为其反向，故题给通量等于后者，即 $2\pi a^2(1-\e^{2a})$。
+\item 补顶盘 $z=1$，封闭体散度积分为 $3\operatorname{Vol}=3\pi/2$，顶盘外通量为 $\pi$。侧面外侧为下侧，题给上侧相反，所以 $I=\pi-3\pi/2=-\pi/2$。
+\item 球面上 $r=a$，$n=(x,y,z)/a$，可直接积分避开体内原点：
+\[I=\frac1{a^2}\iint_{S^-_a}[ax^2+a^2z+2az^2+z^3]\dd S.\]
+下半球矩为 $\displaystyle\int x^2=\displaystyle\int z^2=2\pi a^4/3$、$\displaystyle\int z=-\pi a^3$、$\displaystyle\int z^3=-\pi a^5/2$，代入得 $I=\pi a^3/2$。也可挖掉原点后应用 Gauss。
+\item (i) 原点外散度0，挖去半径 $\eps$ 的小球，剩余区域可用 Gauss。小球外通量为 $4\pi$，故椭球外通量同为 $4\pi$。
+
+(ii) 底面椭圆内部包含原点，挖去原点上方小半球。底盘上除原点外法向 $z$ 分量为负，而场的 $z$ 分量为0，通量0。小半球相对其自身外通量为 $2\pi$，所以抛物面上侧通量为 $2\pi$；题取下侧，结果为 $-2\pi$。
+\end{enumerate}
+\problem{14.3.11}{291}{速度场 $v=(yz,xz,xy)$，求通过圆柱 $x^2+y^2\le a^2,0\le z\le h$ 的侧面外通量及全表面外通量。}
+\basis{定理4.3.15、定义4.2.5}
+散度为0，故全表面通量0。上下底面通量分别是 $\displaystyle\int xy\dd A$ 与其相反数，圆盘上各自均0。因此侧面通量也为0。
+\problem{14.3.12}{291}{用 Stokes 公式计算：
+\begin{enumerate}
+\item $\displaystyle\oint_Ly\dd x+z\dd y+x\dd z$，$L$ 为球 $r=a$ 与 $x+y+z=0$ 交圆，从 $x$ 正轴看逆时针；
+\item $\displaystyle\oint_L3z\dd x+5x\dd y-2y\dd z$，$L:x^2+y^2=1,z=x+3$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z$，$L:x^2+y^2=a^2,x/a+z/h=1$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_L(y^2-z^2)\dd x+(z^2-x^2)\dd y+(x^2-y^2)\dd z$，$L$ 为 $x+y+z=3/2$ 截单位立方体的截痕，从 $x$ 正轴看逆时针；
+\item $\displaystyle\int_L(x^2-yz)\dd x+(y^2-xz)\dd y+(z^2-xy)\dd z$，$L=(a\cos\varphi,a\sin\varphi,h\varphi/(2\pi))$，从 $(a,0,0)$ 到 $(a,0,h)$；
+\item $\displaystyle\oint_L(y^2-z^2)\dd x+(2z^2-x^2)\dd y+(3x^2-y^2)\dd z$，$L:x+y+z=2,|x|+|y|=1$，从 $z$ 正轴看逆时针。
+\end{enumerate}}
+\basis{定理4.3.17（Stokes）、定理4.5.14（有势场）}
+\begin{enumerate}
+\item 旋度 $(-1,-1,-1)$，法向 $(1,1,1)/\sqrt3$，圆面积 $\pi a^2$，故 $I=-\sqrt3\pi a^2$。
+\item 旋度 $(-2,3,5)$，平面上侧面积元 $(-1,0,1)\dd A$，投影为单位盘，故 $I=7\pi$。
+\item 旋度 $(-2,-2,-2)$，上侧面积元 $(h/a,0,1)\dd A$，故 $I=-2\pi a(a+h)$。
+\item 旋度 $-2(y+z,z+x,x+y)$。在平面上与单位法向 $(1,1,1)/\sqrt3$ 的点积恒为 $-2\sqrt3$。截面为边长 $1/\sqrt2$ 的正六边形，面积 $3\sqrt3/4$，所以 $I=-9/2$。
+\item 此路径不闭合，不能直接把它当闭路套 Stokes。形式恰为 $\dd U$，$U=(x^3+y^3+z^3)/3-xyz$，故端点相减得 $h^3/3$。若按 Stokes 补上竖线闭合，也得相同结果。
+\item 旋度 $(-2y-4z,-2z-6x,-2x-2y)$。平面上侧面积元 $(1,1,1)\dd A$，代入 $z=2-x-y$，点积为 $-2x+2y-12$。投影菱形面积2，线性奇项积分0，故 $I=-24$。
+\end{enumerate}
+\problem{14.3.13}{292}{设 $f>0$ 连续，$L:(x-a)^2+(y-a)^2=1$ 逆时针。证明 $\displaystyle\oint_Lxf(y)\dd y-y/f(x)\dd x\ge2\pi$。}
+\basis{定理4.3.4、命题3.2.4}
+\begin{proof}
+由 Green 公式的分量版本（仅需 $Q_x,P_y$ 连续），积分等于 $\displaystyle\iint_D[f(y)+1/f(x)]\dd A$。圆盘关于 $x,y$ 交换对称，故等于 $\displaystyle\iint_D[f(x)+1/f(x)]\dd A$。对任意正数 $t$，$t+1/t\ge2$，圆盘面积 $\pi$，所以得 $2\pi$ 下界。若仅采用全 $C^1$ 版本的 Green 定理，可先在紧投影区间上一致光滑逼近正函数 $f$，再对边界和区域积分取极限，结论相同。
+\end{proof}
+\problem{14.3.14}{292}{在 $y=x,y=4x,xy=1,xy=4$ 围成的区域 $D$ 上，$F'=f$。证明 $\displaystyle\oint_{\partial D}F(xy)\dd y/y=\ln2\displaystyle\int_1^4f(u)\dd u$，边界逆时针。}
+\basis{定理4.3.4、定理3.3.2、例3.3.4}
+\correction{四条曲线在第一、第三象限各围成一块。等式对其中任一单块成立；若 $D$ 包含两块，右侧应乘2。以下取第一象限。}
+\begin{proof}
+Green 公式给出 $I=\displaystyle\iint_Df(xy)\dd A$。令 $u=xy,v=y/x$，$1\le u,v\le4$。逆变换 Jacobian 为 $1/(2v)$，故
+\[I=\int_1^4f(u)\dd u\int_1^4\frac{\dd v}{2v}=\ln2\int_1^4f(u)\dd u.\]
+\end{proof}
+\problem{14.3.15}{292}{封闭曲面 $\Sigma$ 取外法向 $n$，固定非零方向 $l$，证明 $\displaystyle\iint_\Sigma\cos(n,l)\dd S=0$。}
+\basis{定理4.3.15}
+\begin{proof}
+令 $e=l/|l|$，常向量场散度为0，且 $e\cdot n=\cos(n,l)$。由 Gauss 公式该通量为体积分0。
+\end{proof}
+\problem{14.3.16}{292}{区域 $\Omega$ 边界 $\Sigma$ 取外侧，$\boldsymbol r=(x,y,z),r=|\boldsymbol r|$。证明 $\displaystyle\iiint_\Omega r^{-1}\dd V=\tfrac12\displaystyle\iint_\Sigma\cos(\boldsymbol r,n)\dd S$。}
+\basis{定理4.3.15}
+\begin{proof}
+在 $r>0$，$\operatorname{div}(\boldsymbol r/r)=3/r-r^2/r^3=2/r$，且场与法向内积即方向夹角余弦。若原点不在闭区域，直接用 Gauss 即可。若原点在内部，先删去 $B_\eps$；内球面通量绝对值 $4\pi\eps^2\to0$，被删体积分 $4\pi\displaystyle\int_0^\eps r\dd r\to0$，再取极限得结论。原点在光滑边界时用局部半球截除，估计仍为 $O(\eps^2)$。
+\end{proof}
+\problem{14.3.17}{292}{设 $P,Q,R\in C^1(\R^3)$，任意光滑曲面上通量均为0。证明 $P_x+Q_y+R_z=0$。}
+\basis{定理4.3.15、连续函数的保号性}
+\begin{proof}
+任意小球面通量0，由 Gauss 公式得球内散度积分0。若某点散度为正，连续性使其某球内处处大于一个正常数，积分严格正，矛盾；负值情形同理。因此处处为0。实际上只需假设任意封闭球面的通量为0。
+\end{proof}
+\problem{14.3.18}{292}{平面 $x\cos\alpha+y\cos\beta+z\cos\gamma=p$ 上正向简单闭曲线 $L$ 围成面积 $S$。证明
+\[S=\frac12\oint_L\begin{vmatrix}\dd x&\dd y&\dd z\\\cos\alpha&\cos\beta&\cos\gamma\\x&y&z\end{vmatrix}.\]}
+\basis{定理4.3.17}
+\begin{proof}
+令单位法向 $n=(\cos\alpha,\cos\beta,\cos\gamma)$，取 $F=\tfrac12n\times\boldsymbol r$。分量计算或叉积恒等式给出 $\operatorname{curl}F=n$。由 Stokes，$\displaystyle\oint F\cdot\dd\boldsymbol r=\displaystyle\iint_Dn\cdot n\dd S=S$。而 $2F\cdot\dd\boldsymbol r=\det(\dd\boldsymbol r,n,\boldsymbol r)$，即题中行列式。
+\end{proof}

@@ -1,0 +1,56 @@
+\subsection*{16.4 Fourier 变换与 Fourier 积分（全部）}
+\problem{16.4.1}{374}{求 Fourier 变换：(1) $f=A$ 在 $0<x<\delta$，其他为0；(2) $f=\e^{-a|x|},a>0$；(3) $f=\e^{-ax^2},a>0$；(4) $f=\e^{-2x}$ 在 $x\ge0$，其他为0；(5) $f=A\cos\omega_0x$ 在 $|x|\le\delta$，其他为0，$\delta=\pi/\omega_0$。}
+采用教材约定 $\widehat f(\omega)=\displaystyle\int_\R f(x)\e^{-i\omega x}\dd x$，逆变换系数为 $1/(2\pi)$。
+\begin{enumerate}
+\item 直接积分得 $\widehat f=A(1-\e^{-i\omega\delta})/(i\omega)$，$\omega=0$ 时连续补值 $A\delta$。
+\item 在负、正半轴分别积分，得 $\widehat f=1/(a-i\omega)+1/(a+i\omega)=2a/(a^2+\omega^2)$。
+\item 奇部为0，Gaussian 余弦积分给出 $\widehat f=\sqrt{\pi/a}\,\e^{-\omega^2/(4a)}$。可令 $J(\omega)=\widehat f$，积分号下求导后分部积分得 $J'=-\omega J/(2a)$，再用 $J(0)=\sqrt{\pi/a}$ 验证常数。
+\item $\widehat f=\displaystyle\int_0^\infty\e^{-(2+i\omega)x}\dd x=1/(2+i\omega)$。
+\item 要使 $\delta>0$，教材此写法要求 $\omega_0>0$；若允许负频率，应改为 $\delta=\pi/|\omega_0|$。用余弦的复指数分解，
+\[\widehat f(\omega)=A\left[\frac{\sin((\omega-\omega_0)\delta)}{\omega-\omega_0}+\frac{\sin((\omega+\omega_0)\delta)}{\omega+\omega_0}\right].\]
+各零分母项按连续极限取 $\delta$。
+\end{enumerate}
+\problem{16.4.2}{374}{求 $f(x)=\e^{-ax}$（$x\ge0,a>0$）的正弦与余弦变换。}
+按教材定义 $F_s(\omega)=\displaystyle\int_0^\infty f(x)\sin\omega x\dd x$、$F_c(\omega)=\displaystyle\int_0^\infty f(x)\cos\omega x\dd x$，对 $\e^{-(a-i\omega)x}$ 积分后分别取虚部、实部，得到
+\[F_s(\omega)=\frac\omega{a^2+\omega^2},\qquad F_c(\omega)=\frac a{a^2+\omega^2}.\]
+本教材这两个变换前不带 $\sqrt{2/\pi}$ 或2，须与逆变换的 $2/\pi$ 配套。
+\problem{16.4.3}{375}{设 $f_1(x)=\e^{-x}$（$x\ge0$），负半轴为0；$f_2(x)=\sin x$ 在 $[0,\pi/2]$，其他为0，求卷积 $f_1*f_2$。}
+卷积定义为 $\displaystyle\int_\R f_1(x-t)f_2(t)\dd t$。两因子同时非零要求 $0\le t\le\pi/2$ 且 $t\le x$。所以 $x\le0$ 时结果0；$x>0$ 时令 $m=\min(x,\pi/2)$，
+\[(f_1*f_2)(x)=\e^{-x}\int_0^m\e^t\sin t\dd t
+=\frac{\e^{-x}}2[\e^m(\sin m-\cos m)+1].\]
+即在 $0<x\le\pi/2$ 为 $(\sin x-\cos x+\e^{-x})/2$，在 $x\ge\pi/2$ 为 $(\e^{\pi/2}+1)\e^{-x}/2$。两段在拼接点一致。
+
+\subsection*{16.5 快速 Fourier 变换（全部）}
+\problem{16.5.1}{380}{说明离散 Fourier 变换 $X(j)=\sum_{n=0}^{N-1}x(n)\e^{-2\pi i nj/N}$ 是 Fourier 变换离散近似形式的推广。}
+在 $[t_0,t_0+N\Delta t]$ 采样 $x(n)=f(t_0+n\Delta t)$。对截断 Fourier 积分作矩形和，在频率 $\omega_j=2\pi j/(N\Delta t)$ 上得到
+\[\widehat f(\omega_j)\approx\Delta t\,\e^{-i\omega_jt_0}\sum_{n=0}^{N-1}x(n)\e^{-2\pi i nj/N}
+=\Delta t\,\e^{-i\omega_jt_0}X(j).\]
+去掉采样间隔和起点相位后的有限和，就是 DFT。作为有限维变换，它可独立于积分近似精确定义；近似误差取决于时间截断、采样间隔和函数正则性。
+\problem{16.5.2}{380}{证明 $N^{-1}\sum_{n=0}^{N-1}\e^{-2\pi i nj/N}\e^{2\pi i nk/N}=\delta_{jk}$，$0\le j,k<N$。}
+\begin{proof}
+若 $j=k$，每项为1，归一化后为1。若 $j\ne k$，令 $q=\e^{2\pi i(k-j)/N}$，则 $q\ne1$ 但 $q^N=1$。有限等比和为 $(1-q^N)/(1-q)=0$，故归一化后为0。
+\end{proof}
+\problem{16.5.3}{380}{设 $N=pq$，构造只需 $O((p+q)N)$ 运算的 DFT 算法。}
+写 $n=r+ps$（$0\le r<p,0\le s<q$）、$k=t+qu$（$0\le t<q,0\le u<p$），记 $W_m=\e^{-2\pi i/m}$。因 $\e^{-2\pi isu}=1$，可分解为
+\[A_r(t)=\sum_{s=0}^{q-1}x(r+ps)W_q^{st},\qquad
+X(t+qu)=\sum_{r=0}^{p-1}[W_N^{rt}A_r(t)]W_p^{ru}.\]
+先计算 $p$ 个 $q$ 点 DFT，朴素代价 $pq^2=Nq$；乘 $N$ 个旋转因子，再计算 $q$ 个 $p$ 点 DFT，代价 $qp^2=Np$。总计 $O(N(p+q))$，相较直接 $O(N^2)$ 降低。全部原下标由两组分解唯一表示，因此输出没有遗漏。
+\problem{16.5.4}{380}{对 $N=8$ 具体写出以2为底的 FFT 计算流程。}
+令 $W_8=\e^{-\pi i/4}$，先按二进制位反转顺序排输入：
+\[a^{(0)}=(x_0,x_4,x_2,x_6,x_1,x_5,x_3,x_7).\]
+进行三层蝶形。每个蝶形将 $(A,B)$ 换为 $(A+wB,A-wB)$：
+\begin{enumerate}
+\item 第一层配对 $(0,1),(2,3),(4,5),(6,7)$，旋转因子均1。
+\item 第二层配对 $(0,2),(1,3),(4,6),(5,7)$，旋转因子依次为 $1,W_8^2,1,W_8^2$。
+\item 第三层配对 $(0,4),(1,5),(2,6),(3,7)$，旋转因子依次为 $1,W_8,W_8^2,W_8^3$。
+\end{enumerate}
+每层先读取该层输入，再同时产生下一层，不能用已覆盖的值计算同一蝶形另一输出。最终自然顺序结果即 $X_0,\ldots,X_7$。共12个蝶形，每个两次复加法，非平凡乘法可由因子的具体值进一步简化。
+\subsection*{16.5 计算实习题}
+本节“全部”另收入教材独立列出的三道计算实习。实现和实际数值结果保存在本册同目录的 \texttt{fft\_practice.py}、\texttt{fft-results.json}，图见附图。
+\problem{16.5.实习1}{380}{对 $N=32,64,128$ 生成实序列，作 FFT 并绘制原序列、频谱；把小于阈值 $\delta_0$ 的频谱项置0再逆变换，改变阈值比较影响。}
+取可复现序列 $x_k=\sin(2\pi3k/N)+0.4\cos(2\pi7k/N)+0.05\sin(2\pi11k/N)$。采用未归一化正变换 $X_j=\sum x_kW_N^{kj}$ 与归一化逆变换。其非零幅值为 $N/2,0.2N,0.025N$，各出现于正负频率配对位置。选择阈值 $0.02N,0.1N,0.3N$：分别保留全部信号、删去0.05振幅项、再删去0.4振幅项。因此均方根误差理论上分别为0、$0.05/\sqrt2$、$\sqrt{(0.4^2+0.05^2)/2}$。实际浮点误差及各 $N$ 结果由脚本记录。增大阈值会丢失较弱频率成分，逆变换保留的是筛选后的频谱所代表的信号。
+\problem{16.5.实习2}{380}{对 $N=32,64,128$ 生成两个实序列，分别直接计算及用 FFT 计算卷积，并比较时间。}
+取上述 $x_k$ 与 $y_k=\e^{-k/N}$。按有限序列的线性卷积计算，结果长度 $2N-1$；FFT 必须补零到 $M\ge2N-1$（取下一二次幂），然后计算 $\operatorname{IFFT}(\operatorname{FFT}(x)\operatorname{FFT}(y))$，取前 $2N-1$ 项。若只作 $N$ 点变换，所得为循环卷积，不能直接与线性卷积比较。脚本同时核对这两种情况，并记录多次重复后的中位耗时；小规模计时包含函数调用开销，不能仅凭一次运行证明渐近复杂度。理论代价直接法 $O(N^2)$、FFT 法 $O(N\log N)$。
+\problem{16.5.实习3}{380}{用 FFT 计算 $\sum_{n=0}^m(-1)^nx^{2n+1}/(2n+1)!$ 与 $\sum_{n=0}^m(-1)^nx^{2n}/(2n)!$ 的乘积，并与 $\sin(2x)/2$ 的 Taylor 系数比较。}
+把两多项式系数按次数排成数组，补零后用线性卷积即得乘积。实算取 $m=8$，输出长度34；使用64点 FFT 足够避免循环折叠。对次数 $d\le2m+1$，任一贡献项只涉及两个原级数在截断以内的系数，故必须与 $\sin(2x)/2=\sum_{n\ge0}(-1)^n2^{2n}x^{2n+1}/(2n+1)!$ 相符。更高次数可能缺少原无穷乘积的贡献，不能要求仍与 Taylor 系数一致。脚本用直接卷积、FFT卷积和理论系数三方核对，并保存绝对误差。
+\begin{figure}[htbp]\centering\includegraphics[width=0.98\linewidth]{fft-practice.pdf}\caption{计算实习1：128点序列、频谱及不同阈值重建误差。}\end{figure}

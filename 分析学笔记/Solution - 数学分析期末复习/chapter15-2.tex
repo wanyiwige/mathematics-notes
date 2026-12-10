@@ -1,0 +1,103 @@
+\subsection*{15.2 含参变量的反常积分（全部）}
+\problem{15.2.1}{329}{证明一致收敛：(1) $\displaystyle\int_0^\infty\cos(xy)/(x^2+y^2)\dd x$，$y\ge a>0$；(2) $\displaystyle\int_0^\infty\sin(2x)\e^{-\alpha x}/(x+\alpha)\dd x$，$0\le\alpha\le\alpha_0$；(3) $\displaystyle\int_0^\infty x\sin(x^4)\cos(\alpha x)\dd x$，$a\le\alpha\le b$。}
+\basis{定理5.2.5、5.2.7、5.2.8（Cauchy、Weierstrass、Dirichlet）}
+\begin{proof}
+\begin{enumerate}
+\item 绝对值不超过 $(x^2+a^2)^{-1}$，该函数在 $[0,\infty)$ 可积，故一致绝对收敛。
+\item 在 $x\ge1$，$g_\alpha(x)=\e^{-\alpha x}/(x+\alpha)$ 非负递减，且 $g_\alpha(x)\le1/x$ 一致趋0；$\sin2x$ 的原函数一致有界，Dirichlet 判别给出无穷远一致收敛。近0有 $|\sin2x|/(x+\alpha)\le2$，与参数无关，故原点处也有统一控制。
+\item 用积化和差拆为 $\tfrac x2\sin(x^4+\alpha x)+\tfrac x2\sin(x^4-\alpha x)$。记相位 $\phi_\pm=x^4\pm\alpha x$，$|\alpha|\le M=\max(|a|,|b|)$。当 $x\ge A$ 足够大，$|\phi_\pm'|=|4x^3\pm\alpha|\ge2x^3$。分部积分
+\[\int_A^B x\e^{i\phi}\dd x=\left[\frac{x\e^{i\phi}}{i\phi'}\right]_A^B-\int_A^B\left(\frac{x}{i\phi'}\right)'\e^{i\phi}\dd x.\]
+边界项 $O(A^{-2})$，且 $(x/\phi')'=O(x^{-3})$，常数只依赖 $M$，所以尾积分一致为 $O(A^{-2})$。由 Cauchy 判据一致收敛。
+\end{enumerate}
+\end{proof}
+\problem{15.2.2}{329}{证明不一致收敛：(1) $\displaystyle\int_0^\infty x\sin(\alpha x)/[\alpha(1+x^2)]\dd x$，$0<\alpha<\infty$；(2) $\displaystyle\int_0^1x^{-\alpha}\sin(1/x)\dd x$，$0<\alpha<2$。}
+\basis{推论5.2.6（否定 Cauchy 一致判据）、定理5.2.10}
+\begin{proof}
+\begin{enumerate}
+\item 取 $\alpha=1/A$，截段 $[A,2A]$。令 $x=At$，尾段积分为
+\[\int_1^2\frac{A^3t\sin t}{1+A^2t^2}\dd t.
+\]
+在 $1\le t\le2$，$\sin t$ 有正常数下界，$A\ge1$ 时该积分至少为 $cA$，不趋0。因此不一致。对每个固定 $\alpha>0$，无穷远由 Dirichlet 可收敛，不与此结论冲突。
+\item 令 $t=1/x$，变成 $\displaystyle\int_1^\infty t^{\alpha-2}\sin t\dd t$。取 $A_n=2n\pi+\pi/6,B_n=2n\pi+5\pi/6$、$\alpha_n=2-1/\ln A_n$。在该段 $\sin t\ge1/2$，且 $t^{\alpha_n-2}=\exp(-\ln t/\ln A_n)$ 一致趋于 $\e^{-1}$，所以积分下界不趋0，违反一致 Cauchy 条件。
+\end{enumerate}
+\end{proof}
+\problem{15.2.3}{329}{设 $f$ 在 $(0,\infty)$ 连续，$\displaystyle\int_0^\infty t^\lambda f(t)\dd t$ 在 $\lambda=a,b$ 均收敛，证明在 $[a,b]$ 一致收敛。}
+\basis{定理5.2.5、5.2.8（Abel 判别法）、5.2.10}
+\begin{proof}
+设 $a\le b$，在1处拆分。在 $t\ge1$，写为 $t^bf(t)\,t^{\lambda-b}$，后一因子随 $t$ 单调不增，且在 $0$ 与1之间。前一因子的积分因端点假设收敛，故 Abel 一致判别给出在 $\lambda\in[a,b]$ 上的统一尾控制。
+
+在 $0<t\le1$，写为 $t^af(t)\,t^{\lambda-a}$，后一因子单调不减且不超过1。用瑕积分的 Abel 判别，得到原点处统一控制。具体地，分部积分可将任一截段积分估计为端点 $a$ 或 $b$ 对应原积分尾段上确界的至多两倍，与 $\lambda$ 无关。两端合并即一致收敛。此证明允许端点条件收敛，无须额外假设绝对可积。
+\end{proof}
+\problem{15.2.4}{329}{讨论一致收敛：(1) $\displaystyle\int_0^\infty\cos(xy)/\sqrt x\dd x$，$y\ge y_0>0$；(2) $\displaystyle\int_{-\infty}^\infty\e^{-(x-\alpha)^2}\dd x$，分别在 $a<\alpha<b$、$\alpha\in\R$；(3) $\displaystyle\int_0^1x^{p-1}\ln^2x\dd x$，分别在 $p\ge p_0>0$、$p>0$；(4) $\displaystyle\int_0^\infty\e^{-\alpha x}\sin x\dd x$，分别在 $\alpha\ge\alpha_0>0$、$\alpha>0$。}
+\basis{定理5.2.5、5.2.7、5.2.8、5.2.10}
+\begin{enumerate}
+\item 一致收敛。近0由 $x^{-1/2}$ 控制；无穷远分部积分，尾绝对值不超过 $C/(y_0\sqrt A)$，一致趋0。
+\item 有界参数区间上一致收敛：取 $M>\max(|a|,|b|)$，$|x|>2M$ 时 $(x-\alpha)^2\ge x^2/4$，可用 $\e^{-x^2/4}$ 控制。全实轴不一致：对任意截断 $A$，取 $\alpha=2A$，则 $[2A,2A+1]$ 上的积分等于 $\displaystyle\int_0^1\e^{-u^2}\dd u>0$，尾积分不能统一小。
+\item $p\ge p_0$ 时受可积函数 $x^{p_0-1}\ln^2x$ 控制，一致收敛。$p>0$ 时不一致：积分值为 $2/p^3$，随 $p\downarrow0$ 无界，而任意固定截断 $[\delta,1]$ 上积分对 $p\in(0,1]$ 有统一上界，故被删尾不能统一趋0。
+\item $\alpha\ge\alpha_0$ 时由 $\e^{-\alpha_0x}$ 控制，一致绝对收敛。$\alpha>0$ 时不一致：取 $A_n=2n\pi,\alpha_n=1/A_n$，尾积分
+\[\int_{A_n}^\infty\e^{-\alpha_nx}\sin x\dd x=\frac{\e^{-1}}{1+\alpha_n^2}\to\e^{-1}\ne0.\]
+\end{enumerate}
+\problem{15.2.5}{329}{证明 $F(\alpha)=\displaystyle\int_1^\infty\cos x/x^\alpha\dd x$ 在 $(0,\infty)$ 连续。}
+\basis{定理5.2.8、5.2.14}
+\begin{proof}
+任取 $\alpha_*>0$，限制到紧区间 $[\alpha_*/2,3\alpha_*/2]$。因 $x^{-\alpha}$ 随 $x$ 递减，且 $x^{-\alpha}\le x^{-\alpha_*/2}\to0$ 一致，Dirichlet 判别给出积分在该参数区间一致收敛。有限段被积函数联合连续，故由含参反常积分连续性定理，$F$ 在 $\alpha_*$ 连续。该点任意，得证。
+\end{proof}
+\problem{15.2.6}{329}{求 $F(y)=\displaystyle\int_0^\pi\sin x/[x^y(\pi-x)^{2-y}]\dd x$ 的连续范围。}
+\basis{定理5.2.9、5.2.10、5.2.14}
+在0附近与常数倍 $x^{1-y}$ 相当，收敛要求 $y<2$；在 $\pi$ 附近与 $(\pi-x)^{y-1}$ 相当，要求 $y>0$。被积函数非负，无抵消可挽救端点发散，故定义域恰为 $(0,2)$。任意紧子区间 $[\eta,2-\eta]$ 上，两端分别由可积幂函数统一控制，积分一致收敛，从而在整个 $(0,2)$ 连续。
+\problem{15.2.7}{330}{若 $\displaystyle\int_0^\infty f(x)\dd x$ 收敛，证明 Laplace 变换 $F(s)=\displaystyle\int_0^\infty\e^{-sx}f(x)\dd x$ 在 $[0,\infty)$ 连续。}
+\basis{定理5.2.8（Abel）、5.2.14}
+\begin{proof}
+因 $\e^{-sx}$ 对 $x$ 单调且在 $[0,1]$ 内，Abel 判别使积分在全参数集 $s\ge0$ 一致收敛。具体地，由原积分 Cauchy 条件，取 $A$ 使 $H(t)=\displaystyle\int_A^tf(x)\dd x$ 对 $t\ge A$ 一致小；分部积分得 $\displaystyle\int_A^B\e^{-sx}f=\e^{-sB}H(B)+s\displaystyle\int_A^B\e^{-sx}H(x)\dd x$，其绝对值不超过 $2\sup|H|$，也包括 $s=0$。有限段积分关于 $s$ 连续，故其一致极限在每个有限参数点连续，特别在0右连续。
+\end{proof}
+\problem{15.2.8}{330}{证明 $I(t)=\displaystyle\int_0^\infty\cos x/[1+(x+t)^2]\dd x$ 在全实轴可微。}
+\basis{定理5.2.17（反常积分求导）}
+\begin{proof}
+固定任意紧参数区间 $|t|\le M$。在 $x\ge2M+1$，原被积函数受 $C/x^2$ 控制，参数导数受 $C/x^3$ 控制；有限段上两者连续。所以原积分、导数积分均一致绝对收敛，求导定理适用，
+\[I'(t)=-2\int_0^\infty\frac{(x+t)\cos x}{[1+(x+t)^2]^2}\dd x.\]
+每个实数都包含在某个这样的紧区间中，故全实轴可微。
+\end{proof}
+\problem{15.2.9}{330}{利用 $(\e^{-ax}-\e^{-bx})/x=\displaystyle\int_a^b\e^{-xy}\dd y$，求其在 $[0,\infty)$ 上的积分，$b>a>0$。}
+\basis{定理5.2.15（换序）}
+右侧非负，且 $y\in[a,b]$ 时由 $\e^{-ax}$ 可积控制，可以换序。结果
+\[I=\int_a^b\dd y\int_0^\infty\e^{-xy}\dd x=\int_a^b\frac{\dd y}{y}=\ln(b/a).\]
+\problem{15.2.10}{330}{利用 $(\sin bx-\sin ax)/x=\displaystyle\int_a^b\cos(xy)\dd y$，计算 $\displaystyle\int_0^\infty\e^{-px}(\sin bx-\sin ax)\dd x/x$，$p>0,b>a>0$。}
+\basis{定理5.2.15}
+绝对值受有限参数区间上的 $\e^{-px}$ 控制，换序得
+\[I=\int_a^b\frac{p}{p^2+y^2}\dd y=\arctan(b/p)-\arctan(a/p).\]
+\problem{15.2.11}{330}{由 $\displaystyle\int_0^\infty(a+x^2)^{-1}\dd x=\pi/(2\sqrt a)$ 推出 $I_n=\displaystyle\int_0^\infty(a+x^2)^{-n-1}\dd x$，$a>0,n\ge1$。}
+\basis{定理5.2.17}
+在 $a$ 的任意正紧区间上各阶参数导数受可积幂函数控制，故可求导 $n$ 次。左侧导数为 $(-1)^nn!I_n$，右侧为 $(-1)^n(2n-1)!!\pi/[2^{n+1}a^{n+1/2}]$。因此
+\[I_n=\frac{(2n-1)!!}{(2n)!!}\frac\pi{2a^{n+1/2}}.\]
+\problem{15.2.12}{330}{计算 $g(\alpha)=\displaystyle\int_1^\infty\arctan(\alpha x)/[x^2\sqrt{x^2-1}]\dd x$。}
+\basis{定理5.2.17、5.2.10}
+原点参数 $g(0)=0$。参数导数为 $1/[x\sqrt{x^2-1}(1+\alpha^2x^2)]$，受 $1/[x\sqrt{x^2-1}]$ 可积控制，所以可求导。令 $x=\sec\theta$，得
+\[g'(\alpha)=\int_0^{\pi/2}\frac{\cos^2\theta}{\cos^2\theta+\alpha^2}\dd\theta
+=\frac\pi2\left(1-\frac{|\alpha|}{\sqrt{1+\alpha^2}}\right).\]
+最后一步用正切代换。积分并使用奇性，得到 $g(\alpha)=\tfrac\pi2[\alpha-\operatorname{sgn}(\alpha)(\sqrt{1+\alpha^2}-1)]$，$g(0)=0$。
+\problem{15.2.13}{330}{若 $f\in C[0,\infty)$ 且 $f(x)\to0$，证明 $\displaystyle\int_0^\infty[f(ax)-f(bx)]\dd x/x=f(0)\ln(b/a)$，$a,b>0$。}
+\basis{定义5.2.1；反常积分截断法}
+\begin{proof}
+先设 $b>a$，对 $0<\eps<R$ 作换元并消去公共区间：
+\[\int_\eps^R\frac{f(ax)-f(bx)}x\dd x
+=\int_{a\eps}^{b\eps}\frac{f(u)}u\dd u-\int_{aR}^{bR}\frac{f(u)}u\dd u.\]
+第一项与 $f(0)\ln(b/a)$ 的差不超过 $\sup_{u\le b\eps}|f(u)-f(0)|\ln(b/a)$，趋0。第二项绝对值不超过 $\sup_{u\ge aR}|f(u)|\ln(b/a)$，也趋0。故两端反常极限均存在并得公式；$a>b$ 时交换二者，$a=b$ 时为0。无需假定 $f$ 可微或 $f(u)/u$ 本身可积。
+\end{proof}
+\problem{15.2.14}{330}{设 $L(c)=\displaystyle\int_0^\infty\e^{-y^2-c^2/y^2}\dd y,c>0$。(1) 用 Gaussian 积分求 $L$；(2) 积分号下求导得到 $L'=-2L$，并计算 $\displaystyle\int_0^\infty\e^{-ay^2-b/y^2}\dd y$，$a,b>0$。}
+\basis{定理5.2.17、例3.4.9（Gaussian）、定理3.4.8}
+\begin{enumerate}
+\item 令 $t=y-c/y$，它从 $-\infty$ 严格增至 $+\infty$，逆函数为 $(t+\sqrt{t^2+4c})/2$。又 $y^2+c^2/y^2=t^2+2c$，故
+\[L(c)=\frac{\e^{-2c}}2\int_\R\e^{-t^2}\left(1+\frac t{\sqrt{t^2+4c}}\right)\dd t=\frac{\sqrt\pi}2\e^{-2c},\]
+奇函数项积分为0。
+\item 在 $c$ 的正紧区间上，导数近0由 $Cy^{-2}\e^{-c_0^2/y^2}$、无穷远由 $Cy^{-2}\e^{-y^2}$ 控制，可以求导。得到 $L'=-2c\displaystyle\int_0^\infty y^{-2}\e^{-y^2-c^2/y^2}\dd y$。令 $u=c/y$，该积分为 $L(c)/c$，所以 $L'=-2L$。由 $c\downarrow0$ 时控制收敛得到 $L(0+)=\sqrt\pi/2$，解方程恢复(1)。最后令 $u=\sqrt a\,y$，
+\[\int_0^\infty\e^{-ay^2-b/y^2}\dd y=\frac{\sqrt\pi}{2\sqrt a}\e^{-2\sqrt{ab}}.\]
+\end{enumerate}
+\problem{15.2.15}{330}{利用 $\displaystyle\int_0^\infty\e^{-t(\alpha^2+x^2)}\dd t=1/(\alpha^2+x^2)$，求 $I=\displaystyle\int_0^\infty\cos(\beta x)/(\alpha^2+x^2)\dd x$，$\alpha>0$。}
+\basis{定理5.2.16（双无穷积分换序）、习题15.2.14}
+绝对值二重积分不超过 $\displaystyle\int_0^\infty(\alpha^2+x^2)^{-1}\dd x<\infty$，故可换序。Gaussian 余弦积分为
+\[\int_0^\infty\e^{-tx^2}\cos(\beta x)\dd x=\frac{\sqrt\pi}{2\sqrt t}\e^{-\beta^2/(4t)}.\]
+该式可对 $\beta$ 求导并对 $x$ 分部积分，得到 $J'(\beta)=-\beta J/(2t)$，结合 $J(0)=\sqrt\pi/(2\sqrt t)$。于是令 $t=y^2$，
+\[I=\frac{\sqrt\pi}2\int_0^\infty t^{-1/2}\e^{-\alpha^2t-\beta^2/(4t)}\dd t
+=\sqrt\pi\int_0^\infty\e^{-\alpha^2y^2-\beta^2/(4y^2)}\dd y
+=\frac\pi{2\alpha}\e^{-\alpha|\beta|}.\]
+$\beta=0$ 时直接积分也相同。

@@ -1,0 +1,32 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,enumitem,longtable,booktabs,graphicx,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\headheight}{15pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{数学分析期末复习}\fancyhead[R]{指定习题详解}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.4em}\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=(\arabic*),itemsep=0.4em}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}\newcommand{\e}{\mathrm e}\newcommand{\eps}{\varepsilon}
+\newcommand{\problem}[3]{\subsection{习题 #1}\label{q:#1}\noindent\textbf{题目}\quad #3\par{\small 教材印刷页 #2；教材 PDF 第\number\numexpr#2+20\relax 页。}\par}
+\newcommand{\basis}[1]{\par\noindent{\small\textbf{知识点依据}\quad 第二部分：#1。}\par\smallskip}
+\newcommand{\answer}[1]{\par\noindent\textbf{答案}\quad #1\par}
+\newcommand{\correction}[1]{\par\noindent\textbf{题意与条件核对}\quad #1\par}
+\renewcommand{\proofname}{证明}
+\setcounter{tocdepth}{2}
+\title{数学分析期末复习\\\large 陈纪修、於崇华、金路《数学分析》第三版下册\\指定习题与详解}
+\author{}\date{2026年12月10日}
+\begin{document}\maketitle
+按用户题号表选题，保留各大题全部小问。第11—15章的知识点依据对应当前《分析学笔记》第二部分；编号与教材编号分别标明。第16章按用户要求暂不标注笔记依据。题面按扫描教材逐页核对，解答重新推导并展开关键计算；条件不足时保留原题并说明。
+全册共247道指定大题，另收入16.5节三道计算实习。题号覆盖报告与独立符号、数值复核记录随源码保存。
+\tableofcontents\clearpage
+\input{chapter11}
+\clearpage\input{chapter12-1}\input{chapter12-2}\input{chapter12-4}\input{chapter12-6}
+\clearpage\input{chapter13-1}\input{chapter13-3}
+\clearpage\input{chapter14-1}\input{chapter14-2}\input{chapter14-3}\input{chapter14-5}
+\clearpage\input{chapter15-1}\input{chapter15-2}\input{chapter15-3}
+\clearpage\input{chapter16-1}\input{chapter16-2}\input{chapter16-4}
+\input{answers}
+\end{document}

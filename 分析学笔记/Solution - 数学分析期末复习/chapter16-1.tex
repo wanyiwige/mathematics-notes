@@ -1,0 +1,78 @@
+\section{第十六章：Fourier 级数}
+本章按用户要求暂不标注笔记引用。采用实 Fourier 形式
+\[f(x)\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx),\quad
+a_n=\frac1\pi\int_{-\pi}^\pi f\cos nx,\quad b_n=\frac1\pi\int_{-\pi}^\pi f\sin nx.\]
+半区间 $[0,L]$ 的正弦、余弦系数均取 $2/L$ 倍积分，频率为 $n\pi/L$。符号 $\sim$ 表示系数展开；本章分段光滑题的级数在每一点收敛到周期延拓的左右极限平均，而非自动等于题中任意指定的端点值。
+\subsection*{16.1 函数的 Fourier 展开}
+\problem{16.1.1}{348}{取 $\omega=1$，将半波整流 $f_1=A(\sin x+|\sin x|)/2$、全波整流 $f_2=A|\sin x|$ 在 $[-\pi,\pi]$ 展开。}
+因 $|\sin x|$ 偶且周期 $\pi$，只有偶次余弦。计算
+\[a_0=\frac4\pi,\quad a_{2n}=\frac2\pi\int_0^\pi\sin x\cos2nx\dd x=-\frac4{\pi(4n^2-1)}.\]
+故
+\[f_2=\frac{2A}\pi-\frac{4A}\pi\sum_{n\ge1}\frac{\cos2nx}{4n^2-1},\quad
+f_1=\frac A\pi+\frac A2\sin x-\frac{2A}\pi\sum_{n\ge1}\frac{\cos2nx}{4n^2-1}.\]
+两函数的周期延拓连续，等式对全部实数成立。
+\problem{16.1.2}{348}{在 $[-\pi,\pi]$ 展开：(1) $\operatorname{sgn}x$；(2) $|\cos x|$；(3) $x^2/2-\pi^2$；(4) $x$（$-\pi\le x<0$），0（$0\le x<\pi$）；(5) $ax$（左半区间），$bx$（右半区间）。}
+\begin{enumerate}
+\item 奇性使 $a_n=0$，$b_n=2(1-(-1)^n)/(\pi n)$，所以 $f\sim(4/\pi)\sum_{k\ge1}\sin((2k-1)x)/(2k-1)$。
+\item 由上题 $|\sin x|$ 平移 $\pi/2$，得 $f=2/\pi+(4/\pi)\sum_{k\ge1}(-1)^{k-1}\cos2kx/(4k^2-1)$。
+\item 偶性及两次分部积分给出 $a_n=2(-1)^n/n^2$，平均值为 $-5\pi^2/6$。故 $f=-5\pi^2/6+2\sum_{n\ge1}(-1)^n\cos nx/n^2$。
+\item 写成 $(x-|x|)/2$。由 $x$ 的正弦系数 $2(-1)^{n+1}/n$ 与 $|x|$ 的余弦系数 $2[(-1)^n-1]/(\pi n^2)$，得到
+\[f\sim-\frac\pi4+\sum_{n\ge1}\left[\frac{1-(-1)^n}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\right].\]
+周期端点的和为 $-\pi/2$，在0的和为0。
+\item 写成 $((a+b)/2)x+((b-a)/2)|x|$，故平均值为 $(b-a)\pi/4$，且
+\[a_n=\frac{(b-a)[(-1)^n-1]}{\pi n^2},\qquad b_n=\frac{(a+b)(-1)^{n+1}}n.\]
+周期端点的和为 $(b-a)\pi/2$，在0的和为0。
+\end{enumerate}
+\problem{16.1.3}{348}{展开为正弦级数：(1) $\pi+x$ 在 $[0,\pi]$；(2) $\e^{-2x}$ 在 $[0,\pi]$；(3) $2x$ 在 $[0,\pi/2)$，$\pi$ 在 $[\pi/2,\pi]$；(4) $\cos(\pi x/2)$ 在 $[0,1)$，0在 $[1,2]$。}
+\begin{enumerate}
+\item $b_n=(2/\pi)\displaystyle\int_0^\pi(\pi+x)\sin nx\dd x=2[1-2(-1)^n]/n$，展开为 $\sum b_n\sin nx$。
+\item 由 $\displaystyle\int\e^{-2x}\sin nx\dd x=\e^{-2x}(-2\sin nx-n\cos nx)/(n^2+4)$，
+\[b_n=\frac{2n[1-(-1)^n\e^{-2\pi}]}{\pi(n^2+4)}.\]
+\item 分成两段积分，边界余弦项相消，得 $b_n=4\sin(n\pi/2)/(\pi n^2)-2(-1)^n/n$。
+\item 此处 $L=2$，基函数为 $\sin(n\pi x/2)$，系数无须再乘 $2/\pi$。积化和差得
+\[b_n=\frac1\pi\left[\frac{1-\cos((n+1)\pi/2)}{n+1}+\frac{1-\cos((n-1)\pi/2)}{n-1}\right],\]
+第二分式在 $n=1$ 按极限取0，此时 $b_1=1/\pi$。
+\end{enumerate}
+以上正弦级数在开区间连续点等于原函数，在0与右端点均收敛为0（奇延拓的左右平均）；题中原端点非零时不可写成端点处的函数等式。
+\problem{16.1.4}{348}{展开为余弦级数：(1) $x(\pi-x)$ 在 $[0,\pi]$；(2) $\e^x$ 在 $[0,\pi]$；(3) $\sin2x$ 在 $[0,\pi/4)$，1在 $[\pi/4,\pi/2]$；(4) $x-\pi/2+|x-\pi/2|$ 在 $[0,\pi]$。}
+\begin{enumerate}
+\item 平均值 $\pi^2/6$，分部积分两次得 $a_n=-2[1+(-1)^n]/n^2$，故
+\[f(x)=\frac{\pi^2}6-2\sum_{n\ge1}\frac{1+(-1)^n}{n^2}\cos nx.\]
+\item 平均值 $(\e^\pi-1)/\pi$，由指数余弦原函数得 $a_n=2[(-1)^n\e^\pi-1]/[\pi(1+n^2)]$。
+\item $L=\pi/2$，基函数 $\cos2nx$。令 $u=2x$，平均值为 $1/2+1/\pi$，
+\[a_n=\frac2\pi\left\{\frac12\left[\frac{1-\cos((1+n)\pi/2)}{1+n}+\frac{1-\cos((1-n)\pi/2)}{1-n}\right]-\frac{\sin(n\pi/2)}n\right\}.\]
+零分母分式按极限0解释；这是将 $\displaystyle\int_0^{\pi/2}\sin u\cos nu$ 用积化和差计算，再加 $\displaystyle\int_{\pi/2}^\pi\cos nu$ 所得。
+\item 原函数前半段为0，后半段为 $2x-\pi$。平均值 $\pi/4$，系数
+\[a_n=\frac2\pi\int_{\pi/2}^\pi(2x-\pi)\cos nx\dd x=\frac{4[(-1)^n-\cos(n\pi/2)]}{\pi n^2}.\]
+\end{enumerate}
+上述余弦延拓在端点连续，故等式在整个给定闭区间成立。
+\problem{16.1.6}{348}{在指定区间作 Fourier 展开：(1) $(\pi-x)/2$，$[0,2\pi]$；(2) $x^2$，$[0,2\pi]$；(3) $x$，$[0,1]$；(4) $\e^{3x}$ 在 $[-1,0)$，0在 $[0,1)$；(5) $C$ 在 $[-T,0)$，0在 $[0,T)$。}
+\begin{enumerate}
+\item 均值0，分部积分得 $a_n=0,b_n=1/n$，故 $f\sim\sum_{n\ge1}\sin nx/n$。周期端点和为0。
+\item 两次分部积分给出平均值 $4\pi^2/3,a_n=4/n^2,b_n=-4\pi/n$，故
+\[f\sim\frac{4\pi^2}3+\sum_{n\ge1}\left(\frac4{n^2}\cos nx-\frac{4\pi}n\sin nx\right).\]
+周期端点和为 $2\pi^2$。
+\item 周期1，频率 $2\pi n$，平均值 $1/2$，$a_n=0,b_n=-1/(\pi n)$，故 $f\sim1/2-(1/\pi)\sum\sin(2\pi nx)/n$，端点和 $1/2$。
+\item 周期2，频率 $n\pi$。直接积分 $\e^{3x}\cos n\pi x$ 及正弦，得
+\[\frac{a_0}2=\frac{1-\e^{-3}}6,\quad a_n=\frac{3[1-(-1)^n\e^{-3}]}{9+n^2\pi^2},\quad
+b_n=-\frac{n\pi[1-(-1)^n\e^{-3}]}{9+n^2\pi^2}.\]
+在0的和为 $1/2$，在周期端点的和为 $\e^{-3}/2$。
+\item 周期 $2T$，频率 $n\pi/T$。平均值 $C/2$，$a_n=0,b_n=C[(-1)^n-1]/(n\pi)$，所以 $f\sim C/2-(2C/\pi)\sum_{k\ge1}\sin((2k-1)\pi x/T)/(2k-1)$，跳点和均为 $C/2$。
+\end{enumerate}
+\problem{16.1.8}{349}{周期 $2\pi$ 函数证明：(1) 若 $f(x+\pi)=f(x)$，则奇数次 $a_n,b_n$ 为0；(2) 若 $f(x+\pi)=-f(x)$，则偶数次 $a_n,b_n$ 为0。}
+\begin{proof}
+将系数积分拆成两段，在第二段换元 $x=t+\pi$。因 $\cos(n(t+\pi))=(-1)^n\cos nt$，正弦也同样变化，(1)时系数乘子为 $1+(-1)^n$，故奇数次消失；(2)时为 $1-(-1)^n$，故偶数次消失，且常数项也为0。所有等式可按几乎处处成立理解，因为单点值不影响积分。
+\end{proof}
+\problem{16.1.9}{349}{$f$ 定义在 $(0,\pi/2)$，如何延拓使 Fourier 级数只有：(1) 奇数次余弦；(2) 偶数次正弦？}
+\begin{enumerate}
+\item 先在 $(\pi/2,\pi)$ 定义 $g(x)=-f(\pi-x)$，再对0作偶延拓 $g(-x)=g(x)$，最后周期 $2\pi$ 延拓。偶性消去正弦，$g(x+\pi)=-g(x)$ 消去常数和偶次余弦，所以只剩 $\cos((2n-1)x)$。
+\item 正半段仍取上述反射，但对0作奇延拓。奇性消去余弦，且此时 $g(x+\pi)=g(x)$，故奇数次正弦消失，只剩 $\sin2nx$。端点单点可任意补值，不改变系数。
+\end{enumerate}
+\problem{16.1.10}{349}{已知 $f$ 的系数 $a_n,b_n$，求：(1) $f(-x)$；(2) $f(x+C)$；(3) $F(x)=\pi^{-1}\displaystyle\int_{-\pi}^\pi f(t)f(x-t)\dd t$ 的系数，假定可换序。}
+\begin{enumerate}
+\item 由换元和三角奇偶性，$\bar a_n=a_n,\bar b_n=-b_n$。
+\item 用加法公式，$\bar a_0=a_0$，$\bar a_n=a_n\cos nC+b_n\sin nC$，$\bar b_n=b_n\cos nC-a_n\sin nC$。
+\item 直接对 $F$ 的系数作二重积分、换序，并对 $x-t$ 换元，一周积分不变。由 $\cos(n(s+t))$ 与 $\sin(n(s+t))$ 的加法公式，得到
+\[\bar a_0=a_0^2,\quad\bar a_n=a_n^2-b_n^2,\quad\bar b_n=2a_nb_n.\]
+常数项在级数中是 $\bar a_0/2=a_0^2/2$；题定归一化为 $1/\pi$，不能误用 $1/(2\pi)$ 的卷积系数。
+\end{enumerate}

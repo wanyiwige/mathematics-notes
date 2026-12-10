@@ -1,0 +1,62 @@
+\subsection*{14.2 第二类曲线积分与第二类曲面积分}
+\problem{14.2.1}{275}{计算第二类曲线积分：
+\begin{enumerate}
+\item $\displaystyle\oint_L(x^2+y^2)\dd x+(x^2-y^2)\dd y$，$L$ 为 $[1,2]\times[0,1]$ 边界，逆时针；
+\item $\displaystyle\int_L(x^2-2xy)\dd x+(y^2-2xy)\dd y$，$L:y=x^2$，从 $(-1,1)$ 到 $(1,1)$；
+\item $\displaystyle\oint_{x^2+y^2=a^2}[(x+y)\dd x-(x-y)\dd y]/(x^2+y^2)$，逆时针；
+\item $\displaystyle\int_Ly\dd x-x\dd y+(x^2+y^2)\dd z$，$L=(\e^t,\e^{-t},a^t)$，由 $t=1$ 到0；
+\item $\displaystyle\int_Lx\dd x+y\dd y+(x+y-1)\dd z$，从 $(1,1,1)$ 到 $(2,3,4)$ 的线段；
+\item $\displaystyle\oint_Ly\dd x+z\dd y+x\dd z$，$L:x^2+y^2+z^2=2ax,x+z=a$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z$，$L:x^2+y^2+z^2=1,y=x\tan\alpha$，$0<\alpha<\pi/2$，从 $x$ 正轴看逆时针。
+\end{enumerate}}
+\basis{定理4.2.3（参数计算）、定理4.3.4、4.3.17（Green、Stokes，可作核对）}
+\begin{enumerate}
+\item Green 公式给出 $I=\displaystyle\int_1^2\displaystyle\int_0^1(2x-2y)\dd y\dd x=2$。也可按四条边逐段代入，方向依次右、上、左、下。
+\item 令 $x=t,y=t^2,-1\le t\le1$，$\dd y=2t\dd t$，被积式为 $(t^2-2t^3)+(t^4-2t^3)2t=t^2-2t^3+2t^5-4t^4$。奇次项积分为0，故 $I=2/3-8/5=-14/15$。
+\item 取 $x=a\cos t,y=a\sin t$，$x\dd x+y\dd y=0$，$y\dd x-x\dd y=-a^2\dd t$，所以 $I=-2\pi$。
+\item $a>0$，$y\dd x-x\dd y=2\dd t$。设 $\Phi(s)=(\e^s-1)/s$（$s\ne0$），$\Phi(0)=1$，则
+\[I=-2-\ln a[\Phi(\ln a+2)+\Phi(\ln a-2)].\]
+这是对 $t$ 从1到0的积分，负号来自指定方向；$a=\e^{\pm2}$ 时用 $\Phi(0)$，无需除零。
+\item 参数 $(x,y,z)=(1+t,1+2t,1+3t)$，$0\le t\le1$。被积式 $=(1+t)+2(1+2t)+3(1+3t)=6+14t$，积分为13。
+\item 交圆中心 $(a/2,0,a/2)$、半径 $a/\sqrt2$，取法向 $n=(1,0,1)/\sqrt2$，与从 $z$ 正轴看逆时针一致。$\operatorname{curl}(y,z,x)=(-1,-1,-1)$，故 Stokes 给出 $I=(-\sqrt2)(\pi a^2/2)=-\pi a^2/\sqrt2$。
+\item 取法向 $n=(\sin\alpha,-\cos\alpha,0)$，其 $x$ 分量为正。旋度为 $(-2,-2,-2)$，圆盘面积 $\pi$，所以 $I=2\pi(\cos\alpha-\sin\alpha)$。
+\end{enumerate}
+\problem{14.2.2}{275}{证明 $|\displaystyle\int_LP\dd x+Q\dd y|\le MC$，其中 $C$ 是弧长、$M=\max_L\sqrt{P^2+Q^2}$。用它估计逆时针圆 $L_R:x^2+y^2=R^2$ 上 $I_R=\displaystyle\oint_{L_R}(y\dd x-x\dd y)/(x^2+xy+y^2)^2$，并证明 $I_R\to0$。}
+\basis{定理4.2.3、命题1.1.2（Schwarz）}
+\begin{proof}
+用弧长参数，单位切向量长为1，故 $|P x_s+Q y_s|\le\sqrt{P^2+Q^2}\le M$，积分即得 $MC$。
+
+本题 $x^2+xy+y^2\ge(x^2+y^2)/2=R^2/2$，所以 $\sqrt{P^2+Q^2}\le4/R^3$。因圆长 $2\pi R$，$|I_R|\le8\pi/R^2\to0$。
+\end{proof}
+\problem{14.2.3}{276}{力场沿 $y$ 轴负方向，大小等于作用点横坐标的平方。质量 $m$ 的质点沿 $y^2=1-x$ 从 $(1,0)$ 移到 $(0,1)$，求功。}
+\basis{定义4.2.1（力场作功）}
+按原题给出的力大小，$F=(0,-x^2)$，质点质量不再额外相乘。令 $y=t,x=1-t^2,0\le t\le1$，则
+\[W=-\int_0^1(1-t^2)^2\dd t=-(1-2/3+1/5)=-8/15.\]
+若另将题中场解释为单位质量受力场，则实际力为 $mF$，功才是 $-8m/15$；不能在未作此约定时自行引入质量因子。
+\problem{14.2.4}{276}{计算第二类曲面积分：
+\begin{enumerate}
+\item $(x+y)\dd y\dd z+(y+z)\dd z\dd x+(z+x)\dd x\dd y$ 在立方体 $[-h,h]^3$ 表面，外侧；
+\item $yz\dd z\dd x$ 在椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 的上半面，上侧；
+\item $z\dd y\dd z+x\dd z\dd x+y\dd x\dd y$ 在圆柱侧面 $x^2+y^2=1,0\le z\le4$，外侧；
+\item $zx\dd y\dd z+3\dd x\dd y$ 在 $z=4-x^2-y^2,z\ge0$，下侧；
+\item $[f+x]\dd y\dd z+[2f+y]\dd z\dd x+[f+z]\dd x\dd y$ 在 $x-y+z=1$ 的第四卦限部分，上侧；
+\item $x^2\dd y\dd z+y^2\dd z\dd x+(z^2+5)\dd x\dd y$ 在 $z=\sqrt{x^2+y^2},0\le z\le h$，下侧；
+\item $\e^{\sqrt y}/\sqrt{x^2+z^2}\,\dd z\dd x$ 在 $y=x^2+z^2,1\le y\le2$ 所围立体的全表面，外侧；
+\item $x^{-1}\dd y\dd z+y^{-1}\dd z\dd x+z^{-1}\dd x\dd y$ 在椭球面，外侧；
+\item $x^2\dd y\dd z+y^2\dd z\dd x+z^2\dd x\dd y$ 在球 $(x-a)^2+(y-b)^2+(z-c)^2=R^2$，外侧。
+\end{enumerate}}
+\basis{定义4.2.5、命题4.2.6；定理4.3.15（Gauss）}
+第二类积分是向量场与有向面积元的内积，必须保留定向。
+\begin{enumerate}
+\item 散度为3，故全表面通量 $I=3(2h)^3=24h^3$。
+\item 图像上侧的有向面积元 $(-z_x,-z_y,1)\dd x\dd y$。$z_y=-c^2y/(b^2z)$，故 $yz(-z_y)=c^2y^2/b^2$。椭圆盘上 $\displaystyle\int y^2=\pi ab^3/4$，结果 $I=\pi abc^2/4$。
+\item 参数 $(\cos\theta,\sin\theta,z)$，外法向面积元 $(\cos\theta,\sin\theta,0)\dd\theta\dd z$。点积为 $z\cos\theta+\cos\theta\sin\theta$，整周期积分为0。
+\item 下侧有向元 $(z_x,z_y,-1)=(-2x,-2y,-1)\dd A$，点积为 $-2zx^2-3$，投影 $r\le2$。所以
+\[I=-2\pi\int_0^2(4-r^2)r^3\dd r-3\pi\cdot4=-68\pi/3.\]
+\item 上侧有向元 $(1,-1,1)\dd x\dd y$，$f$ 项抵消，剩 $x-y+z=1$。投影三角形 $0\le x\le1,x-1\le y\le0$，故 $I=1/2$。
+\item 锥侧下法向的面积元 $(\cos\theta,\sin\theta,-1)r\dd r\dd\theta$。$x^2,y^2$ 项的角积分均为0，剩
+\[I=-2\pi\int_0^h(r^2+5)r\dd r=-\pi h^4/2-5\pi h^2.\]
+\item 顶、底圆盘贡献分别为 $2\pi\sqrt2\e^{\sqrt2}$、$-2\pi\e$。侧面令 $y=r^2,1\le r\le\sqrt2$，外侧朝径向外，$\dd S_y=-r\dd r\dd\theta$（由图像 $y=x^2+z^2$ 外侧的 $y$ 分量为负），所以侧面贡献 $-2\pi\displaystyle\int_1^{\sqrt2}\e^r\dd r=-2\pi(\e^{\sqrt2}-\e)$。总计 $2\pi(\sqrt2-1)\e^{\sqrt2}$。
+\item 不能直接在穿过坐标面的体内应用 Gauss，因为向量场有奇性。用椭球参数为单位球的线性像 $(x,y,z)=(au,bv,cw)$，有向面积元为 $abc(u/a,v/b,w/c)\dd S_1$。点积在非零坐标处恒为 $abc(a^{-2}+b^{-2}+c^{-2})\dd S_1$，并可连续延拓越过参数中的零坐标。因此反常曲面积分收敛，值 $4\pi abc(a^{-2}+b^{-2}+c^{-2})$。
+\item 散度为 $2(x+y+z)$。球心平移后奇函数部分积分为0，故结果为 $2(a+b+c)(4\pi R^3/3)=8\pi R^3(a+b+c)/3$。
+\end{enumerate}

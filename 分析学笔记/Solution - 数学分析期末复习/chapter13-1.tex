@@ -1,0 +1,189 @@
+\section{第十三章：重积分}
+\subsection*{13.1 有界闭区域上的重积分}
+\problem{13.1.2}{210}{$f$ 在 $D=[0,\pi]\times[0,1]$ 有界，除曲线 $y=\sin x$ 外处处连续，证明 $f$ 可积。}
+\basis{推论3.1.12（除有限条零面积曲线外连续的有界函数可积）}
+\begin{proof}
+曲线 $\gamma(x)=(x,\sin x)$ 在紧区间 $[0,\pi]$ 上连续可微，导数有界。将横坐标等分为 $N$ 段，每段长 $h=\pi/N$；因 $|\sin x-\sin x'|\le|x-x'|$，每段图像落在宽 $h$、高至多 $2h$ 的矩形内。这些矩形总面积至多 $2Nh^2=2\pi^2/N\to0$，所以曲线是零面积集。$f$ 有界且不连续点都在该曲线上，由所引可积性判据可积。
+\end{proof}
+\problem{13.1.3}{210}{按定义计算 $\displaystyle\iint_{[0,1]^2}xy\dd x\dd y$。}
+\basis{定义3.1.5（Riemann 和）、命题3.1.11}
+连续性保证可积。将两轴各等分为 $N$ 段，取每格右上角为标记点，积分为和的极限：
+\[\lim_{N\to\infty}\sum_{i,j=1}^N\frac iN\frac jN\frac1{N^2}
+=\lim_{N\to\infty}\frac1{N^4}\left(\frac{N(N+1)}2\right)^2=\frac14.\]
+\problem{13.1.4}{210}{设 $f$ 在 $[a,b]$ 可积，$F(x,y)=f(x)$，证明 $F$ 在 $[a,b]\times[c,d]$ 可积。}
+\basis{定理3.1.9（Darboux 第二充要条件）}
+\begin{proof}
+若 $d=c$ 或 $a=b$，零面积区域积分为0。否则给定 $\eps>0$，由一元可积性取 $x$ 轴划分 $P$ 使 $\sum_i\omega_i\Delta x_i<\eps/(d-c)$。沿 $y$ 轴任取划分。因 $F$ 与 $y$ 无关，每个小矩形振幅就是其 $x$ 区间上 $f$ 的振幅，故上下和之差为 $(d-c)\sum_i\omega_i\Delta x_i<\eps$。由判据 $F$ 可积，且其积分为 $(d-c)\displaystyle\int_a^bf(x)\dd x$。
+\end{proof}
+\problem{13.1.5}{210}{设 $f,g$ 在零边界闭区域 $D$ 可积，证明 $\max(f,g)$ 与 $\min(f,g)$ 可积。}
+\basis{命题3.2.1（线性）、3.2.6（绝对值可积性）}
+\begin{proof}
+由线性 $f-g$ 可积，再由绝对值可积性 $|f-g|$ 可积。使用恒等式
+\[\max(f,g)=\tfrac12(f+g+|f-g|),\quad\min(f,g)=\tfrac12(f+g-|f-g|),\]
+再次由线性即可。
+\end{proof}
+
+\subsection*{13.2 重积分的性质与计算}
+\problem{13.2.2}{217}{比较：(1) 在 $D=\{x,y\ge0,x+y\le1\}$ 上 $(x+y)^2$ 与 $(x+y)^3$ 的积分；(2) 在 $[3,5]\times[0,1]$ 上 $\ln(x+y)$ 与 $[\ln(x+y)]^2$ 的积分。}
+\basis{命题3.2.4（保序性）}
+\begin{enumerate}
+\item $0\le x+y\le1$，所以平方不小于立方；在内部 $0<x+y<1$ 时严格大于，且差连续并在某个小圆盘有正下界，故积分也严格大于。
+\item $x+y\ge3>\e$，所以 $\ln(x+y)>1$，其平方严格大于本身，积分平方项严格较大。
+\end{enumerate}
+\problem{13.2.3}{217}{估计：(1) $\displaystyle\iint_{[0,1]^2}xy(x+y)\dd x\dd y$；(2) 在 $|x|+|y|\le10$ 上积分 $1/(100+\cos^2x+\cos^2y)$；(3) 在单位球上积分 $1/(1+x^2+y^2+z^2)$。}
+\basis{推论3.2.5（积分上下界）、命题3.2.4}
+\begin{enumerate}
+\item $0\le xy(x+y)\le2$，基本估计 $0\le I\le2$。若保留结构，$xy(x+y)\le2xy$ 给出 $I\le1/2$；直接计算实际为 $1/3$。
+\item 区域面积200，分母在 $[100,102]$ 内，所以 $100/51\le I\le2$。
+\item 单位球体积 $4\pi/3$，被积函数在 $[1/2,1]$ 内，故 $2\pi/3\le I\le4\pi/3$。
+\end{enumerate}
+\problem{13.2.4}{217}{计算：(1) $\displaystyle\iint_{[0,1]^2}(x^3+3x^2y+y^3)\dd x\dd y$；(2) $\displaystyle\iint_{[a,b]\times[c,d]}xy\e^{x^2+y^2}\dd x\dd y$；(3) $\displaystyle\iiint_{[1,2]^3}(x+y+z)^{-3}\dd V$。}
+\basis{定理3.2.10、推论3.2.13（累次积分）}
+\begin{enumerate}
+\item 分离变量后为 $1/4+3(1/3)(1/2)+1/4=1$。
+\item 被积函数为 $(x\e^{x^2})(y\e^{y^2})$，故结果为 $\tfrac14(\e^{b^2}-\e^{a^2})(\e^{d^2}-\e^{c^2})$。
+\item 先积分 $z$ 得 $\tfrac12[(x+y+1)^{-2}-(x+y+2)^{-2}]$，再积分 $y$ 得
+\[\frac12[(x+2)^{-1}-2(x+3)^{-1}+(x+4)^{-1}].\]
+最后积分 $x$ 得 $\tfrac12\ln(128/125)$。
+\end{enumerate}
+\problem{13.2.5}{218}{改变次序：
+\begin{enumerate}
+\item $\displaystyle\int_a^b\dd x\displaystyle\int_a^xf(x,y)\dd y$；
+\item $\displaystyle\int_0^{2a}\dd x\displaystyle\int_{\sqrt{2ax-x^2}}^{\sqrt{2ax}}f(x,y)\dd y$，$a>0$；
+\item $\displaystyle\int_0^{2\pi}\dd x\displaystyle\int_0^{\sin x}f(x,y)\dd y$；
+\item $\displaystyle\int_0^1\dd y\displaystyle\int_0^{2y}f\dd x+\displaystyle\int_1^3\dd y\displaystyle\int_0^{3-y}f\dd x$；
+\item $\displaystyle\int_0^1\dd x\displaystyle\int_0^{1-x}\dd y\displaystyle\int_0^{x+y}f\dd z$，改为依次按 $y,x,z$ 积分；
+\item $\displaystyle\int_{-1}^1\dd x\displaystyle\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dd y\displaystyle\int_{\sqrt{x^2+y^2}}^1f\dd z$，改为依次按 $x,y,z$ 积分。
+\end{enumerate}}
+\basis{定理3.2.10、3.2.12；命题3.2.2（区域分割）}
+以下均假设所用累次积分存在，边界取闭、开不影响积分。
+\begin{enumerate}
+\item 区域 $a\le y\le x\le b$，结果 $\displaystyle\int_a^b\dd y\displaystyle\int_y^bf(x,y)\dd x$。
+\item 原区域满足 $y^2\le2ax$ 且 $(x-a)^2+y^2\ge a^2$。水平线在 $0\le y<a$ 时分成两段，故结果是
+\begin{align*}
+&\int_0^a\dd y\left[\int_{y^2/(2a)}^{a-\sqrt{a^2-y^2}}f\dd x+\int_{a+\sqrt{a^2-y^2}}^{2a}f\dd x\right]\\
+&\quad+\int_a^{2a}\dd y\int_{y^2/(2a)}^{2a}f\dd x.
+\end{align*}
+\item $x\in(\pi,2\pi)$ 时上限为负，须带负号处理。令 $\alpha=\arcsin y$，则结果
+\[\int_0^1\dd y\int_{\arcsin y}^{\pi-\arcsin y}f\dd x
+-\int_{-1}^0\dd y\int_{\pi-\arcsin y}^{2\pi+\arcsin y}f\dd x.\]
+\item 两片组成 $0\le x\le2,x/2\le y\le3-x$，所以结果为 $\displaystyle\int_0^2\dd x\displaystyle\int_{x/2}^{3-x}f\dd y$。
+\item 固定 $z$，有 $0\le z\le1,z\le x+y\le1$。所求次序为
+\[\int_0^1\dd z\left[\int_0^z\dd x\int_{z-x}^{1-x}f\dd y+\int_z^1\dd x\int_0^{1-x}f\dd y\right].\]
+\item 区域是 $0\le z\le1,x^2+y^2\le z^2$，结果为 $\displaystyle\int_0^1\dd z\displaystyle\int_{-z}^z\dd y\displaystyle\int_{-\sqrt{z^2-y^2}}^{\sqrt{z^2-y^2}}f\dd x$。
+\end{enumerate}
+\problem{13.2.6}{218}{计算下列积分（均保留原题区域）：
+\begin{enumerate}
+\item $\displaystyle\iint_Dxy^2\dd A$，$D$ 由 $y^2=2px$ 与 $x=p/2$ 围成，$p>0$；
+\item $\displaystyle\iint_D(2a-x)^{-1/2}\dd A$，$D$ 为圆心 $(a,a)$、半径 $a$ 的圆上靠近原点的短弧与两坐标轴围成区域；
+\item $\displaystyle\iint_{|x|+|y|\le1}\e^{x+y}\dd A$；
+\item $\displaystyle\iint_D(x^2+y^2)\dd A$，$D$ 由 $y=x,y=x+a,y=a,y=3a$ 围成；
+\item $\displaystyle\iint_Dy\dd A$，$D$ 是摆线一拱 $x=a(t-\sin t),y=a(1-\cos t)$ 与 $x$ 轴围成区域；
+\item $\displaystyle\iint_Dy[1+x\e^{(x^2+y^2)/2}]\dd A$，$D$ 由 $y=x,y=-1,x=1$ 围成；
+\item $\displaystyle\iint_Dx^2y\dd A$，$D=\{x^2+y^2\ge2x,0\le x\le2,0\le y\le x\}$；
+\item $\displaystyle\iiint_\Omega xy^2z^3\dd V$，$\Omega$ 由 $z=xy,y=x,x=1,z=0$ 围成的有界部分；
+\item $\displaystyle\iiint_{x,y,z\ge0,x+y+z\le1}(1+x+y+z)^{-3}\dd V$；
+\item $\displaystyle\iiint_\Omega z\dd V$，$\Omega=\{x^2+y^2\le z\le h\}$；
+\item $\displaystyle\iiint_\Omega z^2\dd V$，$\Omega=\{x^2+y^2+z^2\le R^2,\ x^2+y^2+z^2\le2Rz\}$；
+\item $\displaystyle\iiint_{x^2/a^2+y^2/b^2+z^2/c^2\le1}x^2\dd V$。
+\end{enumerate}}
+\basis{定理3.2.10、3.2.12；定理3.3.2、3.3.9（必要时使用极坐标）}
+\begin{enumerate}
+\item $I=\displaystyle\int_0^{p/2}x\dd x\displaystyle\int_{-\sqrt{2px}}^{\sqrt{2px}}y^2\dd y
+=\tfrac23(2p)^{3/2}\displaystyle\int_0^{p/2}x^{5/2}\dd x=p^5/21$。
+\item 对 $0\le x\le a$，$0\le y\le a-\sqrt{a^2-(x-a)^2}$。因此
+\[I=\int_0^a\frac{a-\sqrt{2ax-x^2}}{\sqrt{2a-x}}\dd x
+=a\int_0^a(2a-x)^{-1/2}\dd x-\int_0^a\sqrt x\dd x
+=a^{3/2}(2\sqrt2-8/3).\]
+\item 令 $u=x+y,v=x-y$，区域变成 $[-1,1]^2$，Jacobian 绝对值 $1/2$。故 $I=\tfrac12\displaystyle\int_{-1}^1\e^u\dd u\displaystyle\int_{-1}^1\dd v=\e-\e^{-1}$。
+\item 固定 $y$，$y-a\le x\le y$，故
+\[I=\int_a^{3a}\left[\frac{y^3-(y-a)^3}3+ay^2\right]\dd y=14a^4.\]
+\item 垂直积分给出 $I=\tfrac12\displaystyle\int y(x)^2\dd x$。用摆线参数 $\dd x=a(1-\cos t)\dd t$，
+\[I=\frac{a^3}2\int_0^{2\pi}(1-\cos t)^3\dd t=\frac{5\pi a^3}2,\]
+因为奇数次余弦的整周期积分为0、$\displaystyle\int_0^{2\pi}\cos^2t\dd t=\pi$。
+\item 先对 $x$ 从 $y$ 到1积分，得
+\[I=\int_{-1}^1 y[(1-y)+\e^{(1+y^2)/2}-\e^{y^2}]\dd y=-\int_{-1}^1y^2\dd y=-2/3.\]
+其余各项为关于 $y$ 的奇函数，积分为0。
+\item 有效横坐标为 $1\le x\le2$，下界 $y=\sqrt{2x-x^2}$、上界 $y=x$，故
+\[I=\frac12\int_1^2x^2[x^2-(2x-x^2)]\dd x=\int_1^2(x^4-x^3)\dd x=49/20.\]
+\item $0\le x\le1,0\le y\le x,0\le z\le xy$，故
+\[I=\frac14\int_0^1x^5\dd x\int_0^xy^6\dd y=\frac1{28}\int_0^1x^{12}\dd x=1/364.\]
+\item 取 $t=x+y+z$，截面法给出 $I=\tfrac12\displaystyle\int_0^1t^2/(1+t)^3\dd t$。令 $s=1+t$，积分项为 $s^{-1}-2s^{-2}+s^{-3}$，所以 $I=\tfrac12\ln2-5/16$。
+\item 固定 $z\in[0,h]$，截面为半径 $\sqrt z$ 的圆盘，故 $I=\displaystyle\int_0^hz\cdot\pi z\dd z=\pi h^3/3$。
+\item 截面半径平方为 $\min(R^2-z^2,2Rz-z^2)$，两者在 $z=R/2$ 相等。因此
+\[I=\pi\int_0^{R/2}z^2(2Rz-z^2)\dd z+\pi\int_{R/2}^Rz^2(R^2-z^2)\dd z=\frac{59\pi R^5}{480}.\]
+\item 令 $(x,y,z)=(au,bv,cw)$，则 $I=a^3bc\displaystyle\iiint_{B_1}u^2\dd V$。球的三坐标对称，$\displaystyle\int u^2=\tfrac13\displaystyle\int r^2=\tfrac13\cdot4\pi\displaystyle\int_0^1r^4\dd r=4\pi/15$，故 $I=4\pi a^3bc/15$。
+\end{enumerate}
+\problem{13.2.7}{218}{薄片区域由 $x+y=2,y=x,x$ 轴围成，面密度 $\rho=x^2+y^2$，求质量。}
+\basis{定义3.1.5、例3.1.14（密度积分）、定理3.2.10}
+三顶点为 $(0,0),(2,0),(1,1)$。按 $y$ 水平切片，$0\le y\le1,y\le x\le2-y$，故
+\[M=\int_0^1\left[\frac{(2-y)^3-y^3}3+y^2(2-2y)\right]\dd y=\frac43.\]
+\problem{13.2.8}{218}{求 $y^2=2px+p^2$ 与 $y^2=-2qx+q^2$（$p,q>0$）所围面积。}
+\basis{定理3.2.10、命题3.2.3}
+交点满足 $y^2=pq$，所以 $-\sqrt{pq}\le y\le\sqrt{pq}$。左右边界分别为 $(y^2-p^2)/(2p)$、$(q^2-y^2)/(2q)$，于是
+\[A=\int_{-\sqrt{pq}}^{\sqrt{pq}}\left[\frac{p+q}2-\frac{p+q}{2pq}y^2\right]\dd y=\frac23(p+q)\sqrt{pq}.\]
+\problem{13.2.9}{219}{求 $0\le x,y\le1$ 的柱体被 $z=0$ 与 $2x+3y+z=6$ 截得的体积。}
+\basis{命题3.2.3、定理3.2.10}
+上平面高度 $6-2x-3y\ge1>0$，故 $V=\displaystyle\int_0^1\displaystyle\int_0^1(6-2x-3y)\dd y\dd x=6-1-3/2=7/2$。
+\problem{13.2.11}{219}{求 $z=x^2+y^2$、三个坐标平面及 $x+y=1$ 围成的有界区域体积。}
+\basis{命题3.2.3、定理3.2.10}
+有界部分为 $x,y\ge0,x+y\le1,0\le z\le x^2+y^2$。故
+\[V=\int_0^1\dd x\int_0^{1-x}(x^2+y^2)\dd y
+=\int_0^1[x^2(1-x)+(1-x)^3/3]\dd x=1/6.\]
+\problem{13.2.12}{219}{证明：(1) $\displaystyle\int_a^b\dd x\displaystyle\int_a^xf(y)\dd y=\displaystyle\int_a^bf(y)(b-y)\dd y$；(2) $\displaystyle\int_0^a\dd y\displaystyle\int_0^y\e^{a-x}f(x)\dd x=\displaystyle\int_0^a(a-x)\e^{a-x}f(x)\dd x$，$a>0$。}
+\basis{定理3.2.10（交换积分次序）}
+\begin{proof}
+\begin{enumerate}
+\item $a<b$ 时区域 $a\le y\le x\le b$，换序后内层 $x$ 长度为 $b-y$，得所求式。$a>b$ 时将两个有向积分分别反向，换序所得同一代数恒等式仍成立；$a=b$ 时两侧均0。
+\item 区域 $0\le x\le y\le a$，固定 $x$ 的 $y$ 长度为 $a-x$。被积函数与 $y$ 无关，故换序即得结果。
+\end{enumerate}
+\end{proof}
+\problem{13.2.13}{219}{证明 $\displaystyle\int_0^1\dd y\displaystyle\int_y^{\sqrt y}\e^y f(x)\dd x=\displaystyle\int_0^1(\e^x-\e^{x^2})f(x)\dd x$，$f$ 连续。}
+\basis{定理3.2.10}
+\begin{proof}
+区域 $0\le y\le1,y\le x\le\sqrt y$ 等价于 $0\le x\le1,x^2\le y\le x$。换序后先积分 $y$，得 $\displaystyle\int_{x^2}^x\e^y\dd y=\e^x-\e^{x^2}$，即得结论。
+\end{proof}
+\problem{13.2.14}{219}{证明 $1\le\displaystyle\iint_{[0,1]^2}[\sin(x^2)+\cos(y^2)]\dd A\le\sqrt2$。}
+\basis{定理3.2.10、命题3.2.4}
+\begin{proof}
+两重积分分离并把哑变量统一，得 $I=\displaystyle\int_0^1[\sin(t^2)+\cos(t^2)]\dd t$。因 $0\le t^2\le1<\pi/2$，有 $\sin s+\cos s\ge1$；由 Schwarz 不等式也有 $\sin s+\cos s\le\sqrt2$。在长度1区间上积分即得上下界。不能直接声称原二元被积函数逐点不超过 $\sqrt2$，这不是所需的正确理由。
+\end{proof}
+\problem{13.2.15}{219}{利用 $1-t^2/2\le\cos t\le1$（$|t|\le\pi/2$），证明 $49/50\le\displaystyle\iint_{[0,1]^2}\cos(xy)^2\dd A\le1$（保留教材指数位置）。}
+\basis{命题3.2.4、定理3.2.10}
+\begin{proof}
+这里须区分两种读法。若解释为 $[\cos(xy)]^2$，则由 $\sin t\ge2t/\pi$（$0\le t\le\pi/2$），积分不超过 $1-4/(9\pi^2)<49/50$，原下界不成立。若指数作用于余弦的自变量，即 $\cos((xy)^2)$，则题给结论成立。以下证明此修正读法。因为 $0\le x^2y^2\le1$，有
+\[1-\tfrac12x^4y^4\le\cos(x^2y^2)\le1.\]
+积分后下界为 $1-\tfrac12(1/5)^2=49/50$，上界为1。
+\end{proof}
+\problem{13.2.16}{219}{区域 $D$ 在两轴投影长 $l_x,l_y$，$(\alpha,\beta)\in D$。证明 $|\displaystyle\iint_D(x-\alpha)(y-\beta)\dd A|\le l_xl_y mD$，且不超过 $l_x^2l_y^2/4$。}
+\basis{命题3.2.6、3.2.4}
+\begin{proof}
+第一式由 $|x-\alpha|\le l_x,|y-\beta|\le l_y$ 及积分的绝对值不等式直接得到。第二式不能由 $mD\le l_xl_y$ 配合第一式推出，须改用投影矩形 $[a,b]\times[c,d]\supset D$：
+\begin{align*}
+\left|\iint_D(x-\alpha)(y-\beta)\dd A\right|
+&\le\int_a^b|x-\alpha|\dd x\int_c^d|y-\beta|\dd y\\
+&=\frac{(\alpha-a)^2+(b-\alpha)^2}{2}\frac{(\beta-c)^2+(d-\beta)^2}{2}\\
+&\le\frac{l_x^2l_y^2}{4}.
+\end{align*}
+末步用 $u^2+v^2\le(u+v)^2$，两组距离均非负。
+\end{proof}
+\problem{13.2.17}{219}{证明 $[\displaystyle\int_a^bf(x)\dd x]^2\le(b-a)\displaystyle\int_a^bf(x)^2\dd x$，$f$ 连续。}
+\basis{命题3.2.4、定理3.2.10}
+\begin{proof}
+设 $a<b$。在正方形上积分非负函数 $(f(x)-f(y))^2$，展开并分离变量得
+\[0\le2(b-a)\int_a^bf^2-2\left(\int_a^bf\right)^2.\]
+移项即得；等号要求连续非负函数处处为0，故当且仅当 $f$ 恒定。$a=b$ 时显然成立。
+\end{proof}
+\problem{13.2.18}{219}{证明 $\displaystyle\iint_{[a,b]^2}\e^{f(x)-f(y)}\dd A\ge(b-a)^2$。}
+\basis{命题3.2.4、定理3.2.10}
+\begin{proof}
+交换 $x,y$ 后积分值不变。两式平均，利用 $\e^t+\e^{-t}\ge2$，得
+\[I=\frac12\iint[\e^{f(x)-f(y)}+\e^{f(y)-f(x)}]\dd A\ge\iint1\dd A=(b-a)^2.\]
+当 $a<b$ 时等号恰在 $f$ 恒定时成立。
+\end{proof}
+\problem{13.2.19}{219}{在 $\Omega=[0,1]^n$ 上计算 $(1)\ \displaystyle\int_\Omega\sum_i x_i^2\dd V$；$(2)\ \displaystyle\int_\Omega(\sum_i x_i)^2\dd V$。}
+\basis{命题3.2.1、推论3.2.13}
+\begin{enumerate}
+\item 各坐标对称，每个平方积分为 $\displaystyle\int_0^1t^2\dd t=1/3$，其余坐标贡献1，故结果 $n/3$。
+\item 展开为 $\sum x_i^2+2\sum_{i<j}x_ix_j$。每个交叉项积分为 $(\displaystyle\int_0^1t\dd t)^2=1/4$，共有 $n(n-1)/2$ 对，故结果 $n/3+n(n-1)/4=n(3n+1)/12$。
+\end{enumerate}

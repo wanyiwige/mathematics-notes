@@ -1,0 +1,74 @@
+\subsection*{15.3 Euler 积分（全部）}
+\problem{15.3.1}{340}{计算：(1) $\displaystyle\int_0^1\sqrt{x-x^2}\dd x$；(2) $\displaystyle\int_0^\pi(3-\cos x)^{-1/2}\dd x$；(3) $\displaystyle\int_0^1(1-x^n)^{-1/n}\dd x$，$n>1$；(4) $\displaystyle\int_0^\infty x^{m-1}/(1+x^n)\dd x$，$n>m>0$；(5) $\displaystyle\int_0^\infty x^{1/4}/(1+x)^2\dd x$；(6) $\displaystyle\int_0^{\pi/2}\sin^7x\cos^{1/2}x\dd x$；(7) $\displaystyle\int_0^\infty x^m\e^{-x^n}\dd x$，$m,n>0$；(8) $\displaystyle\int_0^1x^{p-1}(1-x^n)^{q-1}\dd x$，$p,q,n>0$。}
+\basis{定义5.3.1、5.3.6；命题5.3.5、定理5.3.11、5.3.14}
+统一使用 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$、$\Gamma(s+1)=s\Gamma(s)$。
+\begin{enumerate}
+\item $I=B(3/2,3/2)=\pi/8$。
+\item 先令 $t=\tan(x/2)$，再令 $t=\tan\theta/\sqrt2$，得到
+\[I=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-\tfrac12\sin^2\theta}}.\]
+令 $\sin\theta=\sqrt2u/\sqrt{1+u^2}$，$u:0\to1$，则 $I=\sqrt2\displaystyle\int_0^1(1-u^4)^{-1/2}\dd u$。再令 $v=u^4$，
+\[I=\frac{\sqrt2}4B(1/4,1/2)=\frac{\Gamma(1/4)^2}{4\sqrt\pi},\]
+末步用余元公式 $\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2$。
+\item 令 $t=x^n$，$I=B(1/n,1-1/n)/n=\pi/[n\sin(\pi/n)]$。
+\item 令 $t=x^n$，$I=\frac1n\displaystyle\int_0^\infty t^{m/n-1}/(1+t)\dd t=\pi/[n\sin(m\pi/n)]$。
+\item Beta 的半无穷表示给出 $I=B(5/4,3/4)=\Gamma(1/4)\Gamma(3/4)/4=\pi\sqrt2/4$。
+\item $I=\tfrac12B(4,3/4)=3\Gamma(3/4)/\Gamma(19/4)=256/1155$。
+\item $t=x^n$，得 $I=\Gamma((m+1)/n)/n$。
+\item $t=x^n$，得 $I=B(p/n,q)/n=\Gamma(p/n)\Gamma(q)/[n\Gamma(p/n+q)]$。
+\end{enumerate}
+\problem{15.3.2}{340}{证明 $\displaystyle\int_0^\infty\e^{-x^n}\dd x=\Gamma(1/n)/n$，并推出 $n\to\infty$ 时积分趋1。}
+\basis{定义5.3.6、命题5.3.8、5.3.9}
+\begin{proof}
+令 $t=x^n$，得左侧 $\Gamma(1/n)/n=\Gamma(1+1/n)$。由 Gamma 在1连续，极限为 $\Gamma(1)=1$。
+\end{proof}
+\problem{15.3.3}{340}{证明 Gamma 在 $s>0$ 可微，并且对任意 $n\ge1$，$\Gamma^{(n)}(s)=\displaystyle\int_0^\infty x^{s-1}\e^{-x}(\ln x)^n\dd x$。}
+\basis{命题5.3.8、定理5.2.17}
+\begin{proof}
+任取 $0<a\le s\le b$。在 $0<x\le1$，第 $n$ 阶参数导数绝对值不超过 $x^{a-1}|\ln x|^n$，其积分为 $n!/a^{n+1}$，有限。在 $x\ge1$，不超过 $x^{b-1}\e^{-x}(\ln x)^n$，指数衰减保证可积。两端均有与 $s$ 无关的可积控制，因此导数积分一致收敛。反复使用积分号下求导定理即可得到任意阶公式。因每一点都在某个正紧区间中，结论遍及 $s>0$。
+\end{proof}
+\problem{15.3.4}{340}{证明 $s\to\infty$ 时 $\Gamma(s)\to+\infty$。}
+\basis{定义5.3.6、积分保序性}
+\begin{proof}
+对 $s\ge1$，保留正积分的区间 $[2,3]$，得
+\[\Gamma(s)\ge\int_2^3x^{s-1}\e^{-x}\dd x\ge2^{s-1}(\e^{-2}-\e^{-3})\to+\infty.\]
+\end{proof}
+\problem{15.3.5}{340}{计算 $\displaystyle\int_0^1\ln\Gamma(x)\dd x$。}
+\basis{定理5.3.14（余元公式）、命题5.3.9}
+由 $\Gamma(x)=\Gamma(1+x)/x$，近0有 $\ln\Gamma(x)=-\ln x+O(1)$，故原积分收敛。令其为 $I$，换元 $x\mapsto1-x$ 后相加，
+\[2I=\int_0^1\ln[\Gamma(x)\Gamma(1-x)]\dd x=\ln\pi-\int_0^1\ln\sin(\pi x)\dd x.\]
+后者为 $-\ln2$：若 $J=\displaystyle\int_0^{\pi/2}\ln\sin t\dd t$，由 $\ln\sin t+\ln\cos t=\ln\sin2t-\ln2$、两者积分相等，得到 $2J=J-(\pi/2)\ln2$。所以 $I=\tfrac12\ln(2\pi)$。
+\problem{15.3.6}{340}{确定 $p>0$ 使 $\displaystyle\iiint_{B_1}(1-x^2-y^2-z^2)^{-p}\dd V$ 收敛，并计算。}
+\basis{定理3.4.3、3.3.9；定理5.3.11}
+球坐标后为 $4\pi\displaystyle\int_0^1r^2(1-r^2)^{-p}\dd r$。只在 $r=1$ 有奇性，与 $(1-r)^{-p}$ 相当，所以收敛当且仅当 $0<p<1$。此时令 $t=r^2$，
+\[I=2\pi B(3/2,1-p)=\frac{\pi^{3/2}\Gamma(1-p)}{\Gamma(5/2-p)}.\]
+\problem{15.3.7}{340}{确定正数 $\alpha,\beta,\gamma$ 使 $I=\displaystyle\iiint_{x,y,z\ge0}(1+x^\alpha+y^\beta+z^\gamma)^{-1}\dd V$ 收敛并计算。}
+\basis{定理3.3.9、3.4.3；定理5.3.11}
+令 $u=x^\alpha,v=y^\beta,w=z^\gamma$，记 $a=1/\alpha,b=1/\beta,c=1/\gamma,s=a+b+c$。变为
+\[I=\frac1{\alpha\beta\gamma}\iiint_{u,v,w\ge0}\frac{u^{a-1}v^{b-1}w^{c-1}}{1+u+v+w}\dd u\dd v\dd w.\]
+再令 $t=u+v+w$、保留两个比例变量，比例单纯形积分为 $\Gamma(a)\Gamma(b)\Gamma(c)/\Gamma(s)$，径向积分为 $\displaystyle\int_0^\infty t^{s-1}/(1+t)\dd t$。近0因 $s>0$ 总收敛；无穷远收敛当且仅当 $s<1$。此时径向积分 $B(s,1-s)$，所以
+\[I=\frac{\Gamma(1/\alpha)\Gamma(1/\beta)\Gamma(1/\gamma)\Gamma(1-s)}{\alpha\beta\gamma},\quad
+\frac1\alpha+\frac1\beta+\frac1\gamma<1.\]
+\problem{15.3.8}{340}{在 $D=\{x,y\ge0,x+y\le1\}$ 上计算 $\displaystyle\iint_Dx^{m-1}y^{n-1}(1-x-y)^{p-1}\dd A$，$m,n,p>0$。}
+\basis{定理3.3.2、5.3.11}
+令 $x=u,y=(1-u)v$，$0\le u,v\le1$，Jacobian $1-u$。积分分解成
+\[B(m,n+p)B(n,p)=\frac{\Gamma(m)\Gamma(n)\Gamma(p)}{\Gamma(m+n+p)}.\]
+参数全正保证两端 Beta 积分收敛。
+\problem{15.3.9}{340}{证明 $\displaystyle\int_0^{\pi/2}\tan^\alpha x\dd x=\pi/[2\cos(\alpha\pi/2)]$，$|\alpha|<1$。}
+\basis{命题5.3.5、定理5.3.14}
+\begin{proof}
+Beta 三角表示给出 $I=\tfrac12B((1+\alpha)/2,(1-\alpha)/2)$；两参数正恰为 $|\alpha|<1$。由余元公式，$I=\pi/[2\sin(\pi(1+\alpha)/2)]=\pi/[2\cos(\alpha\pi/2)]$。
+\end{proof}
+\problem{15.3.10}{340}{设 $0<\alpha<2,0<k<1$，证明
+\[\int_0^\pi\left(\frac{\sin\varphi}{1+\cos\varphi}\right)^{\alpha-1}\frac{\dd\varphi}{1+k\cos\varphi}
+=\frac\pi{1+k}\left(\frac{1+k}{1-k}\right)^{\alpha/2}\frac1{\sin(\alpha\pi/2)}.\]}
+\basis{命题5.3.5、定理5.3.14}
+\begin{proof}
+令 $t=\tan(\varphi/2)$，则左侧为 $2\displaystyle\int_0^\infty t^{\alpha-1}/[(1+k)+(1-k)t^2]\dd t$。再令 $t=\sqrt{(1+k)/(1-k)}u$，提出系数后余下为 $\displaystyle\int_0^\infty u^{\alpha-1}/(1+u^2)\dd u=\pi/[2\sin(\alpha\pi/2)]$。乘回系数即得所求。$0<\alpha<2$ 同时保证0与无穷远两端收敛。
+\end{proof}
+\problem{15.3.11}{340}{设 $0\le h<1,n\ge3$ 为整数，证明 $\displaystyle\int_0^h(1-t^2)^{(n-3)/2}\dd t\ge(\sqrt\pi/2)\Gamma((n-1)/2)h/\Gamma(n/2)$。}
+\basis{定义5.3.1、定理5.3.11；积分保序性}
+\begin{proof}
+令 $g(t)=(1-t^2)^{(n-3)/2}$，它在 $[0,1]$ 非增。$h=0$ 时成立；$0<h<1$ 时，$[0,h]$ 上平均值不小于 $[h,1]$ 上平均值，因为 $g(s)\ge g(t)$ 对 $s\le h\le t$ 成立，双重积分即得
+\[(1-h)\int_0^hg\ge h\int_h^1g,\quad\text{即}\quad\int_0^hg\ge h\int_0^1g.\]
+而 $\displaystyle\int_0^1g=\tfrac12B(1/2,(n-1)/2)=(\sqrt\pi/2)\Gamma((n-1)/2)/\Gamma(n/2)$，代入得证。
+\end{proof}

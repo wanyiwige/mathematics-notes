@@ -1,0 +1,178 @@
+\subsection*{12.2 多元复合函数的求导法则}
+\problem{12.2.1}{144}{利用链式法则求导：
+\begin{enumerate}
+\item $z=\tan(3t+2x^2-y^2),x=1/t,y=\sqrt t$，求 $\dd z/\dd t$；
+\item $z=\e^{x-2y},x=\sin t,y=t^3$，求 $\dd^2z/\dd t^2$；
+\item $w=\e^x(y-z)/(a^2+1),y=a\sin x,z=\cos x$，求 $\dd w/\dd x$；
+\item $z=u^2\ln v,u=x/y,v=3x-2y$，求 $z_x,z_y$；
+\item $u=\e^{x^2+y^2+z^2},z=y^2\sin x$，求 $u_x,u_y$；
+\item $w=(x+y+z)\sin(x^2+y^2+z^2),x=t\e^s,y=\e^t,z=\e^{s+t}$，求 $w_s,w_t$；
+\item $z=x^2+y^2+\cos(x+y),x=u+v,y=\arcsin v$，求 $z_u,z_{vu}$；
+\item $u=f(xy,x/y)$，求 $u_x,u_y,u_{xy},u_{yy}$；
+\item $u=f(x^2+y^2+z^2)$，求 $u_x,u_y,u_z,u_{xx},u_{xy}$；
+\item $w=f(x,y,z),x=u+v,y=u-v,z=uv$，求 $w_u,w_v,w_{uv}$。
+\end{enumerate}
+涉及 $f$ 的二阶导数时假设其连续。}
+\basis{定理2.2.1、2.2.2（链式法则）}
+\begin{enumerate}
+\item 先代入得内函数 $h=2t+2/t^2$，$t>0$，故 $z'=\sec^2h\,(2-4/t^3)$，限于正切有定义处。
+\item 令 $h=\sin t-2t^3$。有 $z'=\e^hh'$，再求导得
+\[z''=\e^h[(\cos t-6t^2)^2-\sin t-12t].\]
+\item $y'=a\cos x,z'=-\sin x$。乘积法则给出
+\[w'=\frac{\e^x}{a^2+1}[(y-z)+(y'-z')]
+=\frac{\e^x}{a^2+1}[(a+1)\sin x+(a-1)\cos x].\]
+\item $z_u=2u\ln v,z_v=u^2/v$，故
+\[z_x=\frac{2x}{y^2}\ln v+\frac{3x^2}{y^2v},\quad
+z_y=-\frac{2x^2}{y^3}\ln v-\frac{2x^2}{y^2v},\quad v=3x-2y>0.\]
+\item 全导数须计入 $z$ 的变化：
+\[u_x=2u(x+zz_x)=2u(x+y^4\sin x\cos x),\quad
+u_y=2u(y+zz_y)=2u(y+2y^3\sin^2x).\]
+\item 记 $A=x+y+z,B=x^2+y^2+z^2$。则对 $j=s,t$，
+\[w_j=A_j\sin B+A\cos B\,B_j.\]
+由 $x_s=x,y_s=0,z_s=z$ 及 $x_t=\e^s,y_t=y,z_t=z$，得
+\begin{align*}
+w_s&=(x+z)\sin B+2A(x^2+z^2)\cos B,\\
+w_t&=(\e^s+y+z)\sin B+2A(x\e^s+y^2+z^2)\cos B.
+\end{align*}
+式中 $x,y,z$ 均代为题定的 $s,t$ 函数。
+\item $z_u=2(u+v)-\sin(u+v+\arcsin v)$，再对 $v$ 求导，
+\[z_{vu}=2-\cos(u+v+\arcsin v)\left(1+\frac1{\sqrt{1-v^2}}\right),\quad |v|<1.\]
+\item 记 $s=xy,t=x/y$，以下 $f_i,f_{ij}$ 均在 $(s,t)$ 取值。先有
+\[u_x=yf_1+y^{-1}f_2,\quad u_y=xf_1-xy^{-2}f_2.\]
+对这两式再次使用乘积、链式法则，得
+\begin{align*}
+u_{xy}&=f_1+xyf_{11}-y^{-2}f_2-xy^{-3}f_{22},\\
+u_{yy}&=x^2f_{11}-2x^2y^{-2}f_{12}+x^2y^{-4}f_{22}+2xy^{-3}f_2.
+\end{align*}
+其中 $u_{xy}$ 的两项混合偏导分别为 $-x f_{12}/y$ 与 $x f_{21}/y$，因 $f_{12}=f_{21}$ 相消。
+\item 记 $s=x^2+y^2+z^2$，则
+\[(u_x,u_y,u_z)=2f'(s)(x,y,z),\quad u_{xx}=2f'(s)+4x^2f''(s),\quad u_{xy}=4xyf''(s).\]
+\item $w_u=f_x+f_y+vf_z$，$w_v=f_x-f_y+uf_z$。令向量 $a=(1,1,v)^T,b=(1,-1,u)^T$，则
+\[w_{uv}=a^TH_fb+f_z
+=f_{xx}-f_{yy}+(u+v)f_{xz}+(u-v)f_{yz}+uvf_{zz}+f_z.\]
+末项来自 $\partial_v(vf_z)$ 中系数 $v$ 的求导，不能遗漏。
+\end{enumerate}
+\problem{12.2.2}{145}{设 $f$ 有连续偏导数，$f(x,x^2)=1$、$f_x(x,x^2)=x$，求 $f_y(x,x^2)$。}
+\basis{定理2.2.1}
+对恒等式求导，$f_x(x,x^2)+2xf_y(x,x^2)=0$。因此 $x\ne0$ 时 $f_y=-1/2$。由 $f_y$ 连续，令 $x\to0$ 可知在原点也为 $-1/2$。直接除以 $x$ 只能证明非零处，原点须补这一步。
+\problem{12.2.3}{145}{已知 $f(1,1)=1,f_x(1,1)=2,f_y(1,1)=3$，$\varphi(x)=f(x,f(x,x))$，求 $\varphi'(1)$。}
+\basis{定理2.2.1}
+令 $g(x)=f(x,x)$，则 $g(1)=1,g'(1)=2+3=5$。外层链式法则给出 $\varphi'=f_x(x,g(x))+f_y(x,g(x))g'(x)$，所以 $\varphi'(1)=2+3\cdot5=17$。
+\problem{12.2.4}{145}{设 $z=y/f(x^2-y^2)$，$f\in C^1$ 且 $f\ne0$，求 $z_x/x+z_y/y$。}
+\basis{定理2.2.1}
+令 $s=x^2-y^2$，则
+\[z_x=-\frac{2xyf'(s)}{f(s)^2},\quad z_y=\frac1{f(s)}+\frac{2y^2f'(s)}{f(s)^2}.\]
+在 $xy\ne0$ 的原表达式定义域内，除后相加，含 $f'$ 的项相消，结果为 $1/[yf(s)]$。
+\problem{12.2.5}{145}{设 $z=\arctan(x/y),x=u+v,y=u-v$，验证 $z_u+z_v=(u-v)/(u^2+v^2)$。}
+\basis{定理2.2.1}
+$z_x=y/(x^2+y^2),z_y=-x/(x^2+y^2)$，故
+\[z_u=\frac{y-x}{x^2+y^2}=-\frac v{u^2+v^2},\quad
+z_v=\frac{y+x}{x^2+y^2}=\frac u{u^2+v^2}.\]
+相加即得结论，限于 $u\ne v$ 的原定义域。
+\problem{12.2.7}{145}{在 $u=x^2-y^2,v=2xy$ 下写出 $z_{xx}+z_{yy}$ 的表达式。}
+\basis{定理2.2.1}
+把同一函数在新坐标下记为 $Z(u,v)$。有 $z_x=2xZ_u+2yZ_v$、$z_y=-2yZ_u+2xZ_v$。再次求导：
+\begin{align*}
+z_{xx}&=2Z_u+4x^2Z_{uu}+8xyZ_{uv}+4y^2Z_{vv},\\
+z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
+\end{align*}
+因此 $z_{xx}+z_{yy}=4(x^2+y^2)(Z_{uu}+Z_{vv})=4\sqrt{u^2+v^2}(Z_{uu}+Z_{vv})$，局部坐标变换限于 $(x,y)\ne(0,0)$。
+\problem{12.2.8}{145}{设 $f(x,y)=\displaystyle\int_0^{xy}\e^{-t^2}\dd t$，求 $(x/y)f_{xx}-2f_{xy}+(y/x)f_{yy}$。}
+\basis{定理2.2.1；第一部分微积分基本定理}
+记 $F(s)=\displaystyle\int_0^s\e^{-t^2}\dd t$，则 $f=F(xy)$，$F'=\e^{-s^2}$。于是
+\[f_{xx}=y^2F'',\quad f_{xy}=F'+xyF'',\quad f_{yy}=x^2F''.\]
+代入后 $F''$ 项的系数为 $xy-2xy+xy=0$，故结果是 $-2\e^{-x^2y^2}$，其中原式要求 $xy\ne0$。
+\problem{12.2.11}{146}{设 $f(u,v)=(u^2+v^2,u^2-v^2,uv)^T$，$g(r,\theta)=(r\cos\theta,r\sin\theta)^T$，求 $f\circ g$ 的导数。}
+\basis{定理2.2.2}
+链式法则为 $J_{f\circ g}=J_f(g)J_g$。直接代入也得
+\[(f\circ g)(r,\theta)=(r^2,r^2\cos2\theta,\tfrac12r^2\sin2\theta)^T.\]
+按列对 $r,\theta$ 求导，结果为
+\[J_{f\circ g}=\begin{pmatrix}2r&0\\2r\cos2\theta&-2r^2\sin2\theta\\r\sin2\theta&r^2\cos2\theta\end{pmatrix}.\]
+\problem{12.2.12}{146}{设 $w=f(x,u,v),u=g(y,z),v=h(x,y)$，求 $w_x,w_y,w_z$。}
+\basis{定理2.2.1}
+各自变量的作用路径分别相加，得
+\[w_x=f_1+f_3h_x,\qquad w_y=f_2g_y+f_3h_y,\qquad w_z=f_2g_z.\]
+其中 $f_i$ 在 $(x,g(y,z),h(x,y))$ 取值。$w_x$ 中直接通过第一自变量的 $f_1$ 不能漏去。
+\problem{12.2.13}{146}{设 $z=u^v,u=\ln\sqrt{x^2+y^2},v=\arctan(y/x)$，求 $\dd z$。}
+\basis{定理2.2.1、命题2.1.6}
+在 $u>0$ 及所用反正切分支内，$\ln z=v\ln u$，所以
+\[\dd z=z\left(\frac vu\dd u+\ln u\,\dd v\right),\quad
+\dd u=\frac{x\dd x+y\dd y}{x^2+y^2},\quad
+\dd v=\frac{-y\dd x+x\dd y}{x^2+y^2}.\]
+故
+\[\dd z=\frac{u^v}{x^2+y^2}\left[\left(\frac{vx}u-y\ln u\right)\dd x+\left(\frac{vy}u+x\ln u\right)\dd y\right].\]
+\problem{12.2.15}{146}{求全微分：$(1)\ u=f(ax^2+by^2+cz^2)$；$(2)\ u=f(x+y,xy)$；$(3)\ u=f(\ln(1+x^2+y^2+z^2),\e^{x+y+z})$。}
+\basis{定理2.2.1、命题2.1.6}
+\begin{enumerate}
+\item 令 $s=ax^2+by^2+cz^2$，则 $\dd u=2f'(s)(ax\dd x+by\dd y+cz\dd z)$。
+\item 在 $(x+y,xy)$ 取 $f_i$，有 $\dd u=f_1(\dd x+\dd y)+f_2(y\dd x+x\dd y)$。
+\item 记 $A=1+x^2+y^2+z^2,B=\e^{x+y+z}$，则
+\[\dd u=\frac{2f_1}{A}(x\dd x+y\dd y+z\dd z)+Bf_2(\dd x+\dd y+\dd z),\]
+其中 $f_i$ 在 $(\ln A,B)$ 取值。
+\end{enumerate}
+\problem{12.2.17}{146}{设 $f\in C^1(\R^2)$ 且 $xf_x+yf_y=0$，证明 $f$ 为常数。}
+\basis{定理2.2.1；定义1.4.10}
+\begin{proof}
+固定任意 $p=(a,b)$，令 $h(t)=f(ta,tb)$，$t>0$。则
+\[h'(t)=af_x(ta,tb)+bf_y(ta,tb)=\frac1t[(ta)f_x+(tb)f_y]=0.\]
+由一元中值定理，$h(t)=h(1)=f(a,b)$。令 $t\downarrow0$，由原点连续性得 $f(a,b)=f(0,0)$。$p$ 任意，故 $f$ 恒定。若不包含原点，不能直接得出不同射线上的常值相同。
+\end{proof}
+\problem{12.2.18}{146}{证明 $f\in C^1(\R^n)$ 的 Hadamard 公式：
+\[f(y)-f(x)=\sum_{i=1}^n\int_0^1(y_i-x_i)f_{x_i}(x+t(y-x))\dd t.\]}
+\basis{定理2.2.2；第一部分 Newton--Leibniz 公式}
+\begin{proof}
+令 $h(t)=f(x+t(y-x))$，$0\le t\le1$。链式法则给出
+\[h'(t)=\sum_{i=1}^n(y_i-x_i)f_{x_i}(x+t(y-x)).\]
+$f$ 的偏导连续，故 $h'$ 连续可积。由 $h(1)-h(0)=\displaystyle\int_0^1h'(t)\dd t$ 并将有限和移到积分号外，即得公式。
+\end{proof}
+
+\subsection*{12.3 中值定理和 Taylor 公式}
+\problem{12.3.1}{151}{对 $f(x,y)=\sin x\cos y$ 应用中值定理，证明存在 $\theta\in(0,1)$ 使
+\[\frac34=\frac\pi3\cos\frac{\pi\theta}3\cos\frac{\pi\theta}6-\frac\pi6\sin\frac{\pi\theta}3\sin\frac{\pi\theta}6.\]}
+\basis{定理2.3.2（多元 Lagrange 中值定理）}
+\begin{proof}
+取起点 $(0,0)$、终点 $(\pi/3,\pi/6)$。$f$ 在全平面连续可微，连线在定义域内。函数差为
+\[f(\pi/3,\pi/6)-f(0,0)=\sin(\pi/3)\cos(\pi/6)=3/4.\]
+梯度为 $(\cos x\cos y,-\sin x\sin y)$。中值定理将函数差写为某个线段内点处梯度与位移 $(\pi/3,\pi/6)$ 的内积，即题定公式。
+\end{proof}
+\problem{12.3.3}{151}{将 $f(x,y)=\sin x\ln(1+y)$ 在原点展开到三阶。}
+\basis{命题2.3.5（Taylor 公式）}
+在 $y>-1$ 的原点邻域，使用一元展开
+\[\sin x=x-x^3/6+O(x^5),\quad \ln(1+y)=y-y^2/2+y^3/3+O(y^4).\]
+只保留总次数不超过3的项，得到
+\[f(x,y)=xy-\frac12xy^2+O((x^2+y^2)^2).\]
+三阶多项式中无一次项与纯三次项；$xy^3$ 的总次数为4，不属于本次截断。
+\problem{12.3.4}{151}{写出 $f(x,y)=\e^{xy}$ 在原点的 $n$ 阶 Taylor 展开式及余项。}
+\basis{命题2.3.5、定理2.3.6}
+令 $m=\lfloor n/2\rfloor$。因 $(xy)^k$ 总次数为 $2k$，所求多项式为
+\[T_n(x,y)=\sum_{k=0}^{m}\frac{(xy)^k}{k!}.\]
+对指数函数在 $s=xy$ 作一元展开，可将余项明确写为
+\[R_n=\frac{\e^{\theta xy}(xy)^{m+1}}{(m+1)!},\qquad 0<\theta<1.\]
+其绝对值 $O(r^{2m+2})=o(r^n)$，$r=\sqrt{x^2+y^2}$；这也核对了按总次数截断的阶数。
+\problem{12.3.5}{151}{设 $f(x,y)=\cos y/x$，$x>0$。(1) 写出在 $(1,0)$ 展开到二阶的 Taylor 式及 $R_2$；(2) 写出 $k$ 阶展开并证明在某邻域内 $R_k\to0$。}
+\basis{命题2.3.5（Taylor 公式）}
+记 $h=x-1$、$l=y$。
+\begin{enumerate}
+\item 在展开点 $f=1,f_x=-1,f_y=0,f_{xx}=2,f_{xy}=0,f_{yy}=-1$，故
+\[f(1+h,l)=1-h+h^2-\frac{l^2}2+R_2.\]
+令 $g(t)=\cos(tl)/(1+th)$。一元 Taylor 定理给出 $R_2=g'''(\theta)/6$，其中
+\[g'''(t)=\frac{l^3\sin(tl)}{1+th}+\frac{3hl^2\cos(tl)}{(1+th)^2}
+-\frac{6h^2l\sin(tl)}{(1+th)^3}-\frac{6h^3\cos(tl)}{(1+th)^4}.\]
+\item 由 $1/(1+h)=\sum_{a\ge0}(-h)^a$（$|h|<1$）与余弦级数的绝对收敛性，乘积按总次数截断得
+\[T_k=\sum_{a+2b\le k}\frac{(-1)^{a+b}h^al^{2b}}{(2b)!},\quad R_k=f-T_k.\]
+固定 $0<\rho<1$、$M>0$，在 $|h|\le\rho,|l|\le M$ 上，绝对值级数受
+\[\sum_{a,b\ge0}\frac{\rho^aM^{2b}}{(2b)!}=\frac{\cosh M}{1-\rho}<\infty\]
+控制。因此总次数尾和一致趋0，即 $R_k\to0$。这里用绝对收敛证明余项消失，避免仅凭函数光滑就断言 Taylor 级数收敛到函数。
+\end{enumerate}
+\problem{12.3.7}{151}{设 $f$ 在 $\R^2$ 可微，$l_1,l_2$ 为两个线性无关单位方向，且处处 $D_{l_i}f=0$。证明 $f$ 恒定。}
+\basis{命题2.1.7、定理2.3.2}
+\begin{proof}
+方向导数公式给出 $\nabla f\cdot l_1=\nabla f\cdot l_2=0$。两向量线性无关，组成平面的基，所以这两个线性方程只有 $\nabla f=0$ 一个解。任取两点 $a,b$，线段函数 $h(t)=f(a+t(b-a))$ 可微，$h'=\nabla f\cdot(b-a)=0$。由中值定理 $f(b)=f(a)$，故为常数。
+\end{proof}
+\problem{12.3.8}{151}{设 $f(x,y)=\sin(y/x)$（$x\ne0$），证明 $\left(x\partial_x+y\partial_y\right)^kf=0$，$k\ge1$。}
+\basis{定理2.2.1；命题2.3.5中的微分算子记号}
+\begin{proof}
+令 $L=x\partial_x+y\partial_y$。先计算
+\[Lf=x\cos(y/x)(-y/x^2)+y\cos(y/x)/x=0.\]
+此后 $L^kf=L^{k-1}(0)=0$。这里 $L^k$ 是变系数算子的连续复合；作用于下一次时也对系数求导，不能把 $x,y$ 一律当成常数作二项式展开。
+\end{proof}
