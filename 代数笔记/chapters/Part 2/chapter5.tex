@@ -377,6 +377,30 @@ a\ \xmapsto{\ \theta^{-1}\ }\ a+(p)
 $E$与$E'$仍分别是$f$与$f^{\sigma_1}=f^\sigma$在这两个新基域上的分裂域。因为$[F(\alpha):F]>1$，所以$[E:F(\alpha)]<[E:F]$。应用归纳假设，$\sigma_1$扩充为同构$E\to E'$。
 \end{proof}
 
+\par\noindent\textbf{注记：}在定理\ref{p2:splitting-isomorphism}中，记$\sigma$的扩充同构为$\tau:E\to E'$.所谓扩充，是指
+\[
+\tau|_F=\sigma,
+\]
+即对每个$a\in F$，$\tau(a)=\sigma(a)$.若以$\iota:F\hookrightarrow E$、$\iota':F'\hookrightarrow E'$表示包含映射，则有交换图
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=large]
+E \arrow[r, "\tau"] & E' \\
+F \arrow[u, hook, "\iota"] \arrow[r, "\sigma"'] & F' \arrow[u, hook, "\iota'"']
+\end{tikzcd}
+\end{center}
+图的交换性就是$\tau\circ\iota=\iota'\circ\sigma$.
+\begin{enumerate}
+\item 若$E=E'$，则$\tau$是从域$E$到自身的同构，因而是$E$的一个自同构.
+\item 进一步，若$E=E'$且$F=F'$，并取$\sigma=\mathrm{id}_F$，则$\tau|_F=\mathrm{id}_F$，所以$\tau$保持$F$的每个元素不变，是$E$的一个$F$自同构.此时交换图为
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=large]
+E \arrow[r, "\tau"] & E \\
+F \arrow[u, hook, "\iota"] \arrow[r, "\mathrm{id}_F"'] & F \arrow[u, hook, "\iota"']
+\end{tikzcd}
+\end{center}
+这里$F=F'$表示源、目标的基域相同；要得到$F$自同构，还须取$\sigma=\mathrm{id}_F$，不能仅由$F=F'$推出$\sigma$为恒等映射.
+\end{enumerate}
+
 \begin{corollary}
 同一个多项式在$F$上的任意两个分裂域，在$F$同构意义下唯一。
 \end{corollary}
