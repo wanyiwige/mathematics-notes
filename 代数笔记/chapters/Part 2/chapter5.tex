@@ -277,11 +277,91 @@ F(\alpha)\longrightarrow F'(\alpha'),\qquad\alpha\longmapsto\alpha'.
 \]
 \end{lemma}
 \begin{proof}
-系数同构将理想$(p)$映为$(p^\sigma)$，故诱导商域同构
+先考虑代入同态
 \[
-F[x]/(p)\longrightarrow F'[y]/(p^\sigma).
+\eta_\alpha:F[x]\longrightarrow F(\alpha),\qquad
+f(x)\longmapsto f(\alpha).
 \]
-将$x+(p)$与$\alpha$、$y+(p^\sigma)$与$\alpha'$分别等同，即得所需映射。系数与生成元的像已确定，所以扩充唯一。
+因为$\alpha$在$F$上代数，所以$F[\alpha]=F(\alpha)$，故$\eta_\alpha$满射.又因为$p$不可约且$p(\alpha)=0$，所以$p$与$\alpha$在$F$上的极小多项式相伴.因此
+\[
+f\in\ker\eta_\alpha
+\quad\Longleftrightarrow\quad f(\alpha)=0
+\quad\Longleftrightarrow\quad p\mid f,
+\]
+即$\ker\eta_\alpha=(p)$.由环同态基本定理，得到同构
+\[
+\theta:F[x]/(p)\longrightarrow F(\alpha),\qquad
+f(x)+(p)\longmapsto f(\alpha).
+\]
+这里商结构中的元素是多项式的陪集.若$f+(p)=g+(p)$，则$p\mid(f-g)$，故$f(\alpha)=g(\alpha)$，所以该映射不依赖陪集代表元的选择.其满射性来自$\eta_\alpha$满射；若$\theta(f+(p))=0$，则$f\in(p)$，故$f+(p)$就是零陪集，所以$\theta$也单射.
+
+特别地，
+\[
+\theta\bigl(x+(p)\bigr)=\alpha,\qquad
+\theta\bigl(a+(p)\bigr)=a\quad(a\in F).
+\]
+因此，把$x+(p)$与$\alpha$等同，是指通过同构$\theta$把这个陪集对应为$\alpha$；更一般地，把$f(x)+(p)$对应为$f(\alpha)$.反向同构满足
+\[
+\theta^{-1}(\alpha)=x+(p),\qquad
+\theta^{-1}\bigl(f(\alpha)\bigr)=f(x)+(p).
+\]
+
+同样，由前一引理，$p^\sigma(y)$在$F'[y]$中不可约.考虑代入同态
+\[
+\eta_{\alpha'}:F'[y]\longrightarrow F'(\alpha'),\qquad
+h(y)\longmapsto h(\alpha').
+\]
+由于$p^\sigma(\alpha')=0$，其核为$(p^\sigma)$，且它满射，因而诱导同构
+\[
+\theta':F'[y]/(p^\sigma)\longrightarrow F'(\alpha'),\qquad
+h(y)+(p^\sigma)\longmapsto h(\alpha').
+\]
+特别地，
+\[
+\theta'\bigl(y+(p^\sigma)\bigr)=\alpha',\qquad
+\theta'\bigl(b+(p^\sigma)\bigr)=b\quad(b\in F').
+\]
+这就是把$y+(p^\sigma)$与$\alpha'$等同的具体含义.
+
+再由前一引理，把$\sigma$扩充为系数环同构
+\[
+\overline\sigma:F[x]\longrightarrow F'[y],\qquad
+f(x)\longmapsto f^\sigma(y).
+\]
+它将$(p)$恰好映为$(p^\sigma)$：任一$pq$的像为$p^\sigma q^\sigma$，而$F'[y]$中的每个多项式都是某个$q$的像.因此它诱导两个商域之间的同构
+\[
+\widetilde\sigma:F[x]/(p)\longrightarrow F'[y]/(p^\sigma),\qquad
+f(x)+(p)\longmapsto f^\sigma(y)+(p^\sigma).
+\]
+若两个代表元之差属于$(p)$，则它们的像之差属于$(p^\sigma)$，所以此映射良好定义；$\overline\sigma^{-1}$诱导其逆映射，故它确为同构.特别地，
+\[
+\widetilde\sigma\bigl(x+(p)\bigr)=y+(p^\sigma),\qquad
+\widetilde\sigma\bigl(a+(p)\bigr)=\sigma(a)+(p^\sigma).
+\]
+
+现在将上述三个同构复合，定义
+\[
+\sigma'=\theta'\circ\widetilde\sigma\circ\theta^{-1}:
+F(\alpha)\longrightarrow F'(\alpha').
+\]
+它对生成元的作用逐步为
+\[
+\alpha\ \xmapsto{\ \theta^{-1}\ }\ x+(p)
+\ \xmapsto{\ \widetilde\sigma\ }\ y+(p^\sigma)
+\ \xmapsto{\ \theta'\ }\ \alpha'.
+\]
+而对任意$a\in F$，有
+\[
+a\ \xmapsto{\ \theta^{-1}\ }\ a+(p)
+\ \xmapsto{\ \widetilde\sigma\ }\ \sigma(a)+(p^\sigma)
+\ \xmapsto{\ \theta'\ }\ \sigma(a).
+\]
+因此$\sigma'(\alpha)=\alpha'$且$\sigma'|_F=\sigma$，即$\sigma'$是所需的扩充同构.一般地，其作用公式为
+\[
+\sigma'\left(\sum_{i=0}^n a_i\alpha^i\right)
+=\sum_{i=0}^n\sigma(a_i)(\alpha')^i.
+\]
+任一扩充同构在$F$上的作用已由$\sigma$确定，且必须将$\alpha$映为$\alpha'$，所以只能满足这个公式.又因为$F(\alpha)=F[\alpha]$，其中每个元素都有上述多项式表达式，故扩充唯一.
 \end{proof}
 
 \begin{theorem}\label{p2:splitting-isomorphism}
