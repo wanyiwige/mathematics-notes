@@ -1,31 +1,31 @@
 \subsection*{14.5 场论初步}
-\problem{14.5.1}{310}{设常向量 $a=(3,20,-15)$，分别对 $f=(x^2+y^2+z^2)^{-1/2}$、$f=x^2+y^2+z^2$、$f=\ln(x^2+y^2+z^2)$，求 $\operatorname{grad}f$ 与 $\operatorname{div}(fa)$。}
+\problem{14.5.1}{310}{设常向量 $\vect{a}=(3,20,-15)$，分别对 $f=(x^2+y^2+z^2)^{-1/2}$、$f=x^2+y^2+z^2$、$f=\ln(x^2+y^2+z^2)$，求 $\operatorname{grad}f$ 与 $\operatorname{div}(f\vect{a})$。}
 \basis{定义4.5.2、4.5.3；命题4.5.9（乘积法则）}
-因 $a$ 常定，$\operatorname{div}(fa)=a\cdot\nabla f$。记 $r=\sqrt{x^2+y^2+z^2}$，三种结果依次为
+因 $\vect{a}$ 常定，$\operatorname{div}(f\vect{a})=\vect{a}\cdot\nabla f$。记 $r=\sqrt{x^2+y^2+z^2}$，三种结果依次为
 \begin{enumerate}
-\item $\nabla f=-(x,y,z)/r^3$，$\operatorname{div}(fa)=-(3x+20y-15z)/r^3$，$r>0$；
-\item $\nabla f=2(x,y,z)$，$\operatorname{div}(fa)=2(3x+20y-15z)$；
-\item $\nabla f=2(x,y,z)/r^2$，$\operatorname{div}(fa)=2(3x+20y-15z)/r^2$，$r>0$。
+\item $\nabla f=-(x,y,z)/r^3$，$\operatorname{div}(f\vect{a})=-(3x+20y-15z)/r^3$，$r>0$；
+\item $\nabla f=2(x,y,z)$，$\operatorname{div}(f\vect{a})=2(3x+20y-15z)$；
+\item $\nabla f=2(x,y,z)/r^2$，$\operatorname{div}(f\vect{a})=2(3x+20y-15z)/r^2$，$r>0$。
 \end{enumerate}
-\problem{14.5.2}{310}{求 $a=(x^2,y^2,z^2)$ 穿过单位球面第一卦限部分的外通量。}
+\problem{14.5.2}{310}{求 $\vect{a}=(x^2,y^2,z^2)$ 穿过单位球面第一卦限部分的外通量。}
 \basis{定义4.2.5、定理4.3.15}
 补上三个坐标平面，它们的通量均0。第一卦限球体内散度为 $2(x+y+z)$，三坐标对称，故
 \[I=6\iiint_{B_1^+}x\dd V=6\int_0^1x\cdot\frac\pi4(1-x^2)\dd x=3\pi/8.\]
-\problem{14.5.4}{310}{常向量 $c$ 给定，$c\cdot\boldsymbol r>0$，求 $\nabla[c\cdot\boldsymbol r+\tfrac12\ln(c\cdot\boldsymbol r)]$。}
+\problem{14.5.4}{310}{常向量 $\vect{c}$ 给定，$\vect{c}\cdot\vect{r}>0$，求 $\nabla[\vect{c}\cdot\vect{r}+\tfrac12\ln(\vect{c}\cdot\vect{r})]$。}
 \basis{定义4.5.2、定理2.2.1}
-令 $s=c\cdot\boldsymbol r$，则 $\nabla s=c$，一元外函数导数为 $1+1/(2s)$。故结果为 $[1+1/(2c\cdot\boldsymbol r)]c$。
-\problem{14.5.6}{311}{向量场 $v=xyz(1,1,1)$，求在 $M=(1,3,2)$ 的旋度，以及沿 $n=(1,2,2)$ 的环量密度。}
+令 $s=\vect{c}\cdot\vect{r}$，则 $\nabla s=\vect{c}$，一元外函数导数为 $1+1/(2s)$。故结果为 $[1+1/(2\vect{c}\cdot\vect{r})]\vect{c}$。
+\problem{14.5.6}{311}{向量场 $\vect{v}=xyz(1,1,1)$，求在 $\vect{M}=(1,3,2)$ 的旋度，以及沿 $\vect{n}=(1,2,2)$ 的环量密度。}
 \basis{定义4.5.5、定理4.5.6}
-\[\operatorname{curl}v=(xz-xy,xy-yz,yz-xz),\quad\operatorname{curl}v(M)=(-1,-3,4).\]
-方向须单位化，$n/|n|=(1,2,2)/3$。故环量密度为 $(-1-6+8)/3=1/3$。
-\problem{14.5.9}{311}{常向量 $a$、位置向量 $\boldsymbol r=(x,y,z)$，验证：(1) $\nabla\cdot(a\times\boldsymbol r)=0$；(2) $\nabla\times(a\times\boldsymbol r)=2a$；(3) $\nabla\cdot[(\boldsymbol r\cdot\boldsymbol r)a]=2\boldsymbol r\cdot a$。}
+\[\operatorname{curl}\vect{v}=(xz-xy,xy-yz,yz-xz),\quad\operatorname{curl}\vect{v}(\vect{M})=(-1,-3,4).\]
+方向须单位化，$\vect{n}/|\vect{n}|=(1,2,2)/3$。故环量密度为 $(-1-6+8)/3=1/3$。
+\problem{14.5.9}{311}{常向量 $\vect{a}$、位置向量 $\vect{r}=(x,y,z)$，验证：(1) $\nabla\cdot(\vect{a}\times\vect{r})=0$；(2) $\nabla\times(\vect{a}\times\vect{r})=2\vect{a}$；(3) $\nabla\cdot[(\vect{r}\cdot\vect{r})\vect{a}]=2\vect{r}\cdot \vect{a}$。}
 \basis{定义4.5.3、4.5.5；命题4.5.9}
 \begin{proof}
-设 $a=(A,B,C)$，则 $a\times\boldsymbol r=(Bz-Cy,Cx-Az,Ay-Bx)$。
+设 $\vect{a}=(A,B,C)$，则 $\vect{a}\times\vect{r}=(Bz-Cy,Cx-Az,Ay-Bx)$。
 \begin{enumerate}
 \item 三分量分别对 $x,y,z$ 求导都为0，所以散度0。
-\item 第一旋度分量为 $\partial_y(Ay-Bx)-\partial_z(Cx-Az)=A-(-A)=2A$，其余两分量同样分别为 $2B,2C$，故为 $2a$。
-\item 由 $a$ 常定，散度是 $a\cdot\nabla(x^2+y^2+z^2)=2(Ax+By+Cz)$。
+\item 第一旋度分量为 $\partial_y(Ay-Bx)-\partial_z(Cx-Az)=A-(-A)=2A$，其余两分量同样分别为 $2B,2C$，故为 $2\vect{a}$。
+\item 由 $\vect{a}$ 常定，散度是 $\vect{a}\cdot\nabla(x^2+y^2+z^2)=2(Ax+By+Cz)$。
 \end{enumerate}
 \end{proof}
 \problem{14.5.10}{311}{求 $(x^2-2yz)\dd x+(y^2-2xz)\dd y+(z^2-2xy)\dd z$ 的原函数。}
@@ -33,13 +33,13 @@
 先积分第一分量，得 $U=x^3/3-2xyz+C(y,z)$。比较第二分量，得 $C_y=y^2$，所以 $C=y^3/3+D(z)$；再比较第三分量，得 $D'=z^2$。故
 \[U=(x^3+y^3+z^3)/3-2xyz+C_0.\]
 对它求全微分可直接恢复题中形式。
-\problem{14.5.11}{311}{证明 $a=((x-y)/(x^2+y^2),(x+y)/(x^2+y^2),0)$ 在 $x>0$ 上有势，并求势函数。}
+\problem{14.5.11}{311}{证明 $\vect{a}=((x-y)/(x^2+y^2),(x+y)/(x^2+y^2),0)$ 在 $x>0$ 上有势，并求势函数。}
 \basis{定理4.5.13、4.5.14}
 \begin{proof}
 将形式拆开：
-\[a\cdot\dd\boldsymbol r=\frac{x\dd x+y\dd y}{x^2+y^2}+\frac{x\dd y-y\dd x}{x^2+y^2}
+\[\vect{a}\cdot\dd\vect{r}=\frac{x\dd x+y\dd y}{x^2+y^2}+\frac{x\dd y-y\dd x}{x^2+y^2}
 =\dd\left[\tfrac12\ln(x^2+y^2)+\arctan(y/x)\right].\]
-在 $x>0$ 上反正切分支单值且光滑，故原函数 $U=\tfrac12\ln(x^2+y^2)+\arctan(y/x)+C$ 存在。若采用力学约定 $a=-\nabla V$，相应势能函数为 $V=-U$；本题原函数约定取 $a=\nabla U$。
+在 $x>0$ 上反正切分支单值且光滑，故原函数 $U=\tfrac12\ln(x^2+y^2)+\arctan(y/x)+C$ 存在。若采用力学约定 $\vect{a}=-\nabla V$，相应势能函数为 $V=-U$；本题原函数约定取 $\vect{a}=\nabla U$。
 \end{proof}
 \problem{14.5.13}{311}{验证下列调和函数：(1) $u=y^3-3x^2y$；(2) $u=\ln\sqrt{(x-a)^2+(y-b)^2}$，去掉 $(a,b)$；(3) $u=1/\sqrt{x^2+y^2+z^2}$，去掉原点。}
 \basis{定义4.5.7（Laplace 算子）}
@@ -50,10 +50,10 @@
 \item 对 $r>0$，$u_x=-x/r^3,u_{xx}=-r^{-3}+3x^2r^{-5}$，其他坐标相同。三项相加为 $-3r^{-3}+3r^2r^{-5}=0$。奇点处函数无定义，不能宣称在那里也调和。
 \end{enumerate}
 \end{proof}
-\problem{14.5.16}{311}{$B$ 为单位球，$F\in C^1(\R^3,\R^3)$，$F|_{\partial B}=0$，$\nabla\cdot F=0$ 在 $B$ 内。证明任意 $g\in C^1(\R^3)$ 满足 $\displaystyle\iiint_B\nabla g\cdot F\dd V=0$。}
+\problem{14.5.16}{311}{$B$ 为单位球，$\vect{F}\in C^1(\R^3,\R^3)$，$\vect{F}|_{\partial B}=\vect{0}$，$\nabla\cdot \vect{F}=0$ 在 $B$ 内。证明任意 $g\in C^1(\R^3)$ 满足 $\displaystyle\iiint_B\nabla g\cdot \vect{F}\dd V=0$。}
 \basis{命题4.5.9、定理4.3.15}
 \begin{proof}
-乘积法则为 $\operatorname{div}(gF)=\nabla g\cdot F+g\operatorname{div}F=\nabla g\cdot F$。积分后用 Gauss，得到边界积分 $\displaystyle\int_{\partial B}gF\cdot n\dd S=0$，因为边界上 $F=0$。
+乘积法则为 $\operatorname{div}(g\vect{F})=\nabla g\cdot \vect{F}+g\operatorname{div}\vect{F}=\nabla g\cdot \vect{F}$。积分后用 Gauss，得到边界积分 $\displaystyle\int_{\partial B}g\vect{F}\cdot \vect{n}\dd S=0$，因为边界上 $\vect{F}=\vect{0}$。
 \end{proof}
 \problem{14.5.17}{311}{单位圆盘 $D$ 上 $u\in C^2(\overline D)$，$u$ 不恒为零，边界上为零，且 $\Delta u=\lambda u$。证明 $\displaystyle\iint_D|\nabla u|^2\dd A+\lambda\displaystyle\iint_Du^2\dd A=0$。}
 \basis{命题4.5.8（Green 第一恒等式）}

@@ -53,12 +53,12 @@
 \begin{proof}
 取 $U=\tfrac12\ln(x^2+y^2)$，直接求导即得该形式。实际上这个原函数在整个去心平面已经单值存在，无须为它再作裂缝；裂缝条件不影响结论。
 \end{proof}
-\problem{14.3.8}{291}{证明 $F=(3x^2y+8xy^2,x^3+8x^2y+12y\e^y)$ 的作功与路径无关。}
+\problem{14.3.8}{291}{证明 $\vect{F}=(3x^2y+8xy^2,x^3+8x^2y+12y\e^y)$ 的作功与路径无关。}
 \basis{定理4.3.10、4.3.11}
 \begin{proof}
 两分量满足 $P_y=3x^2+16xy=Q_x$，且全平面单连通，故路径无关。为直接核验，可取
 \[U=x^3y+4x^2y^2+12(y-1)\e^y,\]
-其梯度正是 $F$；任意路径的功为 $U(B)-U(A)$。
+其梯度正是 $\vect{F}$；任意路径的功为 $U(\vect{B})-U(\vect{A})$。
 \end{proof}
 \problem{14.3.9}{291}{用 Gauss 公式计算：
 \begin{enumerate}
@@ -69,7 +69,7 @@
 \item $(2(1-x^2),8xy,-4xz)$ 对曲线 $x=\e^y,0\le y\le a$ 绕 $x$ 轴旋转所得曲面的通量，法向与正 $x$ 轴成锐角；
 \item $(2x+z,0,z)$ 对 $z=x^2+y^2,0\le z\le1$ 的上侧通量；
 \item $(ax,0,(a+z)^2)/\sqrt{x^2+y^2+z^2}$ 对下半球面半径 $a$ 的外通量；
-\item $\boldsymbol r/r^3$ 对 (i) 椭球 $x^2+2y^2+3z^2=1$ 外侧，(ii) 抛物面 $1-z/5=(x-2)^2/16+(y-1)^2/9,z\ge0$ 下侧的通量。
+\item $\vect{r}/r^3$ 对 (i) 椭球 $x^2+2y^2+3z^2=1$ 外侧，(ii) 抛物面 $1-z/5=(x-2)^2/16+(y-1)^2/9,z\ge0$ 下侧的通量。
 \end{enumerate}}
 \basis{定理4.3.15（Gauss），例4.3.18的奇点检查方法}
 \begin{enumerate}
@@ -79,14 +79,14 @@
 \item 补底盘 $z=0$，该盘通量0。散度3，上半球体积 $2\pi R^3/3$，故结果 $2\pi R^3$。
 \item 场散度为0。补上 $x=1,x=\e^a$ 两盘，前者通量0，后者为 $2(1-\e^{2a})\pi a^2$。曲面通常外法向 $x$ 分量为负，题给为其反向，故题给通量等于后者，即 $2\pi a^2(1-\e^{2a})$。
 \item 补顶盘 $z=1$，封闭体散度积分为 $3\operatorname{Vol}=3\pi/2$，顶盘外通量为 $\pi$。侧面外侧为下侧，题给上侧相反，所以 $I=\pi-3\pi/2=-\pi/2$。
-\item 球面上 $r=a$，$n=(x,y,z)/a$，可直接积分避开体内原点：
+\item 球面上 $r=a$，$\vect{n}=(x,y,z)/a$，可直接积分避开体内原点：
 \[I=\frac1{a^2}\iint_{S^-_a}[ax^2+a^2z+2az^2+z^3]\dd S.\]
 下半球矩为 $\displaystyle\int x^2=\displaystyle\int z^2=2\pi a^4/3$、$\displaystyle\int z=-\pi a^3$、$\displaystyle\int z^3=-\pi a^5/2$，代入得 $I=\pi a^3/2$。也可挖掉原点后应用 Gauss。
 \item (i) 原点外散度0，挖去半径 $\eps$ 的小球，剩余区域可用 Gauss。小球外通量为 $4\pi$，故椭球外通量同为 $4\pi$。
 
 (ii) 底面椭圆内部包含原点，挖去原点上方小半球。底盘上除原点外法向 $z$ 分量为负，而场的 $z$ 分量为0，通量0。小半球相对其自身外通量为 $2\pi$，所以抛物面上侧通量为 $2\pi$；题取下侧，结果为 $-2\pi$。
 \end{enumerate}
-\problem{14.3.11}{291}{速度场 $v=(yz,xz,xy)$，求通过圆柱 $x^2+y^2\le a^2,0\le z\le h$ 的侧面外通量及全表面外通量。}
+\problem{14.3.11}{291}{速度场 $\vect{v}=(yz,xz,xy)$，求通过圆柱 $x^2+y^2\le a^2,0\le z\le h$ 的侧面外通量及全表面外通量。}
 \basis{定理4.3.15、定义4.2.5}
 散度为0，故全表面通量0。上下底面通量分别是 $\displaystyle\int xy\dd A$ 与其相反数，圆盘上各自均0。因此侧面通量也为0。
 \problem{14.3.12}{291}{用 Stokes 公式计算：
@@ -119,15 +119,15 @@
 Green 公式给出 $I=\displaystyle\iint_Df(xy)\dd A$。令 $u=xy,v=y/x$，$1\le u,v\le4$。逆变换 Jacobian 为 $1/(2v)$，故
 \[I=\int_1^4f(u)\dd u\int_1^4\frac{\dd v}{2v}=\ln2\int_1^4f(u)\dd u.\]
 \end{proof}
-\problem{14.3.15}{292}{封闭曲面 $\Sigma$ 取外法向 $n$，固定非零方向 $l$，证明 $\displaystyle\iint_\Sigma\cos(n,l)\dd S=0$。}
+\problem{14.3.15}{292}{封闭曲面 $\Sigma$ 取外法向 $\vect{n}$，固定非零方向 $\vect{l}$，证明 $\displaystyle\iint_\Sigma\cos(\vect{n},\vect{l})\dd S=0$。}
 \basis{定理4.3.15}
 \begin{proof}
-令 $e=l/|l|$，常向量场散度为0，且 $e\cdot n=\cos(n,l)$。由 Gauss 公式该通量为体积分0。
+令 $\vect{e}=\vect{l}/|\vect{l}|$，常向量场散度为0，且 $\vect{e}\cdot \vect{n}=\cos(\vect{n},\vect{l})$。由 Gauss 公式该通量为体积分0。
 \end{proof}
-\problem{14.3.16}{292}{区域 $\Omega$ 边界 $\Sigma$ 取外侧，$\boldsymbol r=(x,y,z),r=|\boldsymbol r|$。证明 $\displaystyle\iiint_\Omega r^{-1}\dd V=\tfrac12\displaystyle\iint_\Sigma\cos(\boldsymbol r,n)\dd S$。}
+\problem{14.3.16}{292}{区域 $\Omega$ 边界 $\Sigma$ 取外侧，$\vect{r}=(x,y,z),r=|\vect{r}|$。证明 $\displaystyle\iiint_\Omega r^{-1}\dd V=\tfrac12\displaystyle\iint_\Sigma\cos(\vect{r},\vect{n})\dd S$。}
 \basis{定理4.3.15}
 \begin{proof}
-在 $r>0$，$\operatorname{div}(\boldsymbol r/r)=3/r-r^2/r^3=2/r$，且场与法向内积即方向夹角余弦。若原点不在闭区域，直接用 Gauss 即可。若原点在内部，先删去 $B_\eps$；内球面通量绝对值 $4\pi\eps^2\to0$，被删体积分 $4\pi\displaystyle\int_0^\eps r\dd r\to0$，再取极限得结论。原点在光滑边界时用局部半球截除，估计仍为 $O(\eps^2)$。
+在 $r>0$，$\operatorname{div}(\vect{r}/r)=3/r-r^2/r^3=2/r$，且场与法向内积即方向夹角余弦。若原点不在闭区域，直接用 Gauss 即可。若原点在内部，先删去 $B_\eps$；内球面通量绝对值 $4\pi\eps^2\to0$，被删体积分 $4\pi\displaystyle\int_0^\eps r\dd r\to0$，再取极限得结论。原点在光滑边界时用局部半球截除，估计仍为 $O(\eps^2)$。
 \end{proof}
 \problem{14.3.17}{292}{设 $P,Q,R\in C^1(\R^3)$，任意光滑曲面上通量均为0。证明 $P_x+Q_y+R_z=0$。}
 \basis{定理4.3.15、连续函数的保号性}
@@ -138,5 +138,5 @@ Green 公式给出 $I=\displaystyle\iint_Df(xy)\dd A$。令 $u=xy,v=y/x$，$1\le
 \[S=\frac12\oint_L\begin{vmatrix}\dd x&\dd y&\dd z\\\cos\alpha&\cos\beta&\cos\gamma\\x&y&z\end{vmatrix}.\]}
 \basis{定理4.3.17}
 \begin{proof}
-令单位法向 $n=(\cos\alpha,\cos\beta,\cos\gamma)$，取 $F=\tfrac12n\times\boldsymbol r$。分量计算或叉积恒等式给出 $\operatorname{curl}F=n$。由 Stokes，$\displaystyle\oint F\cdot\dd\boldsymbol r=\displaystyle\iint_Dn\cdot n\dd S=S$。而 $2F\cdot\dd\boldsymbol r=\det(\dd\boldsymbol r,n,\boldsymbol r)$，即题中行列式。
+令单位法向 $\vect{n}=(\cos\alpha,\cos\beta,\cos\gamma)$，取 $\vect{F}=\tfrac12\vect{n}\times\vect{r}$。分量计算或叉积恒等式给出 $\operatorname{curl}\vect{F}=\vect{n}$。由 Stokes，$\displaystyle\oint \vect{F}\cdot\dd\vect{r}=\displaystyle\iint_D\vect{n}\cdot \vect{n}\dd S=S$。而 $2\vect{F}\cdot\dd\vect{r}=\det(\dd\vect{r},\vect{n},\vect{r})$，即题中行列式。
 \end{proof}

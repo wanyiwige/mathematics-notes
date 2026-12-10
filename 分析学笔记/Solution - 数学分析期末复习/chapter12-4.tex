@@ -42,9 +42,9 @@ z_{xy}=\frac{z+yz_y+xz_x-2zz_xz_y}D.\]
 \[z_x=\frac{zf_1}D,\quad z_y=-\frac{f_2}D.\]
 再沿 $x$ 求导，内变量的一阶导数是 $(z+xz_x,z_x)$，二阶导数是 $(2z_x+xz_{xx},z_{xx})$，整理得
 \[z_{xx}=\frac{f_{11}(z+xz_x)^2+2f_{12}(z+xz_x)z_x+f_{22}z_x^2+2f_1z_x}{D}.\]
-\item 令 $a=(1,1,1+z_x)^T,b=(0,1,1+z_y)^T$，$f_i$ 在题定三元组处取值。则
+\item 令 $\vect{a}=(1,1,1+z_x)^T,\vect{b}=(0,1,1+z_y)^T$，$f_i$ 在题定三元组处取值。则
 \[z_x=-\frac{f_1+f_2+f_3}{f_3},\quad z_y=-\frac{f_2+f_3}{f_3},\quad
-z_{xx}=-\frac{a^TH_fa}{f_3},\quad z_{xy}=-\frac{a^TH_fb}{f_3}.\]
+z_{xx}=-\frac{\vect{a}^TH_f\vect{a}}{f_3},\quad z_{xy}=-\frac{\vect{a}^TH_f\vect{b}}{f_3}.\]
 其中 $H_f=(f_{ij})$，最后两式分别表示明确的有限和 $\sum_{i,j}f_{ij}a_ia_j$、$\sum_{i,j}f_{ij}a_ib_j$，分母要求 $f_3\ne0$。
 \end{enumerate}
 \problem{12.4.3}{166}{设 $\varphi$ 可微，证明 $\varphi(cx-az,cy-bz)=0$ 确定的隐函数 $z=f(x,y)$ 满足 $az_x+bz_y=c$。}
@@ -142,12 +142,12 @@ z'=\frac{A(Ez/y^2-Cx)-yC(A+B)}\Delta.\]
 \[(F_t+f_tF_y)t'=-F_x-F_yf_x.\]
 在 $F_t+f_tF_y\ne0$ 时解出 $t'$ 再代回，即得公式。此分母也是关于未知数 $(y,t)$ 的隐函数组 Jacobian，故正是所需正则条件。
 \end{proof}
-\problem{12.4.14}{167}{设 $f\in C^1(\R^2)$。证明存在一对一的连续向量函数 $G:\R\to\R^2$，使 $f\circ G$ 恒为常数。}
+\problem{12.4.14}{167}{设 $f\in C^1(\R^2)$。证明存在一对一的连续向量函数 $\vect{G}:\R\to\R^2$，使 $f\circ \vect{G}$ 恒为常数。}
 \basis{定理2.4.1（隐函数定理）、定理2.3.2}
 \begin{proof}
-若 $\nabla f$ 处处为零，中值定理说明 $f$ 为常数，取 $G(t)=(t,0)$ 即可。
+若 $\nabla f$ 处处为零，中值定理说明 $f$ 为常数，取 $\vect{G}(t)=(t,0)$ 即可。
 
-否则存在 $p=(a,b)$ 使某偏导非零。不妨 $f_y(p)\ne0$，隐函数定理给出 $a$ 附近区间 $(a-\delta,a+\delta)$ 上的 $C^1$ 函数 $y=\varphi(x)$，满足 $f(x,\varphi(x))=f(p)$。取
-\[\psi(t)=a+\frac{2\delta}{\pi}\arctan t,\qquad G(t)=(\psi(t),\varphi(\psi(t))).\]
-$\psi$ 严格递增且值在该区间内，故 $G$ 连续且单射，并且 $f(G(t))=f(p)$。若非零的是 $f_x$，交换坐标作同样构造。
+否则存在 $\vect{p}=(a,b)$ 使某偏导非零。不妨 $f_y(\vect{p})\ne0$，隐函数定理给出 $a$ 附近区间 $(a-\delta,a+\delta)$ 上的 $C^1$ 函数 $y=\varphi(x)$，满足 $f(x,\varphi(x))=f(\vect{p})$。取
+\[\psi(t)=a+\frac{2\delta}{\pi}\arctan t,\qquad \vect{G}(t)=(\psi(t),\varphi(\psi(t))).\]
+$\psi$ 严格递增且值在该区间内，故 $\vect{G}$ 连续且单射，并且 $f(\vect{G}(t))=f(\vect{p})$。若非零的是 $f_x$，交换坐标作同样构造。
 \end{proof}

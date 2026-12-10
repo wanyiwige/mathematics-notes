@@ -18,8 +18,8 @@
 \[I=-2-\ln a[\Phi(\ln a+2)+\Phi(\ln a-2)].\]
 这是对 $t$ 从1到0的积分，负号来自指定方向；$a=\e^{\pm2}$ 时用 $\Phi(0)$，无需除零。
 \item 参数 $(x,y,z)=(1+t,1+2t,1+3t)$，$0\le t\le1$。被积式 $=(1+t)+2(1+2t)+3(1+3t)=6+14t$，积分为13。
-\item 交圆中心 $(a/2,0,a/2)$、半径 $a/\sqrt2$，取法向 $n=(1,0,1)/\sqrt2$，与从 $z$ 正轴看逆时针一致。$\operatorname{curl}(y,z,x)=(-1,-1,-1)$，故 Stokes 给出 $I=(-\sqrt2)(\pi a^2/2)=-\pi a^2/\sqrt2$。
-\item 取法向 $n=(\sin\alpha,-\cos\alpha,0)$，其 $x$ 分量为正。旋度为 $(-2,-2,-2)$，圆盘面积 $\pi$，所以 $I=2\pi(\cos\alpha-\sin\alpha)$。
+\item 交圆中心 $(a/2,0,a/2)$、半径 $a/\sqrt2$，取法向 $\vect{n}=(1,0,1)/\sqrt2$，与从 $z$ 正轴看逆时针一致。$\operatorname{curl}(y,z,x)=(-1,-1,-1)$，故 Stokes 给出 $I=(-\sqrt2)(\pi a^2/2)=-\pi a^2/\sqrt2$。
+\item 取法向 $\vect{n}=(\sin\alpha,-\cos\alpha,0)$，其 $x$ 分量为正。旋度为 $(-2,-2,-2)$，圆盘面积 $\pi$，所以 $I=2\pi(\cos\alpha-\sin\alpha)$。
 \end{enumerate}
 \problem{14.2.2}{275}{证明 $|\displaystyle\int_LP\dd x+Q\dd y|\le MC$，其中 $C$ 是弧长、$M=\max_L\sqrt{P^2+Q^2}$。用它估计逆时针圆 $L_R:x^2+y^2=R^2$ 上 $I_R=\displaystyle\oint_{L_R}(y\dd x-x\dd y)/(x^2+xy+y^2)^2$，并证明 $I_R\to0$。}
 \basis{定理4.2.3、命题1.1.2（Schwarz）}
@@ -30,9 +30,9 @@
 \end{proof}
 \problem{14.2.3}{276}{力场沿 $y$ 轴负方向，大小等于作用点横坐标的平方。质量 $m$ 的质点沿 $y^2=1-x$ 从 $(1,0)$ 移到 $(0,1)$，求功。}
 \basis{定义4.2.1（力场作功）}
-按原题给出的力大小，$F=(0,-x^2)$，质点质量不再额外相乘。令 $y=t,x=1-t^2,0\le t\le1$，则
+按原题给出的力大小，$\vect{F}=(0,-x^2)$，质点质量不再额外相乘。令 $y=t,x=1-t^2,0\le t\le1$，则
 \[W=-\int_0^1(1-t^2)^2\dd t=-(1-2/3+1/5)=-8/15.\]
-若另将题中场解释为单位质量受力场，则实际力为 $mF$，功才是 $-8m/15$；不能在未作此约定时自行引入质量因子。
+若另将题中场解释为单位质量受力场，则实际力为 $m\vect{F}$，功才是 $-8m/15$；不能在未作此约定时自行引入质量因子。
 \problem{14.2.4}{276}{计算第二类曲面积分：
 \begin{enumerate}
 \item $(x+y)\dd y\dd z+(y+z)\dd z\dd x+(z+x)\dd x\dd y$ 在立方体 $[-h,h]^3$ 表面，外侧；

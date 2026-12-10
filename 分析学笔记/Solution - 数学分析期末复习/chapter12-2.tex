@@ -47,8 +47,8 @@ u_{yy}&=x^2f_{11}-2x^2y^{-2}f_{12}+x^2y^{-4}f_{22}+2xy^{-3}f_2.
 其中 $u_{xy}$ 的两项混合偏导分别为 $-x f_{12}/y$ 与 $x f_{21}/y$，因 $f_{12}=f_{21}$ 相消。
 \item 记 $s=x^2+y^2+z^2$，则
 \[(u_x,u_y,u_z)=2f'(s)(x,y,z),\quad u_{xx}=2f'(s)+4x^2f''(s),\quad u_{xy}=4xyf''(s).\]
-\item $w_u=f_x+f_y+vf_z$，$w_v=f_x-f_y+uf_z$。令向量 $a=(1,1,v)^T,b=(1,-1,u)^T$，则
-\[w_{uv}=a^TH_fb+f_z
+\item $w_u=f_x+f_y+vf_z$，$w_v=f_x-f_y+uf_z$。令向量 $\vect{a}=(1,1,v)^T,\vect{b}=(1,-1,u)^T$，则
+\[w_{uv}=\vect{a}^TH_f\vect{b}+f_z
 =f_{xx}-f_{yy}+(u+v)f_{xz}+(u-v)f_{yz}+uvf_{zz}+f_z.\]
 末项来自 $\partial_v(vf_z)$ 中系数 $v$ 的求导，不能遗漏。
 \end{enumerate}
@@ -82,12 +82,12 @@ z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
 记 $F(s)=\displaystyle\int_0^s\e^{-t^2}\dd t$，则 $f=F(xy)$，$F'=\e^{-s^2}$。于是
 \[f_{xx}=y^2F'',\quad f_{xy}=F'+xyF'',\quad f_{yy}=x^2F''.\]
 代入后 $F''$ 项的系数为 $xy-2xy+xy=0$，故结果是 $-2\e^{-x^2y^2}$，其中原式要求 $xy\ne0$。
-\problem{12.2.11}{146}{设 $f(u,v)=(u^2+v^2,u^2-v^2,uv)^T$，$g(r,\theta)=(r\cos\theta,r\sin\theta)^T$，求 $f\circ g$ 的导数。}
+\problem{12.2.11}{146}{设 $\vect{f}(u,v)=(u^2+v^2,u^2-v^2,uv)^T$，$\vect{g}(r,\theta)=(r\cos\theta,r\sin\theta)^T$，求 $\vect{f}\circ \vect{g}$ 的导数。}
 \basis{定理2.2.2}
-链式法则为 $J_{f\circ g}=J_f(g)J_g$。直接代入也得
-\[(f\circ g)(r,\theta)=(r^2,r^2\cos2\theta,\tfrac12r^2\sin2\theta)^T.\]
+链式法则为 $J_{\vect{f}\circ \vect{g}}=J_{\vect{f}}(\vect{g})J_{\vect{g}}$。直接代入也得
+\[(\vect{f}\circ \vect{g})(r,\theta)=(r^2,r^2\cos2\theta,\tfrac12r^2\sin2\theta)^T.\]
 按列对 $r,\theta$ 求导，结果为
-\[J_{f\circ g}=\begin{pmatrix}2r&0\\2r\cos2\theta&-2r^2\sin2\theta\\r\sin2\theta&r^2\cos2\theta\end{pmatrix}.\]
+\[J_{\vect{f}\circ \vect{g}}=\begin{pmatrix}2r&0\\2r\cos2\theta&-2r^2\sin2\theta\\r\sin2\theta&r^2\cos2\theta\end{pmatrix}.\]
 \problem{12.2.12}{146}{设 $w=f(x,u,v),u=g(y,z),v=h(x,y)$，求 $w_x,w_y,w_z$。}
 \basis{定理2.2.1}
 各自变量的作用路径分别相加，得
@@ -113,16 +113,16 @@ z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
 \problem{12.2.17}{146}{设 $f\in C^1(\R^2)$ 且 $xf_x+yf_y=0$，证明 $f$ 为常数。}
 \basis{定理2.2.1；定义1.4.10}
 \begin{proof}
-固定任意 $p=(a,b)$，令 $h(t)=f(ta,tb)$，$t>0$。则
+固定任意 $\vect{p}=(a,b)$，令 $h(t)=f(ta,tb)$，$t>0$。则
 \[h'(t)=af_x(ta,tb)+bf_y(ta,tb)=\frac1t[(ta)f_x+(tb)f_y]=0.\]
-由一元中值定理，$h(t)=h(1)=f(a,b)$。令 $t\downarrow0$，由原点连续性得 $f(a,b)=f(0,0)$。$p$ 任意，故 $f$ 恒定。若不包含原点，不能直接得出不同射线上的常值相同。
+由一元中值定理，$h(t)=h(1)=f(a,b)$。令 $t\downarrow0$，由原点连续性得 $f(a,b)=f(0,0)$。$\vect{p}$ 任意，故 $f$ 恒定。若不包含原点，不能直接得出不同射线上的常值相同。
 \end{proof}
 \problem{12.2.18}{146}{证明 $f\in C^1(\R^n)$ 的 Hadamard 公式：
-\[f(y)-f(x)=\sum_{i=1}^n\int_0^1(y_i-x_i)f_{x_i}(x+t(y-x))\dd t.\]}
+\[f(\vect{y})-f(\vect{x})=\sum_{i=1}^n\int_0^1(y_i-x_i)f_{x_i}(\vect{x}+t(\vect{y}-\vect{x}))\dd t.\]}
 \basis{定理2.2.2；第一部分 Newton--Leibniz 公式}
 \begin{proof}
-令 $h(t)=f(x+t(y-x))$，$0\le t\le1$。链式法则给出
-\[h'(t)=\sum_{i=1}^n(y_i-x_i)f_{x_i}(x+t(y-x)).\]
+令 $h(t)=f(\vect{x}+t(\vect{y}-\vect{x}))$，$0\le t\le1$。链式法则给出
+\[h'(t)=\sum_{i=1}^n(y_i-x_i)f_{x_i}(\vect{x}+t(\vect{y}-\vect{x})).\]
 $f$ 的偏导连续，故 $h'$ 连续可积。由 $h(1)-h(0)=\displaystyle\int_0^1h'(t)\dd t$ 并将有限和移到积分号外，即得公式。
 \end{proof}
 
@@ -164,10 +164,10 @@ $f$ 的偏导连续，故 $h'$ 连续可积。由 $h(1)-h(0)=\displaystyle\int_0
 \[\sum_{a,b\ge0}\frac{\rho^aM^{2b}}{(2b)!}=\frac{\cosh M}{1-\rho}<\infty\]
 控制。因此总次数尾和一致趋0，即 $R_k\to0$。这里用绝对收敛证明余项消失，避免仅凭函数光滑就断言 Taylor 级数收敛到函数。
 \end{enumerate}
-\problem{12.3.7}{151}{设 $f$ 在 $\R^2$ 可微，$l_1,l_2$ 为两个线性无关单位方向，且处处 $D_{l_i}f=0$。证明 $f$ 恒定。}
+\problem{12.3.7}{151}{设 $f$ 在 $\R^2$ 可微，$\vect{l}_1,\vect{l}_2$ 为两个线性无关单位方向，且处处 $D_{\vect{l}_i}f=0$。证明 $f$ 恒定。}
 \basis{命题2.1.7、定理2.3.2}
 \begin{proof}
-方向导数公式给出 $\nabla f\cdot l_1=\nabla f\cdot l_2=0$。两向量线性无关，组成平面的基，所以这两个线性方程只有 $\nabla f=0$ 一个解。任取两点 $a,b$，线段函数 $h(t)=f(a+t(b-a))$ 可微，$h'=\nabla f\cdot(b-a)=0$。由中值定理 $f(b)=f(a)$，故为常数。
+方向导数公式给出 $\nabla f\cdot \vect{l}_1=\nabla f\cdot \vect{l}_2=0$。两向量线性无关，组成平面的基，所以这两个线性方程只有 $\nabla f=\vect{0}$ 一个解。任取两点 $\vect{a},\vect{b}$，线段函数 $h(t)=f(\vect{a}+t(\vect{b}-\vect{a}))$ 可微，$h'=\nabla f\cdot(\vect{b}-\vect{a})=0$。由中值定理 $f(\vect{b})=f(\vect{a})$，故为常数。
 \end{proof}
 \problem{12.3.8}{151}{设 $f(x,y)=\sin(y/x)$（$x\ne0$），证明 $\left(x\partial_x+y\partial_y\right)^kf=0$，$k\ge1$。}
 \basis{定理2.2.1；命题2.3.5中的微分算子记号}

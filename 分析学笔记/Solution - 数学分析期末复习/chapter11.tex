@@ -3,15 +3,15 @@
 \problem{11.1.2}{106}{证明：$\R^n$ 中收敛点列的极限唯一。}
 \basis{定义1.1.6（点列极限）、命题1.1.4（三角不等式）}
 \begin{proof}
-设 $x_k\to a$ 且 $x_k\to b$。对任意 $\eps>0$，存在 $K$，使 $k>K$ 时两距离均小于 $\eps/2$。于是
-\[|a-b|\le |a-x_k|+|x_k-b|<\eps.\]
-若 $a\ne b$，取 $\eps=|a-b|$ 即矛盾，故 $a=b$。
+设 $\vect{x}_k\to \vect{a}$ 且 $\vect{x}_k\to \vect{b}$。对任意 $\eps>0$，存在 $K$，使 $k>K$ 时两距离均小于 $\eps/2$。于是
+\[|\vect{a}-\vect{b}|\le |\vect{a}-\vect{x}_k|+|\vect{x}_k-\vect{b}|<\eps.\]
+若 $\vect{a}\ne \vect{b}$，取 $\eps=|\vect{a}-\vect{b}|$ 即矛盾，故 $\vect{a}=\vect{b}$。
 \end{proof}
-\problem{11.1.3}{106}{设 $x_k,y_k\in\R^n$ 均收敛。证明对任意 $\alpha,\beta\in\R$，$\lim(\alpha x_k+\beta y_k)=\alpha\lim x_k+\beta\lim y_k$。}
+\problem{11.1.3}{106}{设 $\vect{x}_k,\vect{y}_k\in\R^n$ 均收敛。证明对任意 $\alpha,\beta\in\R$，$\lim(\alpha \vect{x}_k+\beta \vect{y}_k)=\alpha\lim \vect{x}_k+\beta\lim \vect{y}_k$。}
 \basis{定义1.1.6、命题1.1.4}
 \begin{proof}
-记极限为 $a,b$。由范数的齐次性及三角不等式，
-\[|\alpha x_k+\beta y_k-(\alpha a+\beta b)|\le |\alpha|\,|x_k-a|+|\beta|\,|y_k-b|.\]
+记极限为 $\vect{a},\vect{b}$。由范数的齐次性及三角不等式，
+\[|\alpha \vect{x}_k+\beta \vect{y}_k-(\alpha \vect{a}+\beta \vect{b})|\le |\alpha|\,|\vect{x}_k-\vect{a}|+|\beta|\,|\vect{y}_k-\vect{b}|.\]
 对 $\eps>0$，令两距离均小于 $\eps/(1+|\alpha|+|\beta|)$，则右侧小于 $\eps$。这同时包括系数为零的情形。
 \end{proof}
 \problem{11.1.4}{106}{求下列 $\R^2$ 中点集的内部、边界与闭包：
@@ -46,32 +46,32 @@
 \[S=\{(0,0)\}\cup T,\quad T=\{(x,y):x^4-y^2\ge1\}.\]
 原点到 $T$ 距离至少1，是孤立点。$T$ 闭，故其聚点均在 $T$ 内。$T$ 中若为严格不等号，则是内点；在等号上，稍增大 $|x|$ 即得 $T$ 中互异点趋近于它。因此 $S'=T$。
 \end{enumerate}
-\problem{11.1.6}{106}{证明：$x$ 是 $S\subset\R^n$ 的聚点，当且仅当存在 $x_k\in S\setminus\{x\}$，使 $x_k\to x$。}
+\problem{11.1.6}{106}{证明：$\vect{x}$ 是 $S\subset\R^n$ 的聚点，当且仅当存在 $\vect{x}_k\in S\setminus\{\vect{x}\}$，使 $\vect{x}_k\to \vect{x}$。}
 \basis{定义1.1.9、命题1.1.10}
 \begin{proof}
-必要性：每个去心球 $B(x,1/k)\setminus\{x\}$ 与 $S$ 相交，取其中一点为 $x_k$，便有 $0<|x_k-x|<1/k$。
+必要性：每个去心球 $B(\vect{x},1/k)\setminus\{\vect{x}\}$ 与 $S$ 相交，取其中一点为 $\vect{x}_k$，便有 $0<|\vect{x}_k-\vect{x}|<1/k$。
 
-充分性：任给 $r>0$，由收敛性，充分大的 $k$ 满足 $x_k\in B(x,r)\setminus\{x\}$，所以每个去心邻域都含有 $S$ 的点。
+充分性：任给 $r>0$，由收敛性，充分大的 $k$ 满足 $\vect{x}_k\in B(\vect{x},r)\setminus\{\vect{x}\}$，所以每个去心邻域都含有 $S$ 的点。
 \end{proof}
 \problem{11.1.7}{106}{若 $U\subset\R^2$ 是开集，$U$ 的每个点是否都是它的聚点？对闭集又如何？}
 \basis{定义1.1.9、1.1.11}
-开集的答案是肯定的。设 $x\in U$，取 $B(x,r)\subset U$；每个 $B(x,\eps)$ 都含有 $x+t(1,0)$，其中 $0<t<\min(r,\eps)$，故 $x$ 是聚点。闭集则未必，例如单点集 $\{(0,0)\}$ 没有聚点。闭性只要求聚点属于集合，并不要求集合中的每一点都是聚点。
+开集的答案是肯定的。设 $\vect{x}\in U$，取 $B(\vect{x},r)\subset U$；每个 $B(\vect{x},\eps)$ 都含有 $\vect{x}+t(1,0)$，其中 $0<t<\min(r,\eps)$，故 $\vect{x}$ 是聚点。闭集则未必，例如单点集 $\{(0,0)\}$ 没有聚点。闭性只要求聚点属于集合，并不要求集合中的每一点都是聚点。
 \problem{11.1.8}{106}{证明：$S\subset\R^n$ 的全部内点组成开集 $S^\circ$。}
 \basis{定义1.1.9、1.1.11}
 \begin{proof}
-若 $x\in S^\circ$，取 $B(x,r)\subset S$。任给 $y\in B(x,r)$，令 $\rho=r-|y-x|>0$。三角不等式给出 $B(y,\rho)\subset B(x,r)\subset S$，所以 $y\in S^\circ$。于是 $B(x,r)\subset S^\circ$，即 $S^\circ$ 中每一点都是内点。
+若 $\vect{x}\in S^\circ$，取 $B(\vect{x},r)\subset S$。任给 $\vect{y}\in B(\vect{x},r)$，令 $\rho=r-|\vect{y}-\vect{x}|>0$。三角不等式给出 $B(\vect{y},\rho)\subset B(\vect{x},r)\subset S$，所以 $\vect{y}\in S^\circ$。于是 $B(\vect{x},r)\subset S^\circ$，即 $S^\circ$ 中每一点都是内点。
 \end{proof}
 \problem{11.1.9}{106}{证明：$\overline S=S\cup S'$ 是闭集。}
 \basis{定义1.1.9、1.1.11；命题1.1.13（闭集与开补集）}
 \begin{proof}
-若 $x\notin\overline S$，则 $x\notin S$ 且不是聚点，因此有 $r>0$ 使 $B(x,r)\cap S=\varnothing$。任意 $y\in B(x,r/2)$ 的球 $B(y,r/2)$ 与 $S$ 不交，因而 $y\notin S\cup S'$。所以 $B(x,r/2)\subset(\overline S)^c$。补集为开集，故 $\overline S$ 闭。
+若 $\vect{x}\notin\overline S$，则 $\vect{x}\notin S$ 且不是聚点，因此有 $r>0$ 使 $B(\vect{x},r)\cap S=\varnothing$。任意 $\vect{y}\in B(\vect{x},r/2)$ 的球 $B(\vect{y},r/2)$ 与 $S$ 不交，因而 $\vect{y}\notin S\cup S'$。所以 $B(\vect{x},r/2)\subset(\overline S)^c$。补集为开集，故 $\overline S$ 闭。
 \end{proof}
 \problem{11.1.10}{107}{若 $E\subset\R^n$ 开，$F\subset\R^n$ 闭，证明 $E\setminus F$ 开，$F\setminus E$ 闭。}
 \basis{命题1.1.13、1.1.14（集合运算的开闭性）}
 \begin{proof}
 由 $F^c$ 开、有限个开集的交为开集，$E\setminus F=E\cap F^c$ 开。由 $E^c$ 闭、闭集的交为闭集，$F\setminus E=F\cap E^c$ 闭。
 \end{proof}
-\problem{11.1.12}{107}{举例说明 $|x_{k+1}-x_k|\to0$ 不保证点列 $\{x_k\}$ 收敛。}
+\problem{11.1.12}{107}{举例说明 $|\vect{x}_{k+1}-\vect{x}_k|\to0$ 不保证点列 $\{\vect{x}_k\}$ 收敛。}
 \basis{定理1.2.5（Cauchy 收敛原理）}
 取 $x_k=\sqrt{k}$（在 $\R^n$ 中可置于第一坐标轴）。则
 \[|x_{k+1}-x_k|=\frac1{\sqrt{k+1}+\sqrt{k}}\to0,\qquad x_k\to+\infty.\]
@@ -89,7 +89,7 @@
 \problem{11.1.15}{107}{直接应用 Heine--Borel 定理证明：$\R^n$ 中有界无限点集必有聚点。}
 \basis{定理1.3.2、定义1.3.1}
 \begin{proof}
-把有界无限集 $S$ 放在一个闭球 $K$ 中，$K$ 紧。反设 $S$ 无聚点，则每个 $x\in K$ 都有球 $B(x,r_x)$，其中至多含 $S$ 中一个点（若 $x\notin S$ 则不含任何点）。这些球覆盖 $K$，可取有限子覆盖。有限个各含至多一个 $S$ 中点的球只能包含有限个 $S$ 中点，与 $S\subset K$ 无限矛盾。
+把有界无限集 $S$ 放在一个闭球 $K$ 中，$K$ 紧。反设 $S$ 无聚点，则每个 $\vect{x}\in K$ 都有球 $B(\vect{x},r_{\vect{x}})$，其中至多含 $S$ 中一个点（若 $\vect{x}\notin S$ 则不含任何点）。这些球覆盖 $K$，可取有限子覆盖。有限个各含至多一个 $S$ 中点的球只能包含有限个 $S$ 中点，与 $S\subset K$ 无限矛盾。
 \end{proof}
 
 \subsection*{11.2 多元连续函数}
@@ -128,7 +128,7 @@
 \problem{11.2.5}{114}{证明多元函数极限的唯一性、局部有界性、局部保序性与局部保号性。}
 \basis{定义1.4.2}
 \begin{proof}
-设 $f(x)\to A$。以下均在定义域的某个去心邻域中讨论。
+设 $f(\vect{x})\to A$。以下均在定义域的某个去心邻域中讨论。
 \begin{enumerate}
 \item 若又趋于 $B$，取邻域使 $|f-A|<\eps/2$、$|f-B|<\eps/2$，则 $|A-B|<\eps$，故 $A=B$。
 \item 取 $\eps=1$，得 $|f|\le |A|+|f-A|<|A|+1$，故局部有界。
@@ -138,7 +138,7 @@
 \item 若 $A>0$，取 $\eps=A/2$，得 $f>A/2>0$；若 $A<0$，取 $\eps=|A|/2$，得 $f<A/2<0$。
 \end{enumerate}
 \end{proof}
-\problem{11.2.6}{114}{若 $f(x)\to A,g(x)\to B$，证明和、积、商的极限法则（商要求 $B\ne0$）。}
+\problem{11.2.6}{114}{若 $f(\vect{x})\to A,g(\vect{x})\to B$，证明和、积、商的极限法则（商要求 $B\ne0$）。}
 \basis{定义1.4.2、习题11.2.5的局部有界性与保号性}
 \begin{proof}
 \begin{enumerate}
@@ -221,68 +221,68 @@
 \[|f(x,y)-f(a,b)|\le L|y-b|+|f(x,b)-f(a,b)|.\]
 给定 $\eps>0$，由对 $x$ 的连续性，可在 $x$ 足够靠近 $a$ 时使第二项小于 $\eps/2$；再限制 $|y-b|<\eps/[2(L+1)]$，使第一项也小于 $\eps/2$。因此全增量趋0。
 \end{proof}
-\problem{11.2.13}{115}{若 $f,g:D\to\R^m$ 连续，证明 $f+g$ 与内积 $\langle f,g\rangle$ 连续。}
+\problem{11.2.13}{115}{若 $\vect{f},\vect{g}:D\to\R^m$ 连续，证明 $\vect{f}+\vect{g}$ 与内积 $\langle \vect{f},\vect{g}\rangle$ 连续。}
 \basis{定义1.4.14、命题1.4.15（分量连续性）}
 \begin{proof}
-各分量 $f_i,g_i$ 连续，故 $f_i+g_i$ 连续，由分量判别可知 $f+g$ 连续。而
-\[\langle f(x),g(x)\rangle=\sum_{i=1}^m f_i(x)g_i(x)\]
+各分量 $f_i,g_i$ 连续，故 $f_i+g_i$ 连续，由分量判别可知 $\vect{f}+\vect{g}$ 连续。而
+\[\langle \vect{f}(\vect{x}),\vect{g}(\vect{x})\rangle=\sum_{i=1}^m f_i(\vect{x})g_i(\vect{x})\]
 是有限个连续函数乘积的和，故连续。
 \end{proof}
 \problem{11.2.14}{115}{证明复合映射的连续性定理。}
 \basis{命题1.4.17}
 \begin{proof}
-设 $g:D\to\Omega$ 在 $a$ 连续，$f:\Omega\to\R^m$ 在 $g(a)$ 连续。对 $\eps>0$，取 $\eta>0$ 使 $z\in\Omega$、$|z-g(a)|<\eta$ 时 $|f(z)-f(g(a))|<\eps$。由 $g$ 的连续性，取 $\delta>0$ 使 $x\in D$、$|x-a|<\delta$ 时 $|g(x)-g(a)|<\eta$。将 $z=g(x)$ 代入，便得 $|f(g(x))-f(g(a))|<\eps$。
+设 $\vect{g}:D\to\Omega$ 在 $\vect{a}$ 连续，$\vect{f}:\Omega\to\R^m$ 在 $\vect{g}(\vect{a})$ 连续。对 $\eps>0$，取 $\eta>0$ 使 $\vect{z}\in\Omega$、$|\vect{z}-\vect{g}(\vect{a})|<\eta$ 时 $|\vect{f}(\vect{z})-\vect{f}(\vect{g}(\vect{a}))|<\eps$。由 $\vect{g}$ 的连续性，取 $\delta>0$ 使 $\vect{x}\in D$、$|\vect{x}-\vect{a}|<\delta$ 时 $|\vect{g}(\vect{x})-\vect{g}(\vect{a})|<\eta$。将 $\vect{z}=\vect{g}(\vect{x})$ 代入，便得 $|\vect{f}(\vect{g}(\vect{x}))-\vect{f}(\vect{g}(\vect{a}))|<\eps$。
 \end{proof}
 
 \subsection*{11.3 连续函数的性质（全部）}
-\problem{11.3.1}{118}{设 $f:D\subset\R^n\to\R^m$ 连续，$x_k\in D$、$x_k\to a\in D$，证明 $f(x_k)\to f(a)$。}
+\problem{11.3.1}{118}{设 $\vect{f}:D\subset\R^n\to\R^m$ 连续，$\vect{x}_k\in D$、$\vect{x}_k\to \vect{a}\in D$，证明 $\vect{f}(\vect{x}_k)\to \vect{f}(\vect{a})$。}
 \basis{定义1.5.1}
 \begin{proof}
-给定 $\eps>0$，由 $a$ 处连续性取 $\delta>0$。由 $x_k\to a$ 取 $K$，使 $k>K$ 时 $|x_k-a|<\delta$。因 $x_k\in D$，连续性保证 $|f(x_k)-f(a)|<\eps$，即得结论。
+给定 $\eps>0$，由 $\vect{a}$ 处连续性取 $\delta>0$。由 $\vect{x}_k\to \vect{a}$ 取 $K$，使 $k>K$ 时 $|\vect{x}_k-\vect{a}|<\delta$。因 $\vect{x}_k\in D$，连续性保证 $|\vect{f}(\vect{x}_k)-\vect{f}(\vect{a})|<\eps$，即得结论。
 \end{proof}
-\problem{11.3.2}{118}{设 $f:\R^n\to\R$ 连续。对实数 $c$，证明 $A_c=\{x:f(x)<c\}$ 开，$B_c=\{x:f(x)\le c\}$ 闭。}
+\problem{11.3.2}{118}{设 $f:\R^n\to\R$ 连续。对实数 $c$，证明 $A_c=\{\vect{x}:f(\vect{x})<c\}$ 开，$B_c=\{\vect{x}:f(\vect{x})\le c\}$ 闭。}
 \basis{定义1.5.1、命题1.1.13}
 \begin{proof}
-若 $a\in A_c$，取 $\eps=(c-f(a))/2>0$，连续性给出球内 $f(x)<f(a)+\eps<c$，故 $A_c$ 开。对 $-f$ 应用此结论可知 $\{x:f(x)>c\}$ 开，它是 $B_c$ 的补集，所以 $B_c$ 闭。
+若 $\vect{a}\in A_c$，取 $\eps=(c-f(\vect{a}))/2>0$，连续性给出球内 $f(\vect{x})<f(\vect{a})+\eps<c$，故 $A_c$ 开。对 $-f$ 应用此结论可知 $\{\vect{x}:f(\vect{x})>c\}$ 开，它是 $B_c$ 的补集，所以 $B_c$ 闭。
 \end{proof}
 \problem{11.3.3}{118}{证明 $f(x,y)=1/(1-xy)$ 在 $D=[0,1)\times[0,1)$ 连续，但不一致连续。}
 \basis{定义1.5.1、1.5.5；引理1.5.6的点列判别方法}
 \begin{proof}
 $xy<1$，故分母非零，函数在 $D$ 相对连续。取
-\[p_k=(1-1/k,1-1/k),\quad q_k=(1-2/k,1-2/k),\qquad k>2.\]
+\[\vect{p}_k=(1-1/k,1-1/k),\quad \vect{q}_k=(1-2/k,1-2/k),\qquad k>2.\]
 两点间距离为 $\sqrt2/k\to0$，但
-\[f(p_k)=\frac{k^2}{2k-1},\quad f(q_k)=\frac{k^2}{4k-4},\quad
-f(p_k)-f(q_k)=\frac{k^2(2k-3)}{(2k-1)(4k-4)}\to+\infty.\]
+\[f(\vect{p}_k)=\frac{k^2}{2k-1},\quad f(\vect{q}_k)=\frac{k^2}{4k-4},\quad
+f(\vect{p}_k)-f(\vect{q}_k)=\frac{k^2(2k-3)}{(2k-1)(4k-4)}\to+\infty.\]
 若一致连续，距离趋0的两列点的像距也应趋0，与上式矛盾。
 \end{proof}
-\problem{11.3.4}{118}{对非空 $A\subset\R^n$，定义 $d_A(x)=\inf_{y\in A}|x-y|$。证明：(1) $d_A(x)=0\iff x\in\overline A$；(2) $|d_A(x')-d_A(x'')|\le|x'-x''|$；(3) 若 $A$ 紧，则对每个 $c>0$，$\{x:d_A(x)\le c\}$ 紧。}
+\problem{11.3.4}{118}{对非空 $A\subset\R^n$，定义 $d_A(\vect{x})=\inf_{\vect{y}\in A}|\vect{x}-\vect{y}|$。证明：(1) $d_A(\vect{x})=0\iff \vect{x}\in\overline A$；(2) $|d_A(\vect{x}')-d_A(\vect{x}'')|\le|\vect{x}'-\vect{x}''|$；(3) 若 $A$ 紧，则对每个 $c>0$，$\{\vect{x}:d_A(\vect{x})\le c\}$ 紧。}
 \basis{定义1.1.11、1.5.5；定理1.3.2}
 \begin{proof}
 \begin{enumerate}
-\item 若 $x\in\overline A$，每个球 $B(x,\eps)$ 与 $A$ 相交，故 $0\le d_A(x)<\eps$，即为0。反之若为0，则对每个 $\eps>0$ 有 $y\in A$ 使 $|x-y|<\eps$，所以 $x\in\overline A$。
-\item 对任意 $y\in A$，三角不等式给出 $|x'-y|\le |x'-x''|+|x''-y|$。两端对 $y$ 取下确界，得到 $d_A(x')\le|x'-x''|+d_A(x'')$。交换两点再合并，即得所求。因此可统一取 $\delta=\eps$，函数一致连续。
-\item 由(2)，$d_A$ 连续，所求集合是连续函数的闭次水平集，故闭。因 $A$ 有界，取 $M$ 使 $|y|\le M$。三角不等式给出 $d_A(x)\ge |x|-M$，故 $d_A(x)\le c$ 时 $|x|\le M+c$，即有界。由 Heine--Borel 定理知它紧。
+\item 若 $\vect{x}\in\overline A$，每个球 $B(\vect{x},\eps)$ 与 $A$ 相交，故 $0\le d_A(\vect{x})<\eps$，即为0。反之若为0，则对每个 $\eps>0$ 有 $\vect{y}\in A$ 使 $|\vect{x}-\vect{y}|<\eps$，所以 $\vect{x}\in\overline A$。
+\item 对任意 $\vect{y}\in A$，三角不等式给出 $|\vect{x}'-\vect{y}|\le |\vect{x}'-\vect{x}''|+|\vect{x}''-\vect{y}|$。两端对 $\vect{y}$ 取下确界，得到 $d_A(\vect{x}')\le|\vect{x}'-\vect{x}''|+d_A(\vect{x}'')$。交换两点再合并，即得所求。因此可统一取 $\delta=\eps$，函数一致连续。
+\item 由(2)，$d_A$ 连续，所求集合是连续函数的闭次水平集，故闭。因 $A$ 有界，取 $M$ 使 $|\vect{y}|\le M$。三角不等式给出 $d_A(\vect{x})\ge |\vect{x}|-M$，故 $d_A(\vect{x})\le c$ 时 $|\vect{x}|\le M+c$，即有界。由 Heine--Borel 定理知它紧。
 \end{enumerate}
 \end{proof}
 \problem{11.3.5}{118}{设 $f$ 在 $\R^2$ 连续。证明：(1) 若 $x^2+y^2\to\infty$ 时 $f(x,y)\to+\infty$，则全局最小值存在；(2) 若此时 $f(x,y)\to0$，则全局最大值与全局最小值至少一个存在。}
 \basis{定理1.5.4（紧集上的最值定理）}
 \begin{proof}
 \begin{enumerate}
-\item 取 $R>0$ 使 $|z|>R$ 时 $f(z)>f(0)$，并令闭球包含0。$f$ 在闭球上取得最小值 $m\le f(0)$，球外的值均大于 $f(0)\ge m$，故 $m$ 是全局最小值。
-\item 若 $f\equiv0$，两最值都存在。否则取 $z_0$ 使 $f(z_0)\ne0$。若 $f(z_0)>0$，取包含 $z_0$ 的大闭球，使球外 $|f(z)|<f(z_0)/2$；球上最大值 $M\ge f(z_0)$，球外更小，故 $M$ 为全局最大值。若 $f(z_0)<0$，同理取球外 $|f(z)|<-f(z_0)/2$，球内最小值即全局最小值。
+\item 取 $R>0$ 使 $|\vect{z}|>R$ 时 $f(\vect{z})>f(\vect{0})$，并令闭球包含0。$f$ 在闭球上取得最小值 $m\le f(\vect{0})$，球外的值均大于 $f(\vect{0})\ge m$，故 $m$ 是全局最小值。
+\item 若 $f\equiv0$，两最值都存在。否则取 $\vect{z}_0$ 使 $f(\vect{z}_0)\ne0$。若 $f(\vect{z}_0)>0$，取包含 $\vect{z}_0$ 的大闭球，使球外 $|f(\vect{z})|<f(\vect{z}_0)/2$；球上最大值 $M\ge f(\vect{z}_0)$，球外更小，故 $M$ 为全局最大值。若 $f(\vect{z}_0)<0$，同理取球外 $|f(\vect{z})|<-f(\vect{z}_0)/2$，球内最小值即全局最小值。
 \end{enumerate}
 \end{proof}
-\problem{11.3.6}{119}{设 $f:\R^n\to\R$ 连续，$x\ne0$ 时 $f(x)>0$，且 $c>0$ 时 $f(cx)=cf(x)$。证明存在 $a,b>0$ 使 $a|x|\le f(x)\le b|x|$。}
+\problem{11.3.6}{119}{设 $f:\R^n\to\R$ 连续，$\vect{x}\ne\vect{0}$ 时 $f(\vect{x})>0$，且 $c>0$ 时 $f(c\vect{x})=cf(\vect{x})$。证明存在 $a,b>0$ 使 $a|\vect{x}|\le f(\vect{x})\le b|\vect{x}|$。}
 \basis{定理1.5.4、定理1.3.2}
 \begin{proof}
-单位球面 $S^{n-1}$ 非空紧，故 $f$ 在其上取得最小值 $a$ 与最大值 $b$。球面不含0，由正性 $0<a\le b$。若 $x\ne0$，则 $x=|x|(x/|x|)$，齐次性给出
-\[f(x)=|x|f(x/|x|),\qquad a|x|\le f(x)\le b|x|.\]
-由齐次性在 $x=0,c=2$ 时 $f(0)=2f(0)$，所以 $f(0)=0$，不等式在原点也成立。
+单位球面 $S^{n-1}$ 非空紧，故 $f$ 在其上取得最小值 $a$ 与最大值 $b$。球面不含0，由正性 $0<a\le b$。若 $\vect{x}\ne\vect{0}$，则 $\vect{x}=|\vect{x}|(\vect{x}/|\vect{x}|)$，齐次性给出
+\[f(\vect{x})=|\vect{x}|f(\vect{x}/|\vect{x}|),\qquad a|\vect{x}|\le f(\vect{x})\le b|\vect{x}|.\]
+由齐次性在 $\vect{x}=\vect{0},c=2$ 时 $f(\vect{0})=2f(\vect{0})$，所以 $f(\vect{0})=0$，不等式在原点也成立。
 \end{proof}
-\problem{11.3.7}{119}{若 $f:\R^n\to\R^m$ 连续，证明 $f(\overline A)\subset\overline{f(A)}$，并举例说明可为真包含。}
+\problem{11.3.7}{119}{若 $\vect{f}:\R^n\to\R^m$ 连续，证明 $\vect{f}(\overline A)\subset\overline{\vect{f}(A)}$，并举例说明可为真包含。}
 \basis{命题1.1.10、定义1.5.1}
 \begin{proof}
-取 $x\in\overline A$。若 $x\in A$，则 $f(x)\in f(A)$；否则取 $x_k\in A$ 趋于 $x$，连续性给出 $f(x_k)\to f(x)$，所以 $f(x)\in\overline{f(A)}$。
+取 $\vect{x}\in\overline A$。若 $\vect{x}\in A$，则 $\vect{f}(\vect{x})\in \vect{f}(A)$；否则取 $\vect{x}_k\in A$ 趋于 $\vect{x}$，连续性给出 $\vect{f}(\vect{x}_k)\to \vect{f}(\vect{x})$，所以 $\vect{f}(\vect{x})\in\overline{\vect{f}(A)}$。
 
 取 $n=m=1,A=\R,f(x)=\arctan x$，则
 \[f(\overline A)=(-\pi/2,\pi/2)\subsetneq[-\pi/2,\pi/2]=\overline{f(A)}.\]
@@ -291,11 +291,11 @@ f(p_k)-f(q_k)=\frac{k^2(2k-3)}{(2k-1)(4k-4)}\to+\infty.\]
 \basis{定义1.5.5、定理1.2.5、1.5.3}
 \begin{proof}
 \begin{enumerate}
-\item 对 $a\in\overline D$，选 $x_k\in D$ 使 $x_k\to a$。给定 $\eps>0$，一致连续性给出 $\delta>0$；因 $x_k$ 为 Cauchy 列，充分大的 $j,k$ 满足 $|x_j-x_k|<\delta$，于是 $|f(x_j)-f(x_k)|<\eps$。由实数完备性，其像列收敛。定义 $\widetilde f(a)=\lim f(x_k)$。
+\item 对 $\vect{a}\in\overline D$，选 $\vect{x}_k\in D$ 使 $\vect{x}_k\to \vect{a}$。给定 $\eps>0$，一致连续性给出 $\delta>0$；因 $\vect{x}_k$ 为 Cauchy 列，充分大的 $j,k$ 满足 $|\vect{x}_j-\vect{x}_k|<\delta$，于是 $|f(\vect{x}_j)-f(\vect{x}_k)|<\eps$。由实数完备性，其像列收敛。定义 $\widetilde f(\vect{a})=\lim f(\vect{x}_k)$。
 
-若另取 $y_k\to a$，则 $|x_k-y_k|\to0$，一致连续性给出 $f(x_k)-f(y_k)\to0$，故定义与点列无关。对 $a\in D$，原函数连续，故 $\widetilde f(a)=f(a)$。
+若另取 $\vect{y}_k\to \vect{a}$，则 $|\vect{x}_k-\vect{y}_k|\to0$，一致连续性给出 $f(\vect{x}_k)-f(\vect{y}_k)\to0$，故定义与点列无关。对 $\vect{a}\in D$，原函数连续，故 $\widetilde f(\vect{a})=f(\vect{a})$。
 
-验证延拓连续性：对 $\eps>0$，选择一致连续性的 $\delta$，使原定义域中距离小于 $\delta$ 时像距小于 $\eps/2$。若 $a,b\in\overline D$ 且 $|a-b|<\delta/3$，分别取 $x_k\to a,y_k\to b$，充分大时 $|x_k-y_k|<\delta$。取极限得 $|\widetilde f(a)-\widetilde f(b)|\le\eps/2<\eps$。所以延拓甚至一致连续。
+验证延拓连续性：对 $\eps>0$，选择一致连续性的 $\delta$，使原定义域中距离小于 $\delta$ 时像距小于 $\eps/2$。若 $\vect{a},\vect{b}\in\overline D$ 且 $|\vect{a}-\vect{b}|<\delta/3$，分别取 $\vect{x}_k\to \vect{a},\vect{y}_k\to \vect{b}$，充分大时 $|\vect{x}_k-\vect{y}_k|<\delta$。取极限得 $|\widetilde f(\vect{a})-\widetilde f(\vect{b})|\le\eps/2<\eps$。所以延拓甚至一致连续。
 \item $D$ 有界，$\overline D$ 有界闭，故紧。由延拓函数的连续性及有界性定理，$\widetilde f$ 在 $\overline D$ 有界，其限制 $f$ 在 $D$ 也有界。
 \end{enumerate}
 \end{proof}

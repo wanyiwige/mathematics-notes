@@ -85,9 +85,9 @@ $y'=-(x+y)/(x+2y)$，驻点满足 $x=-y$，代入得 $y=\pm1$。由 $(x+y)^2+y^2
 \begin{enumerate}
 \item 代入 $y=1-x$，$xy=1/4-(x-1/2)^2$，所以最大值$1/4$在 $(1/2,1/2)$ 取得，无最小值。
 \item 由 Schwarz 不等式 $|x-2y+2z|\le3$，等号分别在 $(1,-2,2)/3$ 及其反点取得。最大值3、最小值$-3$。
-\item 给出适用于 $A,B,C$ 可能为零的统一解法。令 $D=\operatorname{diag}(a^{-2},b^{-2},c^{-2})$、$n=(A,B,C)^T$，在平面 $n^\perp$ 中选任意标准正交基 $e_1,e_2$，组成 $Q=(e_1,e_2)$。任一约束点唯一写成 $X=Qs$，$|s|=1$。目标为 $s^TMs$，$M=Q^TDQ$。设 $M=\begin{pmatrix}p&q\\q&r\end{pmatrix}$，则
+\item 给出适用于 $A,B,C$ 可能为零的统一解法。令 $D=\operatorname{diag}(a^{-2},b^{-2},c^{-2})$、$\vect{n}=(A,B,C)^T$，在平面 $\vect{n}^\perp$ 中选任意标准正交基 $\vect{e}_1,\vect{e}_2$，组成 $Q=(\vect{e}_1,\vect{e}_2)$。任一约束点唯一写成 $\vect{X}=Q\vect{s}$，$|\vect{s}|=1$。目标为 $\vect{s}^TM\vect{s}$，$M=Q^TDQ$。设 $M=\begin{pmatrix}p&q\\q&r\end{pmatrix}$，则
 \[\lambda_\pm=\frac{p+r\pm\sqrt{(p-r)^2+4q^2}}2.\]
-最小值为 $\lambda_-$，最大值为 $\lambda_+$，分别在对应单位特征向量 $s$ 的点 $X=Qs$ 取得；重根时约束圆上处处同值。理由是实对称矩阵可正交对角化，$s^TMs=\lambda_-t_1^2+\lambda_+t_2^2$、$t_1^2+t_2^2=1$。
+最小值为 $\lambda_-$，最大值为 $\lambda_+$，分别在对应单位特征向量 $\vect{s}$ 的点 $\vect{X}=Q\vect{s}$ 取得；重根时约束圆上处处同值。理由是实对称矩阵可正交对角化，$\vect{s}^TM\vect{s}=\lambda_-t_1^2+\lambda_+t_2^2$、$t_1^2+t_2^2=1$。
 
 不选基时，两根也由
 \[A^2(b^{-2}-\lambda)(c^{-2}-\lambda)+B^2(a^{-2}-\lambda)(c^{-2}-\lambda)+C^2(a^{-2}-\lambda)(b^{-2}-\lambda)=0\]
@@ -132,13 +132,13 @@ Lagrange 方程为 $1/x=2\lambda x,2/y=2\lambda y,3/z=2\lambda z$，故 $x^2:y^2
 \basis{命题2.6.1、隐函数定理2.4.1}
 \correction{在非退化三角形、顶点为各曲线正则点的通常意义下证明。退化三角形的垂心未定义。}
 \begin{proof}
-固定 $B,C$，仅让 $A$ 在其曲线上作局部运动。带符号面积为 $S=\tfrac12\det(B-A,C-A)$，在非退化三角形的邻域中实际面积与它只差固定正负号。对 $A$ 的微小切向位移 $v$，面积的一阶变化是 $\tfrac12\det(v,B-C)$。极值要求其为0，故曲线切线平行于边 $BC$，于是曲线在 $A$ 的法线垂直 $BC$，正是过 $A$ 的高线。对 $B,C$ 分别固定另两顶点重复推理，得到另两条高线，三者交于垂心。
+固定 $B,C$，仅让 $A$ 在其曲线上作局部运动。带符号面积为 $S=\tfrac12\det(\vect{B}-\vect{A},\vect{C}-\vect{A})$，在非退化三角形的邻域中实际面积与它只差固定正负号。对 $A$ 的微小切向位移 $\vect{v}$，面积的一阶变化是 $\tfrac12\det(\vect{v},\vect{B}-\vect{C})$。极值要求其为0，故曲线切线平行于边 $BC$，于是曲线在 $A$ 的法线垂直 $BC$，正是过 $A$ 的高线。对 $B,C$ 分别固定另两顶点重复推理，得到另两条高线，三者交于垂心。
 \end{proof}
 \problem{12.7.13}{201}{正数 $a_i$ 给定，求 $f=\sum_{i=1}^n a_ix_i^4$ 在 $\sum x_i^2\le1$ 下的最大、最小值。}
 \basis{定理1.5.4、命题2.6.1}
 每项非负，最小值0仅在原点取得。令 $a_* =\max_i a_i$，则
 \[f\le a_*\sum x_i^4\le a_*\left(\sum x_i^2\right)^2\le a_*.\]
-等号要求恰有一个坐标非零，该坐标为 $\pm1$，并且其系数为 $a_*$。故最大值 $a_*$，所有最大点为这些 $\pm e_i$。
+等号要求恰有一个坐标非零，该坐标为 $\pm1$，并且其系数为 $a_*$。故最大值 $a_*$，所有最大点为这些 $\pm \vect{e}_i$。
 \problem{12.7.14}{202}{求实对称二次型 $\sum_{i,j=1}^n a_{ij}x_ix_j$ 在单位球面上的最大、最小值。}
 \basis{命题2.6.1；实对称矩阵的谱定理（线性代数）}
-写为 $x^TAx$。Lagrange 方程为 $Ax=\lambda x$，即极值点为单位特征向量。取正交矩阵把 $A$ 对角化，令特征值 $\lambda_1\le\cdots\le\lambda_n$，则目标为 $\sum\lambda_it_i^2$，$\sum t_i^2=1$，因此最小值 $\lambda_1$、最大值 $\lambda_n$；所有取值点分别为相应特征子空间中的单位向量。
+写为 $\vect{x}^TA\vect{x}$。Lagrange 方程为 $A\vect{x}=\lambda \vect{x}$，即极值点为单位特征向量。取正交矩阵把 $A$ 对角化，令特征值 $\lambda_1\le\cdots\le\lambda_n$，则目标为 $\sum\lambda_it_i^2$，$\sum t_i^2=1$，因此最小值 $\lambda_1$、最大值 $\lambda_n$；所有取值点分别为相应特征子空间中的单位向量。
