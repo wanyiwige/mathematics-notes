@@ -241,7 +241,33 @@ E=K_1(\alpha_{r+1},\ldots,\alpha_n)=F(\alpha_1,\ldots,\alpha_n),
 且$\overline\sigma(x)=y$。该同构保持不可约性。
 \end{lemma}
 \begin{proof}
-逐项作用于系数保持加法与乘法；用$\sigma^{-1}$逐项作用于系数给出逆映射。任何保持系数映射且将$x$映为$y$的同态，都只能按此公式作用，所以扩充唯一。若$f^\sigma$有正次数分解，应用逆映射即得到$f$的正次数分解，故不可约性也被保持。
+根据定理\ref{p2:poly-universal}，将$\sigma:F\to F'$看作从$F$到$F'[y]$的环同态，并指定$x$的像为$y$，则$\sigma$唯一地扩充为环同态
+\[
+\overline\sigma:F[x]\longrightarrow F'[y],\qquad
+\overline\sigma\left(\sum_{i=0}^n a_ix^i\right)
+=\sum_{i=0}^n\sigma(a_i)y^i=f^\sigma(y).
+\]
+其中$\overline\sigma|_F=\sigma$，且$\overline\sigma(x)=y$.
+
+因为$\sigma(F)=F'$，所以$\overline\sigma$的像包含$F'$，又包含$y$，因而包含由$F'$与$y$生成的整个环$F'[y]$.因此$\overline\sigma$是满同态.
+
+由于$y$为$F'$上的未定元，若$f(x)=\sum_{i=0}^n a_ix^i\in\ker\overline\sigma$，则
+\[
+\sum_{i=0}^n\sigma(a_i)y^i=0
+\quad\Longrightarrow\quad
+\sigma(a_i)=0\quad(0\le i\le n).
+\]
+又因为$\sigma$单射，所以所有$a_i=0$，即$f=0$.故
+\[
+\ker\overline\sigma=(0),
+\]
+从而$\overline\sigma$为环同构.扩充的唯一性也由定理\ref{p2:poly-universal}保证.
+
+最后，$\overline\sigma$及其逆映射都保持多项式的次数，因为非零首项系数在系数同构下仍非零.若$f^\sigma=gh$且$\deg g,\deg h>0$，则
+\[
+f=\overline\sigma^{-1}(g)\,\overline\sigma^{-1}(h)
+\]
+是$f$的正次数分解.反过来，对$f$的正次数分解应用$\overline\sigma$，也得到$f^\sigma$的正次数分解.因此该环同构保持不可约性.
 \end{proof}
 
 \begin{lemma}\label{p2:root-isomorphism-extension}
