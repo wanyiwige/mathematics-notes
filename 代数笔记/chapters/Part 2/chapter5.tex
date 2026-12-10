@@ -580,99 +580,153 @@ tg(t^p)=h(t^p).
 \end{example}
 
 \begin{lemma}\label{p2:embedding-root-count}
-设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，$L$为$K/F$的中间域，$\tau:L\to E$为$F$嵌入，$\alpha\in K$。将$\tau$扩张为$L(\alpha)\to E$的嵌入，其不同扩张的个数记为$N(\tau,L(\alpha))$。则此数等于$\alpha$在$L$上的极小多项式的不同根的个数，因而
+设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，$L$为$K/F$的中间域，$\tau:L\to E$为$F$嵌入，$\alpha\in K$.若$F$嵌入$\sigma:L(\alpha)\to E$满足$\sigma|_L=\tau$，称$\sigma$为$\tau$在$L(\alpha)$上的一个\textbf{开拓}，其不同开拓的个数记为$N(\tau,L(\alpha))$.
+
+此数等于$\alpha$在$L$上的极小多项式的相异根个数，因而
 \[
 N(\tau,L(\alpha))\le[L(\alpha):L],
 \]
-等号成立当且仅当$\alpha$在$L$上可分。
+等号成立当且仅当$\alpha$在$L$上可分.
 \end{lemma}
 \begin{proof}
-设$g$为$\alpha$在$L$上的极小多项式，$f$为其在$F$上的极小多项式。由于$g\mid f$，在$L[x]$中有$f=gh$。对系数作用$\tau$，得到
+设$g$为$\alpha$在$L$上的极小多项式，$f$为其在$F$上的极小多项式.由于$g\mid f$，可写$f=gh$，其中$h\in L[x]$.对系数作用$\tau$，因$\tau|_F=\mathrm{id}_F$，得到
 \[
-f=g^\tau h^\tau,
+f(x)=g^\tau(x)h^\tau(x).
 \]
-因为$\tau$保持$F$不变。$E/F$正规，且$f$在$E$中有根$\alpha$，所以$f$在$E$中完全分裂，因而$g^\tau$也在$E$中完全分裂。
+$E/F$正规，且$f$在$E$中有根$\alpha$，所以$f$在$E$中完全分裂，$g^\tau$也在$E$中完全分裂.写成
+\[
+g^\tau(x)=(x-\beta_1)\cdots(x-\beta_r),\qquad
+r=\deg g=[L(\alpha):L],
+\]
+其中根允许重复.
 
-$\tau$的每个扩张$\sigma$必须把$\alpha$映为$g^\tau$的一个根。反过来，对$g^\tau$的每个根$\beta$，引理\ref{p2:root-isomorphism-extension}给出唯一的扩张$L(\alpha)\to\tau(L)(\beta)\subseteq E$，使$\alpha\mapsto\beta$。
-
-因此不同扩张与$g^\tau$的不同根一一对应。系数同构保持重数，所以这个数也等于$g$的不同根的个数，至多为$\deg g=[L(\alpha):L]$。等号恰好表示$g$没有重根。
+$\tau$的每个开拓$\sigma$都将$\alpha$映为$g^\tau$的一个根，且由$\sigma(\alpha)$唯一确定，因为
+\[
+\sigma\left(\sum_i a_i\alpha^i\right)=\sum_i\tau(a_i)\sigma(\alpha)^i.
+\]
+反过来，将$\tau$看作$L\to\tau(L)$的域同构，对$g^\tau$的任一根$\beta$，由引理\ref{p2:root-isomorphism-extension}得到唯一的开拓
+\[
+\sigma:L(\alpha)\longrightarrow\tau(L)(\beta)\subseteq E,\qquad
+\sigma(\alpha)=\beta.
+\]
+所以开拓与$g^\tau$的相异根一一对应.由分裂域同构定理\ref{p2:splitting-isomorphism}，系数同构$\tau$将$g$与$g^\tau$的相异根相互对应，故二者相异根的个数相同.记此数为$r_0$，则
+\[
+N(\tau,L(\alpha))=r_0\le r,
+\]
+等号恰在$g$无重根，即$\alpha$在$L$上可分时成立.
 \end{proof}
 
-特别地，上述数目与所选$\tau$无关，只取决于$L(\alpha)/L$。取$\tau$为恒等嵌入，可把它理解为$L(\alpha)$到$E$的$L$嵌入数。
+开拓数只与$g$有关，与起始嵌入$\tau$的选取无关.取$\tau=\mathrm{id}_L$，它就等于$L(\alpha)$到$E$的$L$嵌入数.以下固定目标域$E$，并以$N(L,M)$表示中间域$M$到$E$的$L$嵌入数，其中$F\subseteq L\subseteq M\subseteq K$.
 
 \begin{theorem}\label{p2:embedding-count}
-设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，则$K$到$E$的$F$嵌入数不超过$[K:F]$，等号成立当且仅当$K/F$可分。
+设$K/F$为有限扩张，$E/F$为包含$K$的正规扩张，则$K$到$E$的$F$嵌入数不超过$[K:F]$，等号成立当且仅当$K/F$可分.
 \end{theorem}
 \begin{proof}
-写$K=F(\alpha_1,\ldots,\alpha_r)$，令$F_0=F$、$F_i=F_{i-1}(\alpha_i)$。记$N(F,K)$为$K$到$E$的$F$嵌入数，并以$N(F_{i-1},F_i)$表示前一引理给出的扩张数。
-
-每个$F_{i-1}$的嵌入恰有$N(F_{i-1},F_i)$个扩张，而$F_i$的不同嵌入限制到$F_{i-1}$后，来自其中唯一一个嵌入。逐层计数得到
+写$K=F(\alpha_1,\ldots,\alpha_r)$，令
 \[
-N(F,K)=\prod_{i=1}^r N(F_{i-1},F_i)
-\le\prod_{i=1}^r[F_i:F_{i-1}]=[K:F].
+F_0=F,\qquad F_i=F_{i-1}(\alpha_i)\quad(1\le i\le r),\qquad F_r=K.
 \]
-若$K/F$可分，每个$\alpha_i$在$F$上的极小多项式都没有重根；它在$F_{i-1}$上的极小多项式为此前者的因式，也没有重根。因此乘积中每个不等式都取等号。
+由前一引理，$F_{i-1}$的任一$F$嵌入在$F_i$上的开拓数都等于$N(F_{i-1},F_i)$，与该嵌入的选取无关.先证明
+\[
+N(F,K)=\prod_{i=1}^rN(F_{i-1},F_i).
+\]
+对$r$归纳.$r=1$时成立.若结论对$r-1$成立，$F_{r-1}$的每个$F$嵌入都有$N(F_{r-1},F_r)$个开拓，而$K$的每个$F$嵌入都唯一地限制为$F_{r-1}$的某个$F$嵌入.因此
+\[
+N(F,K)=N(F,F_{r-1})N(F_{r-1},F_r)
+=\prod_{i=1}^rN(F_{i-1},F_i).
+\]
+再由前一引理及次数公式，得到
+\[
+N(F,K)\le\prod_{i=1}^r[F_i:F_{i-1}]=[K:F].
+\]
 
-若$K/F$不可分，取一个在$F$上不可分的元素作为$\alpha_1$。第一步嵌入数严格小于$[F_1:F]$，其余步骤仍为不大于，而各因子均为正整数，故总数严格小于$[K:F]$。
+若$K/F$可分，每个$\alpha_i$在$F$上的极小多项式都无重根.它在$F_{i-1}$上的极小多项式是前者的因式，也无重根，所以每一步都有$N(F_{i-1},F_i)=[F_i:F_{i-1}]$，总数也取等号.
+
+若$K/F$不可分，取一个在$F$上不可分的元素作为第一个生成元$\alpha_1$，则
+\[
+N(F_0,F_1)<[F_1:F_0].
+\]
+其余因子仍满足相应的不等式，且均为正数，故$N(F,K)<[K:F]$.
+
+上述取等论证只用到各生成元在$F$上可分.因此，有限多个$F$上可分元素所生成的扩张也是可分扩张.
 \end{proof}
 
 \begin{corollary}
-设$E/F$有限正规，$G$为$E$的全部$F$自同构组成的群，则$|G|\le[E:F]$，等号成立当且仅当$E/F$可分。
+设$E/F$有限正规，$G$为$E$的全部$F$自同构组成的群，则$|G|\le[E:F]$，等号成立当且仅当$E/F$可分.
 \end{corollary}
 \begin{proof}
-$E$到自身的$F$嵌入$\sigma$是单射，且$[\sigma(E):F]=[E:F]$。由于$\sigma(E)\subseteq E$且次数有限，必有$\sigma(E)=E$，所以每个嵌入都是自同构。再应用前一定理。
+在前一定理中取$K=E$.若$\sigma:E\to E$为$F$嵌入，则$\sigma(E)$是$E/F$的中间域，且
+\[
+[\sigma(E):F]=[E:F].
+\]
+由次数有限，得到$\sigma(E)=E$，所以$\sigma$是$F$自同构.反过来，每个$F$自同构也是$F$嵌入，故$|G|=N(F,E)$，结论由前一定理得到.
 \end{proof}
 
 \begin{theorem}\label{p2:separable-tower}
-设$K/F$为有限扩张，$L$为中间域，则$K/F$可分，当且仅当$K/L$与$L/F$都可分。
+设$K/F$为有限扩张，$L$为中间域，则$K/F$可分，当且仅当$K/L$与$L/F$都可分.
 \end{theorem}
 \begin{proof}
-必要性中，$L$的元素已属于$K$，所以在$F$上可分。任取$\alpha\in K$，其在$L$上的极小多项式整除它在$F$上的极小多项式，故也没有重根。因此$K/L$可分。
+必要性中，$L$的元素属于$K$，所以在$F$上可分；而$\alpha\in K$在$L$上的极小多项式整除它在$F$上的极小多项式，所以也无重根.因此$L/F$与$K/L$都可分.
 
-反过来，取包含$K$的有限正规扩张$E/F$。在前一定理的计数方法中，先从$F$扩张到$L$，再从$L$扩张到$K$。用有限条单扩张链及嵌入扩张数与先前嵌入无关的性质，得到
+证明充分性.设$K/L$和$L/F$可分，取包含$K$的正规闭包$E/F$.按定理\ref{p2:embedding-count}证明中的逐层开拓方法，$L$的每个$F$嵌入在$K$上都有$N(L,K)$个开拓，故
 \[
 N(F,K)=N(F,L)N(L,K).
 \]
-由$L/F$及$K/L$可分，右侧为$[L:F][K:L]=[K:F]$，所以$K/F$可分。
+由$L/F$和$K/L$可分，再用嵌入数定理与次数公式，得到
+\[
+N(F,K)=[L:F][K:L]=[K:F].
+\]
+于是$K/F$可分.
 \end{proof}
 
-\begin{proposition}
-前一定理对任意代数扩张也成立。因而一个代数扩张中，可分元素的和、差、积、商（分母不为零）仍然可分。
+% 原书将代数扩张情形及其后的推论留给读者，以下在原有有限扩张结论上补全。
+\begin{proposition}\label{p2:separable-algebraic-tower}
+前一定理对任意代数扩张$K/F$及其间的中间域$L$仍成立.进一步，$K$中在$F$上可分的元素的和、差、积、商（分母不为零）仍在$F$上可分.
 \end{proposition}
 \begin{proof}
-必要性仍由极小多项式的整除关系得到。
+必要性仍由前一定理证明中的极小多项式整除关系得到.
 
-对充分性，设$K/L$和$L/F$都可分，任取$\alpha\in K$，令$g\in L[x]$为其极小多项式。取$L_0$为$F$添加$g$的有限多个系数生成的子域。各系数在$F$上可分，逐个添加并应用有限扩张的可分性传递，得$L_0/F$有限可分。
+设$K/L$和$L/F$可分，任取$\alpha\in K$.记其在$L$上的极小多项式为
+\[
+g(x)=x^m+a_1x^{m-1}+\cdots+a_m,
+\]
+并令$L_0=F(a_1,\ldots,a_m)$.各$a_i$在$F$上可分，由嵌入数定理证明末尾的结论，$L_0/F$有限可分.$g$在$L_0[x]$中仍不可约，否则它在$L[x]$中也可约；又$g$无重根，所以$L_0(\alpha)/L_0$有限可分.由有限情形的可分性传递，$\alpha$在$F$上可分，故$K/F$可分.
 
-$g$在$L_0[x]$中仍不可约，否则分解也会在$L[x]$中成立。又$g$没有重根，所以$L_0(\alpha)/L_0$有限可分。再次应用有限情形，得$\alpha$在$F$上可分。
-
-若$\alpha,\beta$在$F$上可分，则$\beta$在$F(\alpha)$上的极小多项式整除其在$F$上的极小多项式，所以$F(\alpha,\beta)/F(\alpha)$可分。由传递性，$F(\alpha,\beta)/F$可分，其各元素包括所述和、差、积、商，均在$F$上可分。
+若$\alpha,\beta$在$F$上可分，则$F(\alpha)/F$可分，而$\beta$在$F(\alpha)$上的极小多项式整除它在$F$上的极小多项式，所以$F(\alpha,\beta)/F(\alpha)$也可分.由可分性传递，$F(\alpha,\beta)/F$可分，其中的$\alpha\pm\beta,\alpha\beta,\alpha/\beta$（$\beta\ne0$）因而都在$F$上可分.
 \end{proof}
 
 \begin{corollary}
-一个可分多项式的分裂域是可分扩张。有限扩张$E/F$可分且正规，当且仅当$E$是$F$上某个可分多项式的分裂域。
+一个可分多项式的分裂域是可分扩张.有限扩张$E/F$可分且正规，当且仅当$E$是$F$上某个可分多项式的分裂域.
 \end{corollary}
 \begin{proof}
-分裂域由有限多个根生成。每个根的极小多项式都是给定多项式的不可约因式，故这些根可分。逐次添加它们，利用可分性传递即可。
+若$f\in F[x]$可分，其每个根在$F$上的极小多项式都是$f$的不可约因式，故每个根都可分.分裂域由有限多个这样的根生成，因此为可分扩张.
 
-若$E/F$有限、可分且正规，写$E=F(\alpha_1,\ldots,\alpha_r)$，各$\alpha_i$在$F$上的极小多项式$f_i$均可分，且由正规性均在$E$中分裂。因此$E$为可分多项式$\prod_i f_i$的分裂域。反向由前述结论与分裂域的正规性得到。
+若$E/F$有限、可分且正规，写$E=F(\alpha_1,\ldots,\alpha_r)$，令$f_i$为$\alpha_i$在$F$上的极小多项式.各$f_i$可分，且由正规性都在$E$中分裂，所以$E$是可分多项式$\prod_i f_i$的分裂域.反向由前述结论及定理\ref{p2:finite-normal-splitting}得到.
 \end{proof}
 
 \begin{definition}
-设$K/F$为代数扩张，$K$中全部在$F$上可分的元素构成的中间域记为$K_s$，称为\textbf{$F$在$K$中的可分闭包}。
+设$K/F$为代数扩张，记$K$中全部在$F$上可分的元素组成的集合为$K_s$.由可分元素对四则运算的封闭性，$K_s$是$K/F$的一个中间域，称为\textbf{$F$在$K$中的可分闭包}.
 
-特征为$p>0$时，若$\alpha^{p^e}\in F$对某个整数$e\ge0$成立，称$\alpha$为$F$上的\textbf{纯不可分元素}。每个元素都具有此性质的扩张称为\textbf{纯不可分扩张}；当$\alpha\notin F$时，可取$e\ge1$。
+特征为$p>0$时，若$\alpha^{p^e}\in F$对某个整数$e\ge0$成立，称$\alpha$为$F$上的\textbf{纯不可分元素}.每个元素都满足此条件的扩张称为\textbf{纯不可分扩张}；若$\alpha\notin F$，相应的$e$必大于零.
 \end{definition}
 
 \begin{proposition}
-代数扩张$K/F$在特征$0$时有$K_s=K$；在特征$p>0$时，$K/K_s$是纯不可分扩张。
+代数扩张$K/F$在特征$0$时有$K_s=K$；在特征$p>0$时，$K/K_s$是纯不可分扩张.
 \end{proposition}
 \begin{proof}
-特征$0$的情形来自不可约多项式的可分性。
+特征$0$时不可约多项式都可分，所以$K_s=K$.
 
-设特征为$p>0$，$\alpha\in K$。其在$K_s$上的极小多项式可写成$f(x)=g(x^{p^e})$，其中$g\in K_s[x]$不可约且可分。令$\beta=\alpha^{p^e}$，则$g(\beta)=0$，所以$\beta$在$K_s$上可分。
+以下设特征为$p>0$，取$\alpha\in K$.由命题\ref{p2:inseparable-root-form}，$\alpha$在$K_s$上的首一极小多项式可写为
+\[
+f(x)=g(x^{p^e}),
+\]
+其中$g\in K_s[x]$不可约且可分.令$\beta=\alpha^{p^e}$，则$g(\beta)=0$，所以$\beta$在$K_s$上可分.又因为$K_s/F$可分，由命题\ref{p2:separable-algebraic-tower}，$\beta$在$F$上可分，因而$\beta\in K_s$.
 
-由于$K_s/F$可分，传递性说明$\beta$在$F$上可分，故$\beta\in K_s$。这时$g$在$K_s$中有根且不可约，只能为一次式。因此$f(x)=x^{p^e}-\beta$，从而$\alpha^{p^e}\in K_s$。
+因此$g$在$K_s$中已有根$\beta$，由其不可约性，$g(x)=x-\beta$.于是
+\[
+f(x)=x^{p^e}-\beta,\qquad\alpha^{p^e}=\beta\in K_s.
+\]
+若$\alpha\notin K_s$，则$e\ge1$.所以$K$中的每个元素在$K_s$上都纯不可分，即$K/K_s$为纯不可分扩张.
 \end{proof}
 
 \section{有限域}
