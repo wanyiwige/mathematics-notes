@@ -1,0 +1,433 @@
+\chapter{特征函数和多元正态分布}
+
+\section{特征函数}
+
+\subsection*{一维随机变量的特征函数}
+
+\begin{mydefinition}{复随机变量及其期望}{complex-random-variable}
+设 $X,Y$ 是同一概率空间 $(\Omega,\mathcal F,P)$ 上的实值随机变量，$i^2=-1$，则称
+\[
+Z=X+iY
+\]
+为\textbf{复随机变量}。当 $X,Y$ 均可积时，定义
+\[
+EZ=EX+iEY.
+\]
+\end{mydefinition}
+
+\begin{mydefinition}{特征函数}{characteristic-function}
+设 $X$ 是实值随机变量。对 $t\in\mathbb R$，令
+\[
+\varphi_X(t)=E(e^{itX})=E\cos(tX)+iE\sin(tX),
+\]
+称 $\varphi_X$ 为 $X$ 的\textbf{特征函数}，简记为 $\varphi$。
+\end{mydefinition}
+
+\textbf{注：}\quad 因为 $|\cos(tX)|\leq1$、$|\sin(tX)|\leq1$，任意实值随机变量的特征函数在每个 $t\in\mathbb R$ 处都存在，无须假设 $X$ 可积。
+
+若 $X$ 是离散型随机变量，可能取值为 $x_j$，则
+\[
+\varphi_X(t)=\sum_j e^{itx_j}P(X=x_j).
+\]
+此级数绝对收敛，因为各项绝对值之和为 $1$。若 $X$ 有密度 $f$，则
+\[
+\varphi_X(t)=\int_{\mathbb R}e^{itx}f(x)\,\mathrm dx.
+\]
+这与采用正号指数的 Fourier 变换相对应。
+
+\begin{proposition}{特征函数的基本性质}{characteristic-basic-properties}
+设 $\varphi_X$ 为 $X$ 的特征函数，则
+\begin{enumerate}
+\item $\varphi_X(0)=1$；
+\item $\varphi_X(-t)=\overline{\varphi_X(t)}$；
+\item $|\varphi_X(t)|\leq1$；
+\item 对任意实常数 $a,b$，$\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item 由定义，$\varphi_X(0)=E1=1$。
+\item 利用余弦的偶性和正弦的奇性，
+\[
+\varphi_X(-t)=E\cos(tX)-iE\sin(tX)=\overline{\varphi_X(t)}.
+\]
+\item 由 $\operatorname{Var}(U)\geq0$ 得 $(EU)^2\leq EU^2$，因而
+\begin{align*}
+|\varphi_X(t)|^2
+&=(E\cos(tX))^2+(E\sin(tX))^2\\
+&\leq E\cos^2(tX)+E\sin^2(tX)=1.
+\end{align*}
+\item 将常数因子提出期望，得到
+\[
+\varphi_{aX+b}(t)=E[e^{itb}e^{i(at)X}]
+=e^{itb}\varphi_X(at).
+\]
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}{特征函数的一致连续性}{characteristic-uniform-continuity}
+特征函数 $\varphi$ 在 $\mathbb R$ 上一致连续。
+\end{proposition}
+
+% 补全一致连续性的证明。
+\begin{proof}
+对任意 $t,h\in\mathbb R$，由复数积分的三角不等式，
+\[
+|\varphi(t+h)-\varphi(t)|
+\leq E|e^{ihX}-1|.
+\]
+当 $h\to0$ 时，被积函数逐点趋于零，且不超过 $2$。由控制收敛定理，右端趋于零；该上界与 $t$ 无关，故 $\varphi$ 一致连续。
+\end{proof}
+
+\begin{proposition}{特征函数的导数与矩}{characteristic-moments}
+设 $n\geq1$ 为整数，$E|X|^n<\infty$，则 $\varphi$ 为 $n$ 次连续可微函数，且对 $1\leq k\leq n$，
+\[
+\varphi^{(k)}(t)=i^kE(X^ke^{itX}),
+\qquad \varphi^{(k)}(0)=i^kEX^k.
+\]
+\end{proposition}
+
+\begin{proof}
+由 $|x|^k\leq1+|x|^n$，$X$ 的各阶绝对矩 $E|X|^k$（$k\leq n$）均有限。又由 $|e^{iu}-1|\leq|u|$，当 $h\ne0$ 时，
+\[
+\left|X^{k-1}e^{itX}\frac{e^{ihX}-1}{h}\right|\leq|X|^k.
+\]
+该差商逐点趋于 $iX^ke^{itX}$，所以控制收敛定理允许逐次将求导移入期望，得所述导数公式。
+
+若 $t_j\to t$，则 $X^ke^{it_jX}\to X^ke^{itX}$，其绝对值不超过可积的 $|X|^k$，再用控制收敛定理知各阶导数连续。在 $t=0$ 处代入即得矩公式。
+\end{proof}
+
+\begin{proposition}{独立随机变量之和的特征函数}{characteristic-independent-sum}
+若 $X_1,\ldots,X_n$ 相互独立，则
+\[
+\varphi_{X_1+\cdots+X_n}(t)=\prod_{j=1}^n\varphi_{X_j}(t).
+\]
+\end{proposition}
+
+\begin{proof}
+将有界复随机变量按实部和虚部展开，独立性给出的期望乘积公式仍成立。因此
+\begin{align*}
+\varphi_{X_1+\cdots+X_n}(t)
+&=E\left(\prod_{j=1}^ne^{itX_j}\right)\\
+&=\prod_{j=1}^nE(e^{itX_j})
+=\prod_{j=1}^n\varphi_{X_j}(t).
+\end{align*}
+\end{proof}
+
+\begin{example}[泊松分布的特征函数与矩]
+设 $X\sim P(\lambda)$，$\lambda>0$。求其特征函数，并计算期望和方差。
+\begin{proof}
+由指数函数的幂级数，
+\begin{align*}
+\varphi(t)
+&=\sum_{k=0}^{\infty}e^{itk}\frac{\lambda^k}{k!}e^{-\lambda}\\
+&=e^{-\lambda}\exp(\lambda e^{it})
+=\exp\{\lambda(e^{it}-1)\}.
+\end{align*}
+泊松分布的任意阶绝对矩有限：对固定正整数 $r$，级数 $\sum_{k\geq1}k^r\lambda^k/k!$ 的相邻项之比趋于零。于是可以利用导数求矩：
+\begin{align*}
+\varphi'(t)&=i\lambda e^{it}\exp\{\lambda(e^{it}-1)\},\\
+\varphi''(t)&=-\lambda e^{it}(1+\lambda e^{it})\exp\{\lambda(e^{it}-1)\}.
+\end{align*}
+因而 $EX=\varphi'(0)/i=\lambda$，$EX^2=-\varphi''(0)=\lambda+\lambda^2$，故
+\[
+\operatorname{Var}(X)=\lambda.
+\]
+\end{proof}
+\end{example}
+
+\begin{example}[正态分布的特征函数]
+若 $X\sim N(\mu,\sigma^2)$，$\sigma>0$，则
+\[
+\varphi_X(t)=\exp\left(i\mu t-\frac{\sigma^2t^2}{2}\right).
+\]
+\begin{proof}
+先设 $X\sim N(0,1)$。正态密度乘以任意次幂的绝对值均可积，因而可以对特征函数求导。由正弦的奇性，
+\[
+\varphi(t)=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx.
+\]
+分部积分时边界项为零，故
+\begin{align*}
+\varphi'(t)
+&=-\frac1{\sqrt{2\pi}}\int_{\mathbb R}x\sin(tx)e^{-x^2/2}\,\mathrm dx\\
+&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\sin(tx)\,\mathrm d(e^{-x^2/2})\\
+&=-\frac t{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx
+=-t\varphi(t).
+\end{align*}
+因此 $(e^{t^2/2}\varphi(t))'=0$，结合 $\varphi(0)=1$，得 $\varphi(t)=e^{-t^2/2}$。
+
+一般情形中，$Y=(X-\mu)/\sigma\sim N(0,1)$，所以
+\[
+\varphi_X(t)=e^{i\mu t}\varphi_Y(\sigma t)
+=\exp\left(i\mu t-\frac{\sigma^2t^2}{2}\right).
+\]
+\end{proof}
+\end{example}
+
+\begin{proposition}{由特征函数计算正态分布的期望和方差}{normal-moments-characteristic}
+若 $X\sim N(\mu,\sigma^2)$，则 $EX=\mu$，$\operatorname{Var}(X)=\sigma^2$。
+\end{proposition}
+
+\begin{proof}
+正态分布的二阶绝对矩有限。对其特征函数求导，
+\begin{align*}
+\varphi'(t)&=(i\mu-\sigma^2t)\varphi(t),\\
+\varphi''(t)&=[(i\mu-\sigma^2t)^2-\sigma^2]\varphi(t).
+\end{align*}
+在零点取值，得 $iEX=i\mu$，$-EX^2=-\mu^2-\sigma^2$，于是
+\[
+\operatorname{Var}(X)=EX^2-(EX)^2=\sigma^2.
+\]
+\end{proof}
+
+\begin{mytheorem}{逆转公式}{characteristic-inversion}
+设 $\varphi$ 是实值随机变量 $X$ 的特征函数，则对任意 $a<b$，
+\[
+\lim_{T\to\infty}\frac1{2\pi}\int_{-T}^{T}
+\frac{e^{-ita}-e^{-itb}}{it}\varphi(t)\,\mathrm dt
+=P(a<X<b)+\frac12[P(X=a)+P(X=b)].
+\]
+被积式中 $t=0$ 处的商按连续延拓取值 $b-a$。特别地，若 $a,b$ 均为分布函数 $F$ 的连续点，则
+\[
+F(b)-F(a)=\lim_{T\to\infty}\frac1{2\pi}\int_{-T}^{T}
+\frac{e^{-ita}-e^{-itb}}{it}\varphi(t)\,\mathrm dt.
+\]
+\end{mytheorem}
+
+% 补全逆转公式的证明，先说明所用的 Dirichlet 积分。
+\begin{proof}
+记 $D(v)=\displaystyle\int_0^v(\sin u)/u\,\mathrm du$，在 $u=0$ 处取连续延拓。先说明 $D$ 有界且
+\[
+\lim_{v\to\pm\infty}D(v)=\pm\frac\pi2.
+\]
+对 $B>A\geq1$ 分部积分，得
+\[
+\left|\int_A^B\frac{\sin u}{u}\,\mathrm du\right|\leq\frac3A.
+\]
+所以正半轴上的广义积分收敛，且 $D$ 有界。为求其值，令 $s>0$，
+\[
+J(s)=\int_0^\infty e^{-su}\frac{\sin u}{u}\,\mathrm du.
+\]
+对 $s$ 求导并计算指数积分，得 $J'(s)=-1/(1+s^2)$；又由 $|\sin u|/u\leq1$ 知 $|J(s)|\leq1/s$，从而
+\[
+J(s)=\int_s^\infty\frac{\mathrm dv}{1+v^2}
+=\arctan(1/s).
+\]
+对尾积分再分部积分可得
+\[
+\left|\int_A^\infty e^{-su}\frac{\sin u}{u}\,\mathrm du\right|\leq\frac2A,
+\]
+此上界对 $s>0$ 一致成立。在有限区间先令 $s\downarrow0$，再令 $A\to\infty$，便得 $D(+\infty)=\pi/2$。由于 $D$ 是奇函数，负半轴结论随之成立。
+
+令
+\[
+K_T(x)=\frac1{2\pi}\int_{-T}^{T}
+\frac{e^{it(x-a)}-e^{it(x-b)}}{it}\,\mathrm dt.
+\]
+奇函数部分积分为零，故
+\[
+K_T(x)=\frac1\pi[D(T(x-a))-D(T(x-b))].
+\]
+因此 $K_T$ 关于 $T,x$ 一致有界，且当 $T\to\infty$ 时，
+\[
+K_T(x)\longrightarrow
+\begin{cases}
+1,&a<x<b,\\
+1/2,&x=a\text{ 或 }x=b,\\
+0,&x<a\text{ 或 }x>b.
+\end{cases}
+\]
+对固定 $T$，利用
+\[
+\left|\frac{e^{-ita}-e^{-itb}}{it}\right|\leq b-a
+\]
+可交换有限区间上的积分与期望。于是定理左端的积分为 $E K_T(X)$，再由控制收敛定理得到结论。连续点处的单点概率为零，故也得到最后一式。
+\end{proof}
+
+\begin{mytheorem}{特征函数的唯一性}{characteristic-uniqueness}
+分布由其特征函数唯一确定。即若 $\varphi_{X_1}(t)=\varphi_{X_2}(t)$ 对所有 $t\in\mathbb R$ 成立，则 $X_1,X_2$ 同分布。
+\end{mytheorem}
+
+\begin{proof}
+记两分布函数为 $F_1,F_2$。各自的不连续点至多可数，所以两者公共连续点组成的集合 $C$ 在 $\mathbb R$ 中稠密。
+
+对任意实数 $x$，在 $C$ 中取 $b_n\downarrow x$ 和 $a_n\downarrow-\infty$，且令 $a_n<b_n$。由逆转公式和特征函数相等，
+\[
+F_1(b_n)-F_1(a_n)=F_2(b_n)-F_2(a_n).
+\]
+令 $n\to\infty$，利用右连续性以及 $F_j(-\infty)=0$，便得 $F_1(x)=F_2(x)$。
+\end{proof}
+
+\begin{mytheorem}{由可积特征函数恢复密度}{characteristic-density-inversion}
+若 $\displaystyle\int_{\mathbb R}|\varphi(t)|\,\mathrm dt<\infty$，则 $X$ 有连续密度
+\[
+f(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}\varphi(t)\,\mathrm dt,
+\qquad x\in\mathbb R.
+\]
+\end{mytheorem}
+
+% 补全由逆转公式恢复密度的证明。
+\begin{proof}
+由 $\varphi(-t)=\overline{\varphi(t)}$，积分定义的 $f$ 为实值函数。又因为 $|e^{-itx}\varphi(t)|=|\varphi(t)|$ 可积，控制收敛定理说明 $f$ 连续。
+
+若 $a,b$ 是分布函数 $F$ 的连续点，交换积分次序并用逆转公式，得
+\begin{align*}
+\int_a^b f(x)\,\mathrm dx
+&=\frac1{2\pi}\int_{\mathbb R}
+\left(\int_a^b e^{-itx}\,\mathrm dx\right)\varphi(t)\,\mathrm dt\\
+&=F(b)-F(a).
+\end{align*}
+此处绝对可积性由 $(b-a)\displaystyle\int_{\mathbb R}|\varphi(t)|\,\mathrm dt<\infty$ 保证。
+
+若某点 $f(x_0)<0$，由连续性可在其附近选取连续点 $a<b$，使 $f$ 在 $[a,b]$ 上均为负，这与上式右端非负矛盾。因此 $f\geq0$。
+
+在连续点中取 $a_n\downarrow-\infty$、$b_n\uparrow\infty$，上式和单调收敛定理给出 $\displaystyle\int_{\mathbb R}f(x)\,\mathrm dx=1$。对任意连续点 $b$ 再令 $a\downarrow-\infty$，得 $F(b)=\displaystyle\int_{-\infty}^bf(x)\,\mathrm dx$。两端的右连续性将等式推广到所有 $b$，故 $f$ 是 $X$ 的密度。
+\end{proof}
+
+\begin{example}[独立泊松随机变量的可加性]
+若 $X_1,\ldots,X_n$ 相互独立，$X_j\sim P(\lambda_j)$，则
+\[
+X_1+\cdots+X_n\sim P(\lambda_1+\cdots+\lambda_n).
+\]
+\begin{proof}
+由独立性和泊松分布的特征函数，
+\begin{align*}
+\varphi_{X_1+\cdots+X_n}(t)
+&=\prod_{j=1}^n\exp\{\lambda_j(e^{it}-1)\}\\
+&=\exp\left\{\left(\sum_{j=1}^n\lambda_j\right)(e^{it}-1)\right\}.
+\end{align*}
+右端是所述泊松分布的特征函数，由唯一性定理得证。
+\end{proof}
+\end{example}
+
+\begin{mytheorem}{独立正态随机变量的线性组合}{normal-linear-combination}
+设 $X_1,\ldots,X_n$ 相互独立，且 $X_j\sim N(\mu_j,\sigma_j^2)$。对任意实常数 $a_1,\ldots,a_n,b$，
+\[
+\sum_{j=1}^na_jX_j+b
+\sim N\left(\sum_{j=1}^na_j\mu_j+b,\ \sum_{j=1}^na_j^2\sigma_j^2\right).
+\]
+其中约定 $N(\mu,0)$ 表示以概率 $1$ 等于常数 $\mu$ 的退化分布。
+\end{mytheorem}
+
+\begin{proof}
+由独立性和仿射变换公式，
+\begin{align*}
+\varphi_{\sum_{j=1}^na_jX_j+b}(t)
+&=e^{itb}\prod_{j=1}^n\varphi_{X_j}(a_jt)\\
+&=\exp\left\{it\left(\sum_{j=1}^na_j\mu_j+b\right)
+-\frac{t^2}{2}\sum_{j=1}^na_j^2\sigma_j^2\right\}.
+\end{align*}
+该式也适用于方差为零的退化情形。由唯一性定理得到结论。
+\end{proof}
+
+\textbf{注：}\quad 上式中的两个参数分别是线性组合的期望与方差：
+\[
+E\left(\sum_{j=1}^na_jX_j+b\right)=\sum_{j=1}^na_j\mu_j+b,
+\qquad
+\operatorname{Var}\left(\sum_{j=1}^na_jX_j+b\right)=\sum_{j=1}^na_j^2\sigma_j^2.
+\]
+
+\subsection*{多维随机变量的特征函数}
+
+\begin{mydefinition}{联合特征函数}{joint-characteristic-function}
+设 $X=(X_1,\ldots,X_n)$ 为 $n$ 维随机变量。对 $t=(t_1,\ldots,t_n)\in\mathbb R^n$，记 $\langle t,X\rangle=\sum_{j=1}^nt_jX_j$，定义
+\[
+\varphi_X(t)=E(e^{i\langle t,X\rangle})
+=E\left[\exp\left(i\sum_{j=1}^nt_jX_j\right)\right],
+\]
+称为 $X$ 的\textbf{联合特征函数}或\textbf{多元特征函数}。
+\end{mydefinition}
+
+\begin{mytheorem}{联合特征函数的唯一性}{joint-characteristic-uniqueness}
+$n$ 维随机变量的联合分布由其联合特征函数唯一确定。
+\end{mytheorem}
+
+% 补全多元唯一性：用独立正态扰动恢复密度，再令扰动趋于零。
+\begin{proof}
+设 $X,Y$ 有相同的联合特征函数。令 $G=(G_1,\ldots,G_n)$ 的各分量独立且服从 $N(0,1)$，并使 $G$ 独立于 $X,Y$；必要时可在乘积概率空间上构造这些变量。
+
+对 $\varepsilon>0$，给定 $X$ 时，$X+\varepsilon G$ 的条件密度为以 $X$ 为中心的正态密度，故其密度是
+\[
+f_{X,\varepsilon}(z)=E\left[(2\pi\varepsilon^2)^{-n/2}
+\exp\left(-\frac{\sum_{j=1}^n(z_j-X_j)^2}{2\varepsilon^2}\right)\right].
+\]
+由一维正态特征函数公式逐坐标计算 Gaussian 积分，得
+\[
+f_{X,\varepsilon}(z)
+=\frac1{(2\pi)^n}\int_{\mathbb R^n}e^{-i\langle t,z\rangle}
+\varphi_X(t)e^{-\varepsilon^2\sum_{j=1}^nt_j^2/2}\,\mathrm dt.
+\]
+交换期望与积分是合法的，因为被积式的绝对值由可积的 Gaussian 函数控制。由 $\varphi_X=\varphi_Y$ 可知 $X+\varepsilon G$ 与 $Y+\varepsilon G$ 同分布。
+
+取 $z=(z_1,\ldots,z_n)$，使每个 $z_j$ 都是 $X_j,Y_j$ 分布函数的公共连续点。由于 $\varepsilon G\to0$ 几乎处处，且事件 $\{X_j=z_j\}$、$\{Y_j=z_j\}$ 的概率为零，控制收敛定理给出
+\[
+P(X_1\leq z_1,\ldots,X_n\leq z_n)
+=P(Y_1\leq z_1,\ldots,Y_n\leq z_n).
+\]
+各坐标的公共连续点集合均稠密。对任意 $z$，逐坐标选取这样的点从上方递减趋于 $z_j$，由概率的上连续性得到任意 $z$ 处的等式。因此两联合分布函数处处相等。
+\end{proof}
+
+\begin{proposition}{联合特征函数与混合矩}{joint-characteristic-moments}
+设 $k_1,\ldots,k_n$ 为非负整数，$m=k_1+\cdots+k_n\geq1$。若
+\[
+E\left[\prod_{j=1}^n|X_j|^{\ell_j}\right]<\infty
+\quad\text{对所有整数 }0\leq\ell_j\leq k_j,
+\]
+其中零次幂约定为 $1$，则相应的各次偏导存在且连续，并有
+\[
+\frac{\partial^m\varphi_X}{\partial t_1^{k_1}\cdots\partial t_n^{k_n}}(t)
+=i^mE\left[\left(\prod_{j=1}^nX_j^{k_j}\right)e^{i\langle t,X\rangle}\right].
+\]
+特别地，
+\[
+E\left(\prod_{j=1}^nX_j^{k_j}\right)
+=i^{-m}\frac{\partial^m\varphi_X}{\partial t_1^{k_1}\cdots\partial t_n^{k_n}}(0,\ldots,0).
+\]
+\end{proposition}
+
+\textbf{注：}\quad 可积性条件须同时保证逐次求偏导时出现的低阶乘积可积。仅最高阶乘积可积，一般不能保证这些中间偏导存在。一个便于使用的充分条件是 $E(|X_1|+\cdots+|X_n|)^m<\infty$。
+
+% 补足逐次求偏导所需的低阶乘积可积条件，并补全证明。
+\begin{proof}
+已经求得各阶数为 $\ell_1,\ldots,\ell_n$ 的偏导后，若 $\ell_r<k_r$，再对 $t_r$ 求差商时，利用 $|e^{iu}-1|\leq|u|$，其期望内被积式的绝对值不超过
+\[
+\left(\prod_{j=1}^n|X_j|^{\ell_j}\right)|X_r|.
+\]
+由假设，此乘积可积。因此控制收敛定理允许依次将偏导移入期望，每求一次偏导就乘以 $iX_r$，由此得到公式。各次偏导的连续性同样由相应可积乘积控制得到。
+
+最后，记 $S=|X_1|+\cdots+|X_n|$。任意上述低阶乘积均不超过 $1+S^m$，故 $ES^m<\infty$ 确实保证所需条件。
+\end{proof}
+
+\begin{mytheorem}{用联合特征函数判别独立性}{characteristic-independence}
+随机变量 $X_1,\ldots,X_n$ 相互独立，当且仅当对所有 $(t_1,\ldots,t_n)\in\mathbb R^n$，
+\[
+\varphi_{(X_1,\ldots,X_n)}(t_1,\ldots,t_n)
+=\prod_{j=1}^n\varphi_{X_j}(t_j).
+\]
+\end{mytheorem}
+
+\begin{proof}
+必要性：若各分量相互独立，则有界复随机变量的期望乘积公式给出
+\begin{align*}
+\varphi_{(X_1,\ldots,X_n)}(t_1,\ldots,t_n)
+&=E\left(\prod_{j=1}^ne^{it_jX_j}\right)\\
+&=\prod_{j=1}^nE(e^{it_jX_j})
+=\prod_{j=1}^n\varphi_{X_j}(t_j).
+\end{align*}
+
+充分性：在各边缘分布的乘积概率空间上取相互独立的随机变量 $\widetilde X_1,\ldots,\widetilde X_n$，使 $\widetilde X_j$ 与 $X_j$ 同分布。由必要性和假设，
+\[
+\varphi_{(\widetilde X_1,\ldots,\widetilde X_n)}(t)
+=\prod_{j=1}^n\varphi_{X_j}(t_j)
+=\varphi_{(X_1,\ldots,X_n)}(t).
+\]
+由联合特征函数的唯一性，两随机向量同分布。于是对任意实数 $x_1,\ldots,x_n$，
+\begin{align*}
+P(X_1\leq x_1,\ldots,X_n\leq x_n)
+&=P(\widetilde X_1\leq x_1,\ldots,\widetilde X_n\leq x_n)\\
+&=\prod_{j=1}^nP(\widetilde X_j\leq x_j)
+=\prod_{j=1}^nP(X_j\leq x_j).
+\end{align*}
+这就是各分量相互独立的分布函数判据。
+\end{proof}
