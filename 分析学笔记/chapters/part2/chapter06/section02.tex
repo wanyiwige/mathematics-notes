@@ -415,3 +415,72 @@ f(x+h)-f(x)
 \]
 左侧也有相同的结论，故 $f(x+)=f(x-)=f(x)$，收敛值就是 $f(x)$。
 \end{proof}
+
+\begin{example}
+在 $[-\pi,\pi)$ 上分别定义下列函数，并作 $2\pi$ 周期延拓。验证它们在 $x=0$ 处满足的收敛判别法条件。
+\begin{enumerate}
+\item 函数
+\[
+f(x)=\begin{cases}
+\dfrac1{\ln\dfrac{|x|}{2\pi}},&x\ne0,\\[6pt]
+0,&x=0
+\end{cases}
+\]
+满足 Dirichlet--Jordan 判别法条件，而不满足 Dini--Lipschitz 判别法中的 H\"older 条件。
+\item 函数
+\[
+f(x)=\begin{cases}
+x\cos\dfrac\pi{2x},&x\ne0,\\[4pt]
+0,&x=0
+\end{cases}
+\]
+满足 Dini--Lipschitz 判别法条件，而不满足上述 Dirichlet--Jordan 判别法中的分段单调条件。
+\end{enumerate}
+\end{example}
+\begin{proof}
+\begin{enumerate}
+\item 当 $x\to0$ 时，$\ln(|x|/(2\pi))\to-\infty$，故
+\[
+\lim_{x\to0}f(x)=0=f(0).
+\]
+所以 $f$ 在原点连续。对 $x\ne0$ 求导，得到
+\[
+f'(x)=-\frac1{x\left(\ln\dfrac{|x|}{2\pi}\right)^2}.
+\]
+当 $-\pi<x<0$ 时，$f'(x)>0$；当 $0<x<\pi$ 时，$f'(x)<0$。因此，$f$ 在原点左侧单调递增，在右侧单调递减，并且在原点附近有界，满足 Dirichlet--Jordan 判别法条件。
+
+另一方面，任取 $\alpha\in(0,1]$，对于 $0<h<\pi$，
+\[
+\frac{|f(h)-f(0+)|}{h^\alpha}
+=\frac1{h^\alpha\ln(2\pi/h)}.
+\]
+令 $t=\ln(2\pi/h)$，则 $h=2\pi e^{-t}$，且 $h\to0^+$ 时 $t\to+\infty$。于是
+\[
+\frac1{h^\alpha\ln(2\pi/h)}
+=\frac{e^{\alpha t}}{(2\pi)^\alpha t}\longrightarrow+\infty.
+\]
+因此，不存在常数 $L>0$ 使 $|f(h)-f(0+)|\leq Lh^\alpha$ 对所有充分小的 $h>0$ 成立。任意正指数的 H\"older 条件均不成立，故不能应用这里的 Dini--Lipschitz 判别法。
+
+\item 因为
+\[
+|f(x)|=\left|x\cos\frac\pi{2x}\right|\leq|x|,
+\]
+所以 $f(x)\to0=f(0)$，从而 $f(0+)=f(0-)=0$。对于 $h>0$，
+\[
+|f(h)-f(0+)|\leq h,
+\qquad |f(-h)-f(0-)|\leq h.
+\]
+取 $L=1$、$\alpha=1$，即得原点处的 H\"older 条件，故满足 Dini--Lipschitz 判别法条件。
+
+再验证它不满足原点附近的分段单调条件。取
+\[
+x_n=\frac1{2n},\qquad
+f(x_n)=\frac{(-1)^n}{2n}.
+\]
+由于 $x_n\to0^+$，$f$ 在原点的任意右邻域内都同时取正值和负值。
+
+如果 $f$ 在某个 $(0,\eta)$ 上单调不减，固定 $u\in(0,\eta)$，令 $v\to0^+$ 且 $v<u$，由 $f(v)\leq f(u)$ 得 $0\leq f(u)$，与该区间内存在负值矛盾。若单调不增，同理得到 $0\geq f(u)$，与存在正值矛盾。因此，$f$ 在任何 $(0,\eta)$ 上都不单调。
+
+若 $f$ 在原点的某个邻域内分段单调，则由分割点只有有限个，必有一个紧邻原点右侧的区间 $(0,\eta)$，使 $f$ 在其中单调，这与上面的结论矛盾。所以它不满足上述 Dirichlet--Jordan 判别法中的分段单调条件。
+\end{enumerate}
+\end{proof}
