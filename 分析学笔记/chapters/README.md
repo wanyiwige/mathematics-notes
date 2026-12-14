@@ -204,7 +204,7 @@
 章入口：[chapter6.tex](part2/chapter6.tex)
 
 - 6.1 正交系的 Fourier 展开 — [section01.tex](part2/chapter06/section01.tex)
-- 6.2 Fourier 级数的收敛性 — [section02.tex](part2/chapter06/section02.tex)（整理至部分和的积分极限判据）
+- 6.2 Fourier 级数的收敛性 — [section02.tex](part2/chapter06/section02.tex)（含 Riemann 引理、局部化原理、Dini 条件与收敛判别法）
 
 ## 第四部分：Fourier 分析 / chapter1：Fourier级数的基本性质
 

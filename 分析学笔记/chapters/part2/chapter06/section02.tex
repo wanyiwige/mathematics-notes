@@ -1,5 +1,5 @@
 % !TEX root = ../../../main.tex
-% 本节目前整理至用户图片中的积分极限判据。
+% 来源：用户提供的第十六章笔记图片（2026-12-10、2026-12-14）。
 \section{Fourier 级数的收敛性}
 
 设 $f$ 是周期为 $2\pi$ 的实值函数，在 $[-\pi,\pi]$ 上 Riemann 可积。它的 Fourier 级数的第 $m$ 个部分和为
@@ -15,7 +15,7 @@ S_m(x)
 &=\frac1\pi\int_{-\pi}^{\pi}f(t)
 \left[\frac12+\sum_{n=1}^{m}\cos n(t-x)\right]\,\dd t.
 \end{align*}
-由命题~\ref{prop:p1-finite-cosine-sum} 的有限余弦和公式，
+由第一部分第 2.2 节的有限余弦和公式，
 \[
 \frac12+\sum_{n=1}^{m}\cos n\theta
 =\frac{\sin\frac{2m+1}{2}\theta}{2\sin\frac\theta2}
@@ -75,3 +75,303 @@ S_m(x)-\sigma(x)
 \lim_{m\to\infty}\int_0^\pi\varphi_\sigma(u,x)
 \frac{\sin\frac{2m+1}{2}u}{2\sin\frac u2}\,\dd u=0.
 \]
+
+\subsection*{Riemann 引理}
+以下所说的可积，仍指 Riemann 可积；对于有瑕点的函数，绝对可积指相应的反常积分绝对收敛，并假定仅有有限个瑕点，在避开瑕点的闭子区间上 Riemann 可积。
+
+\begin{lemma}[Riemann 引理]\label{lem:p2-fourier-riemann}
+设 $\psi$ 在 $[a,b]$ 上可积或绝对可积，则
+\[
+\lim_{p\to+\infty}\int_a^b\psi(x)\sin px\,\dd x
+=\lim_{p\to+\infty}\int_a^b\psi(x)\cos px\,\dd x=0.
+\]
+\end{lemma}
+\begin{proof}
+先设 $\psi$ 在 $[a,b]$ 上 Riemann 可积。任给 $\varepsilon>0$，由可积的 Darboux 判据，存在分割
+\[
+a=x_0<x_1<\cdots<x_N=b,
+\]
+使得记
+\[
+M_k=\sup_{[x_{k-1},x_k]}\psi,
+\qquad m_k=\inf_{[x_{k-1},x_k]}\psi
+\]
+后，有
+\[
+\sum_{k=1}^N(M_k-m_k)(x_k-x_{k-1})<\varepsilon.
+\]
+在每个小区间上减去常数 $m_k$，得到
+\begin{align*}
+\left|\int_a^b\psi(x)\sin px\,\dd x\right|
+&\leq\sum_{k=1}^N\int_{x_{k-1}}^{x_k}|\psi(x)-m_k|\,\dd x
++\sum_{k=1}^N|m_k|\left|\int_{x_{k-1}}^{x_k}\sin px\,\dd x\right|\\
+&\leq\sum_{k=1}^N(M_k-m_k)(x_k-x_{k-1})
++\frac2p\sum_{k=1}^N|m_k|\\
+&<\varepsilon+\frac2p\sum_{k=1}^N|m_k|.
+\end{align*}
+分割已经固定，故当 $p$ 充分大时，最后一项小于 $\varepsilon$，从而原积分的绝对值小于 $2\varepsilon$，正弦情形得证。
+
+对于余弦，只需在同一分割上利用
+\[
+\left|\int_{x_{k-1}}^{x_k}\cos px\,\dd x\right|
+=\frac{|\sin px_k-\sin px_{k-1}|}{p}\leq\frac2p.
+\]
+其余估计完全相同，也得到极限为 $0$。
+
+再设 $\psi$ 绝对可积。先考虑仅在 $b$ 处可能有瑕点的情形。由绝对收敛的 Cauchy 准则，存在 $\eta>0$，使
+\[
+\int_{b-\eta}^b|\psi(x)|\,\dd x<\varepsilon.
+\]
+在 $[a,b-\eta]$ 上应用已经证明的情形，当 $p$ 充分大时，
+\begin{align*}
+\left|\int_a^b\psi(x)\sin px\,\dd x\right|
+&\leq\left|\int_a^{b-\eta}\psi(x)\sin px\,\dd x\right|
++\int_{b-\eta}^b|\psi(x)|\,\dd x\\
+&<2\varepsilon.
+\end{align*}
+对于有限个瑕点，分别在它们附近截去小区间，使这些区间上 $|\psi|$ 的积分之和小于 $\varepsilon$；余下的是有限个闭区间，在各闭区间上应用前面的结论即可。余弦情形也用相同的截断与估计，故引理成立。
+\end{proof}
+
+\subsection*{局部化原理与 Dini 条件}
+以下也允许周期函数 $f$ 在一周期内绝对可积。此时 Fourier 系数和部分和的积分表示仍然成立，因为所乘的三角函数及有限三角和都有界，相应积分绝对收敛。
+
+\begin{proposition}[局部化原理]\label{prop:p2-fourier-localization}
+设 $f$ 是 $2\pi$ 周期的可积或绝对可积函数。对于固定的 $x$、实数 $\sigma(x)$ 和任意 $0<\delta<\pi$，有
+\[
+S_m(x)-\sigma(x)
+=\frac1\pi\int_0^\delta\frac{\varphi_\sigma(u,x)}{u}
+\sin\left(m+\frac12\right)u\,\dd u+o(1)
+\quad(m\to\infty).
+\]
+因此，Fourier 级数在点 $x$ 的收敛性及其收敛值，只取决于 $f$ 在 $x$ 的任意小邻域内的取值。
+\end{proposition}
+\begin{proof}
+将部分和的积分表示在 $\delta$ 处分开：
+\begin{align*}
+S_m(x)
+&=\frac1\pi\int_0^\delta\frac{f(x+u)+f(x-u)}{2\sin(u/2)}
+\sin\left(m+\frac12\right)u\,\dd u\\
+&\quad+\frac1\pi\int_\delta^\pi\frac{f(x+u)+f(x-u)}{2\sin(u/2)}
+\sin\left(m+\frac12\right)u\,\dd u.
+\end{align*}
+当 $\delta\leq u\leq\pi$ 时，$\sin(u/2)\geq\sin(\delta/2)>0$。所以第二个积分中正弦因子以外的函数可积或绝对可积，由 Riemann 引理，该积分趋于 $0$。
+
+对 $S_m(x)-\sigma(x)$ 的积分表示作同样的分割，得到
+\[
+S_m(x)-\sigma(x)
+=\frac1\pi\int_0^\delta\frac{\varphi_\sigma(u,x)}{2\sin(u/2)}
+\sin\left(m+\frac12\right)u\,\dd u+o(1).
+\]
+令
+\[
+g(u)=\begin{cases}
+\dfrac1{2\sin(u/2)}-\dfrac1u,&0<u\leq\delta,\\[4pt]
+0,&u=0.
+\end{cases}
+\]
+由 Taylor 公式，
+\[
+2\sin\frac u2=u-\frac{u^3}{24}+o(u^3),
+\qquad
+g(u)=\frac{u-2\sin(u/2)}{2u\sin(u/2)}\longrightarrow0.
+\]
+故 $g$ 在 $[0,\delta]$ 上连续且有界，$\varphi_\sigma(u,x)g(u)$ 可积或绝对可积。再用 Riemann 引理，
+\[
+\int_0^\delta\varphi_\sigma(u,x)g(u)
+\sin\left(m+\frac12\right)u\,\dd u\longrightarrow0,
+\]
+便得到所述公式。这里含 $1/u$ 的积分在原点也有意义，因为对固定的 $m$，$\sin((m+1/2)u)/u$ 可连续延拓到 $u=0$。
+
+特别地，若两个函数在 $x$ 的某个邻域内相同，则它们部分和的差趋于 $0$。因此，一个级数在 $x$ 收敛当且仅当另一个也收敛，且收敛值相同。
+\end{proof}
+
+\begin{corollary}[Dini 条件]\label{cor:p2-fourier-dini}
+在局部化原理的条件下，若存在 $0<\delta<\pi$，使
+\[
+\int_0^\delta\frac{|\varphi_\sigma(u,x)|}{u}\,\dd u<+\infty,
+\]
+则 $f$ 的 Fourier 级数在点 $x$ 收敛于 $\sigma(x)$。上面的绝对可积条件称为点 $x$ 处相对于 $\sigma(x)$ 的 Dini 条件。
+\end{corollary}
+\begin{proof}
+将 Riemann 引理应用于绝对可积的函数 $\varphi_\sigma(u,x)/u$，得到
+\[
+\lim_{m\to\infty}\int_0^\delta\frac{\varphi_\sigma(u,x)}u
+\sin\left(m+\frac12\right)u\,\dd u=0.
+\]
+再由局部化原理，$S_m(x)\to\sigma(x)$。
+\end{proof}
+
+若左右极限 $f(x+)$、$f(x-)$ 都存在且有限，则
+\[
+\lim_{u\to0^+}\varphi_\sigma(u,x)=f(x+)+f(x-)-2\sigma(x).
+\]
+若此极限不为 $0$，则存在 $c>0$ 与 $\eta>0$，使 $0<u<\eta$ 时 $|\varphi_\sigma(u,x)|\geq c$，从而
+\[
+\int_0^\eta\frac{|\varphi_\sigma(u,x)|}{u}\,\dd u
+\geq c\int_0^\eta\frac{\dd u}{u}=+\infty.
+\]
+因此，在左右极限存在的前提下，Dini 条件要求
+\[
+\sigma(x)=\frac{f(x+)+f(x-)}2.
+\]
+在连续点，这个值就是 $f(x)$；在第一类间断点，这个值是左右极限的平均值。仅有 $\varphi_\sigma(u,x)\to0$ 还不能保证 Dini 条件成立。
+
+\subsection*{收敛判别法}
+\begin{definition}[分段单调]
+设 $f$ 在 $[a,b]$ 或 $(a,b)$ 上有定义。如果存在有限分割
+\[
+a=x_0<x_1<\cdots<x_N=b,
+\]
+使 $f$ 在每个开区间 $(x_{j-1},x_j)$ 上都是单调函数，则称 $f$ 在该区间上分段单调。
+\end{definition}
+
+\begin{definition}[H\"older 条件]
+设 $f(x+)$、$f(x-)$ 存在且有限。若对充分小的 $\delta>0$，存在常数 $L>0$ 和 $\alpha\in(0,1]$，使
+\[
+|f(x+u)-f(x+)|\leq Lu^\alpha,
+\qquad |f(x-u)-f(x-)|\leq Lu^\alpha
+\quad(0<u\leq\delta),
+\]
+则称 $f$ 在点 $x$ 处满足指数为 $\alpha$ 的 H\"older 条件。当 $\alpha=1$ 时，也称为 Lipschitz 条件。
+\end{definition}
+
+\begin{lemma}[Dirichlet 引理]\label{lem:p2-fourier-dirichlet}
+设 $\psi$ 在 $[0,\delta]$ 上单调，则右极限 $\psi(0+)$ 存在且有限，并且
+\[
+\lim_{p\to+\infty}\int_0^\delta
+\frac{\psi(u)-\psi(0+)}u\sin pu\,\dd u=0.
+\]
+等价地，
+\[
+\lim_{p\to+\infty}\int_0^\delta\psi(u)\frac{\sin pu}{u}\,\dd u
+=\frac\pi2\psi(0+).
+\]
+若 $\psi$ 在 $(0,\delta)$ 上分段单调且有界，以上结论仍然成立。
+\end{lemma}
+\begin{proof}
+单调函数在闭区间上有界，所以 $\psi(0+)$ 存在且有限。不能直接对 $[\psi(u)-\psi(0+)]/u$ 应用 Riemann 引理，因为它在原点附近未必绝对可积。
+
+先注意到，前面已证明的 Dirichlet 积分
+\[
+\int_0^{+\infty}\frac{\sin t}{t}\,\dd t=\frac\pi2
+\]
+收敛。因此，它的截断积分有界，存在 $M>0$，使对任意 $0\leq A\leq B$ 都有
+\[
+\left|\int_A^B\frac{\sin t}{t}\,\dd t\right|\leq M.
+\]
+任给 $\varepsilon>0$，由右极限的定义，存在 $0<\eta<\delta$，使
+\[
+|\psi(u)-\psi(0+)|<\varepsilon\quad(0<u\leq\eta).
+\]
+将积分写为
+\begin{align*}
+\int_0^\delta\frac{\psi(u)-\psi(0+)}u\sin pu\,\dd u
+&=\int_0^\eta[\psi(u)-\psi(0+)]\frac{\sin pu}u\,\dd u\\
+&\quad+\int_\eta^\delta\frac{\psi(u)-\psi(0+)}u\sin pu\,\dd u\\
+&=:I_1(p)+I_2(p).
+\end{align*}
+在 $[\eta,\delta]$ 上，$[\psi(u)-\psi(0+)]/u$ 有界且可积。由 Riemann 引理，当 $p$ 充分大时，$|I_2(p)|<\varepsilon$。
+
+令 $q(u)=\psi(u)-\psi(0+)$（$u>0$），并补定义 $q(0)=0$。若 $\psi$ 单调不减，则 $q$ 非负且单调不减；若 $\psi$ 单调不增，则 $-q$ 非负且单调不减。对 $q$ 或 $-q$ 应用积分第二中值定理，存在 $\xi\in[0,\eta]$，使
+\begin{align*}
+|I_1(p)|
+&=|q(\eta)|\left|\int_\xi^\eta\frac{\sin pu}u\,\dd u\right|\\
+&=|q(\eta)|\left|\int_{p\xi}^{p\eta}\frac{\sin t}t\,\dd t\right|\\
+&\leq M\varepsilon.
+\end{align*}
+这里 $\sin pu/u$ 在 $u=0$ 处按极限 $p$ 补定义，故第二中值定理适用。综上，当 $p$ 充分大时，
+\[
+\left|\int_0^\delta\frac{\psi(u)-\psi(0+)}u\sin pu\,\dd u\right|
+\leq(M+1)\varepsilon,
+\]
+第一个极限得证。
+
+又由变量代换 $t=pu$ 及 Dirichlet 积分，
+\[
+\int_0^\delta\frac{\sin pu}u\,\dd u
+=\int_0^{p\delta}\frac{\sin t}t\,\dd t\longrightarrow\frac\pi2.
+\]
+将 $\psi(u)$ 分解为 $\psi(u)-\psi(0+)+\psi(0+)$，即得第二种表达式；反过来从第二种表达式减去常数项，也得到第一个极限。
+
+最后，若 $\psi$ 分段单调且有界，可取 $0<\delta_0<\delta$，使它在 $(0,\delta_0]$ 上单调。其有限右极限存在，补定义 $\psi(0)=\psi(0+)$ 后，对 $[0,\delta_0]$ 应用已经证明的结论。在 $[\delta_0,\delta]$ 上，分段单调有界函数可积，除以 $u$ 后仍可积，再由 Riemann 引理，该部分积分趋于 $0$。因此结论仍然成立。
+\end{proof}
+
+\begin{theorem}[Fourier 级数的收敛判别法]
+设 $f$ 是 $2\pi$ 周期的可积或绝对可积函数。若满足以下条件之一：
+\begin{enumerate}
+\item \textup{Dirichlet--Jordan 判别法：}存在 $\delta>0$，使 $f$ 在 $(x-\delta,x+\delta)$ 上分段单调且有界；
+\item \textup{Dini--Lipschitz 判别法：}$f(x+)$、$f(x-)$ 存在且有限，并且 $f$ 在点 $x$ 处满足某个指数 $\alpha\in(0,1]$ 的 H\"older 条件。
+\end{enumerate}
+则 $f$ 的 Fourier 级数在点 $x$ 收敛于
+\[
+\frac{f(x+)+f(x-)}2.
+\]
+特别地，若 $f$ 在 $x$ 连续，则收敛于 $f(x)$。
+\end{theorem}
+\begin{proof}
+取充分小的 $0<\delta<\pi$，并记
+\[
+\sigma(x)=\frac{f(x+)+f(x-)}2.
+\]
+在条件 (1) 下，有限分割保证 $f$ 在 $x$ 的左侧和右侧各有一个单调区间，加上有界性，左右极限均存在且有限。在条件 (2) 下，左右极限的存在性已包含在假设中。
+\begin{enumerate}
+\item 函数 $u\mapsto f(x+u)$、$u\mapsto f(x-u)$ 在 $(0,\delta)$ 上分段单调且有界。分别应用 Dirichlet 引理，得到
+\begin{align*}
+\lim_{p\to+\infty}\int_0^\delta
+\frac{f(x+u)-f(x+)}u\sin pu\,\dd u&=0,\\
+\lim_{p\to+\infty}\int_0^\delta
+\frac{f(x-u)-f(x-)}u\sin pu\,\dd u&=0.
+\end{align*}
+两式相加，并利用
+\[
+\varphi_\sigma(u,x)
+=[f(x+u)-f(x+)]+[f(x-u)-f(x-)],
+\]
+可知
+\[
+\lim_{p\to+\infty}\int_0^\delta
+\frac{\varphi_\sigma(u,x)}u\sin pu\,\dd u=0.
+\]
+令 $p=m+\frac12$，由局部化原理得 $S_m(x)\to\sigma(x)$。
+\item 由 H\"older 条件，对于 $0<u\leq\delta$，
+\begin{align*}
+\frac{|\varphi_\sigma(u,x)|}u
+&\leq\frac{|f(x+u)-f(x+)|+|f(x-u)-f(x-)|}u\\
+&\leq2Lu^{\alpha-1}.
+\end{align*}
+因为 $\alpha>0$，
+\[
+\int_0^\delta 2Lu^{\alpha-1}\,\dd u
+=\frac{2L\delta^\alpha}{\alpha}<+\infty.
+\]
+所以 Dini 条件成立，由推论~\ref{cor:p2-fourier-dini}，$S_m(x)\to\sigma(x)$。
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[单侧导数条件]
+设 $f$ 是 $2\pi$ 周期的可积或绝对可积函数，在点 $x$ 的左右极限存在且有限。若以下两个极限都存在且有限：
+\[
+\lim_{h\to0^+}\frac{f(x+h)-f(x+)}h,
+\qquad
+\lim_{h\to0^+}\frac{f(x-h)-f(x-)}h,
+\]
+则 $f$ 的 Fourier 级数在点 $x$ 收敛于 $[f(x+)+f(x-)]/2$。
+特别地，若通常的两个单侧导数 $f'_+(x)$、$f'_-(x)$ 都存在且有限，则 Fourier 级数在 $x$ 收敛于 $f(x)$。
+\end{corollary}
+\begin{proof}
+记两个极限为 $d_+$、$d_-$。由极限的定义，当 $h>0$ 充分小时，
+\[
+|f(x+h)-f(x+)|\leq(|d_+|+1)h,
+\qquad
+|f(x-h)-f(x-)|\leq(|d_-|+1)h.
+\]
+取 $L=\max\{|d_+|+1,|d_-|+1\}$，便得到指数 $\alpha=1$ 的 H\"older 条件，应用收敛判别法即可。
+
+若通常的两个单侧导数都存在且有限，则
+\[
+f(x+h)-f(x)
+=h\,\frac{f(x+h)-f(x)}h\longrightarrow0
+\quad(h\to0^+),
+\]
+左侧也有相同的结论，故 $f(x+)=f(x-)=f(x)$，收敛值就是 $f(x)$。
+\end{proof}
