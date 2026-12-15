@@ -1,0 +1,257 @@
+[
+  {
+    "example": 1,
+    "matrix": [
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "solution": "Matrix([[x_0*exp(-t)], [y_0*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 2,
+    "matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "solution": "Matrix([[x_0*exp(t)], [y_0*exp(t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 3,
+    "matrix": [
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "solution": "Matrix([[x_0*exp(-t)], [y_0*exp(-2*t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 4,
+    "matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "solution": "Matrix([[x_0*exp(t)], [y_0*exp(2*t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 5,
+    "matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "solution": "Matrix([[x_0*exp(t)], [y_0*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 6,
+    "matrix": [
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "solution": "Matrix([[(t*y_0 + x_0)*exp(-t)], [y_0*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 7,
+    "matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "solution": "Matrix([[(t*y_0 + x_0)*exp(t)], [y_0*exp(t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 8,
+    "matrix": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "solution": "Matrix([[(x_0*cos(t) + y_0*sin(t))*exp(-t)], [(-x_0*sin(t) + y_0*cos(t))*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 9,
+    "matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "solution": "Matrix([[(x_0*cos(t) + y_0*sin(t))*exp(t)], [(-x_0*sin(t) + y_0*cos(t))*exp(t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 10,
+    "matrix": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "solution": "Matrix([[x_0*cos(t) + y_0*sin(t)], [-x_0*sin(t) + y_0*cos(t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 11,
+    "matrix": [
+      [
+        -2,
+        1
+      ],
+      [
+        -2,
+        1
+      ]
+    ],
+    "solution": "Matrix([[-x_0 + 2*x_0*exp(-t) + y_0 - y_0*exp(-t)], [-2*x_0 + 2*x_0*exp(-t) + 2*y_0 - y_0*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 12,
+    "matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "solution": "Matrix([[x_0*(2*exp(3*t) + 1)/3 - y_0*(1 - exp(3*t))/3], [2*x_0*(exp(3*t) - 1)/3 + y_0*(exp(3*t) + 2)/3]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 13,
+    "matrix": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "solution": "Matrix([[t*y_0 - x_0*(t - 1)], [-t*x_0 + y_0*(t + 1)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 14,
+    "matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "solution": "Matrix([[x_0], [(-x_0*(1 - exp(t)) + y_0)*exp(-t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 15,
+    "matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "solution": "Matrix([[x_0], [x_0*(exp(t) - 1) + y_0*exp(t)]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 16,
+    "matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "solution": "Matrix([[x_0], [t*x_0 + y_0]])",
+    "residual_and_initial_value": "passed"
+  },
+  {
+    "example": 17,
+    "matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "solution": "Matrix([[x_0], [y_0]])",
+    "residual_and_initial_value": "passed"
+  }
+]

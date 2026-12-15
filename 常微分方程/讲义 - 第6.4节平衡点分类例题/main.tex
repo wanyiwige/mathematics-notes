@@ -1,0 +1,207 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\allowdisplaybreaks
+\setlength{\parskip}{.5em}
+\title{第6.4节平面平衡点分类例题讲义}\author{}\date{2026年12月15日}
+\begin{document}\maketitle
+依据原版笔记《常微分方程》第6.4节“平面平衡点分析”编排，例题为本讲义新配。按三种实标准形、各稳定性分支及奇线情形分别配题。记 $T=\operatorname{tr}A,D=\det A,\Delta=T^2-4D$，特征方程为 $\lambda^2-T\lambda+D=0$。重根时还需区分纯量矩阵和只有一个特征方向的矩阵。
+
+稳定指足够小的初始扰动以后始终保持小；渐近稳定还要求附近解趋向所考察的平衡点。奇线是由平衡点组成的直线，趋向奇线上的某点不等于趋向预先指定的点。以下均为线性系统；非线性系统的线性化为中心或含零根时，不能直接照搬其稳定性。
+\tableofcontents
+
+\clearpage\section{I.1 稳定星形结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- x,\\y^\prime=- y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-1 & 0\\0 & -1\end{matrix}\right],\qquad \lambda^{2} + 2 \lambda + 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$-1$（2）。
+两式分别分离变量。每条非零轨道沿过原点的射线趋向原点；各方向均为特征方向。范数等于初始范数乘 $e^{-t}$，故渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} e^{- t},\\y(t)&=y_{0} e^{- t}.\end{aligned}\]
+\input{phase1}
+\clearpage\section{I.1 不稳定星形结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=x,\\y^\prime=y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}1 & 0\\0 & 1\end{matrix}\right],\qquad \lambda^{2} - 2 \lambda + 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$1$（2）。
+两式分别分离变量。非零轨道沿射线向外，范数等于初始范数乘 $e^t$，故不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} e^{t},\\y(t)&=y_{0} e^{t}.\end{aligned}\]
+\input{phase2}
+\clearpage\section{I.2 稳定两向结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- x,\\y^\prime=- 2 y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-1 & 0\\0 & -2\end{matrix}\right],\qquad \lambda^{2} + 3 \lambda + 2=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$-1$（1），$-2$（1）。
+分别分离变量求解，再消去时间得 $y=Cx^2$，另保留纵轴。非轴轨道趋近原点时 $y/x\to0$，切于慢方向横轴。两分量指数衰减，故渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} e^{- t},\\y(t)&=y_{0} e^{- 2 t}.\end{aligned}\]
+\input{phase3}
+\clearpage\section{I.2 不稳定两向结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=x,\\y^\prime=2 y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}1 & 0\\0 & 2\end{matrix}\right],\qquad \lambda^{2} - 3 \lambda + 2=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$1$（1），$2$（1）。
+消去时间得 $y=Cx^2$，另保留纵轴。轨道形状与上一例相同，箭头相反。向原点追溯时切于慢方向横轴；非零解向外，故不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} e^{t},\\y(t)&=y_{0} e^{2 t}.\end{aligned}\]
+\input{phase4}
+\clearpage\section{I.3 鞍点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=x,\\y^\prime=- y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}1 & 0\\0 & -1\end{matrix}\right],\qquad \lambda^{2} - 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$1$（1），$-1$（1）。
+将两分量相乘得 $xy=C$，另分别保留两轴。纵轴上解趋零，横轴上非零解增长，任意小邻域均含增长解，故不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} e^{t},\\y(t)&=y_{0} e^{- t}.\end{aligned}\]
+\input{phase5}
+\clearpage\section{II 稳定单向结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- x + y,\\y^\prime=- y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-1 & 1\\0 & -1\end{matrix}\right],\qquad \lambda^{2} + 2 \lambda + 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$-1$（2）。
+先由第二式得 $y=y_0e^{-t}$，再令 $x=c(t)e^{-t}$，代回第一式得 $c^\prime=y_0$。积分得 $c=x_0+y_0t$。只有横轴一个特征方向；$y_0\ne0$ 时 $x/y=x_0/y_0+t$，轨道在原点切于横轴。$e^{-t}$ 和 $te^{-t}$ 均趋零且有界，故渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=\left(t y_{0} + x_{0}\right) e^{- t},\\y(t)&=y_{0} e^{- t}.\end{aligned}\]
+\input{phase6}
+\clearpage\section{II 不稳定单向结点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=x + y,\\y^\prime=y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}1 & 1\\0 & 1\end{matrix}\right],\qquad \lambda^{2} - 2 \lambda + 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$1$（2）。
+先由第二式得 $y=y_0e^t$，再令 $x=c(t)e^t$，代入得 $c^\prime=y_0$。只有横轴一个特征方向；沿横轴的非零解指数增长，故不稳定。非轴轨道向原点追溯时切于横轴。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=\left(t y_{0} + x_{0}\right) e^{t},\\y(t)&=y_{0} e^{t}.\end{aligned}\]
+\input{phase7}
+\clearpage\section{III 稳定焦点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- x + y,\\y^\prime=- x - y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-1 & 1\\-1 & -1\end{matrix}\right],\qquad \lambda^{2} + 2 \lambda + 2=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$-1 - i$（1），$-1 + i$（1）。
+令 $x=r\cos\theta,y=r\sin\theta$。计算 $rr^\prime=xx^\prime+yy^\prime=-r^2$ 和 $r^2\theta^\prime=xy^\prime-yx^\prime=-r^2$，得 $r=r_0e^{-t},\theta=\theta_0-t$。顺时针旋入，渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=\left(x_{0} \cos{\left(t \right)} + y_{0} \sin{\left(t \right)}\right) e^{- t},\\y(t)&=\left(- x_{0} \sin{\left(t \right)} + y_{0} \cos{\left(t \right)}\right) e^{- t}.\end{aligned}\]
+\input{phase8}
+\clearpage\section{III 不稳定焦点}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=x + y,\\y^\prime=- x + y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}1 & 1\\-1 & 1\end{matrix}\right],\qquad \lambda^{2} - 2 \lambda + 2=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$1 - i$（1），$1 + i$（1）。
+极坐标计算给 $rr^\prime=r^2$、$r^2\theta^\prime=-r^2$，故 $r=r_0e^t,\theta=\theta_0-t$。顺时针旋出，原点不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=\left(x_{0} \cos{\left(t \right)} + y_{0} \sin{\left(t \right)}\right) e^{t},\\y(t)&=\left(- x_{0} \sin{\left(t \right)} + y_{0} \cos{\left(t \right)}\right) e^{t}.\end{aligned}\]
+\input{phase9}
+\clearpage\section{III 中心}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=y,\\y^\prime=- x.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}0 & 1\\-1 & 0\end{matrix}\right],\qquad \lambda^{2} + 1=0.\]
+$\det A\ne0$，由 $Az=0$ 知唯一平衡点为原点。
+特征根（括号内为代数重数）为：$- i$（1），$i$（1）。
+计算 $(x^2+y^2)^\prime=2xy-2yx=0$，非零轨道是圆，顺时针运动。距离保持不变，取 $\delta=\varepsilon$ 即证稳定；非零解不趋原点，故不渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0} \cos{\left(t \right)} + y_{0} \sin{\left(t \right)},\\y(t)&=- x_{0} \sin{\left(t \right)} + y_{0} \cos{\left(t \right)}.\end{aligned}\]
+\input{phase10}
+\clearpage\section{奇线：第一行非零，另一根负}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- 2 x + y,\\y^\prime=- 2 x + y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-2 & 1\\-2 & 1\end{matrix}\right],\qquad \lambda^{2} + \lambda=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}\frac{1}{2}\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$-1$（1），$0$（1）。
+两式相减得 $w=y-x=y_0-x_0$ 恒定。代入第一式得 $x^\prime=-x+w$，用常数变易法得 $x=w+(x_0-w)e^{-t}$，再令 $y=x+w$。轨道沿 $y=x+w$ 趋向 $(w,2w)$。奇线上每点稳定但不渐近稳定：通解对初值的系数有界，且附近其他平衡点不会趋向指定点。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=- x_{0} + 2 x_{0} e^{- t} + y_{0} - y_{0} e^{- t},\\y(t)&=- 2 x_{0} + 2 x_{0} e^{- t} + 2 y_{0} - y_{0} e^{- t}.\end{aligned}\]
+\input{phase11}
+\clearpage\section{奇线：第一行非零，另一根正}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=2 x + y,\\y^\prime=2 x + y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}2 & 1\\2 & 1\end{matrix}\right],\qquad \lambda^{2} - 3 \lambda=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}- \frac{1}{2}\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$3$（1），$0$（1）。
+令 $w=y-x$，得到 $w^\prime=0,x^\prime=3x+w$。常数变易给 $x=-w/3+(x_0+w/3)e^{3t}$，再取 $y=x+w$。非平衡轨道远离奇线；任意小的正特征方向扰动都会增长，每个平衡点不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=\frac{x_{0} \left(2 e^{3 t} + 1\right)}{3} - \frac{y_{0} \left(1 - e^{3 t}\right)}{3},\\y(t)&=\frac{2 x_{0} \left(e^{3 t} - 1\right)}{3} + \frac{y_{0} \left(e^{3 t} + 2\right)}{3}.\end{aligned}\]
+\input{phase12}
+\clearpage\section{奇线：第一行非零，双零根}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=- x + y,\\y^\prime=- x + y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}-1 & 1\\-1 & 1\end{matrix}\right],\qquad \lambda^{2}=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}1\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$0$（2）。
+令 $w=y-x$，得到 $w^\prime=0$，两坐标导数均等于 $w$。积分得 $x=x_0+wt,y=y_0+wt$。轨道平行于奇线，$w>0$ 向右上，$w<0$ 向左下。任意小扰动使 $w\ne0$ 即有线性漂移，故奇线上每点不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=t y_{0} - x_{0} \left(t - 1\right),\\y(t)&=- t x_{0} + y_{0} \left(t + 1\right).\end{aligned}\]
+\input{phase13}
+\clearpage\section{奇线：第一行全零，d负}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=0,\\y^\prime=x - y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}0 & 0\\1 & -1\end{matrix}\right],\qquad \lambda^{2} + \lambda=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}1\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$0$（1），$-1$（1）。
+先得 $x=x_0$，再解 $y^\prime+y=x_0$，得到 $y=x_0+(y_0-x_0)e^{-t}$。竖直轨道趋向 $(x_0,x_0)$。每个平衡点稳定但不渐近稳定，后者可由附近还有其他平衡点直接看出。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0},\\y(t)&=\left(- x_{0} \left(1 - e^{t}\right) + y_{0}\right) e^{- t}.\end{aligned}\]
+\input{phase14}
+\clearpage\section{奇线：第一行全零，d正}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=0,\\y^\prime=x + y.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}0 & 0\\1 & 1\end{matrix}\right],\qquad \lambda^{2} - \lambda=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}-1\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$0$（1），$1$（1）。
+先得 $x=x_0$，再解 $y^\prime-y=x_0$，得到 $y=-x_0+(y_0+x_0)e^t$。竖直轨道远离奇线。保持横坐标不变而微扰纵坐标，误差按 $e^t$ 增长，所以每个平衡点不稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0},\\y(t)&=x_{0} \left(e^{t} - 1\right) + y_{0} e^{t}.\end{aligned}\]
+\input{phase15}
+\clearpage\section{奇线：第一行全零，d零}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=0,\\y^\prime=x.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}0 & 0\\1 & 0\end{matrix}\right],\qquad \lambda^{2}=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}0\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$0$（2）。
+先得 $x=x_0$，再积分 $y^\prime=x_0$，得到 $y=y_0+x_0t$。右半平面向上，左半平面向下。任意小的横向扰动造成纵向线性漂移，奇线上每点不稳定。本例补全原笔记此组中 $d=0$ 的边界。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0},\\y(t)&=t x_{0} + y_{0}.\end{aligned}\]
+\input{phase16}
+\clearpage\section{零矩阵}
+\textbf{例题}\quad 求平衡点与通解，判断类型和稳定性，并画相图。
+\[\begin{cases}x^\prime=0,\\y^\prime=0.\end{cases}\]
+\textbf{解}\quad 系数矩阵与特征方程为
+\[A=\left[\begin{matrix}0 & 0\\0 & 0\end{matrix}\right],\qquad \lambda^{2}=0.\]
+平衡点集合为 $\ker A$；解线性方程 $Az=0$ 得
+\[\{C_{1}\left[\begin{matrix}1\\0\end{matrix}\right]+C_{2}\left[\begin{matrix}0\\1\end{matrix}\right]:C_j\in\mathbb R\}.\]
+特征根（括号内为代数重数）为：$0$（2）。
+两导数都为零，所有解为常值，每一点都是平衡点。距离保持不变，每点稳定；但附近其他常值解不趋向指定点，故不渐近稳定。
+以 $(x(0),y(0))=(x_0,y_0)$ 表示积分常数，通解为
+\[\begin{aligned}x(t)&=x_{0},\\y(t)&=y_{0}.\end{aligned}\]
+\input{phase17}
+\end{document}
