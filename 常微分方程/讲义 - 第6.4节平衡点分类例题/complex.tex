@@ -1,0 +1,195 @@
+\clearpage
+\section{综合例题：平移后沿斜方向进出的鞍点}
+\textbf{例题18}\quad 分析系统
+\[
+x'=x+2y+1,\qquad y'=2x+y-1,
+\]
+求通解，画出分界轨道，并说明哪些初值的解趋向平衡点。
+
+\textbf{解}\quad 平衡方程为 $x+2y=-1,2x+y=1$，消元得 $E=(1,-1)$。令 $X=x-1,Y=y+1$，则
+\[
+\binom{X'}{Y'}=A\binom XY,\qquad A=\begin{pmatrix}1&2\\2&1\end{pmatrix}.
+\]
+特征方程和特征方向分别为
+\[
+(\lambda-1)^2-4=(\lambda-3)(\lambda+1)=0,
+\qquad v_1=(1,1)^T,\ v_2=(1,-1)^T.
+\]
+令 $X=u+v,Y=u-v$。将两式相加、相减，得到
+\[
+u'=3u,\qquad v'=-v.
+\]
+因此原系统的通解为
+\[
+\begin{aligned}
+x&=1+C_1e^{3t}+C_2e^{-t},\\
+y&=-1+C_1e^{3t}-C_2e^{-t}.
+\end{aligned}
+\]
+若 $C_1=0$，则解趋向 $E$；若 $C_1\ne0$，增长项使解离开任意有界邻域。因此恰好在直线 $x+y=0$ 上的初值趋向 $E$。直线 $y=x-2$ 是另一条分界轨道所在直线，箭头远离 $E$。
+
+在 $uv\ne0$ 的各个象限内，消去时间得 $uv^3=C$。将标准坐标中的相图按 $X=u+v,Y=u-v$ 变回，即得原图。注意稳定方向是斜直线，不是原坐标轴。平衡点为不稳定鞍点。
+\input{complex-phase18}
+
+\clearpage\section{综合例题：非三角矩阵的二重根}
+\textbf{例题19}\quad 判断系统
+\[
+x'=-3x+y+1,\qquad y'=-x-y+3
+\]
+的平衡点类型，求通解并确定唯一特征方向。
+
+\textbf{解}\quad 联立 $-3x+y+1=0,-x-y+3=0$，得 $E=(1,2)$。令 $X=x-1,Y=y-2$，则
+\[
+A=\begin{pmatrix}-3&1\\-1&-1\end{pmatrix},\qquad
+\det(\lambda I-A)=(\lambda+3)(\lambda+1)+1=(\lambda+2)^2.
+\]
+仅知道二重根还不能区分星形结点和单向结点。继续解
+\[
+(A+2I)\binom ab=\binom{-a+b}{-a+b}=0,
+\]
+得 $b=a$，特征空间只有一维，故为单向结点。
+
+取 $u=X,v=Y-X$，直接代入得
+\[
+u'=-2u+v,\qquad v'=-2v.
+\]
+先解 $v=C_2e^{-2t}$，再令 $u=c(t)e^{-2t}$，得到 $c'=C_2$，从而
+\[
+\begin{aligned}
+x&=1+e^{-2t}(C_1+C_2t),\\
+y&=2+e^{-2t}[C_1+C_2(t+1)].
+\end{aligned}
+\]
+$e^{-2t}$ 和 $te^{-2t}$ 均趋零且在正半轴有界，所以平衡点渐近稳定。若 $C_2\ne0$，则 $v/u\to0$，故所有非特征直线轨道接近 $E$ 时切于 $Y=X$，即 $y=x+1$。
+\input{complex-phase19}
+
+\clearpage\section{综合例题：原坐标中的椭圆螺旋}
+\textbf{例题20}\quad 分析系统
+\[
+x'=y+1,\qquad y'=-4x-2y+6,
+\]
+求平衡点、旋转方向和描述收缩速度的二次型。
+
+\textbf{解}\quad 平衡点为 $E=(2,-1)$。令 $X=x-2,Y=y+1$，得 $X'=Y,Y'=-4X-2Y$。于是
+\[
+A=\begin{pmatrix}0&1\\-4&-2\end{pmatrix},\quad
+\lambda^2+2\lambda+4=0,\quad\lambda=-1\pm\sqrt3\,i.
+\]
+为了将旋转与收缩分开，令
+\[
+u=X,\qquad v=\frac{X+Y}{\sqrt3}.
+\]
+由 $Y=\sqrt3v-u$，逐项计算得
+\[
+u'=-u+\sqrt3v,\qquad v'=-\sqrt3u-v.
+\]
+故在 $(u,v)$ 坐标下 $r'=-r,\theta'=-\sqrt3$。若 $u(0)=a,v(0)=b$，则
+\[
+\begin{aligned}
+u&=e^{-t}(a\cos\sqrt3t+b\sin\sqrt3t),\\
+v&=e^{-t}(-a\sin\sqrt3t+b\cos\sqrt3t),\\
+x&=2+u,\qquad y=-1+\sqrt3v-u.
+\end{aligned}
+\]
+二次型
+\[
+Q=X^2+\frac{(X+Y)^2}{3}=u^2+v^2
+\]
+满足 $Q'=-2Q$，所以 $Q(t)=Q(0)e^{-2t}$。该正定二次型控制到平衡点的距离，故 $E$ 渐近稳定。在原坐标中，等值线是椭圆，轨道为椭圆形螺旋。
+
+在 $X>0,Y=0$ 处，向量为 $(0,-4X)$，指向下方；故原坐标中也是顺时针旋转。不能只依据虚部的正负判断原图方向，还应核对所用坐标变换的定向。
+\input{complex-phase20}
+
+\clearpage\section{综合例题：一个参数引起结点、奇线与鞍点变化}
+\textbf{例题21}\quad 对所有实参数 $a$ 分类讨论
+\[
+x'=ax+y,\qquad y'=-y.
+\]
+
+\textbf{解}\quad $A=\begin{pmatrix}a&1\\0&-1\end{pmatrix}$，特征根是 $a,-1$。先分离变量解出 $y=y_0e^{-t}$。
+
+当 $a\ne-1$ 时，令 $u=x+y/(a+1)$。直接求导得 $u'=au$，故
+\[
+x=\left(x_0+\frac{y_0}{a+1}\right)e^{at}-\frac{y_0}{a+1}e^{-t},
+\qquad y=y_0e^{-t}.
+\]
+当 $a=-1$ 时不能使用含 $a+1$ 的表达式，应重新常数变易，得
+\[
+x=e^{-t}(x_0+y_0t),\qquad y=y_0e^{-t}.
+\]
+按参数分别判断：
+\begin{enumerate}
+\item $a<0,a\ne-1$：原点是唯一平衡点，两个负异根给渐近稳定两向结点。特征直线为 $y=0$ 和 $x+y/(a+1)=0$。慢方向由 $|a|$ 与1的大小决定。
+\item $a=-1$：特征根重合，但矩阵不是纯量矩阵，只有横轴一个特征方向，故为渐近稳定单向结点。
+\item $a=0$：平衡方程给 $y=0$，整条横轴为奇线。此时
+\[
+x=x_0+y_0(1-e^{-t}),\qquad y=y_0e^{-t},
+\]
+每条轨道趋向 $(x_0+y_0,0)$。各平衡点稳定但不渐近稳定。
+\item $a>0$：两根异号，原点为不稳定鞍点。只有 $x_0+y_0/(a+1)=0$ 的初值沿负根方向趋零。
+\end{enumerate}
+重根参数 $a=-1$ 与零根参数 $a=0$ 承担不同作用，分类中均不可遗漏。
+
+\clearpage\section{综合例题：非线性系统有三个平衡点}
+\textbf{例题22}\quad 求系统
+\[
+x'=y,\qquad y'=x-x^3-y
+\]
+的所有平衡点，判断其局部类型与稳定性。
+
+\textbf{解}\quad 由 $y=0,x(1-x^2)=0$，得到
+\[
+E_0=(0,0),\qquad E_+=(1,0),\qquad E_-=(-1,0).
+\]
+Jacobian 为
+\[
+J(x,y)=\begin{pmatrix}0&1\\1-3x^2&-1\end{pmatrix}.
+\]
+在原点，特征方程为 $\lambda^2+\lambda-1=0$，两根为 $(-1\pm\sqrt5)/2$，异号。因此原点是双曲鞍点，不稳定。特征向量可分别取 $(1,\lambda_\pm)^T$；原系统的局部稳定与不稳定轨道在原点分别切于这些方向，但通常不再是直线。
+
+在 $E_+$ 与 $E_-$ 处，线性部分相同：
+\[
+J(E_\pm)=\begin{pmatrix}0&1\\-2&-1\end{pmatrix},
+\qquad\lambda=\frac{-1\pm i\sqrt7}{2}.
+\]
+以任一平衡点为原点，令 $X=x-x_*,Y=y$。非线性项展开为
+\[
+X'=Y,\qquad Y'=-2X-Y-3x_*X^2-X^3,\qquad x_*=\pm1.
+\]
+余项至少二阶，故与线性近似判据的条件相符。两点均为渐近稳定焦点。在 $X>0,Y=0$ 且 $X$ 足够小时，$Y'<0$，局部旋转方向为顺时针。
+
+这里的相图判断是各平衡点附近的局部结论；不能据此断定任意初值最终趋向哪一个焦点，也不能将线性系统通解当作原非线性系统的精确通解。
+
+\clearpage\section{综合例题：同一线性中心对应三种稳定性}
+\textbf{例题23}\quad 对参数 $k\in\mathbb R$，讨论原点的稳定性：
+\[
+x'=-y+kx(x^2+y^2),\qquad y'=x+ky(x^2+y^2).
+\]
+
+\textbf{解}\quad 若 $r^2=x^2+y^2>0$，平衡方程的系数矩阵行列式为 $k^2r^4+1>0$，不可能有非零平衡点，故唯一平衡点为原点。各参数下的Jacobian都为
+\[
+J(0,0)=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad\lambda=\pm i.
+\]
+线性化不能完成判断。对原方程直接引入极坐标：
+\[
+\begin{aligned}
+rr'&=xx'+yy'=kr^4,\\
+r^2\theta'&=xy'-yx'=r^2.
+\end{aligned}
+\]
+因此 $r'=kr^3,\theta'=1$。当 $r_0>0$ 时分离变量积分：
+\[
+-\frac1{2r^2}=-\frac1{2r_0^2}+kt,
+\qquad r(t)=\frac{r_0}{\sqrt{1-2kr_0^2t}}.
+\]
+原点零解需另行保留。分类如下：
+\begin{enumerate}
+\item $k<0$：$r(t)$ 单调下降并趋零，且 $r(t)\le r_0$，同时得到稳定性与吸引性，故渐近稳定。非零轨道逆时针旋入。
+\item $k=0$：$r=r_0$，轨道为圆，原点稳定但不渐近稳定，即中心。
+\item $k>0$：给定固定半径 $\varepsilon>r_0$，解在
+\[
+t_\varepsilon=\frac{r_0^{-2}-\varepsilon^{-2}}{2k}>0
+\]
+到达该半径，且此时早于分母为零的时刻。任意小初始扰动均可离开固定邻域，故原点不稳定；轨道逆时针旋出。
+\end{enumerate}
+这三种原系统具有完全相同的线性部分，说明不能将“线性化为中心”直接写成“原系统为中心”。这里的结论由极坐标下的原方程得到。
