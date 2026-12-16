@@ -301,7 +301,7 @@ X_1+\cdots+X_n\sim P(\lambda_1+\cdots+\lambda_n).
 \end{proof}
 \end{example}
 
-\begin{mytheorem}{独立正态随机变量的线性组合}{normal-linear-combination}
+\begin{mytheorem}{独立正态随机变量的线性组合}{normal-linear-combination-ch5}
 设 $X_1,\ldots,X_n$ 相互独立，且 $X_j\sim N(\mu_j,\sigma_j^2)$。对任意实常数 $a_1,\ldots,a_n,b$，
 \[
 \sum_{j=1}^na_jX_j+b
@@ -431,3 +431,398 @@ P(X_1\leq x_1,\ldots,X_n\leq x_n)
 \end{align*}
 这就是各分量相互独立的分布函数判据。
 \end{proof}
+
+\section{多元正态分布}
+
+\subsection*{多元正态分布的定义}
+
+\begin{mydefinition}{多元正态分布}{multivariate-normal}
+设 $Z_1,\ldots,Z_n$ 相互独立，且均服从 $N(0,1)$。取实常数 $a_{ij}$ 和 $\mu_i$，令
+\[
+X_i=\sum_{j=1}^na_{ij}Z_j+\mu_i,\qquad i=1,\ldots,m.
+\]
+称 $X=(X_1,\ldots,X_m)^{\mathsf T}$ 服从\textbf{$m$ 元正态分布}或\textbf{$m$ 维正态分布}。
+
+记 $Z=(Z_1,\ldots,Z_n)^{\mathsf T}$，$A=(a_{ij})_{m\times n}$，$\mu=(\mu_1,\ldots,\mu_m)^{\mathsf T}$，则
+\[
+X=AZ+\mu.
+\]
+令 $\Sigma=AA^{\mathsf T}$，记作 $X\sim N(\mu,\Sigma)$。
+\end{mydefinition}
+
+\textbf{注：}\quad 不要求 $A$ 为方阵或可逆矩阵。$\Sigma$ 总是实对称半正定矩阵；当它奇异时，定义仍然适用，包括某些分量为常数的情形。
+
+\begin{proposition}{多元正态分布的期望与协方差矩阵}{multivariate-normal-parameters}
+若 $X\sim N(\mu,\Sigma)$，则 $EX=\mu$，且 $X$ 的协方差矩阵为 $\Sigma$。
+\end{proposition}
+
+\begin{proof}
+由 $EZ_j=0$，对每个 $i$，
+\[
+EX_i=\sum_{p=1}^na_{ip}EZ_p+\mu_i=\mu_i.
+\]
+又因为 $\operatorname{Cov}(Z_p,Z_q)$ 在 $p=q$ 时为 $1$，其余情形为 $0$，所以
+\begin{align*}
+\operatorname{Cov}(X_i,X_j)
+&=\sum_{p=1}^n\sum_{q=1}^na_{ip}a_{jq}\operatorname{Cov}(Z_p,Z_q)\\
+&=\sum_{p=1}^na_{ip}a_{jp}
+=(AA^{\mathsf T})_{ij}.
+\end{align*}
+因此 $\operatorname{Cov}(X)=AA^{\mathsf T}=\Sigma$。
+\end{proof}
+
+\begin{proposition}{多元正态分布的边缘分布}{multivariate-normal-marginals}
+若 $X\sim N(\mu,\Sigma)$，则
+\begin{enumerate}
+\item 任取 $k$ 个不同的分量，其组成的随机向量仍服从 $k$ 元正态分布，期望向量和协方差矩阵分别为 $\mu$ 的相应子向量和 $\Sigma$ 的相应主子矩阵；
+\item 对每个 $i$，$X_i\sim N(\mu_i,\Sigma_{ii})$，其中 $\Sigma_{ii}=\sum_{j=1}^na_{ij}^2$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item 从 $X=AZ+\mu$ 中选取相应的行，得到 $X_I=A_IZ+\mu_I$。这仍是独立标准正态变量的仿射组合，协方差矩阵为 $A_IA_I^{\mathsf T}$，其各元素正是 $\Sigma$ 的相应元素。
+\item 由 $X_i=\sum_{j=1}^na_{ij}Z_j+\mu_i$ 及独立正态变量的线性组合公式，得到所述分布。所有 $a_{ij}$ 均为零时，按退化正态分布的约定理解。
+\end{enumerate}
+\end{proof}
+
+\begin{mytheorem}{多元正态分布的特征函数}{multivariate-normal-characteristic}
+若 $X\sim N(\mu,\Sigma)$，则对每个 $t\in\mathbb R^m$，
+\[
+\varphi_X(t)=\exp\left(i\langle\mu,t\rangle-\frac12t^{\mathsf T}\Sigma t\right).
+\]
+\end{mytheorem}
+
+\begin{proof}
+由 $X=AZ+\mu$，
+\[
+t^{\mathsf T}X=(A^{\mathsf T}t)^{\mathsf T}Z+t^{\mathsf T}\mu
+\]
+是独立标准正态变量的线性组合。因此它服从一维正态分布，且
+\begin{align*}
+E(t^{\mathsf T}X)&=t^{\mathsf T}\mu=\langle\mu,t\rangle,\\
+\operatorname{Var}(t^{\mathsf T}X)
+&=\sum_{i=1}^m\sum_{j=1}^mt_it_j\operatorname{Cov}(X_i,X_j)
+=t^{\mathsf T}\Sigma t.
+\end{align*}
+将一维正态分布的特征函数在 $1$ 处取值，得
+\[
+\varphi_X(t)=E(e^{it^{\mathsf T}X})
+=\exp\left(i\langle\mu,t\rangle-\frac12t^{\mathsf T}\Sigma t\right).
+\]
+\end{proof}
+
+\textbf{注：}\quad 由联合特征函数的唯一性，$\mu,\Sigma$ 唯一确定多元正态分布；因此即使表示矩阵 $A$ 不同，只要 $AA^{\mathsf T}$ 相同，所得分布仍相同。
+
+\begin{mycorollary}{多元正态分布的线性组合判据}{multivariate-normal-linear-criterion}
+随机向量 $X=(X_1,\ldots,X_m)^{\mathsf T}$ 服从多元正态分布，当且仅当对每个非零 $t\in\mathbb R^m$，$t^{\mathsf T}X$ 均服从一维正态分布，允许方差为零的退化正态分布。
+\end{mycorollary}
+
+\begin{proof}
+必要性已由上一定理的证明得到。
+
+充分性：令 $t$ 依次为各坐标单位向量，可知每个 $X_j$ 均为正态变量，故各分量二阶矩有限。于是可以定义 $\mu=EX$ 和协方差矩阵 $\Sigma$。对任意 $t\ne0$，由假设及期望、方差的计算公式，
+\[
+t^{\mathsf T}X\sim N(t^{\mathsf T}\mu,t^{\mathsf T}\Sigma t).
+\]
+所以 $\varphi_X(t)=\exp(it^{\mathsf T}\mu-t^{\mathsf T}\Sigma t/2)$；在 $t=0$ 时等式也成立。
+
+% 补足由半正定协方差矩阵构造正态向量的步骤。
+由于 $\Sigma$ 对称半正定，正交对角化给出
+\[
+\Sigma=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_m)Q^{\mathsf T},
+\qquad \lambda_j\geq0.
+\]
+取 $B=Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_m})$，则 $BB^{\mathsf T}=\Sigma$。令 $W$ 的各分量独立且均服从 $N(0,1)$，则 $BW+\mu$ 服从 $N(\mu,\Sigma)$，其特征函数与 $X$ 相同。由唯一性定理，$X$ 与该正态向量同分布，充分性得证。
+\end{proof}
+
+\begin{example}[正态边缘不能保证联合正态]
+\label{ex:normal-marginals-sign}
+设 $X,Y$ 独立且均服从 $N(0,1)$，令
+\[
+Z=\begin{cases}
+|Y|,&X\geq0,\\
+-|Y|,&X<0.
+\end{cases}
+\]
+则 $Z\sim N(0,1)$，但 $(Y,Z)$ 不服从二维正态分布。
+\begin{proof}
+\begin{enumerate}
+\item 记 $\Phi$ 为标准正态分布函数。由 $X,Y$ 独立，且 $P(X\geq0)=P(X<0)=1/2$，
+\[
+P(Z\leq t)=\frac12P(|Y|\leq t)+\frac12P(-|Y|\leq t).
+\]
+当 $t\geq0$ 时，
+\[
+P(Z\leq t)=\frac12[\Phi(t)-\Phi(-t)+1]=\Phi(t).
+\]
+当 $t<0$ 时，第一项为零，且
+\[
+P(Z\leq t)=\frac12[P(Y\leq t)+P(Y\geq-t)]
+=\Phi(t).
+\]
+故 $Z\sim N(0,1)$。
+\item 如果 $(Y,Z)$ 联合正态，则 $Y+Z$ 也应服从一维正态分布。但
+\begin{align*}
+P(Y+Z=0)
+&=P(X\geq0,Y\leq0)+P(X<0,Y\geq0)\\
+&=\frac14+\frac14=\frac12.
+\end{align*}
+非退化正态变量在单点的概率为零；退化正态变量在任一单点的概率只能为零或一。因此 $Y+Z$ 不可能服从任何一维正态分布，产生矛盾。
+\end{enumerate}
+\end{proof}
+\end{example}
+
+\begin{mytheorem}{多元正态分布的密度}{multivariate-normal-density}
+设 $X\sim N(\mu,\Sigma)$ 为 $m$ 维正态向量。$X$ 有 $\mathbb R^m$ 上的联合密度，当且仅当 $\Sigma$ 正定；此时密度为
+\[
+f_X(x)=\frac1{(2\pi)^{m/2}(\det\Sigma)^{1/2}}
+\exp\left[-\frac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)\right],
+\qquad x\in\mathbb R^m.
+\]
+\end{mytheorem}
+
+\begin{proof}
+若 $\Sigma$ 正定，由正交对角化可取可逆的 $m$ 阶方阵 $B$，使 $BB^{\mathsf T}=\Sigma$。由特征函数的唯一性，$X$ 与 $BW+\mu$ 同分布，其中 $W$ 的各分量独立且服从 $N(0,1)$。
+
+$W$ 的联合密度是
+\[
+f_W(w)=(2\pi)^{-m/2}\exp\left(-\frac12w^{\mathsf T}w\right).
+\]
+对变换 $x=Bw+\mu$，其逆变换为 $w=B^{-1}(x-\mu)$。因此
+\begin{align*}
+f_X(x)
+&=(2\pi)^{-m/2}\exp\left[-\frac12(x-\mu)^{\mathsf T}
+(B^{-1})^{\mathsf T}B^{-1}(x-\mu)\right]|\det B|^{-1}\\
+&=\frac1{(2\pi)^{m/2}(\det\Sigma)^{1/2}}
+\exp\left[-\frac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)\right],
+\end{align*}
+这里用到 $(B^{-1})^{\mathsf T}B^{-1}=(BB^{\mathsf T})^{-1}$ 和 $|\det B|=(\det\Sigma)^{1/2}$。
+
+% 补全奇异协方差矩阵下不可能有全维密度的反向证明。
+反之，若 $\Sigma$ 不正定，由其半正定性可取非零向量 $c$，使 $c^{\mathsf T}\Sigma c=0$。于是
+\[
+\operatorname{Var}(c^{\mathsf T}X)=0,
+\qquad P(c^{\mathsf T}X=c^{\mathsf T}\mu)=1.
+\]
+即 $X$ 以概率一落在超平面 $H=\{x:c^{\mathsf T}x=c^{\mathsf T}\mu\}$ 上。取 $c_r\ne0$，固定其余坐标后，$H$ 在第 $r$ 个坐标上只有一个点，因此 $H$ 的 $m$ 维体积为零。若 $X$ 有联合密度，则在 $H$ 上的密度积分为零，与 $P(X\in H)=1$ 矛盾。
+\end{proof}
+
+\begin{example}[多元正态向量的仿射变换]
+设 $X\sim N(\mu,\Sigma)$ 为 $m$ 维向量，$B$ 是 $s\times m$ 实矩阵，$\beta\in\mathbb R^s$ 为常向量，则
+\[
+BX+\beta\sim N(B\mu+\beta,B\Sigma B^{\mathsf T}).
+\]
+\begin{proof}
+由 $X=AZ+\mu$，
+\[
+BX+\beta=(BA)Z+(B\mu+\beta).
+\]
+这仍是独立标准正态变量的仿射组合，其协方差矩阵为
+\[
+(BA)(BA)^{\mathsf T}=B(AA^{\mathsf T})B^{\mathsf T}=B\Sigma B^{\mathsf T}.
+\]
+由定义得到结论。
+\end{proof}
+\end{example}
+
+\subsection*{多元正态分布的独立性}
+
+\begin{mytheorem}{联合正态变量的不相关与独立}{normal-uncorrelated-independent}
+设 $X=(X_1,\ldots,X_m)^{\mathsf T}\sim N(\mu,\Sigma)$。各分量相互独立，当且仅当各分量两两不相关。
+\end{mytheorem}
+
+\begin{proof}
+必要性：正态变量二阶矩有限，独立性给出 $E(X_iX_j)=EX_iEX_j$，故 $i\ne j$ 时 $\operatorname{Cov}(X_i,X_j)=0$。
+
+充分性：若各分量两两不相关，则
+\[
+\Sigma=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2),
+\qquad \sigma_j^2=\operatorname{Var}(X_j).
+\]
+所以对任意 $t\in\mathbb R^m$，
+\begin{align*}
+\varphi_X(t)
+&=\exp\left(i\sum_{j=1}^m\mu_jt_j-\frac12\sum_{j=1}^m\sigma_j^2t_j^2\right)\\
+&=\prod_{j=1}^m\exp\left(i\mu_jt_j-\frac12\sigma_j^2t_j^2\right)
+=\prod_{j=1}^m\varphi_{X_j}(t_j).
+\end{align*}
+由联合特征函数的独立性判据，各分量相互独立。该证明也适用于某些 $\sigma_j^2=0$ 的情形。
+\end{proof}
+
+\begin{example}[独立同方差正态变量的和与差]
+若 $X,Y$ 独立且均服从 $N(0,\sigma^2)$，则 $X+Y$ 与 $X-Y$ 相互独立。
+\begin{proof}
+对任意不全为零的实数 $a,b$，
+\[
+a(X+Y)+b(X-Y)=(a+b)X+(a-b)Y
+\]
+服从一维正态分布。因此由线性组合判据，$(X+Y,X-Y)$ 联合正态。又由独立性，
+\begin{align*}
+\operatorname{Cov}(X+Y,X-Y)
+&=\operatorname{Var}(X)-\operatorname{Cov}(X,Y)
++\operatorname{Cov}(Y,X)-\operatorname{Var}(Y)\\
+&=\sigma^2-\sigma^2=0.
+\end{align*}
+由联合正态变量的不相关与独立等价，得到结论。
+\end{proof}
+\end{example}
+
+\begin{example}[多元正态向量的标准化]
+设 $X\sim N(\mu,\Sigma)$，$\Sigma$ 正定。取可逆矩阵 $B$ 使 $\Sigma=BB^{\mathsf T}$，则
+\[
+Y=B^{-1}(X-\mu)\sim N(0,I_m),
+\]
+其中 $I_m$ 为 $m$ 阶单位矩阵；$Y$ 的各分量独立且均服从 $N(0,1)$。
+\begin{proof}
+由仿射变换公式，$EY=0$，且
+\[
+\operatorname{Cov}(Y)
+=B^{-1}\Sigma(B^{-1})^{\mathsf T}
+=B^{-1}BB^{\mathsf T}(B^{-1})^{\mathsf T}=I_m.
+\]
+各边缘分布为标准正态分布；协方差矩阵的非对角元为零，故各分量相互独立。
+\end{proof}
+\end{example}
+
+\begin{example}[正态边缘下不相关但不独立的变量]
+在例~\ref{ex:normal-marginals-sign} 的构造中，$Y,Z$ 不相关，但不独立。
+\begin{proof}
+先证明不独立。由前面的计算，$P(Y+Z=0)=1/2$。若 $Y,Z$ 独立，由两者的标准正态边缘分布，应有 $Y+Z\sim N(0,2)$，从而 $P(Y+Z=0)=0$，矛盾。
+
+也可以利用 $|Y|=|Z|$ 直接证明：若 $Y,Z$ 独立，则 $|Y|,|Z|$ 独立。记 $p=P(|Y|\leq1)$，由标准正态分布知 $0<p<1$，但独立性给出
+\[
+p=P(|Y|\leq1,|Z|\leq1)=p^2,
+\]
+不可能成立。
+
+再计算协方差。因为 $E|YZ|=EY^2=1$，乘积可积；又 $EY=EZ=0$，所以
+\begin{align*}
+\operatorname{Cov}(Y,Z)
+&=E(YZ)\\
+&=E\left[Y|Y|\mathbf1_{\{X\geq0\}}
+-Y|Y|\mathbf1_{\{X<0\}}\right]\\
+&=E(Y|Y|)\,[P(X\geq0)-P(X<0)]=0.
+\end{align*}
+最后一步用到 $X,Y$ 独立以及两个事件的概率均为 $1/2$。
+\end{proof}
+\end{example}
+
+\textbf{注：}\quad 不相关与独立等价需要联合正态这一条件；仅各个边缘分布为正态分布并不足够。
+
+\subsection*{二元正态分布}
+
+\begin{mytheorem}{非退化二元正态分布的密度}{bivariate-normal-density}
+设 $(X,Y)^{\mathsf T}\sim N(\mu,\Sigma)$，$\Sigma$ 正定。记
+\[
+\mu=\begin{pmatrix}\mu_x\\\mu_y\end{pmatrix},
+\qquad
+\Sigma=\begin{pmatrix}
+\sigma_x^2&\rho\sigma_x\sigma_y\\
+\rho\sigma_x\sigma_y&\sigma_y^2
+\end{pmatrix},
+\]
+则 $\sigma_x>0$、$\sigma_y>0$、$|\rho|<1$，且联合密度为
+\begin{align*}
+f(x,y)&=\frac1{2\pi\sigma_x\sigma_y\sqrt{1-\rho^2}}\\
+&\quad{}\times\exp\left\{-\frac1{2(1-\rho^2)}
+\left[\left(\frac{x-\mu_x}{\sigma_x}\right)^2
+-\frac{2\rho(x-\mu_x)(y-\mu_y)}{\sigma_x\sigma_y}
++\left(\frac{y-\mu_y}{\sigma_y}\right)^2\right]\right\}.
+\end{align*}
+其中 $X\sim N(\mu_x,\sigma_x^2)$、$Y\sim N(\mu_y,\sigma_y^2)$，$\rho=\rho(X,Y)$ 为相关系数。也记作
+\[
+(X,Y)\sim N(\mu_x,\mu_y;\sigma_x^2,\sigma_y^2;\rho).
+\]
+\end{mytheorem}
+
+\begin{proof}
+正定性给出 $\sigma_x^2,\sigma_y^2>0$，以及
+\[
+\det\Sigma=\sigma_x^2\sigma_y^2(1-\rho^2)>0,
+\]
+故 $|\rho|<1$。由二阶矩阵求逆公式，
+\[
+\Sigma^{-1}=\frac1{\sigma_x^2\sigma_y^2(1-\rho^2)}
+\begin{pmatrix}
+\sigma_y^2&-\rho\sigma_x\sigma_y\\
+-\rho\sigma_x\sigma_y&\sigma_x^2
+\end{pmatrix}.
+\]
+将行列式、逆矩阵和 $\mu$ 代入多元正态密度公式，展开二次型即得所述密度。边缘分布由多元正态边缘性质得到，而协方差矩阵的非对角元给出 $\rho$ 正是相关系数。
+\end{proof}
+
+\begin{proposition}{二元正态分布的条件分布}{bivariate-normal-conditionals}
+设 $(X,Y)\sim N(\mu_x,\mu_y;\sigma_x^2,\sigma_y^2;\rho)$，其中 $\sigma_x,\sigma_y>0$，$|\rho|<1$。则
+\[
+X\mid Y=y\sim N\left(\mu_x+\rho\frac{\sigma_x}{\sigma_y}(y-\mu_y),
+\ \sigma_x^2(1-\rho^2)\right),
+\]
+\[
+Y\mid X=x\sim N\left(\mu_y+\rho\frac{\sigma_y}{\sigma_x}(x-\mu_x),
+\ \sigma_y^2(1-\rho^2)\right).
+\]
+\end{proposition}
+
+% 补全条件密度配方计算。
+\begin{proof}
+令 $u=(x-\mu_x)/\sigma_x$、$v=(y-\mu_y)/\sigma_y$。配方得
+\[
+u^2-2\rho uv+v^2=(u-\rho v)^2+(1-\rho^2)v^2.
+\]
+由于 $f_Y(y)=(\sqrt{2\pi}\sigma_y)^{-1}e^{-v^2/2}>0$，联合密度除以该边缘密度可得
+\begin{align*}
+f_{X\mid Y}(x\mid y)
+&=\frac{f(x,y)}{f_Y(y)}\\
+&=\frac1{\sqrt{2\pi}\sigma_x\sqrt{1-\rho^2}}
+\exp\left[-\frac{(u-\rho v)^2}{2(1-\rho^2)}\right]\\
+&=\frac1{\sqrt{2\pi\sigma_x^2(1-\rho^2)}}
+\exp\left\{-\frac{[x-\mu_x-\rho(\sigma_x/\sigma_y)(y-\mu_y)]^2}
+{2\sigma_x^2(1-\rho^2)}\right\}.
+\end{align*}
+这就是第一式的正态密度。
+
+为求另一条件密度，使用配方
+\[
+u^2-2\rho uv+v^2=(v-\rho u)^2+(1-\rho^2)u^2.
+\]
+除以 $f_X(x)=(\sqrt{2\pi}\sigma_x)^{-1}e^{-u^2/2}$ 后得到
+\[
+f_{Y\mid X}(y\mid x)=\frac1{\sqrt{2\pi\sigma_y^2(1-\rho^2)}}
+\exp\left\{-\frac{[y-\mu_y-\rho(\sigma_y/\sigma_x)(x-\mu_x)]^2}
+{2\sigma_y^2(1-\rho^2)}\right\},
+\]
+即第二式。以上给出了对每个实数条件值均有定义的条件密度版本。
+\end{proof}
+
+\begin{example}[两个相关标准正态变量较大值的期望]
+设 $(X,Y)\sim N(0,0;1,1;\rho)$，$|\rho|<1$，求 $E\max\{X,Y\}$。
+\begin{proof}
+由于 $|\max\{X,Y\}|\leq|X|+|Y|$，所求期望存在。利用恒等式
+\[
+\max\{X,Y\}=\frac{X+Y+|X-Y|}{2}
+\]
+及 $EX=EY=0$，得
+\[
+E\max\{X,Y\}=\frac12E|X-Y|.
+\]
+由联合正态性，$X-Y$ 服从一维正态分布，其期望为零，方差为
+\begin{align*}
+\operatorname{Var}(X-Y)
+&=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y)\\
+&=2(1-\rho).
+\end{align*}
+所以 $X-Y\sim N(0,2(1-\rho))$，从而
+\begin{align*}
+E|X-Y|
+&=\frac1{\sqrt{\pi(1-\rho)}}\int_0^\infty
+z\exp\left[-\frac{z^2}{4(1-\rho)}\right]\,\mathrm dz\\
+&=\frac{2(1-\rho)}{\sqrt{\pi(1-\rho)}}\int_0^\infty e^{-u}\,\mathrm du\\
+&=2\sqrt{\frac{1-\rho}{\pi}},
+\end{align*}
+其中第二步令 $u=z^2/[4(1-\rho)]$。因此
+\[
+E\max\{X,Y\}=\sqrt{\frac{1-\rho}{\pi}}.
+\]
+\end{proof}
+\end{example}
