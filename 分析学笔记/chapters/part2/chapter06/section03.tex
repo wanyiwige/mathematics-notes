@@ -1,0 +1,319 @@
+% !TEX root = ../../../main.tex
+% 来源：用户提供的 Page1.png、Page2.png（2026-12-16）。
+% 按用户要求，未写完整或省略的证明仅指向 Fourier 分析部分。
+\section{Fourier 级数的性质}
+
+\subsection*{逐项积分与逐项微分}
+\begin{theorem}[Fourier 级数的逐项积分定理]
+设 $f$ 在 $[-\pi,\pi]$ 上可积或绝对可积，其 Fourier 级数为
+\[
+f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx).
+\]
+不要求这个级数收敛。对于任意 $c,x\in[-\pi,\pi]$，都有
+\begin{align*}
+\int_c^x f(t)\,\dd t
+&=\int_c^x\frac{a_0}{2}\,\dd t
++\sum_{n=1}^{\infty}\int_c^x(a_n\cos nt+b_n\sin nt)\,\dd t\\
+&=\frac{a_0}{2}(x-c)
++\sum_{n=1}^{\infty}\left(
+a_n\frac{\sin nx-\sin nc}{n}
++b_n\frac{-\cos nx+\cos nc}{n}\right).
+\end{align*}
+\end{theorem}
+\begin{proof}
+这里只证明 $f$ 在 $[-\pi,\pi]$ 上除有限个第一类间断点外连续的情形；其余情形的证明见 Fourier 分析部分。
+
+令
+\[
+F(x)=\int_c^x\left[f(t)-\frac{a_0}{2}\right]\,\dd t.
+\]
+函数 $F$ 连续，且
+\[
+F(\pi)-F(-\pi)
+=\int_{-\pi}^{\pi}\left[f(t)-\frac{a_0}{2}\right]\,\dd t=0.
+\]
+所以可将 $F$ 作连续的 $2\pi$ 周期延拓。在 $f$ 的连续点，
+\[
+F'(x)=f(x)-\frac{a_0}{2};
+\]
+在间断点，$F$ 的左右导数也存在且有限，分别等于 $f(x\pm)-a_0/2$。由上一节的单侧导数条件，$F$ 的 Fourier 级数在每一点收敛于 $F(x)$，记为
+\[
+F(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty}(A_n\cos nx+B_n\sin nx).
+\]
+由 Euler--Fourier 公式和分部积分，对 $n\geq1$ 有
+\begin{align*}
+A_n
+&=\frac1\pi\int_{-\pi}^{\pi}F(x)\cos nx\,\dd x\\
+&=\left.\frac{F(x)\sin nx}{n\pi}\right|_{-\pi}^{\pi}
+-\frac1{n\pi}\int_{-\pi}^{\pi}\left[f(x)-\frac{a_0}{2}\right]\sin nx\,\dd x\\
+&=-\frac1{n\pi}\int_{-\pi}^{\pi}f(x)\sin nx\,\dd x
+=-\frac{b_n}{n},\\[4pt]
+B_n
+&=\frac1\pi\int_{-\pi}^{\pi}F(x)\sin nx\,\dd x\\
+&=\left.-\frac{F(x)\cos nx}{n\pi}\right|_{-\pi}^{\pi}
++\frac1{n\pi}\int_{-\pi}^{\pi}\left[f(x)-\frac{a_0}{2}\right]\cos nx\,\dd x\\
+&=\frac1{n\pi}\int_{-\pi}^{\pi}f(x)\cos nx\,\dd x
+=\frac{a_n}{n}.
+\end{align*}
+这里，第一式的边界项由 $\sin n\pi=0$ 消去；第二式的边界项由 $F(-\pi)=F(\pi)$ 消去，常数项的积分由正交性消去。因此
+\[
+F(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty}
+\left(-\frac{b_n}{n}\cos nx+\frac{a_n}{n}\sin nx\right).
+\]
+令 $x=c$，由 $F(c)=0$ 得
+\[
+0=\frac{A_0}{2}+\sum_{n=1}^{\infty}
+\left(-\frac{b_n}{n}\cos nc+\frac{a_n}{n}\sin nc\right).
+\]
+两式相减，得到
+\begin{align*}
+F(x)
+&=\sum_{n=1}^{\infty}\left(
+a_n\frac{\sin nx-\sin nc}{n}
++b_n\frac{-\cos nx+\cos nc}{n}\right)\\
+&=\sum_{n=1}^{\infty}\int_c^x(a_n\cos nt+b_n\sin nt)\,\dd t.
+\end{align*}
+再把 $F(x)$ 的定义代回，即得结论。
+\end{proof}
+
+\begin{corollary}
+三角级数
+\[
+\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)
+\]
+是某个在 $[-\pi,\pi]$ 上可积或绝对可积函数的 Fourier 级数的必要条件是
+\[
+\sum_{n=1}^{\infty}\frac{b_n}{n}\quad\text{收敛}.
+\]
+\end{corollary}
+证明见 Fourier 分析部分。
+
+\begin{theorem}[Fourier 级数的逐项微分定理]
+设 $f$ 在 $[-\pi,\pi]$ 上连续，满足 $f(-\pi)=f(\pi)$，且除有限个点外可导。若 $f'$ 在 $[-\pi,\pi]$ 上可积或绝对可积，则 $f'$ 的 Fourier 级数可由 $f$ 的 Fourier 级数逐项微分得到，即
+\[
+f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)
+\]
+蕴含
+\[
+f'(x)\sim\sum_{n=1}^{\infty}(-na_n\sin nx+nb_n\cos nx).
+\]
+有限个点处 $f'$ 可以没有定义，其取值不影响 Fourier 系数。
+\end{theorem}
+\begin{proof}
+记 $f'$ 的 Fourier 系数为 $a'_n$、$b'_n$。由条件和分部积分，
+\[
+a'_0=\frac1\pi\int_{-\pi}^{\pi}f'(x)\,\dd x
+=\frac1\pi[f(\pi)-f(-\pi)]=0.
+\]
+对于 $n\geq1$，
+\begin{align*}
+a'_n
+&=\frac1\pi\int_{-\pi}^{\pi}f'(x)\cos nx\,\dd x\\
+&=\left.\frac{f(x)\cos nx}{\pi}\right|_{-\pi}^{\pi}
++\frac n\pi\int_{-\pi}^{\pi}f(x)\sin nx\,\dd x\\
+&=nb_n,\\[4pt]
+b'_n
+&=\frac1\pi\int_{-\pi}^{\pi}f'(x)\sin nx\,\dd x\\
+&=\left.\frac{f(x)\sin nx}{\pi}\right|_{-\pi}^{\pi}
+-\frac n\pi\int_{-\pi}^{\pi}f(x)\cos nx\,\dd x\\
+&=-na_n.
+\end{align*}
+第一式的边界项由 $f(-\pi)=f(\pi)$ 消去，第二式的边界项由 $\sin n\pi=0$ 消去。因此
+\[
+f'(x)\sim\sum_{n=1}^{\infty}(-na_n\sin nx+nb_n\cos nx).
+\]
+\end{proof}
+
+\subsection*{Fourier 级数的逼近性质}
+\begin{definition}[最佳平方逼近元素]
+设 $S$ 是一个实内积空间，内积记为 $(\cdot,\cdot)$，范数为 $\|x\|=\sqrt{(x,x)}$。设 $T$ 是 $S$ 的一个 $n$ 维子空间，具有正交基 $\varphi_1,\ldots,\varphi_n$，即
+\[
+T=\operatorname{span}\{\varphi_1,\ldots,\varphi_n\}.
+\]
+对于 $x\in S$，若 $x_T\in T$ 满足
+\[
+\|x-x_T\|=\min_{y\in T}\|x-y\|,
+\]
+则称 $x_T$ 为 $x$ 在 $T$ 中的最佳平方逼近元素。
+\end{definition}
+
+\begin{lemma}\label{lem:p2-best-square-approximation}
+在上述条件下，有
+\begin{enumerate}
+\item 对任意 $x\in S$，$x$ 在 $T$ 中的最佳平方逼近元素 $x_T$ 存在且唯一；
+\item $x_T$ 为最佳平方逼近元素的充要条件是 $x-x_T\perp T$，即
+\[
+(x-x_T,\varphi_k)=0\quad(k=1,\ldots,n).
+\]
+等价地，$x_T=\sum_{k=1}^n c_k\varphi_k$ 中的系数为
+\[
+c_k=\frac{(x,\varphi_k)}{(\varphi_k,\varphi_k)}
+\quad(k=1,\ldots,n);
+\]
+\item 最佳平方逼近的余项满足
+\[
+\|x-x_T\|^2
+=\|x\|^2-\|x_T\|^2
+=\|x\|^2-\sum_{k=1}^n c_k^2\|\varphi_k\|^2.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item 令 $c_k=(x,\varphi_k)/(\varphi_k,\varphi_k)$。对于任意
+\[
+y=\sum_{k=1}^n d_k\varphi_k\in T,
+\]
+利用正交性，有
+\begin{align*}
+\|x-y\|^2
+&=\left(x-\sum_{k=1}^n d_k\varphi_k,
+x-\sum_{k=1}^n d_k\varphi_k\right)\\
+&=\|x\|^2-2\sum_{k=1}^n d_k(x,\varphi_k)
++\sum_{k=1}^n d_k^2\|\varphi_k\|^2\\
+&=\|x\|^2-2\sum_{k=1}^n c_kd_k\|\varphi_k\|^2
++\sum_{k=1}^n d_k^2\|\varphi_k\|^2\\
+&=\|x\|^2-\sum_{k=1}^n c_k^2\|\varphi_k\|^2
++\sum_{k=1}^n(c_k-d_k)^2\|\varphi_k\|^2.
+\end{align*}
+因为各 $\varphi_k\ne0$，最后一个和式非负，且当且仅当所有 $d_k=c_k$ 时等于 $0$。因此
+\[
+x_T=\sum_{k=1}^n c_k\varphi_k
+\]
+是唯一的最佳平方逼近元素。
+\item 对上述 $x_T$，由正交性，
+\begin{align*}
+(x-x_T,\varphi_k)
+&=(x,\varphi_k)-\sum_{j=1}^n c_j(\varphi_j,\varphi_k)\\
+&=(x,\varphi_k)-c_k\|\varphi_k\|^2=0.
+\end{align*}
+反过来，若 $y=\sum_{j=1}^n d_j\varphi_j\in T$ 满足 $(x-y,\varphi_k)=0$，则
+\[
+0=(x,\varphi_k)-d_k\|\varphi_k\|^2,
+\qquad
+d_k=\frac{(x,\varphi_k)}{\|\varphi_k\|^2}=c_k.
+\]
+故 $y=x_T$，为最佳平方逼近元素。
+\item 在第 (1) 项的等式中取 $d_k=c_k$，得到
+\[
+\|x-x_T\|^2=\|x\|^2-\sum_{k=1}^n c_k^2\|\varphi_k\|^2.
+\]
+又由正交性，$\|x_T\|^2=\sum_{k=1}^n c_k^2\|\varphi_k\|^2$，即得所述余项公式。
+\end{enumerate}
+\end{proof}
+
+设 $S$ 为 $[-\pi,\pi]$ 上 Riemann 可积或平方可积的实函数所组成的空间。这里平方可积指
+\[
+\int_{-\pi}^{\pi}f^2(x)\,\dd x<+\infty,
+\]
+也允许绝对收敛的反常积分。为使内积正定，将满足 $\displaystyle\int_{-\pi}^{\pi}[f(x)-g(x)]^2\,\dd x=0$ 的函数视为同一元素。在 $S$ 上取内积和范数
+\[
+(f,g)=\frac1\pi\int_{-\pi}^{\pi}f(x)g(x)\,\dd x,
+\qquad
+\|f\|=\sqrt{(f,f)}.
+\]
+记 $T$ 为所有次数不超过 $n$ 的三角多项式组成的子空间：
+\[
+T=\operatorname{span}\{1,\cos x,\sin x,\ldots,\cos nx,\sin nx\}.
+\]
+由三角函数系的正交性，
+\[
+\|1\|^2=2,
+\qquad
+\|\cos kx\|^2=\|\sin kx\|^2=1
+\quad(k=1,\ldots,n).
+\]
+由 Euler--Fourier 公式，
+\begin{align*}
+(f,1)&=a_0,\\
+(f,\cos kx)&=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos kx\,\dd x=a_k,\\
+(f,\sin kx)&=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin kx\,\dd x=b_k
+\quad(k=1,\ldots,n).
+\end{align*}
+
+\begin{theorem}[Fourier 级数的平方逼近性质]\label{thm:p2-fourier-best-approximation}
+设 $f$ 在 $[-\pi,\pi]$ 上可积或平方可积，则 $f$ 在上述子空间 $T$ 中的最佳平方逼近元素是其 Fourier 级数的部分和
+\[
+S_n(x)=\frac{a_0}{2}+\sum_{k=1}^n(a_k\cos kx+b_k\sin kx).
+\]
+逼近的余项为
+\[
+\|f-S_n\|^2
+=\frac1\pi\int_{-\pi}^{\pi}f^2(x)\,\dd x
+-\left[\frac{a_0^2}{2}+\sum_{k=1}^n(a_k^2+b_k^2)\right].
+\]
+\end{theorem}
+\begin{proof}
+将上面的正交关系、范数和内积值代入引理~\ref{lem:p2-best-square-approximation}，最佳平方逼近元素的系数依次为
+\[
+\frac{(f,1)}{\|1\|^2}=\frac{a_0}{2},
+\qquad
+\frac{(f,\cos kx)}{\|\cos kx\|^2}=a_k,
+\qquad
+\frac{(f,\sin kx)}{\|\sin kx\|^2}=b_k.
+\]
+因此它就是 $S_n$，且
+\[
+\|S_n\|^2=\frac{a_0^2}{2}+\sum_{k=1}^n(a_k^2+b_k^2).
+\]
+再应用余项公式 $\|f-S_n\|^2=\|f\|^2-\|S_n\|^2$，即得结论。
+\end{proof}
+
+\begin{corollary}[Bessel 不等式]
+设 $f$ 在 $[-\pi,\pi]$ 上可积或平方可积，则其 Fourier 系数满足
+\[
+\frac{a_0^2}{2}+\sum_{k=1}^{\infty}(a_k^2+b_k^2)
+\leq\frac1\pi\int_{-\pi}^{\pi}f^2(x)\,\dd x.
+\]
+\end{corollary}
+\begin{proof}
+由 $\|f-S_n\|^2\geq0$，对于每个 $n$ 都有
+\[
+\frac{a_0^2}{2}+\sum_{k=1}^n(a_k^2+b_k^2)
+\leq\frac1\pi\int_{-\pi}^{\pi}f^2(x)\,\dd x.
+\]
+左端关于 $n$ 单调不减且有界，令 $n\to\infty$ 即得不等式。
+\end{proof}
+
+\begin{theorem}[Parseval 等式]\label{thm:p2-fourier-parseval}
+设 $f$ 在 $[-\pi,\pi]$ 上可积或平方可积，则
+\[
+\frac{a_0^2}{2}+\sum_{k=1}^{\infty}(a_k^2+b_k^2)
+=\frac1\pi\int_{-\pi}^{\pi}f^2(x)\,\dd x.
+\]
+\end{theorem}
+证明见 Fourier 分析部分。
+
+\begin{definition}[平方收敛]
+设 $f$ 为一个固定的函数。若函数序列 $\{\psi_n\}$ 满足
+\[
+\lim_{n\to\infty}\|f-\psi_n\|^2=0,
+\]
+则称 $\{\psi_n\}$ 按范数 $\|\cdot\|$ 平方收敛于 $f$，简称平方收敛于 $f$。
+\end{definition}
+
+\begin{corollary}[Fourier 级数的平方收敛性质]
+设 $f$ 在 $[-\pi,\pi]$ 上可积或平方可积，则 $f$ 的 Fourier 级数的部分和序列 $\{S_n\}$ 平方收敛于 $f$。
+\end{corollary}
+\begin{proof}
+由平方逼近的余项公式和 Parseval 等式，
+\begin{align*}
+\lim_{n\to\infty}\|f-S_n\|^2
+&=\frac1\pi\int_{-\pi}^{\pi}f^2(x)\,\dd x
+-\left[\frac{a_0^2}{2}+\sum_{k=1}^{\infty}(a_k^2+b_k^2)\right]\\
+&=0.
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Weierstrass 第二逼近定理]
+对于任意 $2\pi$ 周期的连续函数 $f$，都存在三角多项式序列
+\[
+\psi_n(x)=\frac{A_{0,n}}2+
+\sum_{k=1}^n(A_{k,n}\cos kx+B_{k,n}\sin kx),
+\]
+使得 $\{\psi_n\}$ 一致收敛于 $f$，即
+\[
+\lim_{n\to\infty}\sup_{x\in[-\pi,\pi]}|\psi_n(x)-f(x)|=0.
+\]
+\end{theorem}
+证明见 Fourier 分析部分。

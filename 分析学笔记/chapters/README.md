@@ -205,6 +205,7 @@
 
 - 6.1 正交系的 Fourier 展开 — [section01.tex](part2/chapter06/section01.tex)
 - 6.2 Fourier 级数的收敛性 — [section02.tex](part2/chapter06/section02.tex)（含 Riemann 引理、局部化原理、Dini 条件与收敛判别法）
+- 6.3 Fourier 级数的性质 — [section03.tex](part2/chapter06/section03.tex)（逐项积分与微分、平方逼近、Bessel 不等式、Parseval 等式与平方收敛）
 
 ## 第四部分：Fourier 分析 / chapter1：Fourier级数的基本性质
 
