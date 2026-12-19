@@ -306,3 +306,290 @@ K(\alpha_1,\ldots,\alpha_s)\subseteq E.
 \paragraph{复习提示}
 
 代数性、可分性的传递性不能直接用于正规性。
+
+\subsection{习题22：有限域上的不可约多项式计数}
+
+\label{ex:7:22}
+
+\paragraph{题目}
+
+设$F_p=\Z/(p)$，$p$为素数，$f(x)\in F_p[x]$为一个$n$（$n\ge1$）次不可约多项式，$P_n(x)$表示$F_p[x]$中首项系数为$1$的$n$次不可约多项式全体的乘积。证明：
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)\mid(x^{p^m}-x)$当且仅当$n\mid m$；
+\item $(x^{p^n}-x)\mid(x^{p^m}-x)$当且仅当$n\mid m$；
+\item $x^{p^n}-x=\prod\limits_{d\mid n}P_d(x)$；
+\item $P_n(x)=\prod\limits_{d\mid n}(x^{p^d}-x)^{\mu(n/d)}$，其中$\mu(n)$为默比乌斯函数；
+\item $F_p$上$n$次不可约多项式（互不相伴）的个数等于
+\[
+N_n=\frac1n\sum_{d\mid n}\mu\left(\frac nd\right)p^d.
+\]
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+用弗罗贝尼乌斯轨道判定根的次数，再对因子乘积及次数作默比乌斯反演。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\noteref{c7frobenius}；\noteref{c7cyclotomic}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+先证明一个所需事实。设$\alpha$为$n$次不可约多项式的根，则$F_p(\alpha)$有$p^n$个元素，因而$\alpha^{p^n}=\alpha$。记$\alpha,\alpha^p,\alpha^{p^2},\ldots$的最小正周期为$d$，则$d\mid n$。轨道多项式
+\[
+g(X)=\prod_{j=0}^{d-1}(X-\alpha^{p^j})
+\]
+的系数被弗罗贝尼乌斯映射固定；满足$c^p=c$的元素恰为$F_p$中元素（$X^p-X$已有$p$个根），故$g\in F_p[X]$。极小多项式整除$g$，所以$n\le d$，结合$d\mid n$得$d=n$。
+\begin{enumerate}[label=(\roman*)]
+\item $f\mid X^{p^m}-X$等价于$\alpha^{p^m}=\alpha$，也就是上述轨道的周期$n$整除$m$。
+\item $X^{p^n}-X$的根集为$p^n$元域，且导数为$-1$，所有根均为单根。若$n\mid m$，迭代弗罗贝尼乌斯映射可知每个根也满足$X^{p^m}-X$，故整除成立。
+
+反之，取$p^n$元域乘法群的生成元$\gamma$，它生成整个域，故在$F_p$上的次数为$n$。若整除成立，则$\gamma^{p^m}=\gamma$，由(i)得$n\mid m$。
+\item 由(i)，$X^{p^n}-X$的首一不可约因子恰为次数$d\mid n$的全部首一不可约多项式。又其导数为$-1$，每个因子只出现一次，故
+\[
+X^{p^n}-X=\prod_{d\mid n}P_d(X).
+\]
+\item 定义$\mu(1)=1$；若正整数$a$含素数平方因子，令$\mu(a)=0$；若$a$为$k$个不同素数之积，令$\mu(a)=(-1)^k$。由素因子子集求和，
+\[
+\sum_{d\mid a}\mu(d)=
+\begin{cases}1,&a=1,\\0,&a>1.\end{cases}
+\]
+将(iii)代入题目右边，在有理函数域$F_p(X)$中计算：
+\begin{align*}
+\prod_{d\mid n}(X^{p^d}-X)^{\mu(n/d)}
+&=\prod_{d\mid n}\prod_{e\mid d}P_e(X)^{\mu(n/d)}\\
+&=\prod_{e\mid n}P_e(X)^{\sum_{e\mid d\mid n}\mu(n/d)}
+=P_n(X).
+\end{align*}
+这也说明右边的分母最终约去，所得确为多项式。
+\item 每个互不相伴类有唯一的首一代表，故$\deg P_d=dN_d$。对(iii)取次数得$p^n=\sum_{d\mid n}dN_d$。乘以$\mu(n/d)$再对$d\mid n$求和，利用(iv)的除数和恒等式，得
+\begin{align*}
+\sum_{d\mid n}\mu(n/d)p^d
+&=\sum_{e\mid n}eN_e\sum_{e\mid d\mid n}\mu(n/d)\\
+&=nN_n.
+\end{align*}
+除以$n$即得所求公式。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+乘积反演在有理函数域中进行；计数反演在整数中进行。
+
+\subsection{习题23：一族特征2多项式的可约性}
+
+\label{ex:7:23}
+
+\paragraph{题目}
+
+证明$x^{2^n}+x+1$当$n\le2$时在$F_2$上不可约，当$n>2$时可约。
+
+\paragraph{考点与思路}
+
+低次逐项排除因子，高次利用根所在有限域的次数上界。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}；\exref{7}{22}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+题中$n$取正整数；若允许$n=0$，多项式为1，不属于不可约多项式。
+
+当$n=1$时，$X^2+X+1$在$F_2$上无根，故不可约。当$n=2$时，$X^4+X+1$也无根。如果它可约，只能分成两个不可约二次式。$F_2$上唯一的首一不可约二次式为$X^2+X+1$：无根要求常数项为1，代入1又要求一次项系数为1。在模此二次式的商域中，$\alpha^3=1$，因而
+\[
+\alpha^4+\alpha+1=\alpha+\alpha+1=1\ne0.
+\]
+所以二次式也不整除，四次式不可约。
+
+当$n>2$时，取$f_n=X^{2^n}+X+1$的任一根$\alpha$。在特征2中，
+\begin{align*}
+\alpha^{2^n}&=\alpha+1,\\
+\alpha^{2^{2n}}&=(\alpha+1)^{2^n}=\alpha^{2^n}+1=\alpha.
+\end{align*}
+故$\alpha$属于$2^{2n}$元域，其在$F_2$上的次数至多为$2n$。由于$n>2$时$2n<2^n=\deg f_n$，$\alpha$的极小多项式是$f_n$的真因子，$f_n$可约。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+这里根所在域的元素个数为$2^{2n}$，扩张次数才是$2n$。
+
+\subsection{习题24：有限域中的两平方和}
+
+\label{ex:7:24}
+
+\paragraph{题目}
+
+证明有限域的每个元素可表成两个元素的平方和。
+
+\paragraph{考点与思路}
+
+特征2时用平方映射；奇特征时比较两个集合的大小。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7finitefield}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+设域有$q$个元素。若特征为2，平方映射为有限域上的单射，故满射。任一$a$可写为$b^2=b^2+0^2$。
+
+若特征不为2，非零平方恰有$(q-1)/2$个：$x^2=y^2$当且仅当$x=\pm y$，且非零时两解不同。令$S$为包含0的平方元集合，则$|S|=(q+1)/2$。
+
+对任意$a$，集合$a-S$也有$(q+1)/2$个元素。因此$|S|+|a-S|=q+1>q$，两个集合必相交。取$s=a-t$，其中$s,t\in S$，写$s=b^2,t=c^2$，即得$a=b^2+c^2$。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+计数时必须将0也包括在平方集合中。
+
+\subsection{习题32：分圆多项式的三个恒等式}
+
+\label{ex:7:32}
+
+\paragraph{题目}
+
+利用$\S6$的公式，证明分圆多项式$\Phi_n$有如下性质：
+\begin{enumerate}[label=(\roman*)]
+\item 设$n=p_1^{r_1}\cdots p_s^{r_s}$，$p_i$为不同素数，$r_i\ge1$，则
+\[
+\Phi_n(x)=\Phi_{p_1\cdots p_s}\left(x^{p_1^{r_1-1}\cdots p_s^{r_s-1}}\right);
+\]
+\item 设$n$为奇数，则$\Phi_{2n}(x)=\Phi_n(-x)$；
+\item 设$p$为素数且$p\nmid n$，则$\Phi_{pn}(x)=\Phi_n(x^p)/\Phi_n(x)$。
+\end{enumerate}
+
+\paragraph{考点与思路}
+
+使用原笔记的默比乌斯乘积公式；第二问单独保留并说明$n=1$的例外。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7cyclotomic}；\exref{7}{22}。原题：《代数学引论》第三版，书页244--245，扫描PDF第254--255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+采用原笔记中的公式
+\[
+\Phi_n(X)=\prod_{d\mid n}(X^d-1)^{\mu(n/d)},
+\]
+其中含负指数的乘积先在$\Q(X)$中理解，最终为多项式。
+\begin{enumerate}[label=(\roman*)]
+\item 令$r=p_1\cdots p_s$，$k=n/r$。只有$n/d$无平方因子时，$\mu(n/d)$才可能非零。这些$d$恰可写为$ke$，其中$e\mid r$，且$\mu(n/d)=\mu(r/e)$。所以
+\[
+\Phi_n(X)=\prod_{e\mid r}(X^{ke}-1)^{\mu(r/e)}=\Phi_r(X^k).
+\]
+$n=1$时也可按空乘积$r=k=1$理解。
+\item 原题在$n=1$时有例外：$\Phi_2(X)=X+1$，而$\Phi_1(-X)=-X-1$。因此题中等式须限于奇数$n>1$；对全部奇数的统一形式为$\Phi_{2n}(X)=(-1)^{\varphi(n)}\Phi_n(-X)$。
+
+以下设$n>1$为奇数。把$2n$的除数分成$d$和$2d$（$d\mid n$），利用$\mu(2n/d)=-\mu(n/d)$，得
+\begin{align*}
+\Phi_{2n}(X)
+&=\prod_{d\mid n}\left(\frac{X^{2d}-1}{X^d-1}\right)^{\mu(n/d)}\\
+&=\prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
+\end{align*}
+另一方面，每个$d\mid n$为奇数，且$\sum_{d\mid n}\mu(n/d)=0$，故
+\[
+\Phi_n(-X)=\prod_{d\mid n}[-(X^d+1)]^{\mu(n/d)}
+=\prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
+\]
+这就证明了修正条件下的等式。
+\item $p\nmid n$时，$pn$的除数分成$d$、$pd$（$d\mid n$）。同样利用默比乌斯函数的定义，
+\begin{align*}
+\Phi_{pn}(X)
+&=\prod_{d\mid n}(X^d-1)^{-\mu(n/d)}(X^{pd}-1)^{\mu(n/d)}\\
+&=\frac{\Phi_n(X^p)}{\Phi_n(X)}.
+\end{align*}
+左边为多项式，也说明右边确实整除。
+\end{enumerate}
+
+\end{proof}
+
+\paragraph{复习提示}
+
+原题条件的例外在解答中说明，不改写题目。
+
+\subsection{习题33：分圆域的最大实子域}
+
+\label{ex:7:33}
+
+\paragraph{题目}
+
+设$\zeta$为复数域中一个本原$n$次单位根，证明$[\Q(\zeta+\zeta^{-1}):\Q]=\tfrac12\varphi(n)$（假定$n>2$）。因而$\Q(\zeta+\zeta^{-1})$是$\Q(\zeta)$的最大实子域。
+
+\paragraph{考点与思路}
+
+将单位根视为其与逆元之和上的二次元。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7cyclotomic}；\noteref{c7tower}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+令$t=\zeta+\zeta^{-1}=2\operatorname{Re}\zeta\in\R$。$\zeta$满足
+\[
+X^2-tX+1=0,
+\]
+所以$[\Q(\zeta):\Q(t)]\le2$。因$n>2$，本原$n$次单位根不是实数，而$\Q(t)\subseteq\R$，故该次数恰为2。由分圆域次数公式与塔式，
+\[
+[\Q(t):\Q]=\frac{[\Q(\zeta):\Q]}2=\frac{\varphi(n)}2.
+\]
+进一步，每个$z\in\Q(\zeta)$唯一写成$a+b\zeta$，$a,b\in\Q(t)\subseteq\R$。若$z$为实数，取共轭并相减得$b(\zeta-\zeta^{-1})=0$。因$\zeta\ne\zeta^{-1}$，有$b=0$，故$z\in\Q(t)$。于是
+\[
+\Q(\zeta)\cap\R=\Q(\zeta+\zeta^{-1}),
+\]
+这正是其最大实子域。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+次数相等之外，还应明确证明所有实元素都属于该子域。
+
+\subsection{习题43：复数域到实数域的范数群}
+
+\label{ex:7:43}
+
+\paragraph{题目}
+
+证明复数域$\C$到实数域$\R$的范数群$N_{\R}^{\C}(\C^*)=\R^+=\{\alpha\in\R\mid\alpha>0\}$。
+
+\paragraph{考点与思路}
+
+以实基$1,i$计算乘法映射的行列式。
+
+\paragraph{所用结论与原文依据}
+
+\noteref{c7norm}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+
+% 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
+
+\begin{proof}
+
+任取$z=a+bi\in\C$，$a,b\in\R$。乘以$z$的$\R$线性变换在基$1,i$下的矩阵为
+\[
+\begin{pmatrix}a&-b\\b&a\end{pmatrix},
+\]
+故$N_\R^\C(z)=a^2+b^2$。若$z\ne0$，至少一个实系数非零，所以该值严格大于0，得到$N_\R^\C(\C^*)\subseteq\R^+$。
+
+反之，对任意$r>0$，实数$\sqrt r$为非零复数，且$N_\R^\C(\sqrt r)=(\sqrt r)^2=r$。因此$\R^+\subseteq N_\R^\C(\C^*)$，两边相等。
+
+\end{proof}
+
+\paragraph{复习提示}
+
+范数的定义是乘法映射的行列式；本例由此得到模的平方。
