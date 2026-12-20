@@ -11,7 +11,7 @@
 \item $u=(x^2+y^2+z^2)^{-1/2}$；\item $u=x^{y^z}$；
 \item $u=\sum_{i=1}^n a_ix_i$；\item $u=\sum_{i,j=1}^n a_{ij}x_ix_j$，$a_{ij}=a_{ji}$。
 \end{enumerate}}
-\basis{定义2.1.1（偏导数）、定理2.2.1（链式法则）}
+\basis{定义2.1.1（偏导数）；一元求导法则（第一部分）}
 求某个偏导时，其余自变量固定。以下公式在原函数具有相应实数意义且可微的开集内成立；含任意实指数的幂取正底数。
 \begin{enumerate}
 \item $z_x=5x^4-24x^3y^2$，$z_y=-12x^4y+6y^5$。
@@ -45,11 +45,11 @@ z_y&=-\frac x{y^2}\cos\frac xy\cos\frac yx-\frac1x\sin\frac xy\sin\frac yx.
 \[u_{x_k}=2\sum_{j=1}^n a_{kj}x_j.\]
 \end{enumerate}
 \problem{12.1.3}{135}{设 $z=\e^{x/y^2}$，验证 $2xz_x+yz_y=0$。}
-\basis{定义2.1.1、定理2.2.1}
+\basis{定义2.1.1；一元求导法则（第一部分）}
 有 $z_x=z/y^2$，$z_y=-2xz/y^3$，所以 $2xz_x+yz_y=2xz/y^2-2xz/y^2=0$，其中 $y\ne0$。
 \problem{12.1.6}{135}{求全微分：$(1)\ z=y^x$；$(2)\ z=xy\e^{xy}$；$(3)\ z=(x+y)/(x-y)$；$(4)\ z=y/\sqrt{x^2+y^2}$；$(5)\ u=\sqrt{x^2+y^2+z^2}$；$(6)\ u=\ln(x^2+y^2+z^2)$。}
-\basis{定义2.1.5、命题2.1.6（全微分公式）}
-先分别求一阶偏导，再按 $\dd f=\sum f_{x_i}\dd x_i$ 相加：
+\basis{定义2.1.5、命题2.1.6、定理2.1.8（可微的充分条件与全微分公式）}
+下列各式在所列开区域内一阶偏导连续，因而可微。先求一阶偏导，再按 $\dd f=\sum f_{x_i}\dd x_i$ 相加：
 \begin{enumerate}
 \item $\dd z=y^x\ln y\,\dd x+xy^{x-1}\dd y$，$y>0$。
 \item 令 $s=xy$，则 $\dd(s\e^s)=(1+s)\e^s\dd s$，所以 $\dd z=\e^{xy}(1+xy)(y\dd x+x\dd y)$。
@@ -60,13 +60,22 @@ z_y&=-\frac x{y^2}\cos\frac xy\cos\frac yx-\frac1x\sin\frac xy\sin\frac yx.
 \end{enumerate}
 \problem{12.1.7}{135}{求 $z=x\e^{2y}$ 在 $\vect{P}=(1,0)$ 沿 $\vect{P}$ 指向 $\vect{Q}=(2,-1)$ 的方向导数。}
 \basis{命题2.1.7、定义2.1.9}
-先单位化：$\vect{v}=(\vect{Q}-\vect{P})/|\vect{Q}-\vect{P}|=(1,-1)/\sqrt2$。梯度为 $(\e^{2y},2x\e^{2y})$，在 $\vect{P}$ 为 $(1,2)$，故 $D_{\vect{v}}f(\vect{P})=(1-2)/\sqrt2=-1/\sqrt2$。
+由 $\vect P$ 指向 $\vect Q$ 的单位向量为 $\vect v=(\vect Q-\vect P)/|\vect Q-\vect P|=(1,-1)/\sqrt2$。由于 $z$ 在 $\vect P$ 处可微，且 $z_x(1,0)=1,\ z_y(1,0)=2$，故
+\[\frac{\partial z}{\partial\vect v}(1,0)
+=\frac1{\sqrt2}\frac{\partial z}{\partial x}(1,0)
+-\frac1{\sqrt2}\frac{\partial z}{\partial y}(1,0)
+=-\frac1{\sqrt2}.\]
 \problem{12.1.8}{135}{求 $z=x^2-xy+y^2$ 在 $(1,1)$ 沿 $\vect{v}=(\cos\alpha,\sin\alpha)$ 的方向导数，并求其最大、最小和为零的方向。}
 \basis{命题2.1.7、定义2.1.9；命题1.1.2的 Schwarz 不等式}
-梯度 $\nabla f=(2x-y,2y-x)$，故在给定点为 $(1,1)$，方向导数为 $\cos\alpha+\sin\alpha$。由 Schwarz 不等式，最大值 $\sqrt2$ 对应 $\vect{v}=(1,1)/\sqrt2$，最小值 $-\sqrt2$ 对应反方向；为零当且仅当 $\cos\alpha+\sin\alpha=0$，即 $\vect{v}=\pm(1,-1)/\sqrt2$。
+由 $\operatorname{grad}z=(2x-y,2y-x)$，知 $\operatorname{grad}z(1,1)=(1,1)$。因此
+\[\frac{\partial z}{\partial\vect v}(1,1)=\langle(1,1),\vect v\rangle=\cos\alpha+\sin\alpha.\]
+由 Schwarz 不等式，$|\langle(1,1),\vect v\rangle|\le\sqrt2$，等号成立当且仅当 $\vect v$ 与 $(1,1)$ 共线。故当 $\vect v=(1,1)/\sqrt2$ 时方向导数取最大值 $\sqrt2$，当 $\vect v=-(1,1)/\sqrt2$ 时取最小值 $-\sqrt2$。又方向导数为0当且仅当 $\vect v$ 与 $(1,1)$ 正交，即 $\vect v=\pm(1,-1)/\sqrt2$。
 \problem{12.1.9}{135}{可微函数在 $(1,2)$ 沿指向 $(2,2)$ 的方向导数为2，沿指向 $(1,1)$ 的方向导数为$-2$。求梯度及沿指向 $(4,6)$ 的方向导数。}
 \basis{命题2.1.7、定义2.1.9}
-两已知单位方向分别为 $(1,0)$、$(0,-1)$，故 $f_x=2$、$-f_y=-2$，得 $\nabla f(1,2)=(2,2)$。所求方向为 $(3,4)/5$，所以方向导数为 $2\cdot3/5+2\cdot4/5=14/5$。
+已知的两个方向分别为 $\vect e_1=(1,0)$ 与 $-\vect e_2=(0,-1)$。由 $f$ 可微，有
+\[\frac{\partial f}{\partial x}(1,2)=2,\qquad -\frac{\partial f}{\partial y}(1,2)=-2.\]
+故 $\operatorname{grad}f(1,2)=(2,2)$。由 $(1,2)$ 指向 $(4,6)$ 的单位向量为 $\vect v=(3,4)/5$，因此
+\[\frac{\partial f}{\partial\vect v}(1,2)=\langle\operatorname{grad}f(1,2),\vect v\rangle=\frac{14}5.\]
 \problem{12.1.10}{136}{求梯度：$(1)\ z=x^2+y^2\sin(xy)$；$(2)\ z=1-x^2/a^2-y^2/b^2$；$(3)\ u=x^2+2y^2+3z^2+3xy+4yz+6x-2y-5z$ 在 $(1,1,1)$。}
 \basis{定义2.1.9}
 \begin{enumerate}
@@ -76,7 +85,7 @@ z_y&=-\frac x{y^2}\cos\frac xy\cos\frac yx-\frac1x\sin\frac xy\sin\frac yx.
 \end{enumerate}
 \problem{12.1.11}{136}{对 $f(x,y)=xy$，在第一象限（包括边界）每一点指出函数值增加最快的方向。}
 \basis{命题2.1.7、定义2.1.9}
-除原点外梯度 $(y,x)\ne0$，最快增加的单位方向是 $(y,x)/\sqrt{x^2+y^2}$，对应导数 $\sqrt{x^2+y^2}$。该方向在边界上也指向闭第一象限。在原点梯度为零，各方向的一阶方向导数都为0，没有唯一的最快方向。若比较有限小步的二阶增长，$xy$ 沿 $x=y>0$ 增长最快，但这不能当成非零梯度方向。
+除原点外梯度 $(y,x)\ne0$，最快增加的单位方向是 $(y,x)/\sqrt{x^2+y^2}$，对应导数 $\sqrt{x^2+y^2}$。该方向在边界上也指向闭第一象限。在原点梯度为零，各方向的一阶方向导数都为0，没有唯一的最快方向。若另比较从原点迈出相同长度 $t>0$ 的一步，在第一象限中有 $2xy\le x^2+y^2=t^2$，仅当 $x=y=t/\sqrt2$ 时等号成立。这选出的是二阶增量最大的方向，不能据此说该方向的一阶方向导数更大。
 \problem{12.1.12}{136}{验证 $f(x,y)=\sqrt[3]{xy}$ 在原点连续且可偏导，但除 $\pm \vect{e}_1,\pm \vect{e}_2$ 外，其余方向导数均不存在。}
 \basis{定义2.1.1、2.1.3；定义1.4.10}
 \begin{proof}
@@ -89,14 +98,20 @@ z_y&=-\frac x{y^2}\cos\frac xy\cos\frac yx-\frac1x\sin\frac xy\sin\frac yx.
 \problem{12.1.13}{136}{设 $f(x,y)=xy/\sqrt{x^2+y^2}$（非原点），$f(0,0)=0$。证明原点连续且可偏导，但不可微。}
 \basis{定义2.1.1、2.1.5；命题2.1.6}
 \begin{proof}
-令 $r=\sqrt{x^2+y^2}$。$|f|\le r/2\to0$，所以连续。因坐标轴上恒零，两偏导为0。若可微，则应有 $f=o(r)$。但沿 $x=y=t\ne0$，
+令 $r=\sqrt{x^2+y^2}$。因 $|f(x,y)|\le r/2\to0$，故 $f$ 在原点连续。又 $f(x,0)=f(0,y)=0$，故 $f_x(0,0)=f_y(0,0)=0$。若 $f$ 在原点可微，则
+\begin{align*}
+f(\Delta x,\Delta y)-f(0,0)
+&=f_x(0,0)\Delta x+f_y(0,0)\Delta y+o\bigl(\sqrt{\Delta x^2+\Delta y^2}\bigr)\\
+&=o\bigl(\sqrt{\Delta x^2+\Delta y^2}\bigr).
+\end{align*}
+但取 $\Delta x=\Delta y=t\ne0$，有
 \[\frac{f(t,t)}{\sqrt{2t^2}}=\frac12,\]
 不趋于0，故不可微。
 \end{proof}
 \problem{12.1.14}{136}{设 $f(x,y)=(x^2+y^2)\sin(1/(x^2+y^2))$（非原点），$f(0,0)=0$。验证两偏导在原点不连续，但函数在原点可微。}
 \basis{定义2.1.5、命题2.1.6；定理2.1.8仅是充分条件}
 \begin{proof}
-$|f|\le r^2=o(r)$，故在原点可微且微分为0，两偏导为0。在非原点
+令 $r=\sqrt{x^2+y^2}$，则 $|f|\le r^2=o(r)$。按全微分定义取线性主部为0，故在原点可微且微分为0，两偏导为0。在非原点
 \[f_x=2x\sin(1/r^2)-\frac{2x}{r^2}\cos(1/r^2),\quad
 f_y=2y\sin(1/r^2)-\frac{2y}{r^2}\cos(1/r^2).\]
 取 $x_k=(2k\pi)^{-1/2},y_k=0$，则 $f_x(x_k,0)=-2/x_k$ 不趋0；交换两坐标得到 $f_y$ 也不连续。这说明可微并不要求偏导连续。
@@ -106,7 +121,7 @@ f_y=2y\sin(1/r^2)-\frac{2y}{r^2}\cos(1/r^2).\]
 \begin{proof}
 设单位方向 $(a,b)$。若 $a=0$，直线上函数为0，导数为0。若 $a\ne0$，
 \[\frac{f(ta,tb)}t=\frac{2ab^2}{a^2+t^2b^4}\to\frac{2b^2}{a}.\]
-所以所有方向的导数存在。然而沿 $x=y^2\ne0$，$f(y^2,y)=1$，不趋 $f(0,0)=0$，故不连续，更不可微。方向导数逐方向存在，并不对变化的方向作统一控制。
+所以所有方向的导数存在。然而沿 $x=y^2\ne0$，$f(y^2,y)=1$，不趋 $f(0,0)=0$，故不连续，更不可微。也可直接核查可微的必要条件：沿两坐标轴的偏导均为0，若可微，由命题2.1.7，所有方向导数都应为0；但取 $(a,b)=(1,1)/\sqrt2$，上式给出 $\sqrt2$。
 \end{proof}
 \problem{12.1.16}{136}{计算高阶偏导：
 \begin{enumerate}
@@ -119,7 +134,7 @@ f_y=2y\sin(1/r^2)-\frac{2y}{r^2}\cos(1/r^2).\]
 \end{enumerate}}
 \basis{定义2.1.1、定理2.1.11（连续混合偏导可交换）}
 \begin{enumerate}
-\item 先有 $z_x=-y/(x^2+y^2)$、$z_y=x/(x^2+y^2)$；再求导得
+\item 原函数要求 $x\ne0$，即使下列导数式在 $x=0,y\ne0$ 有意义，也不能当作原函数在该处的偏导。在 $x\ne0$ 时先有 $z_x=-y/(x^2+y^2)$、$z_y=x/(x^2+y^2)$；再求导得
 \[z_{xx}=\frac{2xy}{(x^2+y^2)^2},\quad z_{xy}=\frac{y^2-x^2}{(x^2+y^2)^2},\quad z_{yy}=-\frac{2xy}{(x^2+y^2)^2}.\]
 \item 记 $s=x+y$，$z_x=\sin s+x\cos s-y\sin s$、$z_y=x\cos s+\cos s-y\sin s$。于是
 \begin{align*}
@@ -136,8 +151,10 @@ z_{yy}&=-y\cos s-(x+2)\sin s.
 因为 $x$ 的二阶及更高导数均为0。分别应用于三因子，结果为 $\e^{x+y+z}(x+p)(y+q)(z+r)$。
 \end{enumerate}
 \problem{12.1.17}{136}{计算高阶微分：$(1)\ z=x\ln(xy)$，求 $\dd^2z$；$(2)\ z=\sin^2(ax+by)$，求 $\dd^3z$；$(3)\ u=\e^{x+y+z}(x^2+y^2+z^2)$，求 $\dd^3u$；$(4)\ z=\e^x\sin y$，求 $\dd^kz$。}
-\basis{命题2.3.5中的高阶微分算子；定理2.2.1}
-以下微分符号 $\dd x,\dd y,\dd z$ 视为固定增量。
+\basis{第2.1节「高阶微分」、定理2.1.11（混合偏导交换）}
+把 $\dd x,\dd y,\dd z$ 视为固定增量。例如二元情形，连续作 $k$ 次微分，并利用混合偏导可以交换，得到
+\[\dd^k f=(\dd x\,\partial_x+\dd y\,\partial_y)^kf
+=\sum_{j=0}^k\binom kj \frac{\partial^k f}{\partial x^{k-j}\partial y^j}(\dd x)^{k-j}(\dd y)^j.\]
 \begin{enumerate}
 \item $z_{xx}=1/x,z_{xy}=1/y,z_{yy}=-x/y^2$，所以
 \[\dd^2z=\frac{(\dd x)^2}{x}+\frac{2\dd x\dd y}{y}-\frac{x(\dd y)^2}{y^2}.\]
@@ -153,9 +170,11 @@ z_{yy}&=-y\cos s-(x+2)\sin s.
 \[f(x,y)=f(0,y)-x\sin y+\int_0^x\frac{\dd t}{1-ty}.\]
 故 $y\ne0$ 时
 \[f(x,y)=(2-x)\sin y+y^3-\frac{\ln(1-xy)}y,\quad 1-xy>0.\]
-当 $y=0$，直接积分得 $f(x,0)=x$。由 $-\ln(1-xy)/y\to x$，两表达式连续相接。若定义域还含与 $x=0$ 不连通的分支，所给边值不约束那些分支的积分常数。
+当 $y=0$，直接积分得 $f(x,0)=x$。由 $-\ln(1-xy)/y\to x$，两表达式连续相接。若在整个 $xy\ne1$ 上求解，还要考虑 $xy>1$。固定 $y\ne0$，这一侧的 $x$ 区间与 $x=0$ 被奇点 $x=1/y$ 隔开，不能从0积分。对 $x$ 求原函数得
+\[f(x,y)=-x\sin y-\frac{\ln(xy-1)}y+C(y),\qquad xy>1.\]
+对 $x$ 求偏导可直接验回原式。边值 $f(0,y)$ 不限制此处的 $C(y)$，所以只在含初值线的分支上有唯一解。
 \problem{12.1.20}{137}{设 $f(r,t)=t^\alpha\e^{-r^2/(4t)}$，确定 $\alpha$ 使 $f_t=r^{-2}\partial_r(r^2f_r)$。}
-\basis{定义2.1.1、定理2.2.1}
+\basis{定义2.1.1；一元求导法则（第一部分）}
 在 $t>0,r>0$ 上，
 \begin{align*}
 f_t&=f\left(\frac\alpha t+\frac{r^2}{4t^2}\right),\qquad f_r=-\frac r{2t}f,\\
@@ -168,17 +187,19 @@ $(1)\ \vect{f}(x)=(a\cos x,b\sin x,cx)^T$，$x=\pi/4$；
 $(2)\ \vect{f}(x,y,z)=(3x+\e^y\cot z,x^3+y^3\tan z)^T$，$(1,2,\pi/4)$；
 $(3)\ \vect{g}(u,v)=(u\cos v,u\sin v,v)^T$，$(1,\pi)$。}
 \basis{定义2.1.13、2.1.14（Jacobi 矩阵与向量导数）}
-按“每行一个输出分量、每列一个输入变量”排列一阶偏导：
+各分量在指定点附近都有连续的一阶偏导，因而可微。把各分量的线性主部按行排成矩阵，所得 Jacobi 矩阵就是导数：
 \begin{enumerate}
 \item $\vect{f}'(\pi/4)=(-a/\sqrt2,b/\sqrt2,c)^T$。
 \item 一般矩阵为 $\begin{pmatrix}3&\e^y\cot z&-\e^y\csc^2z\\3x^2&3y^2\tan z&y^3\sec^2z\end{pmatrix}$，代入得 $\begin{pmatrix}3&\e^2&-2\e^2\\3&12&16\end{pmatrix}$。
 \item $J_{\vect{g}}=\begin{pmatrix}\cos v&-u\sin v\\\sin v&u\cos v\\0&1\end{pmatrix}$，代入得 $\begin{pmatrix}-1&0\\0&-1\\0&1\end{pmatrix}$。
 \end{enumerate}
 \problem{12.1.22}{137}{设 $\vect{f}:\R^3\to\R^3$。证明恒等映射导数为单位阵；求导数为单位阵的一般形式；若导数为 $\operatorname{diag}(p(x),q(y),r(z))$，求分量的一般形式。}
-\basis{定义2.1.13、2.1.14；命题2.3.3的零梯度结论}
+\basis{定义2.1.13、2.1.14；一元中值定理（第一部分）}
 \begin{enumerate}
-\item $\vect{f}=(x,y,z)^T$ 时，第 $i$ 分量对第 $j$ 坐标的偏导为 $\delta_{ij}$，故 $J_{\vect{f}}=I_3$。
-\item 若 $J_{\vect{f}}=I_3$，则 $\vect{h}=\vect{f}-(x,y,z)^T$ 的全部偏导均为零。逐坐标应用一元中值定理可知各分量恒定，故 $\vect{f}=(x+A,y+B,z+C)^T$。反过来对此式求导即得 $I_3$。
+\item 记 $\vect X=(x,y,z)^T$。恒等映射满足
+\[\vect f(\vect X+\vect h)-\vect f(\vect X)=\vect h=I_3\vect h.\]
+线性主部为 $I_3\vect h$，余项恒为0，故按导数定义，$\vect f'(\vect X)=I_3$。
+\item 若 $J_{\vect{f}}=I_3$，则 $\vect{h}=\vect{f}-(x,y,z)^T$ 的全部偏导均为零。固定 $y,z$，对每个分量沿 $x$ 轴用一元中值定理，得 $\vect h(x,y,z)=\vect h(0,y,z)$。依次再沿 $y,z$ 轴作同样处理，得 $\vect h(x,y,z)=\vect h(0,0,0)$。故 $\vect{f}=(x+A,y+B,z+C)^T$。反过来对此式求导即得 $I_3$。
 \item 非对角偏导为零，所以 $f_1$ 与 $y,z$ 无关，$f_2$ 与 $x,z$ 无关，$f_3$ 与 $x,y$ 无关。故
 \[\vect{f}=(P(x)+A,Q(y)+B,R(z)+C)^T,\qquad P'=p,\ Q'=q,\ R'=r.\]
 若 $p,q,r$ 连续，可分别取它们从0到自变量的积分作为原函数。仅假设导数存在时，应以原函数表示，不能无条件把任意导函数当作连续函数积分。

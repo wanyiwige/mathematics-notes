@@ -1,9 +1,9 @@
 \subsection*{16.2 Fourier 级数的收敛判别法（全部）}
 \problem{16.2.1}{358}{设 $\psi$ 在 $[0,\infty)$ 连续、单调且趋0，证明 $\displaystyle\int_0^\infty\psi(x)\sin(px)\dd x\to0$（$p\to\infty$）。}
 \begin{proof}
-若 $\psi$ 非增，则 $\psi\ge0$；非减情形对 $-\psi$ 证明即可。对 $p>0$，Dirichlet 判别保证反常积分存在。积分第二中值定理给出某个 $\xi\in[0,B]$，使该积分为
+若 $\psi$ 非增，则 $\psi\ge0$；非减情形对 $-\psi$ 证明即可。对 $p>0$，Dirichlet 判别保证反常积分存在。对有限上限的 $\int_0^B\psi(x)\sin(px)\dd x$ 应用积分第二中值定理，存在 $\xi\in[0,B]$ 使其等于
 \[\psi(0)\int_0^\xi\sin(px)\dd x+\psi(B)\int_\xi^B\sin(px)\dd x.\]
-任一正弦截段积分的绝对值不超过 $2/p$，且 $0\le\psi(B)\le\psi(0)$，故原积分绝对值不超过 $4\psi(0)/p$。令 $B\to\infty$ 再令 $p\to\infty$ 即得。
+任一正弦截段积分的绝对值不超过 $2/p$，且 $0\le\psi(B)\le\psi(0)$，故有限上限的积分绝对值不超过 $4\psi(0)/p$。令 $B\to\infty$ 再令 $p\to\infty$ 即得。
 \end{proof}
 \problem{16.2.2}{358}{设 $\psi$ 在 $[-\pi,\pi]$ 可积或绝对可积，在0连续且有两单侧导数，证明
 \[\lim_{p\to\infty}\int_{-\pi}^\pi\psi(u)\frac{\cos(u/2)-\cos(pu)}{2\sin(u/2)}\dd u
@@ -12,14 +12,18 @@
 分子为偶、分母为奇，将正负半轴配对，左侧积分等于
 \[\frac12\int_0^\pi[\psi(u)-\psi(-u)]\cot(u/2)\dd u
 -\int_0^\pi\frac{\psi(u)-\psi(-u)}{2\sin(u/2)}\cos(pu)\dd u.\]
-由单侧导数存在，$\psi(u)-\psi(-u)=O(u)$，所以后一积分的系数在0附近有界，在远离0处可积，属于 $L^1$。由 Riemann--Lebesgue 引理，振荡积分趋0。前一积分在0也有同样的可积性，因此式子均有意义。
+由单侧导数存在，$\psi(u)-\psi(-u)=O(u)$，所以后一积分的系数在0附近有界，在远离0处可积，即在相应区间上可积或绝对可积。由 Riemann 引理，振荡积分趋于 $0$。前一积分在0也有同样的可积性，因此式子均有意义。
 \end{proof}
 \problem{16.2.3}{358}{若 $\psi$ 在 $[-\delta,\delta]$ 单调，证明
 \[\int_{-\delta}^{\delta}\left[\psi(u)-\tfrac12(\psi(0+)+\psi(0-))\right]\frac{\sin(pu)}u\dd u\to0.\]}
 \begin{proof}
-核 $\sin(pu)/u$ 为偶函数。配对后，被积系数是 $[\psi(u)-\psi(0+)]+[\psi(-u)-\psi(0-)]$，两项各自单调且趋0。只需证明对单调 $h(u)\to0$，$\displaystyle\int_0^\delta h(u)\sin(pu)\dd u/u\to0$。
-
-给定 $\eps>0$，先取 $\eta>0$ 使 $|h(u)|<\eps$ 于 $(0,\eta)$。由第二中值定理，近0段绝对值不超过 $C\eps$，其中 $C=\sup_{0\le A<B}|\displaystyle\int_A^B\sin v\dd v/v|<\infty$，该有界性来自 Dirichlet 积分收敛。远离0的 $[\eta,\delta]$ 上 $h(u)/u$ 可积，Riemann--Lebesgue 引理使该段趋0。先令 $p\to\infty$ 再令 $\eps\to0$ 即得。
+令 $\sigma=\tfrac12(\psi(0+)+\psi(0-))$。核 $\sin(pu)/u$ 为偶函数，在负半区间令 $u=-t$，把所求积分写成
+\[
+\int_0^\delta[\psi(u)-\psi(0+)]\frac{\sin(pu)}u\,\dd u
++
+\int_0^\delta[\psi(-u)-\psi(0-)]\frac{\sin(pu)}u\,\dd u .
+\]
+$\psi(u)$ 与 $\psi(-u)$ 在正半区间各自单调，右极限分别为 $\psi(0+)$、$\psi(0-)$。分别应用笔记本节的单侧 Dirichlet 引理，两项均趋于 $0$。这里不能直接把原点附近的差商当作可积函数套用 Riemann 引理。
 \end{proof}
 \problem{16.2.4}{358}{证明 Dirichlet 引理对分段单调有界函数仍成立。}
 \begin{proof}
@@ -27,14 +31,15 @@
 \end{proof}
 \problem{16.2.5}{358}{证明 Lipschitz 判别法的推论：若 $f$ 在点 $x$ 两侧的极限导数 $\lim_{h\to0^+}[f(x\pm h)-f(x\pm)]/h$ 均存在，Fourier 级数在 $x$ 收敛到 $[f(x+)+f(x-)]/2$。}
 \begin{proof}
-有限极限使两个差商在足够小的 $h>0$ 范围有界，即存在 $C,\eta>0$ 使 $|f(x\pm h)-f(x\pm)|\le Ch$。这正是两侧指数1的 Hölder（Lipschitz）条件。
-
-在 Dirichlet 核表达式中减去左右平均值，近0部分的系数
-\[\frac{f(x+h)+f(x-h)-f(x+)-f(x-)}{2\sin(h/2)}\]
-因上述估计而有界，远离0处仍可积。其乘 $\sin((N+1/2)h)$ 的积分由 Riemann--Lebesgue 引理趋0，故部分和趋于该平均值。这也说明只需极限导数存在，不要求该点赋值恰等于左右极限。
+两单侧差商都有有限极限，故在足够小的 $h>0$ 范围内有界。于是存在 $C,\eta>0$，使
+\[
+|f(x+h)-f(x+)|\le Ch,\qquad |f(x-h)-f(x-)|\le Ch
+\quad(0<h<\eta).
+\]
+这正是笔记中指数 $\alpha=1$ 的点态 H\"older 条件。应用本节的 Dini--Lipschitz 判别法，Fourier 级数在 $x$ 收敛到两侧极限的平均值。不要求 $f(x)$ 等于这个平均值，也不要求对附近任意两点给出 Lipschitz 估计。
 \end{proof}
 \problem{16.2.6}{358}{对习题16.1第2、3、4、6题各函数，验证收敛判别条件并给出和函数。}
-每个函数在有限分段内光滑，且每段具有有限单侧导数；拼接点有有限左右极限。因此均满足上述推论或 Dirichlet--Jordan 判别。在各开段内部，和函数等于原函数；拼接点取左右平均。以下表格列尽需要修正或核对的点，其他点均为题给函数值，随后按对应周期延拓。
+分别取题定周期延拓，或先作奇、偶延拓再取周期延拓。各段均为光滑的初等函数，且每个内部拼接点和周期端点都有有限的单侧极限与单侧导数。例如 $|\cos x|$ 在 $\pm\pi/2$ 处分别取内外两段的一侧导数，而正弦展开各问在右端点应比较奇延拓的两侧。故由上一题的单侧导数推论（Dini--Lipschitz 判别），这些点和各开段均能判定收敛。在各开段内部，和函数等于原函数；拼接点取左右平均。以下表格列尽需要修正或核对的点，其他点均为题给函数值，随后按对应周期延拓。
 \begin{center}\small
 \begin{tabular}{lll}\toprule
 题目&内部拼接点的和&周期端点（正弦题为区间端点）的和\\\midrule
@@ -68,7 +73,16 @@
 \item 在 $[0,2\pi]$ 计算指数函数系数，积分原函数为 $\e^{ax}(a\cos nx+n\sin nx)/(a^2+n^2)$ 及 $\e^{ax}(a\sin nx-n\cos nx)/(a^2+n^2)$。得到
 \[a_0=\frac{\e^{2a\pi}-1}{a\pi},\quad a_n=\frac{a(\e^{2a\pi}-1)}{\pi(a^2+n^2)},\quad b_n=-\frac{n(\e^{2a\pi}-1)}{\pi(a^2+n^2)}.\]
 内点光滑，Fourier 和等于函数值，乘 $\pi$ 即得。
-\item 对 $\cos ax\cos nx$、$\cos ax\sin nx$ 用积化和差并积分，得到题定系数；内点光滑，故展开成立。教材“$a$ 不是自然数”若允许负整数，则分母也可能为零，应按非整数理解，或对整数单独取极限处理。
+\item 由系数公式与积化和差，
+\begin{align*}
+\int_0^{2\pi}\cos ax\cos nx\,\dd x
+&=\frac{\sin(2a\pi)}{2}\left(\frac1{a+n}+\frac1{a-n}\right)
+=\frac{a\sin(2a\pi)}{a^2-n^2},\\
+\int_0^{2\pi}\cos ax\sin nx\,\dd x
+&=\frac{1-\cos(2a\pi)}{2}\left(\frac1{n+a}+\frac1{n-a}\right)
+=\frac{n[\cos(2a\pi)-1]}{a^2-n^2}.
+\end{align*}
+常数系数为 $a_0/2=\sin(2a\pi)/(2a\pi)$。在 $0<x<2\pi$ 处，函数光滑，满足本节的 Dini--Lipschitz 条件，级数和即为 $\cos ax$；乘 $\pi$ 得(2)。教材“$a$ 不是自然数”若允许负整数，则分母也可能为零，应按非整数理解，或对整数单独取极限处理。
 \item 在(2)中令 $x=\pi$，正弦项均0，$\cos n\pi=(-1)^n$，$\sin2a\pi=2\sin a\pi\cos a\pi$。当 $\cos a\pi\ne0$ 时约去该因子并整理即得。半整数处不能直接除以0，但可令相邻非整数 $a$ 趋近该点；级数在避开整数极点的紧区间一致收敛（项为 $O(n^{-2})$），所以公式由连续性延伸到半整数处。
 \end{enumerate}
 \end{proof}
@@ -76,7 +90,7 @@
 \begin{proof}
 \begin{enumerate}
 \item 在 $[-\pi,0)$ 与 $(0,\pi]$ 上分别单调，且0处连续，因此有限分段单调，满足 Jordan 条件。若有任意指数 $\alpha>0$ 的 Hölder 估计，则应 $1/|\ln(|h|/(2\pi))|\le C|h|^\alpha$；但两侧相除得 $1/(|h|^\alpha|\ln(|h|/(2\pi))|)\to\infty$，矛盾。所以0处不满足任一正指数的条件。
-\item 原点有 $|f(h)-f(0)|\le|h|$，满足指数1的点态 Lipschitz 条件；非零点附近光滑，满足局部 Lipschitz 条件。周期端点也有有限单侧导数。这里的点态条件只控制到基点的差，不声称函数在含0的整个邻域内对任意两点均有同一 Lipschitz 常数。
+\item 原点有 $|f(h)-f(0)|\le|h|$，满足指数1的点态 Lipschitz 条件；非零点附近光滑，满足局部 Lipschitz 条件。周期端点也有有限单侧导数。若取 $x_k=1/(2k)$，则 $f(x_k)=(-1)^k/(2k)$。$x_k\downarrow0$ 而函数值反复变号，所以 $f$ 在 $0$ 的任一右邻域都不单调，不能应用这里的 Dirichlet--Jordan 判别法。
 \end{enumerate}
 \end{proof}
 
@@ -89,21 +103,35 @@
 $x^2$ 的等式在端点也成立；$x^3$ 的周期端点左右平均为0，级数在那里为0。
 \problem{16.3.2}{366}{证明若 $a_0/2+\sum(a_n\cos nx+b_n\sin nx)$ 是可积或绝对可积函数的 Fourier 级数，则 $\sum b_n/n$ 收敛。}
 \begin{proof}
-令 $K_N(t)=\sum_{n=1}^N\sin(nt)/n$，则 $\sum_{n=1}^N b_n/n=\pi^{-1}\displaystyle\int_{-\pi}^\pi f(t)K_N(t)\dd t$。对 $0<t<2\pi$，$K_N(t)\to(\pi-t)/2$，并且 $K_N$ 有与 $N,t$ 无关的上界。后一事实可由先在 $n\le1/|t|$ 处用 $|\sin nt|\le n|t|$，再对剩余项用 Abel 求和及 $|\sum\sin nt|\le1/|\sin(t/2)|$ 得到；靠近 $2\pi$ 用对称性处理。
+记 $K_N(t)=\sum_{n=1}^N\sin(nt)/n$，则由系数公式，
+\[
+\sum_{n=1}^{N}\frac{b_n}{n}=\frac1\pi\int_{-\pi}^{\pi}f(t)K_N(t)\,\dd t .
+\]
+下证 $K_N$ 一致有界。设 $0<|t|\leq\pi$，取
+$m=\min\{N,\lfloor 1/|t|\rfloor\}$。前 $m$ 项的绝对值之和不超过 $m|t|\leq1$。
+若 $m<N$，记 $A_j=\sum_{n=m+1}^{j}\sin(nt)$，利用有限等比和得
+$|A_j|\leq1/|\sin(t/2)|$。由 Abel 变换，
+\[
+\left|\sum_{n=m+1}^{N}\frac{\sin(nt)}{n}\right|
+\leq \frac{1}{|\sin(t/2)|}
+\left[\frac1N+\sum_{j=m+1}^{N-1}\left(\frac1j-\frac1{j+1}\right)\right]
+=\frac{1}{(m+1)|\sin(t/2)|}\leq\pi .
+\]
+最后一步用 $(m+1)|t|>1$ 和 $|\sin(t/2)|\geq |t|/\pi$；$t=0$ 时 $K_N(0)=0$。
 
-因此 $|fK_N|\le C|f|$，可积控制保证积分极限存在，故所求数项级数收敛。对 Riemann 可积情形，也可分出端点附近短区间，以统一有界性控制，再在余下区间使用一致 Dirichlet 收敛。
+任给 $\varepsilon>0$，在原点及 $f$ 的有限个瑕点附近取小区间，使这些区间上 $|f|$ 的积分和足够小。由于 $|K_N|\leq1+\pi$，小区间上 $f(K_N-K_M)$ 的积分绝对值之和可控制在 $\varepsilon/2$ 内。在余下的闭区间上，正弦部分和一致有界，按 Dirichlet 判别法，$K_N$ 一致收敛，故当 $M,N$ 充分大时，其余积分的绝对值之和也小于 $\varepsilon/2$。于是由 Cauchy 收敛准则，$\sum b_n/n$ 收敛。
 \end{proof}
 \problem{16.3.3}{366}{说明 $\sum_{n=2}^\infty\sin nx/\ln n$ 与 $\sum_{n=2}^\infty\sin nx/\ln\ln n$ 点点收敛，却不可能是可积或绝对可积函数的 Fourier 级数。}
 每个系数序列（舍去有限初项后）单调趋0。若 $x\notin2\pi\Z$，正弦部分和有界，Dirichlet 判别使两级数收敛；若 $x\in2\pi\Z$，各项均0。可是对应 $\sum b_n/n$ 分别为 $\sum1/(n\ln n)$、$\sum1/(n\ln\ln n)$，都发散，违反上一题必要条件。第二个对数在 $n=2$ 取负值只影响一个有限项，不改变论证。
 \problem{16.3.4}{366}{用阶跃函数 $f=1$（$-\pi<x<0$）、0（$0<x<\pi$）的级数及 Parseval 等式证明 $\sum_{k\ge1}(2k-1)^{-2}=\pi^2/8$。}
-其系数 $a_0=1,b_{2k-1}=-2/[\pi(2k-1)]$，其余0。Parseval 归一化为 $\pi^{-1}\displaystyle\int f^2=a_0^2/2+\sum(a_n^2+b_n^2)$，所以 $1=1/2+(4/\pi^2)\sum(2k-1)^{-2}$，得所求值。
+由系数公式，$a_0=\pi^{-1}\int_{-\pi}^0 1\,\dd x=1$；当 $n\geq1$ 时，$a_n=0$，$b_n=[(-1)^n-1]/(\pi n)$。由 Parseval 等式 $\pi^{-1}\displaystyle\int f^2=a_0^2/2+\sum(a_n^2+b_n^2)$，所以 $1=1/2+(4/\pi^2)\sum(2k-1)^{-2}$，得所求值。
 \problem{16.3.5}{367}{用 $|x|$ 的级数与 Parseval 求 $\sum_{k\ge1}(2k-1)^{-4}$。}
-$a_0=\pi,a_{2k-1}=-4/[\pi(2k-1)^2]$。故 $2\pi^2/3=\pi^2/2+(16/\pi^2)\sum(2k-1)^{-4}$，所以结果为 $\pi^4/96$。
+由偶性，$b_n=0$。又 $a_0=(2/\pi)\int_0^\pi x\,\dd x=\pi$，分部积分得 $a_n=2[(-1)^n-1]/(\pi n^2)$。由 Parseval 等式， $2\pi^2/3=\pi^2/2+(16/\pi^2)\sum(2k-1)^{-4}$，所以结果为 $\pi^4/96$。
 \problem{16.3.6}{367}{用 $x^2$ 的级数与 Parseval 求 $\sum_{n\ge1}n^{-4}$。}
-$a_0=2\pi^2/3,a_n=4(-1)^n/n^2$，故 $2\pi^4/5=2\pi^4/9+16\sum n^{-4}$，结果为 $\pi^4/90$。
+由 16.3.1 得 $a_0=2\pi^2/3$、$a_n=4(-1)^n/n^2$、$b_n=0$。把这些系数及 $\pi^{-1}\int_{-\pi}^{\pi}x^4\,\dd x=2\pi^4/5$ 代入 Parseval 等式，得 $2\pi^4/5=2\pi^4/9+16\sum n^{-4}$，结果为 $\pi^4/90$。
 \problem{16.3.7}{367}{周期 $C^2$ 函数的正弦系数记为 $b_n$，其二阶导的正弦系数记为 $b_n''$。若 $\sum|b_n''|<\infty$，证明 $\sum\sqrt{|b_n|}<\tfrac12(2+\sum|b_n''|)$。}
 \begin{proof}
-两次分部积分，周期性消除 $f,f'$ 的端点项，得到 $b_n''=-n^2b_n$。于是由 $2uv\le u^2+v^2$，
+由笔记本节的逐项微分定理，$f'$ 的余弦系数为 $nb_n$。再对 $f'$ 使用同一定理，$f''$ 的正弦系数为 $-n(nb_n)$，即 $b_n''=-n^2b_n$。两次应用均合法，因为 $f$、$f'$ 连续且周期相同，$f'$、$f''$ 均可积。于是由 $2uv\le u^2+v^2$，
 \[\sqrt{|b_n|}=\frac{\sqrt{|b_n''|}}n\le\frac12(n^{-2}+|b_n''|).\]
 求和并用 $\sum n^{-2}=\pi^2/6<2$，得到严格的题定上界，同时证明左侧级数收敛。
 \end{proof}

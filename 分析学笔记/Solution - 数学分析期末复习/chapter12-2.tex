@@ -15,18 +15,38 @@
 涉及 $f$ 的二阶导数时假设其连续。}
 \basis{定理2.2.1、2.2.2（链式法则）}
 \begin{enumerate}
-\item 先代入得内函数 $h=2t+2/t^2$，$t>0$，故 $z'=\sec^2h\,(2-4/t^3)$，限于正切有定义处。
-\item 令 $h=\sin t-2t^3$。有 $z'=\e^hh'$，再求导得
-\[z''=\e^h[(\cos t-6t^2)^2-\sin t-12t].\]
-\item $y'=a\cos x,z'=-\sin x$。乘积法则给出
-\[w'=\frac{\e^x}{a^2+1}[(y-z)+(y'-z')]
-=\frac{\e^x}{a^2+1}[(a+1)\sin x+(a-1)\cos x].\]
-\item $z_u=2u\ln v,z_v=u^2/v$，故
-\[z_x=\frac{2x}{y^2}\ln v+\frac{3x^2}{y^2v},\quad
-z_y=-\frac{2x^2}{y^3}\ln v-\frac{2x^2}{y^2v},\quad v=3x-2y>0.\]
-\item 全导数须计入 $z$ 的变化：
-\[u_x=2u(x+zz_x)=2u(x+y^4\sin x\cos x),\quad
-u_y=2u(y+zz_y)=2u(y+2y^3\sin^2x).\]
+\item 令 $H(t,x,y)=3t+2x^2-y^2$。$t$ 既直接出现，又经过 $x,y$ 两条路径影响 $z$。当 $t>0$ 且 $\cos H\ne0$ 时，
+\begin{align*}
+\frac{\dd z}{\dd t}
+&=\sec^2 H\, (H_t+H_xx'+H_yy')\\
+&=\sec^2 H\left(3+4x\left(-\frac1{t^2}\right)-\frac{2y}{2\sqrt t}\right)
+=\sec^2(2t+2/t^2)(2-4/t^3).
+\end{align*}
+\item 先按两条路径求导：$z'=z_xx'+z_yy'=z(x'-2y')$。再用一次乘积法则及链式法则，
+\begin{align*}
+z''&=z\big[(x'-2y')^2+x''-2y''\big]\\
+&=\e^{\sin t-2t^3}\big[(\cos t-6t^2)^2-\sin t-12t\big].
+\end{align*}
+\item 记 $W(x,y,z)=\e^x(y-z)/(a^2+1)$。由 $y'=a\cos x,z'=-\sin x$，
+\begin{align*}
+w'&=W_x+W_y y'+W_z z'
+=\frac{\e^x}{a^2+1}[(y-z)+(y'-z')]\\
+&=\frac{\e^x}{a^2+1}[(a+1)\sin x+(a-1)\cos x].
+\end{align*}
+\item $z_u=2u\ln v,z_v=u^2/v$，在 $y\ne0,v=3x-2y>0$ 上，
+\begin{align*}
+z_x&=z_u u_x+z_v v_x=\frac{2x}{y^2}\ln v+\frac{3x^2}{y^2v},\\
+z_y&=z_u u_y+z_v v_y=-\frac{2x^2}{y^3}\ln v-\frac{2x^2}{y^2v}.
+\end{align*}
+\item 记 $U(x,y,z)=\e^{x^2+y^2+z^2}$，则 $u(x,y)=U(x,y,y^2\sin x)$。求 $u_x$ 时 $y$ 固定，$z$ 随 $x$ 变；求 $u_y$ 时同理。因此
+\begin{align*}
+\frac{\partial u}{\partial x}
+&=\frac{\partial U}{\partial x}+\frac{\partial U}{\partial z}\frac{\partial z}{\partial x}
+=2u(x+y^4\sin x\cos x),\\
+\frac{\partial u}{\partial y}
+&=\frac{\partial U}{\partial y}+\frac{\partial U}{\partial z}\frac{\partial z}{\partial y}
+=2u(y+2y^3\sin^2x).
+\end{align*}
 \item 记 $A=x+y+z,B=x^2+y^2+z^2$。则对 $j=s,t$，
 \[w_j=A_j\sin B+A\cos B\,B_j.\]
 由 $x_s=x,y_s=0,z_s=z$ 及 $x_t=\e^s,y_t=y,z_t=z$，得
@@ -35,7 +55,7 @@ w_s&=(x+z)\sin B+2A(x^2+z^2)\cos B,\\
 w_t&=(\e^s+y+z)\sin B+2A(x\e^s+y^2+z^2)\cos B.
 \end{align*}
 式中 $x,y,z$ 均代为题定的 $s,t$ 函数。
-\item $z_u=2(u+v)-\sin(u+v+\arcsin v)$，再对 $v$ 求导，
+\item $x_u=1,y_u=0$，故 $z_u=z_xx_u+z_yy_u=2(u+v)-\sin(u+v+\arcsin v)$。用 $x_v=1,y_v=1/\sqrt{1-v^2}$ 再对 $v$ 求导。因二阶偏导连续，混合偏导可交换，故
 \[z_{vu}=2-\cos(u+v+\arcsin v)\left(1+\frac1{\sqrt{1-v^2}}\right),\quad |v|<1.\]
 \item 记 $s=xy,t=x/y$，以下 $f_i,f_{ij}$ 均在 $(s,t)$ 取值。先有
 \[u_x=yf_1+y^{-1}f_2,\quad u_y=xf_1-xy^{-2}f_2.\]
@@ -55,9 +75,15 @@ u_{yy}&=x^2f_{11}-2x^2y^{-2}f_{12}+x^2y^{-4}f_{22}+2xy^{-3}f_2.
 \problem{12.2.2}{145}{设 $f$ 有连续偏导数，$f(x,x^2)=1$、$f_x(x,x^2)=x$，求 $f_y(x,x^2)$。}
 \basis{定理2.2.1}
 对恒等式求导，$f_x(x,x^2)+2xf_y(x,x^2)=0$。因此 $x\ne0$ 时 $f_y=-1/2$。由 $f_y$ 连续，令 $x\to0$ 可知在原点也为 $-1/2$。直接除以 $x$ 只能证明非零处，原点须补这一步。
+
+这个连续性条件确实不能只换成偏导存在。例如在 $f_0=1+(x^2-y)/2$ 上加一项
+\[H(x,y)=\begin{cases}\dfrac{y(y-x^2)^2}{x^4+(y-x^2)^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]
+在抛物线上 $H(x,x^2)=H_x(x,x^2)=0$（原点用 $H(x,0)=0$），所以 $f_0+H$ 仍满足两条给定等式。但 $H(0,y)=y$，故 $(f_0+H)_y(0,0)=1/2$，而不是 $-1/2$。
 \problem{12.2.3}{145}{已知 $f(1,1)=1,f_x(1,1)=2,f_y(1,1)=3$，$\varphi(x)=f(x,f(x,x))$，求 $\varphi'(1)$。}
 \basis{定理2.2.1}
-令 $g(x)=f(x,x)$，则 $g(1)=1,g'(1)=2+3=5$。外层链式法则给出 $\varphi'=f_x(x,g(x))+f_y(x,g(x))g'(x)$，所以 $\varphi'(1)=2+3\cdot5=17$。
+教材第145页原题还给出 $f$ 有连续偏导数，因此 $f$ 在 $(1,1)$ 可微，可以对内外两层分别用链式法则。仅知道一点处两个偏导的数值，并不能保证这一步成立。
+
+令 $g(x)=f(x,x)$，则 $g(1)=1,g'(1)=2+3=5$。由 $\varphi'(1)=f_x(1,g(1))+f_y(1,g(1))g'(1)$ 得 $\varphi'(1)=2+3\cdot5=17$。
 \problem{12.2.4}{145}{设 $z=y/f(x^2-y^2)$，$f\in C^1$ 且 $f\ne0$，求 $z_x/x+z_y/y$。}
 \basis{定理2.2.1}
 令 $s=x^2-y^2$，则
@@ -71,7 +97,7 @@ z_v=\frac{y+x}{x^2+y^2}=\frac u{u^2+v^2}.\]
 相加即得结论，限于 $u\ne v$ 的原定义域。
 \problem{12.2.7}{145}{在 $u=x^2-y^2,v=2xy$ 下写出 $z_{xx}+z_{yy}$ 的表达式。}
 \basis{定理2.2.1}
-把同一函数在新坐标下记为 $Z(u,v)$。有 $z_x=2xZ_u+2yZ_v$、$z_y=-2yZ_u+2xZ_v$。再次求导：
+按教材第145页，$z$ 有二阶连续偏导。变换行列式为 $4(x^2+y^2)$，故在非原点附近可将同一函数写作 $Z(u,v)$。有 $z_x=2xZ_u+2yZ_v$、$z_y=-2yZ_u+2xZ_v$。再次求导：
 \begin{align*}
 z_{xx}&=2Z_u+4x^2Z_{uu}+8xyZ_{uv}+4y^2Z_{vv},\\
 z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
@@ -84,25 +110,35 @@ z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
 代入后 $F''$ 项的系数为 $xy-2xy+xy=0$，故结果是 $-2\e^{-x^2y^2}$，其中原式要求 $xy\ne0$。
 \problem{12.2.11}{146}{设 $\vect{f}(u,v)=(u^2+v^2,u^2-v^2,uv)^T$，$\vect{g}(r,\theta)=(r\cos\theta,r\sin\theta)^T$，求 $\vect{f}\circ \vect{g}$ 的导数。}
 \basis{定理2.2.2}
-链式法则为 $J_{\vect{f}\circ \vect{g}}=J_{\vect{f}}(\vect{g})J_{\vect{g}}$。直接代入也得
-\[(\vect{f}\circ \vect{g})(r,\theta)=(r^2,r^2\cos2\theta,\tfrac12r^2\sin2\theta)^T.\]
-按列对 $r,\theta$ 求导，结果为
-\[J_{\vect{f}\circ \vect{g}}=\begin{pmatrix}2r&0\\2r\cos2\theta&-2r^2\sin2\theta\\r\sin2\theta&r^2\cos2\theta\end{pmatrix}.\]
+令 $c=\cos\theta,s=\sin\theta$。由向量值复合函数的链式法则，有
+\begin{align*}
+J_{\vect f\circ\vect g}
+&=J_{\vect f}(\vect g(r,\theta))J_{\vect g}(r,\theta)
+=\frac{D(f_1,f_2,f_3)}{D(u,v)}
+  \frac{D(u,v)}{D(r,\theta)}\\
+&=\begin{pmatrix}2rc&2rs\\2rc&-2rs\\rs&rc\end{pmatrix}
+  \begin{pmatrix}c&-rs\\s&rc\end{pmatrix}\\
+&=\begin{pmatrix}2r&0\\2r\cos2\theta&-2r^2\sin2\theta\\r\sin2\theta&r^2\cos2\theta\end{pmatrix}.
+\end{align*}
 \problem{12.2.12}{146}{设 $w=f(x,u,v),u=g(y,z),v=h(x,y)$，求 $w_x,w_y,w_z$。}
-\basis{定理2.2.1}
-各自变量的作用路径分别相加，得
+\basis{定理2.2.2（向量值复合函数的链式法则）}
+在 $g,h$ 及外层函数 $f$ 于相应点可微的条件下，把 $(x,y,z)\mapsto(x,g(y,z),h(x,y))$ 的导数右乘到 $f$ 的导数上：
+\[(w_x,w_y,w_z)=(f_1,f_2,f_3)
+\begin{pmatrix}1&0&0\\0&g_y&g_z\\h_x&h_y&0\end{pmatrix}.\]
+因此
 \[w_x=f_1+f_3h_x,\qquad w_y=f_2g_y+f_3h_y,\qquad w_z=f_2g_z.\]
 其中 $f_i$ 在 $(x,g(y,z),h(x,y))$ 取值。$w_x$ 中直接通过第一自变量的 $f_1$ 不能漏去。
 \problem{12.2.13}{146}{设 $z=u^v,u=\ln\sqrt{x^2+y^2},v=\arctan(y/x)$，求 $\dd z$。}
 \basis{定理2.2.1、命题2.1.6}
-在 $u>0$ 及所用反正切分支内，$\ln z=v\ln u$，所以
+在 $x\ne0$ 且 $u>0$（即 $x^2+y^2>1$）时，$\ln z=v\ln u$，所以
 \[\dd z=z\left(\frac vu\dd u+\ln u\,\dd v\right),\quad
 \dd u=\frac{x\dd x+y\dd y}{x^2+y^2},\quad
 \dd v=\frac{-y\dd x+x\dd y}{x^2+y^2}.\]
 故
 \[\dd z=\frac{u^v}{x^2+y^2}\left[\left(\frac{vx}u-y\ln u\right)\dd x+\left(\frac{vy}u+x\ln u\right)\dd y\right].\]
 \problem{12.2.15}{146}{求全微分：$(1)\ u=f(ax^2+by^2+cz^2)$；$(2)\ u=f(x+y,xy)$；$(3)\ u=f(\ln(1+x^2+y^2+z^2),\e^{x+y+z})$。}
-\basis{定理2.2.1、命题2.1.6}
+\basis{定理2.2.1、2.2.2；第2.2节「一阶微分形式的不变性」}
+以下设外层函数在对应点可微。先把内层表达式记作中间变量 $s_i$，再把 $\dd s_i$ 代入 $\dd u=\sum_i f_i\dd s_i$。若只假设存在各个偏导数，不能据此断定全微分存在。
 \begin{enumerate}
 \item 令 $s=ax^2+by^2+cz^2$，则 $\dd u=2f'(s)(ax\dd x+by\dd y+cz\dd z)$。
 \item 在 $(x+y,xy)$ 取 $f_i$，有 $\dd u=f_1(\dd x+\dd y)+f_2(y\dd x+x\dd y)$。
@@ -115,7 +151,7 @@ z_{yy}&=-2Z_u+4y^2Z_{uu}-8xyZ_{uv}+4x^2Z_{vv}.
 \begin{proof}
 固定任意 $\vect{p}=(a,b)$，令 $h(t)=f(ta,tb)$，$t>0$。则
 \[h'(t)=af_x(ta,tb)+bf_y(ta,tb)=\frac1t[(ta)f_x+(tb)f_y]=0.\]
-由一元中值定理，$h(t)=h(1)=f(a,b)$。令 $t\downarrow0$，由原点连续性得 $f(a,b)=f(0,0)$。$\vect{p}$ 任意，故 $f$ 恒定。若不包含原点，不能直接得出不同射线上的常值相同。
+由一元中值定理，$h(t)=h(1)=f(a,b)$。令 $t\downarrow0$，由原点连续性得 $f(a,b)=f(0,0)$。$\vect{p}$ 任意，故 $f$ 恒定。若不要求在原点连续，结论未必成立。例如在 $\R^2\setminus\{(0,0)\}$ 取 $f(x,y)=x/\sqrt{x^2+y^2}$，它在每条射线上恒定，故同样满足 $xf_x+yf_y=0$，但在 $(1,0)$ 与 $(-1,0)$ 的值分别为1与 $-1$。
 \end{proof}
 \problem{12.2.18}{146}{证明 $f\in C^1(\R^n)$ 的 Hadamard 公式：
 \[f(\vect{y})-f(\vect{x})=\sum_{i=1}^n\int_0^1(y_i-x_i)f_{x_i}(\vect{x}+t(\vect{y}-\vect{x}))\dd t.\]}
@@ -133,46 +169,67 @@ $f$ 的偏导连续，故 $h'$ 连续可积。由 $h(1)-h(0)=\displaystyle\int_0
 \begin{proof}
 取起点 $(0,0)$、终点 $(\pi/3,\pi/6)$。$f$ 在全平面连续可微，连线在定义域内。函数差为
 \[f(\pi/3,\pi/6)-f(0,0)=\sin(\pi/3)\cos(\pi/6)=3/4.\]
-梯度为 $(\cos x\cos y,-\sin x\sin y)$。中值定理将函数差写为某个线段内点处梯度与位移 $(\pi/3,\pi/6)$ 的内积，即题定公式。
+由二元函数的 Lagrange 中值定理，存在 $\theta\in(0,1)$，使得
+\[\frac34=\frac\pi3 f_x\left(\frac{\pi\theta}3,\frac{\pi\theta}6\right)
++\frac\pi6 f_y\left(\frac{\pi\theta}3,\frac{\pi\theta}6\right).\]
+将 $f_x(x,y)=\cos x\cos y$，$f_y(x,y)=-\sin x\sin y$ 代入即得所证。
 \end{proof}
 \problem{12.3.3}{151}{将 $f(x,y)=\sin x\ln(1+y)$ 在原点展开到三阶。}
 \basis{命题2.3.5（Taylor 公式）}
-在 $y>-1$ 的原点邻域，使用一元展开
-\[\sin x=x-x^3/6+O(x^5),\quad \ln(1+y)=y-y^2/2+y^3/3+O(y^4).\]
-只保留总次数不超过3的项，得到
-\[f(x,y)=xy-\frac12xy^2+O((x^2+y^2)^2).\]
-三阶多项式中无一次项与纯三次项；$xy^3$ 的总次数为4，不属于本次截断。
+将 $x,y$ 视为从原点出发的固定增量，记 $D=x\partial_\xi+y\partial_\eta$。对 $f(\xi,\eta)=\sin\xi\ln(1+\eta)$，在原点各纯偏导均为0。混合偏导中
+\[f_{\xi\eta}(0,0)=1,\quad f_{\xi\xi\eta}(0,0)=0,\quad f_{\xi\eta\eta}(0,0)=-1.\]
+因此 $Df(0,0)=0$，$D^2f(0,0)=2xy$，$D^3f(0,0)=-3xy^2$。代入二元 Taylor 公式，
+\[f(x,y)=xy-\frac12xy^2+\frac1{4!}(D^4f)(\theta x,\theta y),\qquad 0<\theta<1.\]
+在原点附近四阶偏导均有界，故余项为 $O((|x|+|y|)^4)=O((x^2+y^2)^2)$。
 \problem{12.3.4}{151}{写出 $f(x,y)=\e^{xy}$ 在原点的 $n$ 阶 Taylor 展开式及余项。}
 \basis{命题2.3.5、定理2.3.6}
-令 $m=\lfloor n/2\rfloor$。因 $(xy)^k$ 总次数为 $2k$，所求多项式为
-\[T_n(x,y)=\sum_{k=0}^{m}\frac{(xy)^k}{k!}.\]
-对指数函数在 $s=xy$ 作一元展开，可将余项明确写为
-\[R_n=\frac{\e^{\theta xy}(xy)^{m+1}}{(m+1)!},\qquad 0<\theta<1.\]
-其绝对值 $O(r^{2m+2})=o(r^n)$，$r=\sqrt{x^2+y^2}$；这也核对了按总次数截断的阶数。
+令 $D=x\dfrac{\partial}{\partial\xi}+y\dfrac{\partial}{\partial\eta}$，其中 $x,y$ 为固定增量。对 $f(\xi,\eta)=\e^{\xi\eta}$ 先求 $\xi$ 的 $p$ 阶偏导，得 $\partial_\xi^pf(\xi,\eta)=\eta^p\e^{\xi\eta}$。令 $\xi=0$ 后再对 $\eta$ 求导，故
+\[(\partial_\eta^q\partial_\xi^pf)(0,0)
+=\left.\frac{\dd^q}{\dd\eta^q}\eta^p\right|_{\eta=0}
+=\begin{cases}p!,&q=p,\\0,&q\ne p.\end{cases}\]
+二元 Taylor 多项式中只有 $p=q$ 的项非零，该项为 $x^py^p p!/(p!p!)$。所以
+\[\e^{xy}=\sum_{p=0}^{\lfloor n/2\rfloor}\frac{(xy)^p}{p!}+R_n,\qquad
+R_n=\frac{(D^{n+1}f)(\theta x,\theta y)}{(n+1)!},\quad 0<\theta<1.\]
+若需不含微分算子的余项，令 $m=\lfloor n/2\rfloor$。对一元指数函数在0展开到 $m$ 阶，再取自变量为 $xy$，得到同一个多项式，故
+\[R_n=\frac{\e^{\tau xy}(xy)^{m+1}}{(m+1)!},\qquad 0<\tau<1.\]
+这里 $\tau$ 不必等于 $\theta$；由 $2|xy|\le x^2+y^2$ 知 $R_n=O((x^2+y^2)^{m+1})$。
 \problem{12.3.5}{151}{设 $f(x,y)=\cos y/x$，$x>0$。(1) 写出在 $(1,0)$ 展开到二阶的 Taylor 式及 $R_2$；(2) 写出 $k$ 阶展开并证明在某邻域内 $R_k\to0$。}
 \basis{命题2.3.5（Taylor 公式）}
-记 $h=x-1$、$l=y$。
+记 $h=x-1$、$l=y$，$D=h\partial_x+l\partial_y$，其中 $h,l$ 作固定增量。
 \begin{enumerate}
 \item 在展开点 $f=1,f_x=-1,f_y=0,f_{xx}=2,f_{xy}=0,f_{yy}=-1$，故
 \[f(1+h,l)=1-h+h^2-\frac{l^2}2+R_2.\]
-令 $g(t)=\cos(tl)/(1+th)$。一元 Taylor 定理给出 $R_2=g'''(\theta)/6$，其中
+二元 Taylor 公式给出 $R_2=(D^3 f)(1+\theta h,\theta l)/6$，$0<\theta<1$。沿线段令 $g(t)=f(1+th,tl)=\cos(tl)/(1+th)$，则 $R_2=g'''(\theta)/6$，其中
 \[g'''(t)=\frac{l^3\sin(tl)}{1+th}+\frac{3hl^2\cos(tl)}{(1+th)^2}
 -\frac{6h^2l\sin(tl)}{(1+th)^3}-\frac{6h^3\cos(tl)}{(1+th)^4}.\]
-\item 由 $1/(1+h)=\sum_{a\ge0}(-h)^a$（$|h|<1$）与余弦级数的绝对收敛性，乘积按总次数截断得
-\[T_k=\sum_{a+2b\le k}\frac{(-1)^{a+b}h^al^{2b}}{(2b)!},\quad R_k=f-T_k.\]
-固定 $0<\rho<1$、$M>0$，在 $|h|\le\rho,|l|\le M$ 上，绝对值级数受
-\[\sum_{a,b\ge0}\frac{\rho^aM^{2b}}{(2b)!}=\frac{\cosh M}{1-\rho}<\infty\]
-控制。因此总次数尾和一致趋0，即 $R_k\to0$。这里用绝对收敛证明余项消失，避免仅凭函数光滑就断言 Taylor 级数收敛到函数。
+\item 对 $f(x,y)=x^{-1}\cos y$，先对 $x$ 求 $a$ 阶偏导，再对 $y$ 求 $j$ 阶偏导，得到
+\[\partial_x^a\partial_y^j f(x,y)=\frac{(-1)^a a!}{x^{a+1}}\cos(y+j\pi/2).\]
+在 $(1,0)$ 只有 $j=2b$ 的项留下，故 $k$ 阶 Taylor 公式为
+\[f(1+h,l)=\sum_{a+2b\le k}\frac{(-1)^{a+b}h^al^{2b}}{(2b)!}+R_k,\qquad
+R_k=\frac{(D^{k+1}f)(1+\theta h,\theta l)}{(k+1)!}.\]
+这里 $0<\theta<1$ 可随 $k,h,l$ 改变。取 $|h|,|l|\le1/4$，则 $1+\theta h\ge3/4$。记 $q=k+1$，展开 $D^q$ 并代入偏导公式：
+\begin{align*}
+|R_k|&\le\sum_{j=0}^q\frac{|h|^{q-j}|l|^j}{j!(1+\theta h)^{q-j+1}}\\
+&\le\frac43\left(\frac13\right)^q\sum_{j=0}^q\frac{(3/4)^j}{j!}
+\le\frac43\,\e^{3/4}\,3^{-q}\longrightarrow0.
+\end{align*}
+因此在上述邻域内，余项甚至一致趋于0。
 \end{enumerate}
 \problem{12.3.7}{151}{设 $f$ 在 $\R^2$ 可微，$\vect{l}_1,\vect{l}_2$ 为两个线性无关单位方向，且处处 $D_{\vect{l}_i}f=0$。证明 $f$ 恒定。}
 \basis{命题2.1.7、定理2.3.2}
 \begin{proof}
-方向导数公式给出 $\nabla f\cdot \vect{l}_1=\nabla f\cdot \vect{l}_2=0$。两向量线性无关，组成平面的基，所以这两个线性方程只有 $\nabla f=\vect{0}$ 一个解。任取两点 $\vect{a},\vect{b}$，线段函数 $h(t)=f(\vect{a}+t(\vect{b}-\vect{a}))$ 可微，$h'=\nabla f\cdot(\vect{b}-\vect{a})=0$。由中值定理 $f(\vect{b})=f(\vect{a})$，故为常数。
+方向导数公式给出 $\nabla f\cdot \vect{l}_1=\nabla f\cdot \vect{l}_2=0$。两向量线性无关，组成平面的基，所以这两个线性方程只有 $\nabla f=\vect{0}$ 一个解。任取两点 $\vect a,\vect b$，连接它们的线段在定义域内。由多元中值定理，存在 $\theta\in(0,1)$ 使
+\[f(\vect b)-f(\vect a)=\nabla f(\vect a+\theta(\vect b-\vect a))\cdot(\vect b-\vect a)=0.\]
+故 $f$ 为常数。
 \end{proof}
 \problem{12.3.8}{151}{设 $f(x,y)=\sin(y/x)$（$x\ne0$），证明 $\left(x\partial_x+y\partial_y\right)^kf=0$，$k\ge1$。}
 \basis{定理2.2.1；命题2.3.5中的微分算子记号}
 \begin{proof}
 令 $L=x\partial_x+y\partial_y$。先计算
 \[Lf=x\cos(y/x)(-y/x^2)+y\cos(y/x)/x=0.\]
-此后 $L^kf=L^{k-1}(0)=0$。这里 $L^k$ 是变系数算子的连续复合；作用于下一次时也对系数求导，不能把 $x,y$ 一律当成常数作二项式展开。
+按变系数算子的复合理解，$L^kf=L^{k-1}(0)=0$，不能直接对 $L^k$ 作常系数二项式展开。
+
+若按本节 Taylor 公式的记号，把 $(x,y)$ 固定为方向增量，结论也成立。令 $D=x\partial_\xi+y\partial_\eta$ 作用于 $f(\xi,\eta)$，则沿径向有
+\[g(t)=f((1+t)x,(1+t)y)=\sin(y/x),\quad |t|<1.\]
+由链式法则反复求导，$(D^kf)(x,y)=g^{(k)}(0)=0$。这两种算子一般不同，本题因沿射线函数不变而都给出0。
 \end{proof}

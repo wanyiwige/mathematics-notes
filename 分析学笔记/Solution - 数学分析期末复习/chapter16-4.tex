@@ -4,7 +4,13 @@
 \begin{enumerate}
 \item 直接积分得 $\widehat f=A(1-\e^{-i\omega\delta})/(i\omega)$，$\omega=0$ 时连续补值 $A\delta$。
 \item 在负、正半轴分别积分，得 $\widehat f=1/(a-i\omega)+1/(a+i\omega)=2a/(a^2+\omega^2)$。
-\item 奇部为0，Gaussian 余弦积分给出 $\widehat f=\sqrt{\pi/a}\,\e^{-\omega^2/(4a)}$。可令 $J(\omega)=\widehat f$，积分号下求导后分部积分得 $J'=-\omega J/(2a)$，再用 $J(0)=\sqrt{\pi/a}$ 验证常数。
+\item 令 $J(\omega)=\widehat f(\omega)$。导数被可积函数 $|x|\e^{-ax^2}$ 控制，故可以依笔记的含参积分求导法在积分号下求导。利用 $(\e^{-ax^2})'=-2ax\e^{-ax^2}$ 及分部积分，
+\[
+J'(\omega)=\frac{i}{2a}\int_\R(\e^{-ax^2})'\e^{-i\omega x}\dd x
+=-\frac{\omega}{2a}J(\omega),
+\]
+边界项由 $\e^{-ax^2}\to0$ 消失。再由 Gauss 积分 $J(0)=\sqrt{\pi/a}$ 解此方程，得
+$\widehat f(\omega)=\sqrt{\pi/a}\,\e^{-\omega^2/(4a)}$。
 \item $\widehat f=\displaystyle\int_0^\infty\e^{-(2+i\omega)x}\dd x=1/(2+i\omega)$。
 \item 要使 $\delta>0$，教材此写法要求 $\omega_0>0$；若允许负频率，应改为 $\delta=\pi/|\omega_0|$。用余弦的复指数分解，
 \[\widehat f(\omega)=A\left[\frac{\sin((\omega-\omega_0)\delta)}{\omega-\omega_0}+\frac{\sin((\omega+\omega_0)\delta)}{\omega+\omega_0}\right].\]

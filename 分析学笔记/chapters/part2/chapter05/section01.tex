@@ -240,201 +240,42 @@ C_-=C_+=-\pi\ln2.
 \boxed{I(\theta)=\pi\ln\frac{1+\sqrt{1-\theta^2}}2.}
 \]
 \end{solution}
-
-\subsection*{含两个参变量的情形}
-% 按用户要求补充双参数结论与例题，不附定理证明。
-设 $a<b$、$c<d$、$e<g$，记
-\[
-D=[c,d]\times[e,g],\qquad
-I(y,z)=\int_a^b f(x,y,z)\,\dd x.
-\]
-其中 $x$ 是积分变量，$(y,z)$ 是两个独立的参变量。
-
-\subsubsection*{连续性与联合极限}
-\begin{theorem}
-若 $f(x,y,z)$ 在 $[a,b]\times D$ 上连续，则 $I(y,z)$ 在 $D$ 上连续。因此，对任意 $(y_0,z_0)\in D$，都有
-\[
-\lim_{\substack{(y,z)\to(y_0,z_0)\\(y,z)\in D}}I(y,z)
-=\int_a^b f(x,y_0,z_0)\,\dd x.
-\]
-这里取的是两个参变量同时变化时的联合极限。
-\end{theorem}
-
-\begin{example}\label{ex:p2c5-two-parameter-limit}
-设
-\[
-I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x.
-\]
-求 $\displaystyle\lim_{(y,z)\to(0,0)}I(y,z)$。
-\end{example}
-\begin{solution}
-取 $D=[-1,1]\times[-1,1]$。被积函数在 $[0,1]\times D$ 上连续，因为指数函数、余弦函数连续，且 $1+x^2\ge1$。由连续性定理，
-\begin{align*}
-\lim_{(y,z)\to(0,0)}I(y,z)
-&=\int_0^1\frac{e^0\cos0}{1+x^2}\,\dd x\\
-&=\int_0^1\frac{\dd x}{1+x^2}\\
-&=\left.\arctan x\right|_0^1=\frac\pi4.
-\end{align*}
-\end{solution}
-
-\subsubsection*{积分号下积分}
-\begin{theorem}
-若 $f(x,y,z)$ 在 $[a,b]\times D$ 上连续，则对每个固定的 $z\in[e,g]$，有
-\[
-\int_c^d I(y,z)\,\dd y
-=\int_a^b\left[\int_c^d f(x,y,z)\,\dd y\right]\,\dd x.
-\]
-进一步，$I(y,z)$ 在 $D$ 上可积，且
-\begin{align*}
-\iint_D I(y,z)\,\dd y\dd z
-&=\int_e^g\int_c^d\left[\int_a^b f(x,y,z)\,\dd x\right]\,\dd y\dd z\\
-&=\int_a^b\left[\int_e^g\int_c^d f(x,y,z)\,\dd y\dd z\right]\,\dd x.
-\end{align*}
-在这个长方体上，三个积分的次序可以任意交换。
-\end{theorem}
-
-\textbf{对两个变量积分，保留一个变量：}
-在同样的连续性条件下，可以分别定义
-\begin{align*}
-K(x)&=\int_e^g\int_c^d f(x,y,z)\,\dd y\dd z,
-&&x\in[a,b],\\
-L(y)&=\int_a^b\int_e^g f(x,y,z)\,\dd z\dd x,
-&&y\in[c,d],\\
-H(z)&=\int_a^b\int_c^d f(x,y,z)\,\dd y\dd x,
-&&z\in[e,g].
-\end{align*}
-这里 $K$ 对 $y,z$ 积分，结果只依赖于 $x$；$L$ 对 $x,z$ 积分，结果只依赖于 $y$；$H$ 对 $x,y$ 积分，结果只依赖于 $z$。每个二重积分的次序都可以交换，而且 $K,L,H$ 分别在对应的闭区间上连续。
-
-若关于所保留变量的偏导数存在且在闭长方体上连续，还可以对这个变量求导，分别有
-\begin{align*}
-K'(x)&=\int_e^g\int_c^d f_x(x,y,z)\,\dd y\dd z,\\
-L'(y)&=\int_a^b\int_e^g f_y(x,y,z)\,\dd z\dd x,\\
-H'(z)&=\int_a^b\int_c^d f_z(x,y,z)\,\dd y\dd x.
-\end{align*}
-每个公式只要求其右端所涉及的相应偏导数连续；区间端点处取相应的单侧导数。
-
-\par\noindent\begin{minipage}{\linewidth}
 \begin{example}
-设
-\[
-I(y,z)=\int_0^1 xz e^{xy}\,\dd x.
-\]
-先计算 $\displaystyle H(z)=\int_0^1 I(y,z)\,\dd y$，再计算 $\displaystyle J=\int_0^1 H(z)\,\dd z$。
-\end{example}
-\end{minipage}\par
-\begin{solution}
-函数 $xz e^{xy}$ 在 $[0,1]^3$ 上连续。先固定 $z$，交换 $x,y$ 的积分次序。由于
-\[
-\int_0^1 x e^{xy}\,\dd y
-=\left.e^{xy}\right|_{y=0}^{y=1}=e^x-1,
-\]
-且该等式在 $x=0$ 时两端也都为零，所以
-\begin{align*}
-H(z)
-&=\int_0^1\left[\int_0^1 xz e^{xy}\,\dd x\right]\,\dd y\\
-&=\int_0^1 z\left[\int_0^1 x e^{xy}\,\dd y\right]\,\dd x\\
-&=z\int_0^1(e^x-1)\,\dd x\\
-&=z\left[e^x-x\right]_0^1=(e-2)z.
-\end{align*}
-对 $x,y$ 两个变量积分后，得到的是关于 $z$ 的函数 $H(z)=(e-2)z$。再对 $z$ 积分，得到
-\[
-J=\int_0^1 H(z)\,\dd z
-=(e-2)\int_0^1 z\,\dd z=\frac{e-2}2.
-\]
-\end{solution}
-
-\subsubsection*{积分号下求导与变限积分}
-\begin{theorem}
-设 $f,f_y,f_z$ 在 $[a,b]\times D$ 上连续，则 $I(y,z)$ 在 $D$ 的内部具有连续偏导数，且
-\[
-I_y(y,z)=\int_a^b f_y(x,y,z)\,\dd x,\qquad
-I_z(y,z)=\int_a^b f_z(x,y,z)\,\dd x.
-\]
-因此 $I$ 在 $D$ 的内部可微，其全微分为
-\[
-\dd I=\left[\int_a^b f_y(x,y,z)\,\dd x\right]\dd y
-+\left[\int_a^b f_z(x,y,z)\,\dd x\right]\dd z.
-\]
-
-进一步，若 $\alpha(y,z),\beta(y,z)$ 在 $D$ 上连续、在其内部具有连续偏导数，且取值都在 $[a,b]$ 内，令
-\[
-F(y,z)=\int_{\alpha(y,z)}^{\beta(y,z)}f(x,y,z)\,\dd x,
-\]
-则 $F$ 在 $D$ 的内部具有连续偏导数，并且
-\begin{align*}
-F_y(y,z)
-&=\int_{\alpha(y,z)}^{\beta(y,z)}f_y(x,y,z)\,\dd x\\
-&\quad+f(\beta(y,z),y,z)\beta_y(y,z)
--f(\alpha(y,z),y,z)\alpha_y(y,z),\\
-F_z(y,z)
-&=\int_{\alpha(y,z)}^{\beta(y,z)}f_z(x,y,z)\,\dd x\\
-&\quad+f(\beta(y,z),y,z)\beta_z(y,z)
--f(\alpha(y,z),y,z)\alpha_z(y,z).
-\end{align*}
-积分上下限次序相反时，仍按定向积分理解。
-\end{theorem}
-
-\begin{example}
-对例~\ref{ex:p2c5-two-parameter-limit} 中的函数
-\[
-I(y,z)=\int_0^1\frac{e^{yx}\cos(zx)}{1+x^2}\,\dd x,
-\]
-求 $I_y(0,0)$、$I_z(0,0)$，并求 $J(t)=I(t,t^2)$ 在 $t=0$ 处的导数。
+	求下列函数的导数
+	\[F(t)=\int_{0}^{t^2}\dd x \int_{x-t}^{x+t}\sin(x^2+y^2-t^2)\dd y\]
 \end{example}
 \begin{solution}
-被积函数及其关于两个参变量的偏导数均连续，所以
-\begin{align*}
-I_y(y,z)&=\int_0^1\frac{x e^{yx}\cos(zx)}{1+x^2}\,\dd x,\\
-I_z(y,z)&=-\int_0^1\frac{x e^{yx}\sin(zx)}{1+x^2}\,\dd x.
-\end{align*}
-代入 $(y,z)=(0,0)$，有
-\begin{align*}
-I_y(0,0)
-&=\int_0^1\frac{x}{1+x^2}\,\dd x\\
-&=\left.\frac12\ln(1+x^2)\right|_0^1=\frac{\ln2}2,\\
-I_z(0,0)&=0.
-\end{align*}
-再由复合函数求导法则，
-\[
-J'(t)=I_y(t,t^2)+2tI_z(t,t^2),
-\]
-故 $J'(0)=\dfrac{\ln2}2$。
-\end{solution}
+	令 $G(x, t) = \displaystyle\int_{x-t}^{x+t} \sin(x^2 + y^2 - t^2) \dd y$，则原函数可写为
+	\[
+	F(t) = \int_{0}^{t^2} G(x, t) \dd x.
+	\]
+	由含参变量积分的求导公式（Leibniz 积分法则），对 $F(t)$ 关于 $t$ 求导得
 
-\begin{example}
-设
-\[
-F(y,z)=\int_{y-z}^{y+z}(x^2+yz)\,\dd x,
-\qquad (y,z)\in(-1,1)^2.
-\]
-求 $F_y(y,z)$ 与 $F_z(y,z)$。
-\end{example}
-\begin{solution}
-这里
-\[
-f(x,y,z)=x^2+yz,\qquad
-\alpha(y,z)=y-z,\qquad\beta(y,z)=y+z.
-\]
-上下限都在 $[-2,2]$ 内，$f,f_y,f_z$ 在相应闭长方体上连续。各偏导数为
-\[
-f_y=z,\quad f_z=y,\qquad
-\alpha_y=1,\quad\beta_y=1,\quad
-\alpha_z=-1,\quad\beta_z=1.
-\]
-对 $y$ 求偏导，
-\begin{align*}
-F_y(y,z)
-&=\int_{y-z}^{y+z}z\,\dd x
-+\bigl[(y+z)^2+yz\bigr]-\bigl[(y-z)^2+yz\bigr]\\
-&=2z^2+(y+z)^2-(y-z)^2\\
-&=2z^2+4yz.
-\end{align*}
-对 $z$ 求偏导，下限项中的 $\alpha_z=-1$ 与公式前的负号相乘，得到
-\begin{align*}
-F_z(y,z)
-&=\int_{y-z}^{y+z}y\,\dd x
-+\bigl[(y+z)^2+yz\bigr]+\bigl[(y-z)^2+yz\bigr]\\
-&=2yz+(y+z)^2+(y-z)^2+2yz\\
-&=2y^2+4yz+2z^2.
-\end{align*}
+	\[ 	F'(t) = 2t \cdot G(t^2, t) + \int_{0}^{t^2} \frac{\partial G}{\partial t}(x, t) \dd x. \]
+
+	
+	首先，计算第一项中的 $G(t^2, t)$：
+	\[
+	G(t^2, t) = \int_{t^2-t}^{t^2+t} \sin(t^4 + y^2 - t^2) \dd y.
+	\]
+	
+	其次，再次应用含参变量积分求导法则计算偏导数 $\dfrac{\partial G}{\partial t}(x, t)$：
+	\begin{align*}
+		\frac{\partial G}{\partial t}(x, t) 
+		&= \sin\bigl(x^2 + (x+t)^2 - t^2\bigr) \cdot \frac{\partial (x+t)}{\partial t} \\
+		&\quad - \sin\bigl(x^2 + (x-t)^2 - t^2\bigr) \cdot \frac{\partial (x-t)}{\partial t} \\
+		&\quad + \int_{x-t}^{x+t} \frac{\partial}{\partial t}\bigl[\sin(x^2 + y^2 - t^2)\bigr] \dd y \\
+		&= \sin(2x^2 + 2xt) + \sin(2x^2 - 2xt) - 2t \int_{x-t}^{x+t} \cos(x^2 + y^2 - t^2) \dd y.
+	\end{align*}
+	利用和差化积公式，前两项可化简为
+	\[
+	\sin(2x^2 + 2xt) + \sin(2x^2 - 2xt) = 2\sin(2x^2)\cos(2xt).
+	\]
+	
+	将上述结果代回，得到最终导数为
+	\begin{align*}
+		F'(t) &= 2t \int_{t^2-t}^{t^2+t} \sin(t^4 + y^2 - t^2) \dd y \\
+		&\quad + 2\int_{0}^{t^2} \sin(2x^2)\cos(2xt) \dd x \\
+		&\quad - 2t \int_{0}^{t^2} \dd x \int_{x-t}^{x+t} \cos(x^2 + y^2 - t^2) \dd y.
+	\end{align*}
 \end{solution}

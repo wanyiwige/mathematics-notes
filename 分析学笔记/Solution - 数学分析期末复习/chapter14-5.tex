@@ -7,16 +7,20 @@
 \item $\nabla f=2(x,y,z)$，$\operatorname{div}(f\vect{a})=2(3x+20y-15z)$；
 \item $\nabla f=2(x,y,z)/r^2$，$\operatorname{div}(f\vect{a})=2(3x+20y-15z)/r^2$，$r>0$。
 \end{enumerate}
-\problem{14.5.2}{310}{求 $\vect{a}=(x^2,y^2,z^2)$ 穿过单位球面第一卦限部分的外通量。}
+\problem{14.5.2}{310}{求 $\vect{a}=(x^2,y^2,z^2)$ 穿过单位球面第一卦限部分的通量，取上侧。}
 \basis{定义4.2.5、定理4.3.15}
-补上三个坐标平面，它们的通量均0。第一卦限球体内散度为 $2(x+y+z)$，三坐标对称，故
+该部分取上侧与取球面的外侧相同。补上三个坐标平面内的四分之一圆盘，它们的法向分别沿负坐标方向，而向量场的相应分量在各圆盘上为零，故三者通量均为零。第一卦限球体内散度为 $2(x+y+z)$，三坐标对称，故
 \[I=6\iiint_{B_1^+}x\dd V=6\int_0^1x\cdot\frac\pi4(1-x^2)\dd x=3\pi/8.\]
 \problem{14.5.4}{310}{常向量 $\vect{c}$ 给定，$\vect{c}\cdot\vect{r}>0$，求 $\nabla[\vect{c}\cdot\vect{r}+\tfrac12\ln(\vect{c}\cdot\vect{r})]$。}
-\basis{定义4.5.2、定理2.2.1}
-令 $s=\vect{c}\cdot\vect{r}$，则 $\nabla s=\vect{c}$，一元外函数导数为 $1+1/(2s)$。故结果为 $[1+1/(2\vect{c}\cdot\vect{r})]\vect{c}$。
+\basis{定义4.5.2、定理2.2.2（复合函数链式法则）}
+令 $s=\vect{c}\cdot\vect{r}>0$，则 $\nabla s=\vect{c}$。外函数 $\varphi(s)=s+\tfrac12\ln s$ 满足 $\varphi'(s)=1+1/(2s)$，故
+\[
+\nabla\varphi(s)=\varphi'(s)\nabla s
+=\left(1+\frac{1}{2(\vect{c}\cdot\vect{r})}\right)\vect{c}.
+\]
 \problem{14.5.6}{311}{向量场 $\vect{v}=xyz(1,1,1)$，求在 $\vect{M}=(1,3,2)$ 的旋度，以及沿 $\vect{n}=(1,2,2)$ 的环量密度。}
 \basis{定义4.5.5、定理4.5.6}
-\[\operatorname{curl}\vect{v}=(xz-xy,xy-yz,yz-xz),\quad\operatorname{curl}\vect{v}(\vect{M})=(-1,-3,4).\]
+\[\operatorname{rot}\vect{v}=(xz-xy,xy-yz,yz-xz),\quad\operatorname{rot}\vect{v}(\vect{M})=(-1,-3,4).\]
 方向须单位化，$\vect{n}/|\vect{n}|=(1,2,2)/3$。故环量密度为 $(-1-6+8)/3=1/3$。
 \problem{14.5.9}{311}{常向量 $\vect{a}$、位置向量 $\vect{r}=(x,y,z)$，验证：(1) $\nabla\cdot(\vect{a}\times\vect{r})=0$；(2) $\nabla\times(\vect{a}\times\vect{r})=2\vect{a}$；(3) $\nabla\cdot[(\vect{r}\cdot\vect{r})\vect{a}]=2\vect{r}\cdot \vect{a}$。}
 \basis{定义4.5.3、4.5.5；命题4.5.9}
@@ -29,17 +33,24 @@
 \end{enumerate}
 \end{proof}
 \problem{14.5.10}{311}{求 $(x^2-2yz)\dd x+(y^2-2xz)\dd y+(z^2-2xy)\dd z$ 的原函数。}
-\basis{定理4.5.13、4.5.14}
-先积分第一分量，得 $U=x^3/3-2xyz+C(y,z)$。比较第二分量，得 $C_y=y^2$，所以 $C=y^3/3+D(z)$；再比较第三分量，得 $D'=z^2$。故
+\basis{定义4.5.10、定理4.5.13（无旋场与有势场）}
+记三个系数为 $P,Q,R$，它们在单连通区域 $\R^3$ 上光滑。由于 $R_y=Q_z=-2x,\ P_z=R_x=-2y,\ Q_x=P_y=-2z$，场的旋度为零，故存在原函数。先由 $U_x=P$ 积分，得 $U=x^3/3-2xyz+C(y,z)$。比较第二分量，得 $C_y=y^2$，所以 $C=y^3/3+D(z)$；再比较第三分量，得 $D'=z^2$。故
 \[U=(x^3+y^3+z^3)/3-2xyz+C_0.\]
 对它求全微分可直接恢复题中形式。
 \problem{14.5.11}{311}{证明 $\vect{a}=((x-y)/(x^2+y^2),(x+y)/(x^2+y^2),0)$ 在 $x>0$ 上有势，并求势函数。}
-\basis{定理4.5.13、4.5.14}
+\basis{定义4.5.10（原函数与势函数）、定理4.5.13（有势场的判别）}
 \begin{proof}
-将形式拆开：
+半空间 $x>0$ 为凸区域，因而单连通。记三个分量为 $P,Q,0$，它们均光滑，且 $P_z=Q_z=0$，
+\[
+Q_x=P_y=\frac{y^2-x^2-2xy}{(x^2+y^2)^2}.
+\]
+故场的旋度为零，由定理4.5.13 知其有势。为求势函数，将形式拆开：
 \[\vect{a}\cdot\dd\vect{r}=\frac{x\dd x+y\dd y}{x^2+y^2}+\frac{x\dd y-y\dd x}{x^2+y^2}
 =\dd\left[\tfrac12\ln(x^2+y^2)+\arctan(y/x)\right].\]
-在 $x>0$ 上反正切分支单值且光滑，故原函数 $U=\tfrac12\ln(x^2+y^2)+\arctan(y/x)+C$ 存在。若采用力学约定 $\vect{a}=-\nabla V$，相应势能函数为 $V=-U$；本题原函数约定取 $\vect{a}=\nabla U$。
+在 $x>0$ 上，$\arctan(y/x)$ 是单值光滑函数。方括号中的函数是原函数 $U$，满足 $\vect a=\nabla U$。按笔记定义4.5.10，势函数取 $V=-U$，所以
+\[
+\boxed{V(x,y,z)=-\tfrac12\ln(x^2+y^2)-\arctan(y/x)+C},\qquad \vect a=-\nabla V.
+\]
 \end{proof}
 \problem{14.5.13}{311}{验证下列调和函数：(1) $u=y^3-3x^2y$；(2) $u=\ln\sqrt{(x-a)^2+(y-b)^2}$，去掉 $(a,b)$；(3) $u=1/\sqrt{x^2+y^2+z^2}$，去掉原点。}
 \basis{定义4.5.7（Laplace 算子）}
@@ -56,9 +67,20 @@
 乘积法则为 $\operatorname{div}(g\vect{F})=\nabla g\cdot \vect{F}+g\operatorname{div}\vect{F}=\nabla g\cdot \vect{F}$。积分后用 Gauss，得到边界积分 $\displaystyle\int_{\partial B}g\vect{F}\cdot \vect{n}\dd S=0$，因为边界上 $\vect{F}=\vect{0}$。
 \end{proof}
 \problem{14.5.17}{311}{单位圆盘 $D$ 上 $u\in C^2(\overline D)$，$u$ 不恒为零，边界上为零，且 $\Delta u=\lambda u$。证明 $\displaystyle\iint_D|\nabla u|^2\dd A+\lambda\displaystyle\iint_Du^2\dd A=0$。}
-\basis{命题4.5.8（Green 第一恒等式）}
+\basis{定理4.3.4（平面 Green 公式）、命题4.5.8（Green 第一公式）}
 \begin{proof}
-将 $f=g=u$ 代入平面 Green 第一恒等式，得
-\[\iint_D(|\nabla u|^2+u\Delta u)\dd A=\oint_{\partial D}u\partial_nu\dd s=0.\]
-边界项因 $u=0$ 消失，再代入 $\Delta u=\lambda u$ 即得。还可由非零性推出 $\displaystyle\int u^2>0$；若 $\displaystyle\int|\nabla u|^2=0$，连续性强制梯度处处零，函数恒定并由边界为0而恒零，矛盾。因此本题同时有 $\lambda<0$。
+笔记命题4.5.8 写的是三维公式。在平面上令 $P=-u u_y,\ Q=u u_x$，则
+\[
+Q_x-P_y=u_x^2+u_y^2+u(u_{xx}+u_{yy})=|\nabla u|^2+u\Delta u.
+\]
+对半径 $\rho<1$ 的同心圆盘 $D_\rho$ 应用 Green 公式，得
+\[
+\iint_{D_\rho}(|\nabla u|^2+u\Delta u)\dd A
+=\oint_{\partial D_\rho}u(u_x\dd y-u_y\dd x).
+\]
+令 $\rho\uparrow1$。因 $u\in C^2(\overline D)$，左侧趋于全圆盘上的积分；右侧绝对值不超过 $2\pi\rho\max_{\partial D_\rho}|u|\max_{\overline D}|\nabla u|$，由边界条件及一致连续性趋于零。代入 $\Delta u=\lambda u$ 得
+\[
+\iint_D|\nabla u|^2\dd A+\lambda\iint_Du^2\dd A=0.
+\]
+又 $u$ 不恒为零，故 $\iint_Du^2\dd A>0$。若第一项为零，连续性使梯度处处为零，$u$ 为常数，结合边界条件即恒为零，矛盾。因此还可推出 $\lambda<0$。
 \end{proof}

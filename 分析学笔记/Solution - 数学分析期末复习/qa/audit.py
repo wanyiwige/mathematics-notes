@@ -2,7 +2,7 @@ from pathlib import Path
 import re,json,collections
 ROOT=Path(__file__).resolve().parents[1]
 scope=json.loads((ROOT/'题号清单.json').read_text(encoding='utf-8'))
-all_counts={'11.3':8,'13.4':2,'15.2':15,'15.3':11,'16.2':10,'16.3':9,'16.4':3,'16.5':4}
+all_counts={'11.3':8,'13.4':7,'15.2':15,'15.3':11,'16.2':10,'16.3':9,'16.4':3,'16.5':4}
 expected={f'{s}.{i}' for s,nums in scope.items() for i in (range(1,all_counts[s]+1) if nums=='全部' else nums)}
 found=[]; citation_errors=[]; ids=set(r['编号'] for r in json.loads((ROOT/'qa'/'第二部分知识点索引.json').read_text(encoding='utf-8')))
 for p in sorted(ROOT.glob('chapter*.tex')):

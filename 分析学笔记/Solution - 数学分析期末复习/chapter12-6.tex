@@ -1,4 +1,9 @@
 \subsection*{12.6 无条件极值}
+设 $\vect{x}^{\,0}$ 为极值点。若它在定义域内部且 $f$ 可导，由命题2.5.2 有 $\nabla f(\vect{x}^{\,0})=\vect{0}$。求出驻点后，再按定理2.5.3 看二次型
+\[
+g(\xi)=\sum_{i,j}f_{x_i x_j}(\vect{x}^{\,0})\xi_i\xi_j
+\]
+的正定、负定或不定情形；二次型不能判定时，直接比较驻点附近的函数值。若题目要求在闭区域上求最值，还须考察边界。
 \problem{12.6.1}{189}{讨论极值：
 \begin{enumerate}
 \item $f=x^4+2y^4-2x^2-12y^2+6$；
@@ -9,136 +14,369 @@
 \end{enumerate}}
 \basis{命题2.5.2、定理2.5.3、推论2.5.4（驻点与 Hessian 判别）}
 \begin{enumerate}
-\item $f_x=4x(x^2-1),f_y=8y(y^2-3)$，驻点为 $x=0,\pm1$ 与 $y=0,\pm\sqrt3$ 的九种组合。Hessian 对角元为 $12x^2-4,24y^2-24$。故 $(0,0)$ 为极大点，值6；$(\pm1,\pm\sqrt3)$ 为极小点，值$-13$；余下四点为鞍点。配方
+\item $f_x=4x(x^2-1),f_y=8y(y^2-3)$，驻点为 $x=0,\pm1$ 与 $y=0,\pm\sqrt3$ 的九种组合。在驻点处，二次型为 $g(\xi)=(12x^2-4)\xi_1^2+(24y^2-24)\xi_2^2$。故 $(0,0)$ 为极大点，值6；$(\pm1,\pm\sqrt3)$ 为极小点，值$-13$；余下四点为鞍点。配方
 \[f=(x^2-1)^2+2(y^2-3)^2-13\]
 还说明四个极小值均为全局最小值，函数无全局最大值。
 \item 驻点满足 $2x^3=x+y=2y^3$，实数立方单调给出 $x=y$，进而 $x=0,\pm1$。在 $(\pm1,\pm1)$（同号）Hessian 为 $\begin{pmatrix}10&-2\\-2&10\end{pmatrix}$，正定，极小值$-2$。并且
 \[f=(x^2-1)^2+(y^2-1)^2+(x-y)^2-2\ge-2.\]
-原点 Hessian 退化，沿 $y=x$ 得 $2x^4-4x^2<0$，沿 $y=-x$ 得 $2x^4>0$，故为鞍点。
-\item 唯一驻点原点，沿 $x$ 轴取正值，沿 $z$ 轴取负值，故无极值。
+原点处的二阶 Hessian 矩阵为 $\begin{pmatrix}-2&-2\\-2&-2\end{pmatrix}$，$H=AC-B^2=0$，二次型不能判定。沿 $y=x$ 得 $2x^4-4x^2<0$，沿 $y=-x$ 得 $2x^4>0$，故为鞍点。
+\item $\nabla f=(2x,2y,-2z)$，故唯一驻点是原点。在原点的二次型 $g(\xi)=2\xi_1^2+2\xi_2^2-2\xi_3^2$ 不定，故原点不是极值点，函数无极值。
 \item $f_y=2y-x^2-x^4$，$f_x=-2x[(1+2x^2)y-3x^4]$。代入 $y=(x^2+x^4)/2$，得 $x^3(1-x^2)(1-2x^2)=0$。驻点为 $(0,0),(\pm1,1),(\pm1/\sqrt2,3/8)$。配方为
 \[f=\left(y-\frac{x^2+x^4}2\right)^2-\frac{(x^2-x^4)^2}4.\]
-在 $x^2=1/2$，第二项局部最小且第一项非负，故两点为严格极小点，值$-1/64$。在原点、$(\pm1,1)$，沿中线取负值，沿固定 $x$ 方向取正值，都是鞍点。函数向某些方向趋$-\infty$，无全局最小值。
-\item 定义域为 $xy\ne0$。驻点条件 $y=a^3/x^2,x=b^3/y^2$ 强制 $x,y>0$，解为 $x=a^2/b,y=b^2/a$，值$3ab$。此处 $f_{xx}=2b^3/a^3>0,f_{yy}=2a^3/b^3$，Hessian 行列式为3，故严格极小。正象限由三项算术几何平均得全局最小值$3ab$；在全定义域上并非全局最小，因为负象限可趋$-\infty$。
-\item 四项均正，乘积为2，故算术几何平均给出 $f\ge4\sqrt[4]2$。等号要求 $x=y/x=z/y=2/z=t$，解得 $t=\sqrt[4]2$，$(x,y,z)=(t,t^2,t^3)$。此点是唯一全局极小点；函数向边界或无穷方向可无界增大，无最大值。
+在 $x^2=1/2$，第二项局部最小且第一项非负，故两点为严格极小值点，值$-1/64$。在原点、$(\pm1,1)$，沿中线取负值，固定 $x$ 而改变 $y$ 则取正值，都是鞍点。沿中线 $y=(x^2+x^4)/2$ 令 $|x|\to\infty$，有 $f\to-\infty$，故无全局最小值。
+\item 定义域为 $xy\ne0$。驻点条件 $y=a^3/x^2,x=b^3/y^2$ 强制 $x,y>0$，解为 $x=a^2/b,y=b^2/a$，值$3ab$。此处 $f_{xx}=2b^3/a^3>0,f_{yy}=2a^3/b^3$，记 $A=f_{xx}$、$B=f_{xy}=1$、$C=f_{yy}$，在该点有 $A>0$、$H=AC-B^2=3>0$，故为严格极小值点。正象限由三项算术几何平均得全局最小值$3ab$；在全定义域上，固定 $y=-1$ 令 $x\to0^-$ 可使 $f\to-\infty$，故没有全局最小值。
+\item 驻点方程为
+\[
+1-\frac{y}{x^2}=0,\qquad \frac1x-\frac{z}{y^2}=0,\qquad
+\frac1y-\frac{2}{z^2}=0.
+\]
+依次乘以 $x,y,z$ 得 $x=y/x=z/y=2/z=t$。四项相乘得 $t^4=2$，故唯一驻点为 $(t,t^2,t^3)$，其中 $t=\sqrt[4]2$。
+
+令 $(u,v,w)=(\ln x,\ln y,\ln z)$，则 $f=\e^u+\e^{v-u}+\e^{w-v}+2\e^{-w}$。在上述驻点，关于 $u,v,w$ 的二次型为
+\[
+g(\xi)=t\bigl[\xi_1^2+(\xi_2-\xi_1)^2+(\xi_3-\xi_2)^2+\xi_3^2\bigr].
+\]
+它是正定的，故该点为严格极小值点。再由原式四项均正且乘积为 $2$，算术几何平均不等式给出 $f\ge4\sqrt[4]2$，等号恰在该驻点成立，所以这也是唯一全局最小点。固定 $y,z$ 令 $x\to+\infty$ 可知无最大值。
 \end{enumerate}
 \problem{12.6.2}{189}{证明 $f=x^2+3y^2+2z^2-2xy+2xz$ 的最小值为0。}
-\basis{定理2.5.3；二次型正定判别}
-配方得
+\basis{命题2.5.2、定理2.5.3、推论2.5.4}
+记 $\vect X=(x,y,z)^T$，则 $f=\vect X^TB\vect X$，其中
+\[
+B=\begin{pmatrix}1&-1&1\\-1&3&0\\1&0&2\end{pmatrix}.
+\]
+由 $\nabla f=2B\vect X=\vect{0}$ 求驻点。设 $A_k$ 为 $f$ 的 $k$ 阶 Hessian 矩阵，则
+\[
+\det A_1=2,\qquad \det A_2=8,\qquad \det A_3=8.
+\]
+由推论2.5.4，$g(\xi)=2\xi^{\mathsf T}B\xi$ 正定；特别地 $B$ 可逆，所以驻点只有原点，且是严格极小值点。由于 $f$ 本身就是该正定二次型，任意 $\vect X\ne0$ 时 $f>0$，故最小值为 $0$。
+
+也可用配方核对：
 \[f=(x-y+z)^2+2(y+z/2)^2+z^2/2\ge0.\]
-等号依次要求 $z=0,y=0,x=0$，故最小值0在原点唯一取得。
 \problem{12.6.3}{189}{证明 $f(x,y)=(1+\e^y)\cos x-y\e^y$ 有无穷多个极大值点，但无极小值点。}
 \basis{命题2.5.2、定理2.5.3}
 \begin{proof}
-$f_x=-(1+\e^y)\sin x$，$f_y=\e^y(\cos x-y-1)$。驻点只能有两类：$(2k\pi,0)$、$((2k+1)\pi,-2)$，$k\in\Z$。前者 Hessian 对角元为$-2,-1$，混合项0，负定，故是严格极大点，值2。后者对角元为 $1+\e^{-2},-\e^{-2}$，混合项0，异号，故是鞍点。光滑函数的极小点必须为驻点，所有驻点已列尽，所以没有极小值点。
+$f_x=-(1+\e^y)\sin x$，$f_y=\e^y(\cos x-y-1)$。驻点只能有两类：$(2k\pi,0)$、$((2k+1)\pi,-2)$，$k\in\Z$。前者 Hessian 矩阵的对角元为$-2,-1$，混合项0，负定，故是严格极大值点，值2。后者对角元为 $1+\e^{-2},-\e^{-2}$，混合项0，异号，故是鞍点。光滑函数的极小点必须为驻点，所有驻点已列尽，所以没有极小值点。另有 $f(x,y)\le1+\e^y(1-y)\le2$，第二步由 $\e^y(1-y)$ 的导数 $-y\e^y$ 在 $y=0$ 两侧由正变负而得。因此上述极大点也恰是全局最大点。
 \end{proof}
 \problem{12.6.4}{189}{求 $f=\sin x+\sin y-\sin(x+y)$ 在 $D=\{x\ge0,y\ge0,x+y\le2\pi\}$ 上的最大、最小值。}
 \basis{定理1.5.4、命题2.5.2}
 闭三角形紧，最值存在。三条边上 $f=0$。内部利用
 \[f=4\sin(x/2)\sin(y/2)\sin((x+y)/2)>0,\]
-知最小值0恰在边界取得。内点驻点满足 $\cos x=\cos y=\cos(x+y)$。在 $x,y>0,x+y<2\pi$ 内，$\cos x=\cos y$ 给出 $x=y$（另一可能 $x+y=2\pi$ 在边界）；再解 $\cos x=\cos2x$ 得 $\cos x=-1/2$，结合 $x<\pi$ 得 $x=y=2\pi/3$。故最大值 $3\sqrt3/2$ 在该点取得。
+知最小值0恰在边界取得。内点驻点满足 $\cos x=\cos y=\cos(x+y)$。在 $x,y>0,x+y<2\pi$ 内，$\cos x=\cos y$ 给出 $x=y$（另一可能 $x+y=2\pi$ 在边界）；再解 $\cos x=\cos2x$，即 $(\cos x-1)(2\cos x+1)=0$。此时 $0<x<\pi$，只能有 $\cos x=-1/2$，故 $x=y=2\pi/3$。故最大值 $3\sqrt3/2$ 在该点取得。
 \problem{12.6.5}{189}{在 $[0,1]$ 上用直线 $\xi=ax+b$ 逼近 $y=x^2$，使 $J(a,b)=\displaystyle\int_0^1(x^2-ax-b)^2\dd x$ 最小，求 $a,b$。}
 \basis{命题2.5.2、定理2.5.3（最小二乘）；第一部分积分计算}
-对参数求导（本题为多项式，可直接先积分），正规方程为
-\[\frac a3+\frac b2=\frac14,\qquad \frac a2+b=\frac13.\]
-解得 $a=1,b=-1/6$。为证明全局最优，令 $a=1+h,b=-1/6+k$。残差 $r=x^2-x+1/6$ 满足 $\displaystyle\int_0^1r\dd x=\displaystyle\int_0^1xr\dd x=0$，故
+仿笔记中的最小二乘法，对误差平方和 $J(a,b)$ 的两个参数分别求偏导。将多项式先积分再求导，有
+\[
+\frac{\partial J}{\partial a}
+=2\left(\frac a3+\frac b2-\frac14\right)=0,\qquad
+\frac{\partial J}{\partial b}
+=2\left(\frac a2+b-\frac13\right)=0.
+\]
+解得 $a=1,b=-1/6$。又
+\[
+\nabla^2J=2\begin{pmatrix}1/3&1/2\\1/2&1\end{pmatrix}
+\]
+给出 $\det A_1=2/3$、$\det A_2=1/3$，故二次型正定，驻点为严格极小值点。为证明全局最优，令 $a=1+h,b=-1/6+k$。残差 $r=x^2-x+1/6$ 满足 $\displaystyle\int_0^1r\dd x=\displaystyle\int_0^1xr\dd x=0$，故
 \[J(1+h,-1/6+k)=\frac1{180}+\int_0^1(hx+k)^2\dd x.\]
 末项非负，且仅在 $h=k=0$ 为0，所以唯一最佳直线为 $\xi=x-1/6$，最小误差$1/180$。
 \problem{12.6.6}{189}{求半径 $R$ 的圆内面积最大的内接三角形。}
-\basis{命题2.5.2；定理1.5.4}
-设三内角 $A,B,C>0$，$A+B+C=\pi$。正弦定理给出边长 $2R\sin A$ 等，所以面积 $S=2R^2\sin A\sin B\sin C$。对 $\ln S$ 用 $C=\pi-A-B$ 求偏导，驻点条件为 $\cot A=\cot C,\cot B=\cot C$。余切在 $(0,\pi)$ 严格递减，故 $A=B=C=\pi/3$。退化边界面积为0，内部面积正，因此此唯一驻点为全局最大点。最大面积 $3\sqrt3R^2/4$。
+\basis{命题2.5.2、定理2.5.3、定理1.5.4}
+设三内角为 $A,B,C$，其中 $A,B,C>0$ 且 $A+B+C=\pi$。任意这样的角组对应一个可缩放到外接圆半径为 $R$ 的三角形。由正弦定理，三边为 $2R\sin A,2R\sin B,2R\sin C$，故面积为
+\[
+S=2R^2\sin A\sin B\sin C.
+\]
+令 $C=\pi-A-B$。面积在闭角域 $A,B\ge0,\ A+B\le\pi$ 上连续，边界处为零，内部为正，故最大点必在内部。对 $\ln S$ 求偏导，有
+\[
+(\ln S)_A=\cot A-\cot C,\qquad
+(\ln S)_B=\cot B-\cot C .
+\]
+由于余切在 $(0,\pi)$ 严格递减，唯一驻点为 $A=B=C=\pi/3$。在角域内部，$\ln S$ 的 Hessian 对应的二次型为
+\[
+-\frac{h^2}{\sin^2 A}-\frac{k^2}{\sin^2 B}
+-\frac{(h+k)^2}{\sin^2 C},
+\]
+是负定的。因此该点是严格极大值点，也是唯一的全局最大构型（等边三角形），最大面积为 $3\sqrt3R^2/4$。
 \problem{12.6.8}{190}{求 $x^2+2xy+2y^2=1$ 确定的隐函数 $y=y(x)$ 的极值。}
 \basis{定理2.4.1、命题2.5.2}
 $y'=-(x+y)/(x+2y)$，驻点满足 $x=-y$，代入得 $y=\pm1$。由 $(x+y)^2+y^2=1$，曲线上恒有 $|y|\le1$。所以 $(-1,1)$ 为极大点，值1；$(1,-1)$ 为极小点，值$-1$。两点的 $F_y=2(x+2y)=\pm2\ne0$，确实有局部隐函数。
+
+这里取定义在开区间上的隐函数。若 $F_y=0$，则关于 $y$ 的二次方程判别式 $4(2-x^2)$ 为零，$x=\pm\sqrt2$。这些是投影区间的端点，不能在其两侧定义实值隐函数。
 \problem{12.6.9}{190}{求 $2x^2+2y^2+z^2+8yz-z+8=0$ 确定的隐函数 $z=z(x,y)$ 的极值。}
 \basis{定理2.4.2、命题2.5.2}
 正则隐函数的驻点要求 $F_x=4x=0,F_y=4y+8z=0$，故 $x=0,y=-2z$。代入得 $7z^2+z-8=0$，解为 $z=1,-8/7$。原式也可写成
 \[2x^2+2(y+2z)^2=7(z-1)(z+8/7)\ge0.\]
 所以正分支 $z\ge1$，在 $(x,y,z)=(0,-2,1)$ 取得极小值1；负分支 $z\le-8/7$，在 $(0,16/7,-8/7)$ 取得极大值$-8/7$。两点 $F_z=2z+8y-1$ 分别为$-15,15$，故均为正则点。整个曲面两分支合起来无全局最大或最小值。
+
+若 $F_z=0$，则关于 $z$ 的二次方程的判别式
+$\Delta=(8y-1)^2-4(2x^2+2y^2+8)$ 为零。
+但 $\nabla\Delta=(-16x,112y-16)$ 只在 $(0,1/7)$ 为零，该点 $\Delta<0$。故 $\Delta=0$ 的每一点附近都有 $\Delta<0$ 的点，不能在该点的整个开邻域内定义实值隐函数。
 \problem{12.6.10}{190}{求平面上使到 $x=0,y=0,x+2y-16=0$ 三直线距离平方和最小的点。}
 \basis{命题2.5.2、定理2.5.3}
-目标函数为 $J=x^2+y^2+(x+2y-16)^2/5$。令梯度为零：$6x+2y=16,2x+9y=32$，解得 $(x,y)=(8/5,16/5)$。Hessian 为 $\frac25\begin{pmatrix}6&2\\2&9\end{pmatrix}$，正定。更直接地，目标是严格凸二次函数，减去驻点值后的二次型正定，所以为唯一全局最小点，最小值 $128/5$。
+目标函数为 $J=x^2+y^2+(x+2y-16)^2/5$。令梯度为零：$6x+2y=16,2x+9y=32$，解得 $(x,y)=(8/5,16/5)$。二阶 Hessian 矩阵为 $A_2=\frac25\begin{pmatrix}6&2\\2&9\end{pmatrix}$，其中 $\det A_1=12/5>0$、$\det A_2=8>0$。故二次型正定，驻点是严格极小值点。令 $u=x-8/5,\ v=y-16/5$。利用驻点条件消去展开后的线性项，得
+\[
+J(8/5+u,16/5+v)=\frac{128}5+u^2+v^2+\frac{(u+2v)^2}{5}.
+\]
+故该点也是唯一的全局最小点，最小值为 $128/5$。
 \problem{12.6.12}{190}{证明圆内全部内接 $n$ 边形中，正 $n$ 边形面积最大。}
 \basis{命题2.5.2、定理1.5.4}
 \begin{proof}
-设 $n\ge3$。按圆周次序取顶点，令相邻弧对应的圆心角为 $\theta_i\ge0$、$\sum_i\theta_i=2\pi$，面积为 $S=(R^2/2)\sum_i\sin\theta_i$。允许重合顶点后参数集合紧，故最大值存在。
+设 $n\ge3$，圆半径为 $R>0$。按逆时针次序取顶点，令相邻弧对应的圆心角为 $\theta_i\ge0$，则 $\sum_i\theta_i=2\pi$。由相邻顶点关于圆心的有向三角形面积求和得
+\[
+S=\frac{R^2}2\sum_{i=1}^n\sin\theta_i .
+\]
+允许顶点重合后，参数集合紧，故最大值存在。正 $n$ 边形的面积为正，所以最大构型中至少有三个不同的顶点。若有重合顶点，可把其中一个移到一段圆心角为 $0<t<2\pi$ 的相邻顶点弧的中点。正弦和中原来的 $\sin t$ 变为 $2\sin(t/2)>\sin t$，矛盾。故最大构型所有角均为正。
 
-先证最大构型没有重合顶点。若有重合点，可在一条非退化边所对的弧内部插入一个顶点，用同弧上第三点分成两条弦，新增的圆弓形内三角形面积严格为正，面积增大，矛盾。因此最大构型所有 $\theta_i>0$。
-
-若有 $\theta_j\ge\pi$，其他角总和不超过 $\pi$，选其中一个 $\theta_k>0$。将这两个角改为各自平均值，在保持总和不变时，正弦和增加，因为
-\[\sin a+\sin b=2\sin((a+b)/2)\cos((a-b)/2),\]
-而 $0<a+b<2\pi$ 且 $a\ne b$，平均后余弦因子从小于1变为1。故最大构型全部角均小于 $\pi$。
-
-在 $(0,\pi)$ 上正弦严格凹，任意两个不等角作上述平均都增大面积。因此最大构型全部角相等，$\theta_i=2\pi/n$，即正 $n$ 边形，最大面积为 $nR^2\sin(2\pi/n)/2$。
+消去 $\theta_n=2\pi-\sum_{i=1}^{n-1}\theta_i$，最大点成为其余 $n-1$ 个变量的内点。由驻点必要条件，
+\[
+0=\frac{\partial S}{\partial\theta_i}
+=\frac{R^2}2(\cos\theta_i-\cos\theta_n),\qquad 1\le i<n .
+\]
+任意两角均在 $(0,2\pi)$ 且余弦相同，故两角相等或其和为 $2\pi$。因其余至少一个角为正，后一种情形不可能。于是 $\theta_i=2\pi/n$，最大构型恰为正 $n$ 边形，最大面积为 $\tfrac12nR^2\sin(2\pi/n)$。
 \end{proof}
 \problem{12.6.13}{190}{证明 $0<x<1,y>0$ 时 $yx^y(1-x)<\e^{-1}$。}
-\basis{命题2.5.2；一元中值定理（第一部分）}
+\basis{定理1.5.4、命题2.5.2；第一部分对数不等式}
 \begin{proof}
-固定 $x$，令 $a=-\ln x>0$，则 $yx^y=y\e^{-ay}$。其导数为 $\e^{-ay}(1-ay)$，在 $y=1/a$ 取得最大值 $1/(a\e)$。又
-\[-\ln x=\int_x^1\frac{\dd t}{t}>\int_x^1\dd t=1-x,\]
-因为 $1/t>1$ 在 $(x,1)$ 成立。故 $yx^y(1-x)\le(1-x)/(-\e\ln x)<\e^{-1}$。
+固定任意 $Y>0$，在矩形 $[0,1]\times[0,Y]$ 上考察 $f(x,y)=yx^y(1-x)$。在 $y=0$ 处定义 $f=0$；由 $0\le f\le y$ 可知这样延拓后函数连续，故最大值存在。
+
+在内部，$f>0$。若有驻点，则 $\ln f$ 的两个偏导数均为零，即
+\[
+\frac yx-\frac1{1-x}=0,\qquad
+\frac1y+\ln x=0.
+\]
+消去 $y$ 得 $\ln(1/x)=1/x-1$，与 $t\ne1$ 时 $\ln t<t-1$ 矛盾。故最大点在边界，而 $x=0,\ x=1,\ y=0$ 三条边上函数均为零，只须看 $y=Y$。
+
+由 $\partial_x f(x,Y)=Yx^{Y-1}[Y-(Y+1)x]$，最大点为 $x=Y/(Y+1)$，故
+\[
+f(x,y)\le\left(\frac{Y}{Y+1}\right)^{Y+1}<\e^{-1}.
+\]
+最后一步对 $t=Y/(Y+1)$ 用 $\ln t<t-1$ 即得。由于 $Y>0$ 任意，结论成立。
 \end{proof}
 
 \subsection*{12.7 条件极值与 Lagrange 乘数法}
+按笔记命题2.6.1 及其后的多约束情形，记 $g_1=\cdots=g_m=0$ 为约束，$J=(\partial g_i/\partial x_j)$ 为约束的 Jacobi 矩阵。先验明 $\operatorname{rank}J=m$，再构造
+\[
+L=f-\lambda_1g_1-\cdots-\lambda_mg_m .
+\]
+条件极值点须满足 $\partial L/\partial x_j=0$（$1\le j\le n$）及各约束方程。乘数方程只给出必要条件；求出各解后，仍要验证是否为极值点，并另查不等式约束的边界或不满秩的点。
 \problem{12.7.1}{201}{求条件极值：$(1)\ f=xy,x+y=1$；$(2)\ f=x-2y+2z,x^2+y^2+z^2=1$；$(3)\ f=x^2/a^2+y^2/b^2+z^2/c^2$，$x^2+y^2+z^2=1,Ax+By+Cz=0$，其中 $a>b>c>0,A^2+B^2+C^2=1$。}
-\basis{命题2.6.1（Lagrange 乘数法）、定理1.5.4}
+\basis{命题2.6.1（Lagrange 乘数法）、定理1.5.4（最值定理）}
 \begin{enumerate}
-\item 代入 $y=1-x$，$xy=1/4-(x-1/2)^2$，所以最大值$1/4$在 $(1/2,1/2)$ 取得，无最小值。
-\item 由 Schwarz 不等式 $|x-2y+2z|\le3$，等号分别在 $(1,-2,2)/3$ 及其反点取得。最大值3、最小值$-3$。
-\item 给出适用于 $A,B,C$ 可能为零的统一解法。令 $D=\operatorname{diag}(a^{-2},b^{-2},c^{-2})$、$\vect{n}=(A,B,C)^T$，在平面 $\vect{n}^\perp$ 中选任意标准正交基 $\vect{e}_1,\vect{e}_2$，组成 $Q=(\vect{e}_1,\vect{e}_2)$。任一约束点唯一写成 $\vect{X}=Q\vect{s}$，$|\vect{s}|=1$。目标为 $\vect{s}^TM\vect{s}$，$M=Q^TDQ$。设 $M=\begin{pmatrix}p&q\\q&r\end{pmatrix}$，则
-\[\lambda_\pm=\frac{p+r\pm\sqrt{(p-r)^2+4q^2}}2.\]
-最小值为 $\lambda_-$，最大值为 $\lambda_+$，分别在对应单位特征向量 $\vect{s}$ 的点 $\vect{X}=Q\vect{s}$ 取得；重根时约束圆上处处同值。理由是实对称矩阵可正交对角化，$\vect{s}^TM\vect{s}=\lambda_-t_1^2+\lambda_+t_2^2$、$t_1^2+t_2^2=1$。
+\item 令 $F=x+y-1$，则 $\nabla F=(1,1)\ne\vect 0$，Jacobi 矩阵的秩为 $1$。构造 $L(x,y,\lambda)=xy-\lambda F$，得条件极值点的必要条件
+\[
+\begin{cases}
+\partial L/\partial x=y-\lambda=0,\\
+\partial L/\partial y=x-\lambda=0,\\
+F=x+y-1=0.
+\end{cases}
+\]
+唯一候选点为 $(1/2,1/2)$。约束直线不紧，不能仅凭驻点唯一就断定它是最大点。
+沿直线从该点移动 $(t,-t)$，有 $xy=1/4-t^2$，故最大值为 $1/4$，无极小值。
 
-不选基时，两根也由
-\[A^2(b^{-2}-\lambda)(c^{-2}-\lambda)+B^2(a^{-2}-\lambda)(c^{-2}-\lambda)+C^2(a^{-2}-\lambda)(b^{-2}-\lambda)=0\]
-给出。该式由限制二次型的特征多项式得到，包含各系数为零的情形，不能在推导时一律除以 $a^{-2}-\lambda$ 等量。
+\item 球面紧，约束的梯度 $2(x,y,z)$ 处处非零。令
+\[
+L=x-2y+2z-\lambda(x^2+y^2+z^2-1).
+\]
+由 $(1,-2,2)=2\lambda(x,y,z)$，两边取模得 $2|\lambda|=3$。
+再与 $(x,y,z)$ 作内积，得 $f=2\lambda$。故在 $(1,-2,2)/3$ 取得最大值 $3$，在其反点取得最小值 $-3$。这一范围也可由 Schwarz 不等式 $|x-2y+2z|\le3$ 核对。
+
+\item 记 $\vect X=(x,y,z)^T$，$\vect n=(A,B,C)^T$，$D=\operatorname{diag}(\alpha,\beta,\gamma)$，
+其中 $\alpha=a^{-2},\ \beta=b^{-2},\ \gamma=c^{-2}$。记 $F=\vect X^{\mathsf T}\vect X-1$、$G=2\vect n^{\mathsf T}\vect X$；第二个约束乘以 $2$ 不影响解。约束圆是紧集，且 $\nabla F=2\vect X,\ \nabla G=2\vect n$ 非零并正交，故 $\operatorname{rank}J=2$。构造
+\[
+L(\vect X,\lambda,\mu)=\vect X^{\mathsf T}D\vect X-\lambda F-\mu G .
+\]
+乘子方程为
+\[
+(D-\lambda I)\vect X=\mu\vect n,\qquad
+\vect n^T\vect X=0,\qquad \vect X^T\vect X=1 .
+\]
+用 $\vect X^{\mathsf T}$ 左乘第一式得 $f=\lambda$。为保留 $A,B,C$ 中有零分量的情形，不除以 $\alpha-\lambda$ 等因子。前两式是关于 $x,y,z,\mu$ 的齐次方程组，须有
+\[
+\begin{aligned}
+0&=\begin{vmatrix}
+\alpha-\lambda&0&0&-A\\
+0&\beta-\lambda&0&-B\\
+0&0&\gamma-\lambda&-C\\
+A&B&C&0
+\end{vmatrix}\\
+&=A^2(\beta-\lambda)(\gamma-\lambda)
++B^2(\alpha-\lambda)(\gamma-\lambda)
++C^2(\alpha-\lambda)(\beta-\lambda).
+\end{aligned}
+\]
+这是实系数首一二次方程。由最值存在，它至少有一个实根，故两根均实。反过来，每根对应一个非零解 $(\vect X,\mu)$；若 $\vect X=0$，则 $\mu\vect n=0$ 迫使 $\mu=0$，矛盾。故可同时缩放 $\vect X,\mu$ 使 $|\vect X|=1$，该根确为可达的函数值。
+
+记两根为 $\lambda_-\le\lambda_+$，则最小值为 $\lambda_-$，最大值为 $\lambda_+$。分别将两根代回上述方程组，所得全部单位向量就是相应的极值点。重根时约束圆上处处同值。
 \end{enumerate}
 \problem{12.7.4}{201}{抛物面 $z=x^2+y^2$ 被 $x+y+z=1$ 截成椭圆，求原点到椭圆的最长、最短距离。}
 \basis{命题2.6.1、定理1.5.4}
-令 $s=x+y,t=x^2+y^2=z$，则 $s=1-t$，存在实数 $x,y$ 当且仅当 $s^2\le2t$，即 $2-\sqrt3\le t\le2+\sqrt3$。距离平方为 $t+t^2$，在 $t\ge0$ 严格递增，故
-\[d_{\min}=\sqrt{9-5\sqrt3},\qquad d_{\max}=\sqrt{9+5\sqrt3}.\]
-端点满足 $x=y=(1-t)/2$，所以两个距离都确实可达。
+令 $F=x^2+y^2-z$，$G=x+y+z-1$。截线投影满足
+$(x+1/2)^2+(y+1/2)^2=3/2$，且 $z=1-x-y$，故截线紧。
+若 $\nabla F$ 与 $\nabla G$ 平行，则 $2x=2y=-1$，与投影方程矛盾。
+
+对距离平方作 $L=x^2+y^2+z^2-\lambda F-\mu G$。由 $\nabla_{(x,y,z)}L=0$ 得
+\[
+2(1-\lambda)x=\mu,\quad 2(1-\lambda)y=\mu,\quad 2z=-\lambda+\mu .
+\]
+若 $\lambda=1$，则 $\mu=0$，$z=-1/2$，与 $z=x^2+y^2\ge0$ 矛盾。因此 $x=y=(1-z)/2$。代回 $F=0$ 得 $2z=(1-z)^2$，即 $z=2\pm\sqrt3$。
+两点均在截线上，比较 $d^2=z+z^2$ 可得
+\[
+d_{\min}=\sqrt{9-5\sqrt3},\qquad d_{\max}=\sqrt{9+5\sqrt3},
+\]
+分别对应 $z=2-\sqrt3$ 和 $z=2+\sqrt3$。
 \problem{12.7.5}{201}{在椭圆 $x^2+3y^2=12$ 中求底边平行长轴、面积最大的内接等腰三角形。}
-\basis{命题2.5.2、命题2.6.1}
-长轴沿 $x$ 轴，半轴 $a=2\sqrt3,b=2$。底边端点可写为 $(\pm a\sqrt{1-t^2/b^2},t)$，顶点为 $(0,-b)$ 或对称位置。选顶点 $(0,-b)$，面积
-\[S(t)=a(t+b)\sqrt{1-t^2/b^2},\quad -b\le t\le b.\]
-内点导数为零等价于 $b^2-2t^2-bt=0$，得 $t=b/2$（另一根 $-b$ 为退化端点）。边界面积为0，故最大面积 $3\sqrt3ab/4=9$。一组顶点为 $(0,-2),(3,1),(-3,1)$，及其上下对称构型。
+\basis{命题2.6.1、定理1.5.4}
+长轴沿 $x$ 轴，故底边两端为 $(\pm x,t)$，$x>0$。顶点在底边的中垂线上，只能是 $(0,\pm2)$。由对称性取 $(0,-2)$，则面积为 $S=x(t+2)$，约束为 $x^2+3t^2=12$。
+
+把半椭圆的两个端点 $x=0$ 也计入，所得集合紧。端点面积为零，内点面积为正，所以最大点在 $x>0$ 处，约束梯度在那里非零。令
+\[
+L=x(t+2)-\lambda(x^2+3t^2-12),\qquad
+t+2=2\lambda x,\quad x=6\lambda t .
+\]
+消去 $\lambda$ 得 $x^2=3t(t+2)$，再由约束得 $(t-1)(t+2)=0$。舍去退化端点 $t=-2$，得 $t=1,\ x=3$。故最大面积为 $9$，顶点为 $(0,-2),(3,1),(-3,1)$，或这三点关于 $x$ 轴的对称点。
 \problem{12.7.6}{201}{求点 $(a,b,c)$ 到平面 $Ax+By+Cz+D=0$ 的距离。}
-\basis{命题2.6.1}
-最小化距离平方 $J=(x-a)^2+(y-b)^2+(z-c)^2$。驻点满足 $(x-a,y-b,z-c)=\lambda(A,B,C)$。代回平面得 $\lambda=-(Aa+Bb+Cc+D)/(A^2+B^2+C^2)$。因任意平面位移与法向量正交，勾股分解保证该垂足距离最小，故
-\[d=\frac{|Aa+Bb+Cc+D|}{\sqrt{A^2+B^2+C^2}},\quad (A,B,C)\ne0.\]
+\basis{命题2.6.1、定理2.6.2}
+设 $\vect P=(a,b,c)^T$，$\vect X=(x,y,z)^T$，$\vect n=(A,B,C)^T\ne0$。取
+\[
+L=\tfrac12|\vect X-\vect P|^2-\lambda(\vect n^T\vect X+D).
+\]
+由 $\vect X-\vect P=\lambda\vect n$ 和 $\vect n^T\vect X+D=0$ 解得
+\[
+\lambda=-\frac{\vect n^T\vect P+D}{|\vect n|^2},\qquad
+\vect X_0=\vect P+\lambda\vect n .
+\]
+$L$ 关于 $\vect X$ 的 Hessian 为单位阵，故 $\vect X_0$ 为严格条件极小值点。对平面上任意 $\vect X$，$\vect X-\vect X_0$ 与 $\vect X_0-\vect P$ 正交，因而
+$|\vect X-\vect P|^2=|\vect X-\vect X_0|^2+|\vect X_0-\vect P|^2$。
+故该点也是唯一的全局最小点，所求距离为
+\[
+d=|\lambda|\,|\vect n|=\frac{|Aa+Bb+Cc+D|}{\sqrt{A^2+B^2+C^2}}.
+\]
 \problem{12.7.7}{201}{求平面 $Ax+By+Cz=0$ 与柱面 $x^2/a^2+y^2/b^2=1$ 所截椭圆面积，$A,B,C\ne0,a,b>0$。}
-\basis{定理4.1.4（曲面面积元）、定理2.2.1}
-平面写为 $z=-(Ax+By)/C$，椭圆内部是底面椭圆盘 $E$ 的图像。面积元为
-\[\sqrt{1+z_x^2+z_y^2}\dd x\dd y=\frac{\sqrt{A^2+B^2+C^2}}{|C|}\dd x\dd y.\]
-底盘面积 $\pi ab$，故所求面积 $\pi ab\sqrt{A^2+B^2+C^2}/|C|$。
+\basis{命题2.6.1、定理1.5.4；实对称矩阵的正交对角化}
+截椭圆以原点为中心。先用乘数法求中心到椭圆的最远、最近距离，即两条半轴长。设 $u=x/a,\ v=y/b$，则
+\[
+\vect X=(x,y,z)^T=T\vect s,\qquad
+T=\begin{pmatrix}a&0\\0&b\\-Aa/C&-Bb/C\end{pmatrix},
+\qquad \vect s=(u,v)^T,\quad u^2+v^2=1 .
+\]
+距离平方为 $\vect s^TM\vect s$，其中
+\[
+M=T^TT=\begin{pmatrix}
+a^2(1+A^2/C^2)&abAB/C^2\\
+abAB/C^2&b^2(1+B^2/C^2)
+\end{pmatrix}.
+\]
+单位圆紧且约束梯度 $2\vect s\ne0$。令 $L=\vect s^TM\vect s-\lambda(\vect s^T\vect s-1)$，则
+$M\vect s=\lambda\vect s$，从而 $|\vect X|^2=\lambda$。
+
+取 $M$ 的一组标准正交特征向量 $\vect e_1,\vect e_2$，特征值为 $\lambda_1,\lambda_2$。因
+$(T\vect e_1)^T(T\vect e_2)=\vect e_1^TM\vect e_2=0$，
+且椭圆可写为 $(T\vect e_1)\cos t+(T\vect e_2)\sin t$，两条半轴长确为 $\sqrt{\lambda_1},\sqrt{\lambda_2}$。故
+\[
+S=\pi\sqrt{\lambda_1\lambda_2}=\pi\sqrt{\det M}
+=\frac{\pi ab}{|C|}\sqrt{A^2+B^2+C^2}.
+\]
 \problem{12.7.8}{201}{在 $x+y=a,x,y\ge0$ 下求 $(x^4+y^4)/2$ 的最小值，并证明 $(x^4+y^4)/2\ge((x+y)/2)^4$。}
 \basis{命题2.6.1、定理1.5.4}
-$a\ge0$。$a=0$ 时两变量均0。$a>0$ 时令 $y=a-x$，导数为 $2[x^3-(a-x)^3]$，在 $x=a/2$ 前负后正，故唯一最小值 $a^4/16$，在 $x=y=a/2$ 取得。将 $a$ 换成任意非负 $x,y$ 的和即得不等式，等号当且仅当 $x=y$。
+$a<0$ 时无可行点；$a=0$ 时只有 $(0,0)$，最小值为 $0$。设 $a>0$，可行集是闭线段，最小值存在。在线段内部，约束梯度 $(1,1)$ 非零，令
+\[
+L=\frac{x^4+y^4}{2}-\lambda(x+y-a).
+\]
+由 $2x^3=\lambda=2y^3$ 得 $x=y=a/2$，此时函数值为 $a^4/16$。两个端点 $(a,0),(0,a)$ 的函数值均为 $a^4/2$，故唯一最小点为 $(a/2,a/2)$。对任意非负 $x,y$ 取 $a=x+y$，便有
+\[
+\frac{x^4+y^4}2\ge\left(\frac{x+y}2\right)^4,
+\]
+等号当且仅当 $x=y$。事实上对任意实数 $x,y$，先将已证不等式用于 $|x|,|y|$，再用 $|x+y|\le|x|+|y|$，便是同一结论；两步同时取等仍要求 $x=y$。
 \problem{12.7.9}{201}{在 $x,y,z>0,x^2+y^2+z^2=6R^2$ 上求 $\ln x+2\ln y+3\ln z$ 的最大值；进而证明正数 $a,b,c$ 满足 $ab^2c^3\le108((a+b+c)/6)^6$。}
 \basis{命题2.6.1、定理1.5.4}
-Lagrange 方程为 $1/x=2\lambda x,2/y=2\lambda y,3/z=2\lambda z$，故 $x^2:y^2:z^2=1:2:3$，得到 $(x,y,z)=(R,\sqrt2R,\sqrt3R)$（$R>0$）。目标接近任一坐标为零的边界时趋$-\infty$，故最大值在内部唯一驻点取得，其值为 $6\ln R+\ln2+(3/2)\ln3$。
+记 $r=|R|$，须有 $r>0$ 才有可行点。先在闭球面片 $x,y,z\ge0,\ x^2+y^2+z^2=6r^2$ 上考虑连续函数 $xy^2z^3$。它在边界为零，在内部为正，故最大点在内部，也是原对数和的最大点。此处约束梯度非零，取
+\[
+L=\ln x+2\ln y+3\ln z-\lambda(x^2+y^2+z^2-6r^2).
+\]
+由 $L_x=L_y=L_z=0$ 得
+\[
+2\lambda x^2=1,\quad 2\lambda y^2=2,\quad 2\lambda z^2=3.
+\]
+三式相加得 $12\lambda r^2=6$。因此唯一最大点为 $(r,\sqrt2\,r,\sqrt3\,r)$，最大值为 $6\ln r+\ln2+\tfrac32\ln3$。
 
-令 $x=\sqrt a,y=\sqrt b,z=\sqrt c,R^2=(a+b+c)/6$。将最大值结论取指数后平方，得
-\[ab^2c^3\le (R^2)(2R^2)^2(3R^2)^3=108R^{12}.\]
+令 $x=\sqrt a,\ y=\sqrt b,\ z=\sqrt c,\ r^2=(a+b+c)/6$。将最大值不等式取指数后平方，得
+\[
+ab^2c^3\le (r^2)(2r^2)^2(3r^2)^3
+=108\left(\frac{a+b+c}{6}\right)^6.
+\]
 等号当且仅当 $a:b:c=1:2:3$。
 \problem{12.7.10}{201}{正数 $k,a,b,c$ 给定。(1) 求 $x^ay^bz^c$ 在 $x,y,z>0,x^k+y^k+z^k=1$ 上最大值；(2) 推出 $\left(u/a\right)^a\left(v/b\right)^b\left(w/c\right)^c\le((u+v+w)/(a+b+c))^{a+b+c}$。}
 \basis{命题2.6.1、定理1.5.4}
 \begin{enumerate}
-\item 取对数，驻点满足 $a/x=k\lambda x^{k-1}$ 等，故令 $s=a+b+c$，有 $(x^k,y^k,z^k)=(a,b,c)/s$。目标函数连续延拓到非负紧约束集，边界乘积为0、内部为正，故最大值在内部取得。唯一驻点给出最大值 $(a/s)^{a/k}(b/s)^{b/k}(c/s)^{c/k}$。
-\item 在(1)中取 $x=(u/(u+v+w))^{1/k}$ 等，代入最大值不等式后取 $k$ 次方，再将分母整理，即得结论。等号当且仅当 $u:v:w=a:b:c$。
+\item 把约束集扩到 $x,y,z\ge0$，得到紧集。乘积函数在边界为零、内部为正，故最大点在内部。此处 $k>0$ 保证约束梯度不为零。对乘积取对数，令
+\[
+L=a\ln x+b\ln y+c\ln z-\lambda(x^k+y^k+z^k-1).
+\]
+令三个偏导数为零，分别乘以 $x,y,z$，得
+\[
+k\lambda x^k=a,\qquad k\lambda y^k=b,\qquad k\lambda z^k=c .
+\]
+记 $s=a+b+c$。相加得 $k\lambda=s$，故唯一最大点满足 $(x^k,y^k,z^k)=(a,b,c)/s$，最大值为
+\[
+\left(\frac as\right)^{a/k}\left(\frac bs\right)^{b/k}
+\left(\frac cs\right)^{c/k}.
+\]
+\item 对 $u,v,w>0$，记 $p=u+v+w$。在(1)中取 $k=1$ 及 $(x,y,z)=(u,v,w)/p$，得
+\[
+\frac{u^av^bw^c}{p^s}\le\frac{a^ab^bc^c}{s^s}.
+\]
+移项即得所求不等式。等号当且仅当 $u:v:w=a:b:c$。
 \end{enumerate}
 \problem{12.7.12}{201}{三角形 $ABC$ 的三个顶点分别在光滑曲线 $f=0,g=0,h=0$ 上。证明若面积取极值，则三曲线在各顶点的法线均通过垂心。}
-\basis{命题2.6.1、隐函数定理2.4.1}
-\correction{在非退化三角形、顶点为各曲线正则点的通常意义下证明。退化三角形的垂心未定义。}
+\basis{命题2.6.1 及其多约束推广}
+\correction{三角形须非退化，否则垂心未定义。曲线在各顶点附近按通常的光滑曲线理解。}
 \begin{proof}
-固定 $B,C$，仅让 $A$ 在其曲线上作局部运动。带符号面积为 $S=\tfrac12\det(\vect{B}-\vect{A},\vect{C}-\vect{A})$，在非退化三角形的邻域中实际面积与它只差固定正负号。对 $A$ 的微小切向位移 $\vect{v}$，面积的一阶变化是 $\tfrac12\det(\vect{v},\vect{B}-\vect{C})$。极值要求其为0，故曲线切线平行于边 $BC$，于是曲线在 $A$ 的法线垂直 $BC$，正是过 $A$ 的高线。对 $B,C$ 分别固定另两顶点重复推理，得到另两条高线，三者交于垂心。
+把顶点 $A,B,C$ 视为平面向量。记 $D=\det(B-A,C-A)$，则面积为 $|D|/2$。因 $D\ne0$，在该构型附近 $D$ 不变号，所以 $D$ 也取极值。
+
+沿三条曲线的局部弧段分别取正则定义式 $F=0,G=0,H=0$。若题给的 $f,g,h$ 梯度非零，可以直接使用；否则将各光滑曲线局部写成图像，例如 $y=\eta(x)$，用 $F(x,y)=y-\eta(x)$，其梯度非零。乘数法只需在各顶点附近使用，换成局部定义式不改变约束。
+
+把三个顶点的六个坐标作为变量。三个约束分别只含一个顶点的坐标，且相应梯度均非零，所以约束的 Jacobi 矩阵秩为 $3$。令
+\[
+L=D-\lambda F(A)-\mu G(B)-\nu H(C).
+\]
+记 $T(u,v)=(v,-u)$。由 $D=\det(A,B)+\det(B,C)+\det(C,A)$，对每个顶点的两个坐标分别求偏导，乘子方程为
+\[
+\begin{aligned}
+\nabla_A D&=T(B-C)=\lambda\nabla F(A),\\
+\nabla_B D&=T(C-A)=\mu\nabla G(B),\\
+\nabla_C D&=T(A-B)=\nu\nabla H(C).
+\end{aligned}
+\]
+例如 $T(B-C)$ 非零且垂直于 $BC$，所以 $\nabla F(A)$ 垂直于 $BC$，即曲线在 $A$ 的法线正是三角形过 $A$ 的高。另两式表明另两条法线也是高，故三条法线均通过垂心。
 \end{proof}
 \problem{12.7.13}{201}{正数 $a_i$ 给定，求 $f=\sum_{i=1}^n a_ix_i^4$ 在 $\sum x_i^2\le1$ 下的最大、最小值。}
-\basis{定理1.5.4、命题2.6.1}
-每项非负，最小值0仅在原点取得。令 $a_* =\max_i a_i$，则
-\[f\le a_*\sum x_i^4\le a_*\left(\sum x_i^2\right)^2\le a_*.\]
-等号要求恰有一个坐标非零，该坐标为 $\pm1$，并且其系数为 $a_*$。故最大值 $a_*$，所有最大点为这些 $\pm \vect{e}_i$。
+\basis{定理1.5.4、命题2.5.2、命题2.6.1}
+闭单位球紧，最值存在。若 $n=1$，直接由 $0\le x_1^4\le1$ 得最小值 $0$、最大值 $a_1$，分别在 $0$ 和 $\pm1$ 取得。以下设 $n\ge2$。
+
+\textbf{球内。} 驻点须满足 $4a_ix_i^3=0$（$1\le i\le n$），故只有原点。各项非负，且同时为零只在原点发生，所以最小值为 $0$。球面上函数值为正，最大点必在球面上。
+
+\textbf{球面。} 约束梯度 $2\vect x\ne0$。令
+\[
+L=\sum_i a_ix_i^4-\lambda\left(\sum_i x_i^2-1\right),
+\qquad 2x_i(2a_ix_i^2-\lambda)=0\quad(1\le i\le n).
+\]
+不能直接约去 $x_i$。记 $I=\{i:x_i\ne0\}$，则 $I\ne\varnothing$，且
+\[
+x_i^2=\frac{\lambda}{2a_i}\ (i\in I),\quad
+1=\frac{\lambda}{2}\sum_{i\in I}\frac1{a_i},\qquad
+f=\frac{\lambda}{2}\sum_{i\in I}x_i^2
+=\left(\sum_{i\in I}\frac1{a_i}\right)^{-1}.
+\]
+记 $a_*=\max_i a_i$。上式中的分母至少为 $1/a_*$，仅当 $I$ 只含一个下标 $j$ 且 $a_j=a_*$ 时取等号。因此最大值为 $a_*$，全部最大点恰为这些 $\pm\vect e_j$。
+
+作为核对，直接估计也有 $f\le a_*\sum_i x_i^4\le a_*(\sum_i x_i^2)^2\le a_*$。
 \problem{12.7.14}{202}{求实对称二次型 $\sum_{i,j=1}^n a_{ij}x_ix_j$ 在单位球面上的最大、最小值。}
-\basis{命题2.6.1；实对称矩阵的谱定理（线性代数）}
-写为 $\vect{x}^TA\vect{x}$。Lagrange 方程为 $A\vect{x}=\lambda \vect{x}$，即极值点为单位特征向量。取正交矩阵把 $A$ 对角化，令特征值 $\lambda_1\le\cdots\le\lambda_n$，则目标为 $\sum\lambda_it_i^2$，$\sum t_i^2=1$，因此最小值 $\lambda_1$、最大值 $\lambda_n$；所有取值点分别为相应特征子空间中的单位向量。
+\basis{命题2.6.1、定理1.5.4；实对称矩阵的特征值}
+设 $A=(a_{ij})$。$n=1$ 时球面只有两点，函数均取值 $a_{11}$。若 $n\ge2$，单位球面紧，且约束梯度 $2\vect x\ne0$。取
+\[
+L=\vect x^TA\vect x-\lambda(\vect x^T\vect x-1).
+\]
+由 $A^T=A$，得
+\[
+\nabla_{\vect x}L=2A\vect x-2\lambda\vect x=0,\qquad
+\vect x^T\vect x=1 .
+\]
+故极值点必为单位特征向量，其函数值 $\vect x^TA\vect x=\lambda$。反过来，每个特征值都在相应的单位特征向量上取到。由最值存在，最小值、最大值分别为 $A$ 的最小、最大特征值，取值点分别是对应特征子空间中的全部单位向量。

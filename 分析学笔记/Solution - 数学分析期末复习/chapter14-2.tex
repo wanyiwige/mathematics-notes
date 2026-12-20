@@ -6,20 +6,40 @@
 \item $\displaystyle\oint_{x^2+y^2=a^2}[(x+y)\dd x-(x-y)\dd y]/(x^2+y^2)$，逆时针；
 \item $\displaystyle\int_Ly\dd x-x\dd y+(x^2+y^2)\dd z$，$L=(\e^t,\e^{-t},a^t)$，由 $t=1$ 到0；
 \item $\displaystyle\int_Lx\dd x+y\dd y+(x+y-1)\dd z$，从 $(1,1,1)$ 到 $(2,3,4)$ 的线段；
-\item $\displaystyle\oint_Ly\dd x+z\dd y+x\dd z$，$L:x^2+y^2+z^2=2ax,x+z=a$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_Ly\dd x+z\dd y+x\dd z$，$L:x^2+y^2+z^2=2az,\ x+z=a$（$a>0$），从 $z$ 正轴看逆时针；
 \item $\displaystyle\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z$，$L:x^2+y^2+z^2=1,y=x\tan\alpha$，$0<\alpha<\pi/2$，从 $x$ 正轴看逆时针。
 \end{enumerate}}
-\basis{定理4.2.3（参数计算）、定理4.3.4、4.3.17（Green、Stokes，可作核对）}
+\basis{命题4.2.2（定向与分段可加性）、定理4.2.3（参数计算）}
+沿指定方向取参数，代入 $\dd x=x'(t)\dd t,\ \dd y=y'(t)\dd t,\ \dd z=z'(t)\dd t$。
 \begin{enumerate}
-\item Green 公式给出 $I=\displaystyle\int_1^2\displaystyle\int_0^1(2x-2y)\dd y\dd x=2$。也可按四条边逐段代入，方向依次右、上、左、下。
+\item 按下、右、上、左四边逆时针走一圈，水平边只留 $\dd x$，竖直边只留 $\dd y$，得
+\begin{align*}
+I&=\int_1^2x^2\dd x+\int_0^1(4-y^2)\dd y
+ +\int_2^1(x^2+1)\dd x+\int_1^0(1-y^2)\dd y\\
+&=\int_1^2(-1)\dd x+\int_0^1 3\dd y=-1+3=2.
+\end{align*}
 \item 令 $x=t,y=t^2,-1\le t\le1$，$\dd y=2t\dd t$，被积式为 $(t^2-2t^3)+(t^4-2t^3)2t=t^2-2t^3+2t^5-4t^4$。奇次项积分为0，故 $I=2/3-8/5=-14/15$。
 \item 取 $x=a\cos t,y=a\sin t$，$x\dd x+y\dd y=0$，$y\dd x-x\dd y=-a^2\dd t$，所以 $I=-2\pi$。
 \item $a>0$，$y\dd x-x\dd y=2\dd t$。设 $\Phi(s)=(\e^s-1)/s$（$s\ne0$），$\Phi(0)=1$，则
 \[I=-2-\ln a[\Phi(\ln a+2)+\Phi(\ln a-2)].\]
 这是对 $t$ 从1到0的积分，负号来自指定方向；$a=\e^{\pm2}$ 时用 $\Phi(0)$，无需除零。
 \item 参数 $(x,y,z)=(1+t,1+2t,1+3t)$，$0\le t\le1$。被积式 $=(1+t)+2(1+2t)+3(1+3t)=6+14t$，积分为13。
-\item 交圆中心 $(a/2,0,a/2)$、半径 $a/\sqrt2$，取法向 $\vect{n}=(1,0,1)/\sqrt2$，与从 $z$ 正轴看逆时针一致。$\operatorname{curl}(y,z,x)=(-1,-1,-1)$，故 Stokes 给出 $I=(-\sqrt2)(\pi a^2/2)=-\pi a^2/\sqrt2$。
-\item 取法向 $\vect{n}=(\sin\alpha,-\cos\alpha,0)$，其 $x$ 分量为正。旋度为 $(-2,-2,-2)$，圆盘面积 $\pi$，所以 $I=2\pi(\cos\alpha-\sin\alpha)$。
+\item 代入 $z=a-x$，得 $2x^2+y^2=a^2$。从 $z$ 正轴看，投影椭圆须逆时针，故取
+\[
+x=\frac a{\sqrt2}\cos t,\quad y=a\sin t,\quad
+z=a-\frac a{\sqrt2}\cos t,\qquad 0\le t\le2\pi.
+\]
+其中 $x\dd z$ 的积分为零（$x\dd z=-x\dd x$）。另两项给出
+\[
+I=\int_0^{2\pi}\left[a^2\cos t-\frac{a^2}{\sqrt2}(\sin^2t+\cos^2t)\right]\dd t
+=-\sqrt2\pi a^2.
+\]
+\item 取 $x=\cos\alpha\cos t,\ y=\sin\alpha\cos t,\ z=\sin t$，$0\le t\le2\pi$。在 $yz$ 平面上，投影从 $y$ 正半轴向 $z$ 正方向运动，符合题意。逐对合并得
+\[
+y\dd x-x\dd y=0,\quad x\dd z-z\dd x=\cos\alpha\,\dd t,\quad
+z\dd y-y\dd z=-\sin\alpha\,\dd t.
+\]
+故 $I=2\pi(\cos\alpha-\sin\alpha)$。
 \end{enumerate}
 \problem{14.2.2}{275}{证明 $|\displaystyle\int_LP\dd x+Q\dd y|\le MC$，其中 $C$ 是弧长、$M=\max_L\sqrt{P^2+Q^2}$。用它估计逆时针圆 $L_R:x^2+y^2=R^2$ 上 $I_R=\displaystyle\oint_{L_R}(y\dd x-x\dd y)/(x^2+xy+y^2)^2$，并证明 $I_R\to0$。}
 \basis{定理4.2.3、命题1.1.2（Schwarz）}
@@ -39,24 +59,43 @@
 \item $yz\dd z\dd x$ 在椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 的上半面，上侧；
 \item $z\dd y\dd z+x\dd z\dd x+y\dd x\dd y$ 在圆柱侧面 $x^2+y^2=1,0\le z\le4$，外侧；
 \item $zx\dd y\dd z+3\dd x\dd y$ 在 $z=4-x^2-y^2,z\ge0$，下侧；
-\item $[f+x]\dd y\dd z+[2f+y]\dd z\dd x+[f+z]\dd x\dd y$ 在 $x-y+z=1$ 的第四卦限部分，上侧；
+\item $[f+x]\dd y\dd z+[2f+y]\dd z\dd x+[f+z]\dd x\dd y$（$f=f(x,y,z)$ 连续）在 $x-y+z=1$ 的第四卦限部分，上侧；
 \item $x^2\dd y\dd z+y^2\dd z\dd x+(z^2+5)\dd x\dd y$ 在 $z=\sqrt{x^2+y^2},0\le z\le h$，下侧；
 \item $\e^{\sqrt y}/\sqrt{x^2+z^2}\,\dd z\dd x$ 在 $y=x^2+z^2,1\le y\le2$ 所围立体的全表面，外侧；
-\item $x^{-1}\dd y\dd z+y^{-1}\dd z\dd x+z^{-1}\dd x\dd y$ 在椭球面，外侧；
+\item $x^{-1}\dd y\dd z+y^{-1}\dd z\dd x+z^{-1}\dd x\dd y$ 在椭球面 $x^2/a^2+y^2/b^2+z^2/c^2=1$，外侧；
 \item $x^2\dd y\dd z+y^2\dd z\dd x+z^2\dd x\dd y$ 在球 $(x-a)^2+(y-b)^2+(z-c)^2=R^2$，外侧。
 \end{enumerate}}
-\basis{定义4.2.5、命题4.2.6；定理4.3.15（Gauss）}
-第二类积分是向量场与有向面积元的内积，必须保留定向。
+\basis{定义4.2.5、命题4.2.6（定向与曲面可加性）、例4.2.7（分面计算）}
+把三项依次看成向量场的三个分量，计算 $\iint_\Sigma\vect F\cdot\vect n\,\dd S$。对参数曲面，选取与指定方向一致的 $\pm(\vect r_u\times\vect r_v)\,\dd u\dd v$ 作为 $\vect n\,\dd S$。
 \begin{enumerate}
-\item 散度为3，故全表面通量 $I=3(2h)^3=24h^3$。
+\item 在 $x=h$ 与 $x=-h$ 上，外法向相反。配对积分为
+\[
+\int_{-h}^h\!\int_{-h}^h[(h+y)-(-h+y)]\,\dd y\dd z=8h^3.
+\]
+另两对相对面由循环对称性各贡献 $8h^3$，故 $I=24h^3$。
 \item 图像上侧的有向面积元 $(-z_x,-z_y,1)\dd x\dd y$。$z_y=-c^2y/(b^2z)$，故 $yz(-z_y)=c^2y^2/b^2$。椭圆盘上 $\displaystyle\int y^2=\pi ab^3/4$，结果 $I=\pi abc^2/4$。
 \item 参数 $(\cos\theta,\sin\theta,z)$，外法向面积元 $(\cos\theta,\sin\theta,0)\dd\theta\dd z$。点积为 $z\cos\theta+\cos\theta\sin\theta$，整周期积分为0。
-\item 下侧有向元 $(z_x,z_y,-1)=(-2x,-2y,-1)\dd A$，点积为 $-2zx^2-3$，投影 $r\le2$。所以
+\item 下侧有向面积元为 $(z_x,z_y,-1)\dd A=(-2x,-2y,-1)\dd A$，点积为 $-2zx^2-3$，投影 $r\le2$。所以
 \[I=-2\pi\int_0^2(4-r^2)r^3\dd r-3\pi\cdot4=-68\pi/3.\]
 \item 上侧有向元 $(1,-1,1)\dd x\dd y$，$f$ 项抵消，剩 $x-y+z=1$。投影三角形 $0\le x\le1,x-1\le y\le0$，故 $I=1/2$。
 \item 锥侧下法向的面积元 $(\cos\theta,\sin\theta,-1)r\dd r\dd\theta$。$x^2,y^2$ 项的角积分均为0，剩
 \[I=-2\pi\int_0^h(r^2+5)r\dd r=-\pi h^4/2-5\pi h^2.\]
-\item 顶、底圆盘贡献分别为 $2\pi\sqrt2\e^{\sqrt2}$、$-2\pi\e$。侧面令 $y=r^2,1\le r\le\sqrt2$，外侧朝径向外，$\dd S_y=-r\dd r\dd\theta$（由图像 $y=x^2+z^2$ 外侧的 $y$ 分量为负），所以侧面贡献 $-2\pi\displaystyle\int_1^{\sqrt2}\e^r\dd r=-2\pi(\e^{\sqrt2}-\e)$。总计 $2\pi(\sqrt2-1)\e^{\sqrt2}$。
-\item 不能直接在穿过坐标面的体内应用 Gauss，因为向量场有奇性。用椭球参数为单位球的线性像 $(x,y,z)=(au,bv,cw)$，有向面积元为 $abc(u/a,v/b,w/c)\dd S_1$。点积在非零坐标处恒为 $abc(a^{-2}+b^{-2}+c^{-2})\dd S_1$，并可连续延拓越过参数中的零坐标。因此反常曲面积分收敛，值 $4\pi abc(a^{-2}+b^{-2}+c^{-2})$。
-\item 散度为 $2(x+y+z)$。球心平移后奇函数部分积分为0，故结果为 $2(a+b+c)(4\pi R^3/3)=8\pi R^3(a+b+c)/3$。
+\item 令 $r=\sqrt{x^2+z^2}$。顶、底圆盘在轴心处有奇性，先截去 $r<\eps$，再令 $\eps\downarrow0$。面积元中的 $r$ 恰与分母约去，两盘贡献依次为
+\[
+2\pi\int_0^{\sqrt2}\e^{\sqrt2}\dd r=2\pi\sqrt2\e^{\sqrt2},\qquad
+-2\pi\int_0^1\e\,\dd r=-2\pi\e.
+\]
+侧面 $y=r^2,\ 1\le r\le\sqrt2$，立体在 $y\ge r^2$ 一侧，故外法向的 $y$ 分量为负，$\dd S_y=-r\dd r\dd\theta$。侧面贡献 $-2\pi\int_1^{\sqrt2}\e^r\dd r=-2\pi(\e^{\sqrt2}-\e)$。三者相加得 $2\pi(\sqrt2-1)\e^{\sqrt2}$。
+\item 向量场在坐标平面上无定义，先在椭球面上去掉三个坐标的零点邻域。将椭球参数化为单位球的线性像 $(x,y,z)=(au,bv,cw)$。由叉积变换公式（或直接对参数求偏导），有向面积元为 $abc(u/a,v/b,w/c)\,\dd S_1$。在 $uvw\ne0$ 处，点积恒为
+\[
+abc(a^{-2}+b^{-2}+c^{-2})\,\dd S_1 .
+\]
+让所去邻域缩到三条坐标大圆时，所去的单位球面面积趋于零，故反常曲面积分收敛，值为 $4\pi abc(a^{-2}+b^{-2}+c^{-2})$。
+\item 平移球心，令 $(X,Y,Z)=(x-a,y-b,z-c)$，则外单位法向量为 $(X,Y,Z)/R$。在球面上将奇次项积分消去，得
+\[
+\iint_\Sigma x^2 n_x\,\dd S
+=\frac1R\iint_\Sigma(X+a)^2X\,\dd S
+=\frac{2a}R\iint_\Sigma X^2\,\dd S.
+\]
+由球面对称性，$X^2,Y^2,Z^2$ 的面积积分各为 $R^2\cdot4\pi R^2/3$。三项相加，得 $I=8\pi R^3(a+b+c)/3$。
 \end{enumerate}

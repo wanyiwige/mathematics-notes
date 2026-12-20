@@ -28,9 +28,9 @@
 \item $S^\circ=\{0<x^2+y^2<1\}$，$\overline S=\{x^2+y^2\le1\}$，
 \[\partial S=\{(0,0)\}\cup\{x^2+y^2=1\}.\]
 原点可由 $(1/k,0)$ 逼近；单位圆上每个球都跨越圆内、圆外。其余内外点由到两条边界的正距离判断。
-\item $S^\circ=\varnothing$，因为任何二维球在固定横坐标上含有不止一个纵坐标，而图像只有一个。且
+\item $S^\circ=\varnothing$，因为对图像上任意一点 $(x,y)$ 和任意 $\delta>0$，$(x,y+\delta/2)$ 都在它的 $\delta$ 邻域内而不在图像上。且
 \[\overline S=S\cup(\{0\}\times[-1,1]),\qquad \partial S=\overline S.\]
-若 $x_k\to x>0$，由连续性有 $\sin(1/x_k)\to\sin(1/x)$，所以不会产生别的新点。若 $x_k\to0$，纵坐标极限必在 $[-1,1]$ 内。反之，给定 $t\in[-1,1]$，取满足 $\sin u=t$ 的 $u$，令 $x_k=1/(u+2k\pi)$（舍去有限项），即得 $(x_k,\sin(1/x_k))\to(0,t)$。
+若图像上的点列收敛，则其横坐标极限满足 $0\le x\le1$。若 $x>0$，由一元函数连续性有 $\sin(1/x_k)\to\sin(1/x)$，所以不会产生别的新点。若 $x_k\to0$，纵坐标极限必在 $[-1,1]$ 内。反之，给定 $t\in[-1,1]$，取满足 $\sin u=t$ 的 $u$，令 $x_k=1/(u+2k\pi)$（舍去有限项），即得 $(x_k,\sin(1/x_k))\to(0,t)$。
 \end{enumerate}
 \problem{11.1.5}{106}{求全部聚点：
 \begin{enumerate}
@@ -40,31 +40,41 @@
 \end{enumerate}}
 \basis{定义1.1.9、命题1.1.10（聚点的点列刻画）}
 \begin{enumerate}
-\item $S'=\{-1,1\}$。偶数项趋于1，奇数项趋于$-1$。互不相同点构成的任何收敛列，其对应下标必无界，且有同奇偶性的子列，故极限只能是这两点。每个原有点与余下点有正距离，不是聚点。
-\item $S'=\varnothing$。这是仅含五个点的集合；每个点可取小于它到其他点的最小距离的邻域，球中没有其他集合点。注意“点列反复取同一点”不能用来判定聚点。
+\item $S'=\{-1,1\}$。偶数项趋于1，奇数项趋于$-1$。反过来，若 $p$ 是聚点，则可在每个去心球内取一点，令下一次的半径小于上一次点到 $p$ 距离的一半。这样得到互异的点趋于 $p$，对应下标趋于无穷。取同奇偶性的无限子列，知 $p$ 只能是 $1$ 或 $-1$。
+\item $S'=\varnothing$。这是仅含五个点的集合；对任意 $\vect p\in\R^2$，它到 $S\setminus\{\vect p\}$ 中各点的距离有正的最小值，故有去心球与 $S$ 不交。注意“点列反复取同一点”不能用来判定聚点。
 \item 因第一因子非负，
 \[S=\{(0,0)\}\cup T,\quad T=\{(x,y):x^4-y^2\ge1\}.\]
 原点到 $T$ 距离至少1，是孤立点。$T$ 闭，故其聚点均在 $T$ 内。$T$ 中若为严格不等号，则是内点；在等号上，稍增大 $|x|$ 即得 $T$ 中互异点趋近于它。因此 $S'=T$。
 \end{enumerate}
 \problem{11.1.6}{106}{证明：$\vect{x}$ 是 $S\subset\R^n$ 的聚点，当且仅当存在 $\vect{x}_k\in S\setminus\{\vect{x}\}$，使 $\vect{x}_k\to \vect{x}$。}
-\basis{定义1.1.9、命题1.1.10}
+\basis{定义1.1.6、1.1.9（由定义证明命题1.1.10）}
 \begin{proof}
-必要性：每个去心球 $B(\vect{x},1/k)\setminus\{\vect{x}\}$ 与 $S$ 相交，取其中一点为 $\vect{x}_k$，便有 $0<|\vect{x}_k-\vect{x}|<1/k$。
+必要性：设 $\vect x$ 是 $S$ 的聚点。由定义，对每一正整数 $k$，邻域 $O(\vect x,1/k)$ 内都有 $S$ 中无穷多个点。因此可取
+\[\vect x_k\in O(\vect x,1/k)\cap S,\qquad \vect x_k\ne\vect x.\]
+由 $0<|\vect x_k-\vect x|<1/k$ 知 $\lim\limits_{k\to\infty}\vect x_k=\vect x$。
 
-充分性：任给 $r>0$，由收敛性，充分大的 $k$ 满足 $\vect{x}_k\in B(\vect{x},r)\setminus\{\vect{x}\}$，所以每个去心邻域都含有 $S$ 的点。
+充分性：任给 $\delta>0$，由 $\vect x_k\to\vect x$，存在正整数 $K$，使得当 $k>K$ 时 $\vect x_k\in O(\vect x,\delta)\cap S$。若此邻域中只含有限个 $S$ 中的点，除去 $\vect x$ 后记其余各点为 $\vect y_1,\cdots,\vect y_m$。因 $\vect x_k\ne\vect x$，故 $m\ge1$。于是当 $k>K$ 时，
+\[|\vect x_k-\vect x|\ge\min_{1\le i\le m}|\vect y_i-\vect x|>0,\]
+与 $\vect x_k\to\vect x$ 矛盾。由 $\delta$ 的任意性，$\vect x$ 是 $S$ 的聚点。
 \end{proof}
 \problem{11.1.7}{106}{若 $U\subset\R^2$ 是开集，$U$ 的每个点是否都是它的聚点？对闭集又如何？}
 \basis{定义1.1.9、1.1.11}
-开集的答案是肯定的。设 $\vect{x}\in U$，取 $B(\vect{x},r)\subset U$；每个 $B(\vect{x},\eps)$ 都含有 $\vect{x}+t(1,0)$，其中 $0<t<\min(r,\eps)$，故 $\vect{x}$ 是聚点。闭集则未必，例如单点集 $\{(0,0)\}$ 没有聚点。闭性只要求聚点属于集合，并不要求集合中的每一点都是聚点。
+设 $\vect x\in U$。由于 $U$ 是开集，存在 $r>0$，使得 $O(\vect x,r)\subset U$。任给 $\delta>0$，点
+\[\vect x+t(1,0),\qquad 0<t<\min\{r,\delta\},\]
+都属于 $O(\vect x,\delta)\cap U$，这样的点有无穷多个，因此 $\vect x$ 是 $U$ 的聚点。
+
+对闭集，结论不成立。例如单点集 $\{(0,0)\}$ 是闭集，但它没有聚点。
 \problem{11.1.8}{106}{证明：$S\subset\R^n$ 的全部内点组成开集 $S^\circ$。}
 \basis{定义1.1.9、1.1.11}
 \begin{proof}
-若 $\vect{x}\in S^\circ$，取 $B(\vect{x},r)\subset S$。任给 $\vect{y}\in B(\vect{x},r)$，令 $\rho=r-|\vect{y}-\vect{x}|>0$。三角不等式给出 $B(\vect{y},\rho)\subset B(\vect{x},r)\subset S$，所以 $\vect{y}\in S^\circ$。于是 $B(\vect{x},r)\subset S^\circ$，即 $S^\circ$ 中每一点都是内点。
+若 $\vect{x}\in S^\circ$，取 $O(\vect{x},r)\subset S$。任给 $\vect{y}\in O(\vect{x},r)$，令 $\rho=r-|\vect{y}-\vect{x}|>0$。三角不等式给出 $O(\vect{y},\rho)\subset O(\vect{x},r)\subset S$，所以 $\vect{y}\in S^\circ$。于是 $O(\vect{x},r)\subset S^\circ$，即 $S^\circ$ 中每一点都是内点。
 \end{proof}
 \problem{11.1.9}{106}{证明：$\overline S=S\cup S'$ 是闭集。}
 \basis{定义1.1.9、1.1.11；命题1.1.13（闭集与开补集）}
 \begin{proof}
-若 $\vect{x}\notin\overline S$，则 $\vect{x}\notin S$ 且不是聚点，因此有 $r>0$ 使 $B(\vect{x},r)\cap S=\varnothing$。任意 $\vect{y}\in B(\vect{x},r/2)$ 的球 $B(\vect{y},r/2)$ 与 $S$ 不交，因而 $\vect{y}\notin S\cup S'$。所以 $B(\vect{x},r/2)\subset(\overline S)^c$。补集为开集，故 $\overline S$ 闭。
+设 $\vect x\notin\overline S$，则 $\vect x\notin S$ 且 $\vect x\notin S'$。故存在 $\delta>0$，使得 $O(\vect x,\delta)\cap S$ 至多含有限个点。若交集非空，取 $r$ 为这有限个点到 $\vect x$ 的最小距离；若为空，取 $r=\delta$。于是 $r>0$ 且 $O(\vect x,r)\cap S=\varnothing$。
+
+对于任意 $\vect y\in O(\vect x,r/2)$，由三角不等式有 $O(\vect y,r/2)\subset O(\vect x,r)$，故 $\vect y\notin S\cup S'$。因此 $O(\vect x,r/2)\subset(\overline S)^c$。这说明 $(\overline S)^c$ 是开集，从而 $\overline S$ 是闭集。
 \end{proof}
 \problem{11.1.10}{107}{若 $E\subset\R^n$ 开，$F\subset\R^n$ 闭，证明 $E\setminus F$ 开，$F\setminus E$ 闭。}
 \basis{命题1.1.13、1.1.14（集合运算的开闭性）}
@@ -75,7 +85,7 @@
 \basis{定理1.2.5（Cauchy 收敛原理）}
 取 $x_k=\sqrt{k}$（在 $\R^n$ 中可置于第一坐标轴）。则
 \[|x_{k+1}-x_k|=\frac1{\sqrt{k+1}+\sqrt{k}}\to0,\qquad x_k\to+\infty.\]
-相邻项之差趋零只控制一步的变化；Cauchy 条件要求所有充分靠后两项的距离同时小。
+具体地，取 $m=4k$，则 $|x_m-x_k|=\sqrt{k}\ge1$。因此对 $\eps=1$，任给正整数 $K$，总存在 $m,k>K$，使得 $|x_m-x_k|\ge\eps$，故此点列不满足 Cauchy 条件。
 \problem{11.1.13}{107}{若 $E,F\subset\R^n$ 紧，证明 $E\cap F$ 与 $E\cup F$ 紧。}
 \basis{定理1.3.2（Heine--Borel）、命题1.1.14}
 \begin{proof}
@@ -89,7 +99,9 @@
 \problem{11.1.15}{107}{直接应用 Heine--Borel 定理证明：$\R^n$ 中有界无限点集必有聚点。}
 \basis{定理1.3.2、定义1.3.1}
 \begin{proof}
-把有界无限集 $S$ 放在一个闭球 $K$ 中，$K$ 紧。反设 $S$ 无聚点，则每个 $\vect{x}\in K$ 都有球 $B(\vect{x},r_{\vect{x}})$，其中至多含 $S$ 中一个点（若 $\vect{x}\notin S$ 则不含任何点）。这些球覆盖 $K$，可取有限子覆盖。有限个各含至多一个 $S$ 中点的球只能包含有限个 $S$ 中点，与 $S\subset K$ 无限矛盾。
+由于 $S$ 有界，可取 $M>0$，使 $S\subset K=\{\vect x:\|\vect x\|\le M\}$。由 Heine--Borel 定理，$K$ 是紧集。若 $S$ 无聚点，则对任意 $\vect x\in K$，存在 $\delta_{\vect x}>0$，使得 $O(\vect x,\delta_{\vect x})$ 中只含有限个 $S$ 中的点。由开覆盖 $\{O(\vect x,\delta_{\vect x}):\vect x\in K\}$ 可选出有限子覆盖，于是
+\[S=\bigcup_{i=1}^m\bigl(S\cap O(\vect x_i,\delta_{\vect x_i})\bigr).\]
+右端为有限个有限集的并，故 $S$ 是有限集，矛盾。
 \end{proof}
 
 \subsection*{11.2 多元连续函数}
@@ -104,7 +116,7 @@
 \begin{enumerate}
 \item 对数真数须正，分母根号须严格正，故 $D=\{y>x,\ x^2+y^2<1\}$。
 \item 每个分母根号须严格正，故 $D=\{x>0,y>0,z>0\}$。
-\item 两被开方数非负，故 $D=\{r^2\le x^2+y^2+z^2\le R^2\}$（沿用教材半径约定 $0\le r<R$）。
+\item 两被开方数都须非负，故 $D=\{r^2\le x^2+y^2+z^2\le R^2\}$。若 $0\le r<R$，这是闭球壳（$r=0$ 时为闭球）。若只给 $R>r$，还须比较 $|r|,|R|$：$|r|<|R|$ 时为半径 $|r|,|R|$ 间的闭球壳，$|r|=|R|$ 时仅为球面，$|r|>|R|$ 时为空集，例如 $R=1,r=-2$。
 \item 分母非零，反正弦自变量属于 $[-1,1]$，故 $D=\{x^2+y^2>0,\ |z|\le x^2+y^2\}$。
 \end{enumerate}
 \problem{11.2.2}{114}{设 $f(y/x)=x^3/(x^2+y^2)^{3/2}$（$x>0$），求 $f$。}
@@ -120,7 +132,7 @@
 \begin{enumerate}
 \item 沿 $y=0$ 得1，沿 $x=0$ 得$-1$，故极限不存在。
 \item 沿 $y=0$ 得0，沿 $y=x$ 得$1/2$，故不存在。
-\item 沿 $y=0$ 得0，沿 $y=x^2/2$ 得1，故不存在。各条固定直线所得极限均为0也不能推出二重极限存在。
+\item 沿 $y=0$ 得0，沿 $y=x^2/2$ 得1，故不存在。事实上，沿 $x=0$ 函数恒为0；沿 $y=mx$，若 $m\ne0$ 且 $0<|x|<|m|$，则 $|y|>x^2$，函数仍为0。故沿所有过原点的直线都趋于0，仍不足以保证二重极限存在。
 \item 令 $S=x^4+y^8$。因 $|x|^3\le S^{3/4}$、$|y|^3\le S^{3/8}$，有
 \[\left|\frac{x^3y^3}{x^4+y^8}\right|\le S^{1/8}\to0.\]
 所以极限为0；这个估计对所有路径同时成立。
@@ -128,7 +140,7 @@
 \problem{11.2.5}{114}{证明多元函数极限的唯一性、局部有界性、局部保序性与局部保号性。}
 \basis{定义1.4.2}
 \begin{proof}
-设 $f(\vect{x})\to A$。以下均在定义域的某个去心邻域中讨论。
+设 $\vect{x}\to\vect{x}_0$ 时 $f(\vect{x})\to A$，$\vect{x}_0$ 为定义域的聚点。以下均在共同定义域的去心邻域中讨论。
 \begin{enumerate}
 \item 若又趋于 $B$，取邻域使 $|f-A|<\eps/2$、$|f-B|<\eps/2$，则 $|A-B|<\eps$，故 $A=B$。
 \item 取 $\eps=1$，得 $|f|\le |A|+|f-A|<|A|+1$，故局部有界。
@@ -136,19 +148,22 @@
 \[f<A+\eps<B-\eps<g.\]
 另外，若邻域中 $f\le g$，则必有 $A\le B$，否则对 $g,f$ 应用刚证的严格保序性会产生矛盾。
 \item 若 $A>0$，取 $\eps=A/2$，得 $f>A/2>0$；若 $A<0$，取 $\eps=|A|/2$，得 $f<A/2<0$。
+\item 夹逼性也直接由定义得到。若在某去心邻域内 $f\le h\le g$，且 $f,g$ 均趋于 $A$，则给定 $\eps>0$，可取三处邻域半径的最小值，使
+\[A-\eps<f(\vect x)\le h(\vect x)\le g(\vect x)<A+\eps.\]
+故 $h(\vect x)\to A$。
 \end{enumerate}
 \end{proof}
 \problem{11.2.6}{114}{若 $f(\vect{x})\to A,g(\vect{x})\to B$，证明和、积、商的极限法则（商要求 $B\ne0$）。}
 \basis{定义1.4.2、习题11.2.5的局部有界性与保号性}
 \begin{proof}
 \begin{enumerate}
-\item $|(f+g)-(A+B)|\le|f-A|+|g-B|$。分别控制为 $\eps/2$，即得和的法则。
+\item $|(f+g)-(A+B)|\le|f-A|+|g-B|$。令两个误差均小于 $\eps/2$，即得和的法则。因 $|(-g)-(-B)|=|g-B|$，对 $f$ 与 $-g$ 用和的法则，便得 $f-g\to A-B$。
 \item 取邻域使 $|g|\le |B|+1$，再用
 \[|fg-AB|=|(f-A)g+A(g-B)|\le(|B|+1)|f-A|+|A|\,|g-B|.\]
 把两个误差分别控制在 $\eps/[2(|B|+1)]$、$\eps/[2(1+|A|)]$ 内，右侧小于 $\eps$。
 \item 因 $B\ne0$，可令 $|g-B|<|B|/2$，从而 $|g|>|B|/2$，商局部有定义。且
 \[\left|\frac fg-\frac AB\right|\le\frac{2}{|B|}|f-A|+\frac{2|A|}{|B|^2}|g-B|.\]
-再按两项系数分别缩小误差，即得商的法则。
+再令 $|f-A|<\eps |B|/4$、$|g-B|<\eps |B|^2/[4(1+|A|)]$，则右端小于 $\eps$。
 \end{enumerate}
 \end{proof}
 \problem{11.2.7}{114}{求极限：
@@ -162,16 +177,16 @@
 \item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{1-\cos(x^2+y^2)}{(x^2+y^2)x^2y^2}$；
 \item $\displaystyle\lim_{x\to+\infty,\,y\to+\infty}(x^2+y^2)\e^{-(x+y)}$。
 \end{enumerate}}
-\basis{定义1.4.2；一元基本极限及 Taylor 展开用于辅助计算（第一部分）}
+\basis{定义1.4.2；习题11.2.5的夹逼性；一元基本极限（第一部分）}
 \begin{enumerate}
 \item 分母在目标点为1，直接代入得1。
 \item 令 $r^2=x^2+y^2$，原式 $=1+r^{-2}\to+\infty$。
 \item 在原定义域 $xy\ne0$ 内有理化，得 $1/(\sqrt{1+xy}+1)\to1/2$。
 \item 有理化后为 $\sqrt{1+x^2+y^2}+1\to2$。
-\item 记 $r^2=x^2+y^2$，则
-\[x^2+\e^{y^2}=1+r^2+O(y^4)=1+r^2+O(r^4),\quad
-\ln(x^2+\e^{y^2})=r^2+O(r^4).\]
-所以极限为1；这里余项由 $|y|\le r$ 对所有路径统一控制。
+\item 记 $r^2=x^2+y^2$、$s=x^2+\e^{y^2}-1$。当 $r>0$ 时 $s>0$，且 $s\to0$。令 $\psi(t)=(\e^t-1)/t$（$t\ne0$）、$\psi(0)=1$，则
+\[\frac{\ln(1+s)}{r^2}=\frac{\ln(1+s)}s\frac{s}{r^2},\qquad
+\left|\frac{s}{r^2}-1\right|=\frac{y^2}{r^2}|\psi(y^2)-1|\le|\psi(y^2)-1|.\]
+一元基本极限给出 $\ln(1+s)/s\to1$、$\psi(y^2)\to1$，所以原式趋于1。上述估计也包括 $y=0$。
 \item $|\sin(x^3+y^3)|\le|x|^3+|y|^3\le r(x^2+y^2)$，故绝对值不超过 $r\to0$，极限为0。
 \item 因 $1-\cos(r^2)\sim r^4/2$，沿 $y=x\ne0$ 原式 $\sim1/x^2\to+\infty$。
 实际上对所有定义域内充分小的点，$1-\cos(r^2)\ge r^4/4$，且 $x^2y^2\le r^4/4$，故
@@ -187,7 +202,9 @@
 \begin{enumerate}
 \item 固定 $y\ne0$ 令 $x\to0$ 得0，反向也得0，故两个二次极限均为0。但沿 $x=y\ne0$ 得1，沿 $y=0$ 得0，二重极限不存在。
 \item 沿 $y=0$ 趋于1，沿 $x=0$ 趋于$-1$，二重极限不存在。固定 $y\ne0$ 时，$x\to0$ 得 $-(1+y^2)$，再令 $y\to0$ 得$-1$；先 $y\to0$ 得 $1+x^2$，再令 $x\to0$ 得1。
-\item 在 $xy\ne0$ 内，$|f|\le|x|+|y|\to0$，二重极限为0。固定 $y\ne0$，$y\sin(1/x)$ 的振荡不能被趋0的 $x\sin(1/y)$ 消除，内层 $x$ 极限不存在；交换角色亦然，两个二次极限均不存在。
+\item 在 $xy\ne0$ 内，$|f|\le|x|+|y|\to0$，二重极限为0。固定 $y\ne0$，取
+\[x_k=(2k\pi+\pi/2)^{-1},\qquad x'_k=(2k\pi+3\pi/2)^{-1}.\]
+两列都趋于0，但 $f(x_k,y)\to y$，$f(x'_k,y)\to-y$。因此内层 $x$ 极限不存在；交换角色亦然，两个二次极限均不存在。这与命题1.4.9不矛盾，因为该命题要求相应的内层极限存在。
 \end{enumerate}
 \problem{11.2.9}{115}{验证
 \[f(x,y)=\begin{cases}
@@ -222,23 +239,34 @@
 给定 $\eps>0$，由对 $x$ 的连续性，可在 $x$ 足够靠近 $a$ 时使第二项小于 $\eps/2$；再限制 $|y-b|<\eps/[2(L+1)]$，使第一项也小于 $\eps/2$。因此全增量趋0。
 \end{proof}
 \problem{11.2.13}{115}{若 $\vect{f},\vect{g}:D\to\R^m$ 连续，证明 $\vect{f}+\vect{g}$ 与内积 $\langle \vect{f},\vect{g}\rangle$ 连续。}
-\basis{定义1.4.14、命题1.4.15（分量连续性）}
+\basis{定义1.4.14、1.5.1；命题1.1.2（Schwarz 不等式）、1.1.4}
 \begin{proof}
-各分量 $f_i,g_i$ 连续，故 $f_i+g_i$ 连续，由分量判别可知 $\vect{f}+\vect{g}$ 连续。而
-\[\langle \vect{f}(\vect{x}),\vect{g}(\vect{x})\rangle=\sum_{i=1}^m f_i(\vect{x})g_i(\vect{x})\]
-是有限个连续函数乘积的和，故连续。
+固定 $\vect a\in D$，只让 $\vect x$ 在 $D$ 内趋于 $\vect a$。记 $\Delta\vect f=\vect f(\vect x)-\vect f(\vect a)$，$\Delta\vect g$ 同理。由三角不等式，
+\[|\Delta\vect f+\Delta\vect g|\le|\Delta\vect f|+|\Delta\vect g|\longrightarrow0.\]
+为处理内积，先由连续性把邻域缩小到 $|\Delta\vect g|<1$，于是 $|\vect g(\vect x)|\le|\vect g(\vect a)|+1$。再加减 $\langle\vect f(\vect a),\vect g(\vect x)\rangle$，用 Schwarz 不等式得
+\begin{align*}
+&|\langle\vect f(\vect x),\vect g(\vect x)\rangle-\langle\vect f(\vect a),\vect g(\vect a)\rangle|\\
+&\quad\le (|\vect g(\vect a)|+1)|\Delta\vect f|+|\vect f(\vect a)|\,|\Delta\vect g|\longrightarrow0.
+\end{align*}
+两式对 $D$ 内的点成立，无须假设 $D$ 是开集。
 \end{proof}
 \problem{11.2.14}{115}{证明复合映射的连续性定理。}
-\basis{命题1.4.17}
+\basis{定义1.4.14、1.4.16（由连续性定义证明命题1.4.17）}
 \begin{proof}
-设 $\vect{g}:D\to\Omega$ 在 $\vect{a}$ 连续，$\vect{f}:\Omega\to\R^m$ 在 $\vect{g}(\vect{a})$ 连续。对 $\eps>0$，取 $\eta>0$ 使 $\vect{z}\in\Omega$、$|\vect{z}-\vect{g}(\vect{a})|<\eta$ 时 $|\vect{f}(\vect{z})-\vect{f}(\vect{g}(\vect{a}))|<\eps$。由 $\vect{g}$ 的连续性，取 $\delta>0$ 使 $\vect{x}\in D$、$|\vect{x}-\vect{a}|<\delta$ 时 $|\vect{g}(\vect{x})-\vect{g}(\vect{a})|<\eta$。将 $\vect{z}=\vect{g}(\vect{x})$ 代入，便得 $|\vect{f}(\vect{g}(\vect{x}))-\vect{f}(\vect{g}(\vect{a}))|<\eps$。
+设 $\vect g:D\to\Omega$，$\vect f:\Omega\to\R^m$，任取 $\vect u_0\in D$。对于任意给定的 $\eps>0$，由 $\vect f$ 在 $\vect g(\vect u_0)$ 处连续，存在 $\eta>0$，使得当 $\vect y\in O(\vect g(\vect u_0),\eta)\cap\Omega$ 时，
+\[|\vect f(\vect y)-\vect f(\vect g(\vect u_0))|<\eps.\]
+又由 $\vect g$ 在 $\vect u_0$ 处连续，存在 $\delta>0$，使得当 $\vect u\in O(\vect u_0,\delta)\cap D$ 时，$\vect g(\vect u)\in O(\vect g(\vect u_0),\eta)\cap\Omega$。取 $\vect y=\vect g(\vect u)$，即得
+\[|(\vect f\circ\vect g)(\vect u)-(\vect f\circ\vect g)(\vect u_0)|<\eps.\]
+由 $\vect u_0$ 的任意性，$\vect f\circ\vect g$ 在 $D$ 上连续。
 \end{proof}
 
 \subsection*{11.3 连续函数的性质（全部）}
 \problem{11.3.1}{118}{设 $\vect{f}:D\subset\R^n\to\R^m$ 连续，$\vect{x}_k\in D$、$\vect{x}_k\to \vect{a}\in D$，证明 $\vect{f}(\vect{x}_k)\to \vect{f}(\vect{a})$。}
 \basis{定义1.5.1}
 \begin{proof}
-给定 $\eps>0$，由 $\vect{a}$ 处连续性取 $\delta>0$。由 $\vect{x}_k\to \vect{a}$ 取 $K$，使 $k>K$ 时 $|\vect{x}_k-\vect{a}|<\delta$。因 $\vect{x}_k\in D$，连续性保证 $|\vect{f}(\vect{x}_k)-\vect{f}(\vect{a})|<\eps$，即得结论。
+任给 $\eps>0$，由 $\vect f$ 在 $\vect a$ 处连续，存在 $\delta>0$，使得当 $\vect x\in O(\vect a,\delta)\cap D$ 时 $|\vect f(\vect x)-\vect f(\vect a)|<\eps$。又因 $\vect x_k\to\vect a$ 且 $\vect x_k\in D$，故存在正整数 $K$，当 $k>K$ 时，
+\[\vect x_k\in O(\vect a,\delta)\cap D,\qquad |\vect f(\vect x_k)-\vect f(\vect a)|<\eps.\]
+因此 $\lim\limits_{k\to\infty}\vect f(\vect x_k)=\vect f(\vect a)$。
 \end{proof}
 \problem{11.3.2}{118}{设 $f:\R^n\to\R$ 连续。对实数 $c$，证明 $A_c=\{\vect{x}:f(\vect{x})<c\}$ 开，$B_c=\{\vect{x}:f(\vect{x})\le c\}$ 闭。}
 \basis{定义1.5.1、命题1.1.13}
@@ -246,20 +274,20 @@
 若 $\vect{a}\in A_c$，取 $\eps=(c-f(\vect{a}))/2>0$，连续性给出球内 $f(\vect{x})<f(\vect{a})+\eps<c$，故 $A_c$ 开。对 $-f$ 应用此结论可知 $\{\vect{x}:f(\vect{x})>c\}$ 开，它是 $B_c$ 的补集，所以 $B_c$ 闭。
 \end{proof}
 \problem{11.3.3}{118}{证明 $f(x,y)=1/(1-xy)$ 在 $D=[0,1)\times[0,1)$ 连续，但不一致连续。}
-\basis{定义1.5.1、1.5.5；引理1.5.6的点列判别方法}
+\basis{定义1.5.1、1.5.5（相对连续与一致连续）}
 \begin{proof}
 $xy<1$，故分母非零，函数在 $D$ 相对连续。取
 \[\vect{p}_k=(1-1/k,1-1/k),\quad \vect{q}_k=(1-2/k,1-2/k),\qquad k>2.\]
 两点间距离为 $\sqrt2/k\to0$，但
 \[f(\vect{p}_k)=\frac{k^2}{2k-1},\quad f(\vect{q}_k)=\frac{k^2}{4k-4},\quad
 f(\vect{p}_k)-f(\vect{q}_k)=\frac{k^2(2k-3)}{(2k-1)(4k-4)}\to+\infty.\]
-若一致连续，距离趋0的两列点的像距也应趋0，与上式矛盾。
+若一致连续，对 $\eps=1$ 应有统一的 $\delta>0$。取足够大的 $k$，可使 $\sqrt2/k<\delta$ 同时 $f(\vect p_k)-f(\vect q_k)>1$，与定义矛盾。这里 $D$ 不是紧集，直接用定义即可。
 \end{proof}
 \problem{11.3.4}{118}{对非空 $A\subset\R^n$，定义 $d_A(\vect{x})=\inf_{\vect{y}\in A}|\vect{x}-\vect{y}|$。证明：(1) $d_A(\vect{x})=0\iff \vect{x}\in\overline A$；(2) $|d_A(\vect{x}')-d_A(\vect{x}'')|\le|\vect{x}'-\vect{x}''|$；(3) 若 $A$ 紧，则对每个 $c>0$，$\{\vect{x}:d_A(\vect{x})\le c\}$ 紧。}
-\basis{定义1.1.11、1.5.5；定理1.3.2}
+\basis{定义1.1.11、1.5.5；命题1.1.10；定理1.3.2}
 \begin{proof}
 \begin{enumerate}
-\item 若 $\vect{x}\in\overline A$，每个球 $B(\vect{x},\eps)$ 与 $A$ 相交，故 $0\le d_A(\vect{x})<\eps$，即为0。反之若为0，则对每个 $\eps>0$ 有 $\vect{y}\in A$ 使 $|\vect{x}-\vect{y}|<\eps$，所以 $\vect{x}\in\overline A$。
+\item 若 $\vect{x}\in\overline A$，任一邻域 $O(\vect x,\eps)$ 与 $A$ 相交，故 $0\le d_A(\vect{x})<\eps$，即为0。反之若为0，则对每个 $\eps>0$ 有 $\vect{y}\in A$ 使 $|\vect{x}-\vect{y}|<\eps$，若 $\vect x\notin A$，依次取 $\eps=1/k$，就得到 $A$ 中异于 $\vect x$ 的点列趋于 $\vect x$，由命题1.1.10知 $\vect x\in A'$。故无论 $\vect x$ 是否在 $A$ 内，均有 $\vect x\in\overline A$。
 \item 对任意 $\vect{y}\in A$，三角不等式给出 $|\vect{x}'-\vect{y}|\le |\vect{x}'-\vect{x}''|+|\vect{x}''-\vect{y}|$。两端对 $\vect{y}$ 取下确界，得到 $d_A(\vect{x}')\le|\vect{x}'-\vect{x}''|+d_A(\vect{x}'')$。交换两点再合并，即得所求。因此可统一取 $\delta=\eps$，函数一致连续。
 \item 由(2)，$d_A$ 连续，所求集合是连续函数的闭次水平集，故闭。因 $A$ 有界，取 $M$ 使 $|\vect{y}|\le M$。三角不等式给出 $d_A(\vect{x})\ge |\vect{x}|-M$，故 $d_A(\vect{x})\le c$ 时 $|\vect{x}|\le M+c$，即有界。由 Heine--Borel 定理知它紧。
 \end{enumerate}

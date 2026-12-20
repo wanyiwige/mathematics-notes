@@ -56,7 +56,7 @@
 
 \subsection*{向量线}
 \begin{definition}
-设 $\boldsymbol a=P\boldsymbol i+Q\boldsymbol j+R\boldsymbol k$ 为向量场。若一条正则曲线在每一点的切向量都与该点的非零向量 $\boldsymbol a$ 平行，则称它为该场的\textbf{向量线}。在 $\boldsymbol a=0$ 的点，不能用场向量确定切向方向。
+设 $\boldsymbol a=P\boldsymbol i+Q\boldsymbol j+R\boldsymbol k$ 为向量场。若一条曲线在每一点的切向量都与该点的非零向量 $\boldsymbol a$ 平行，则称它为该场的\textbf{向量线}。在 $\boldsymbol a=0$ 的点，不能用场向量确定切向方向。
 \end{definition}
 若向量线有参数表示 $\boldsymbol r(t)=(x(t),y(t),z(t))$，则在场不为零处存在非零数函数 $\lambda(t)$，使
 \[
@@ -116,9 +116,9 @@ Stokes 公式可写为
 =\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s.
 \]
 
-在点 $M$ 处取单位向量 $\boldsymbol n$，在过 $M$ 且以 $\boldsymbol n$ 为单位法向量的平面内取小平面片 $\Sigma$，其面积记为 $m(\Sigma)>0$，边界按右手定则定向。当小片包含 $M$ 且直径趋于零时，若极限
+在点 $M$ 处取单位向量 $\boldsymbol n$，在过 $M$ 且以 $\boldsymbol n$ 为单位法向量的平面内取小平面片 $\Sigma$，其面积记为 $m(\Sigma)>0$，边界按右手定则定向。当$\Sigma$收缩到  $M$点时（记为$\Sigma \to M$），若极限
 \[
-\lim_{\operatorname{diam}\Sigma\to0}
+\lim_{\Sigma\to M}
 \frac1{m(\Sigma)}\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s
 \]
 存在，称为 $\boldsymbol a$ 在 $M$ 沿方向 $\boldsymbol n$ 的\textbf{环量密度}。
@@ -131,25 +131,57 @@ Stokes 公式可写为
 其对方向的最大值为 $|\operatorname{rot}\boldsymbol a(M)|$；当旋度非零时，沿旋度方向达到这个最大值。当旋度为零时，各方向的环量密度均为零。
 \end{theorem}
 \begin{proof}
-小平面片上的单位法向量恒为 $\boldsymbol n$。由 Stokes 公式，
+取包含 $M(x,y,z)$ 的连通小平面片 $\Sigma$，以 $\boldsymbol n$ 为其单位法向量，并按右手定则规定 $\partial\Sigma$ 的正向。设
 \[
-\frac1{m(\Sigma)}\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s
-=\frac1{m(\Sigma)}\displaystyle\iint_\Sigma\operatorname{rot}\boldsymbol a\cdot\boldsymbol n\,\dd S.
+\boldsymbol n=(\cos\alpha,\cos\beta,\cos\gamma).
 \]
-由于被积函数连续，其平均值与 $\operatorname{rot}\boldsymbol a(M)\cdot\boldsymbol n$ 之差的绝对值不超过
+由于 $\Sigma$ 是平面片，三个方向余弦在 $\Sigma$ 上均为常数。由 Stokes 公式，
+\begin{align*}
+\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s
+&=\oint_{\partial\Sigma}P\,\dd x+Q\,\dd y+R\,\dd z\\
+&=\displaystyle\iint_\Sigma\biggl[
+\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)\cos\alpha
++\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)\cos\beta\\
+&\hspace{6em}+\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\cos\gamma
+\biggr]\,\dd S.
+\end{align*}
+被积函数在 $\Sigma$ 上连续，由曲面积分中值定理，存在 $\widetilde M\in\Sigma$，使
+\begin{align*}
+&\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s\\
+&=\biggl[\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)\cos\alpha
++\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)\cos\beta\\
+&\qquad+\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\cos\gamma
+\biggr]_{\widetilde M}\,m(\Sigma).
+\end{align*}
+当 $\Sigma$ 缩到 $M$，即 $\operatorname{diam}\Sigma\to0$ 时，由于 $M,\widetilde M\in\Sigma$，有
 \[
-\sup_{X\in\Sigma}|\operatorname{rot}\boldsymbol a(X)-\operatorname{rot}\boldsymbol a(M)|\longrightarrow0.
+|\widetilde M-M|\le\operatorname{diam}\Sigma\longrightarrow0.
 \]
-这就证明了环量密度的表达式。再由内积的不等式，
+再由各偏导数的连续性，得到沿 $\boldsymbol n$ 方向的环量密度为
+\begin{align*}
+&\lim_{\operatorname{diam}\Sigma\to0}
+\frac{\displaystyle\oint_{\partial\Sigma}\boldsymbol a\cdot\dd\boldsymbol s}{m(\Sigma)}\\
+&=\biggl[\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)\cos\alpha
++\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)\cos\beta\\
+&\qquad+\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\cos\gamma
+\biggr]_M\\
+&=\operatorname{rot}\boldsymbol a(M)\cdot\boldsymbol n.
+\end{align*}
+若 $\operatorname{rot}\boldsymbol a(M)\ne\boldsymbol0$，记它与 $\boldsymbol n$ 的夹角为 $\theta$，则
 \[
 \operatorname{rot}\boldsymbol a(M)\cdot\boldsymbol n
+=|\operatorname{rot}\boldsymbol a(M)|\cos\theta
 \le |\operatorname{rot}\boldsymbol a(M)|.
 \]
-旋度非零时取 $\boldsymbol n=\operatorname{rot}\boldsymbol a(M)/|\operatorname{rot}\boldsymbol a(M)|$ 即达到等号；旋度为零时结论也成立。
+当 $\boldsymbol n$ 与 $\operatorname{rot}\boldsymbol a(M)$ 同向时，$\theta=0$，等号成立。因此沿旋度方向的环量密度最大，最大值为旋度的模。若旋度为零，则各方向的环量密度均为零。
 \end{proof}
 
 \subsection*{Hamilton 算子与 Laplace 算子}
-将 $\nabla$ 形式地看作向量算子，它作用于数量场 $f$ 时给出梯度 $\nabla f$；与向量场作形式内积时给出散度 $\nabla\cdot\boldsymbol a$，作形式叉积时给出旋度 $\nabla\times\boldsymbol a$。这些写法均按相应分量的偏导数计算，不能把微分算子当作常向量随意交换位置。
+将 $\nabla$ 形式地看作向量算子，它作用于数量场 $f$ 时给出梯度 $\nabla f$；
+
+与向量场作形式内积时给出散度 $\nabla\cdot\boldsymbol a$.
+
+作形式叉积时给出旋度 $\nabla\times\boldsymbol a$。这些写法均按相应分量的偏导数计算，不能把微分算子当作常向量随意交换位置。
 
 \begin{definition}
 对具有二阶连续偏导数的函数 $f$，定义 \textbf{Laplace 算子}

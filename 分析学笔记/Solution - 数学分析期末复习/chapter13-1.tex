@@ -1,26 +1,58 @@
 \section{第十三章：重积分}
 \subsection*{13.1 有界闭区域上的重积分}
 \problem{13.1.2}{210}{$f$ 在 $D=[0,\pi]\times[0,1]$ 有界，除曲线 $y=\sin x$ 外处处连续，证明 $f$ 可积。}
-\basis{推论3.1.12（除有限条零面积曲线外连续的有界函数可积）}
+\basis{推论3.1.12（除有限条零面积曲线外连续的函数可积）}
 \begin{proof}
-曲线 $\vect{\gamma}(x)=(x,\sin x)$ 在紧区间 $[0,\pi]$ 上连续可微，导数有界。将横坐标等分为 $N$ 段，每段长 $h=\pi/N$；因 $|\sin x-\sin x'|\le|x-x'|$，每段图像落在宽 $h$、高至多 $2h$ 的矩形内。这些矩形总面积至多 $2Nh^2=2\pi^2/N\to0$，所以曲线是零面积集。$f$ 有界且不连续点都在该曲线上，由所引可积性判据可积。
+记 $\Gamma=\{(x,\sin x):0\le x\le\pi\}$。先证 $\Gamma$ 的面积为零。令 $x_i=i\pi/N$（$i=0,1,\ldots,N$），记 $h=\pi/N$。对任意 $x\in[x_{i-1},x_i]$，由中值定理，
+\[
+|\sin x-\sin x_{i-1}|\le |x-x_{i-1}|\le h.
+\]
+于是这段曲线包含于宽为 $h$、高为 $2h$ 的闭矩形。任给 $\eps>0$，取 $N$ 使这些矩形的面积之和 $2Nh^2=2\pi^2/N<\eps$，故 $\Gamma$ 的面积为零。
+由于 $D$ 为有界零边界闭区域，$f$ 在 $D$ 上有界，且其不连续点都包含在 $\Gamma$ 上，由推论3.1.12知 $f$ 在 $D$ 上可积。
 \end{proof}
 \problem{13.1.3}{210}{按定义计算 $\displaystyle\iint_{[0,1]^2}xy\dd x\dd y$。}
-\basis{定义3.1.5（Riemann 和）、命题3.1.11}
-连续性保证可积。将两轴各等分为 $N$ 段，取每格右上角为标记点，积分为和的极限：
-\[\lim_{N\to\infty}\sum_{i,j=1}^N\frac iN\frac jN\frac1{N^2}
-=\lim_{N\to\infty}\frac1{N^4}\left(\frac{N(N+1)}2\right)^2=\frac14.\]
+\basis{定义3.1.5（二重积分）、命题3.1.11（连续函数的可积性）}
+$f(x,y)=xy$ 在零边界闭区域 $D=[0,1]^2$ 上连续，因而可积。将两轴各等分为 $N$ 段，所得乘积划分记为 $P_N$，其小块、面积和所取的点分别为
+\[
+\Delta D_{ij}=[(i-1)/N,i/N]\times[(j-1)/N,j/N],\qquad
+\Delta\sigma_{ij}=\frac1{N^2},\qquad
+\vect q_{ij}=(\xi_{ij},\eta_{ij})=(i/N,j/N).
+\]
+由于 $\lambda(P_N)=\sqrt2/N\to0$，且可积性保证极限与划分及取点无关，由定义得
+\begin{align*}
+\iint_D f(x,y)\,\dd\sigma
+&=\lim_{N\to\infty}\sum_{i,j=1}^{N}f(\xi_{ij},\eta_{ij})\Delta\sigma_{ij}\\
+&=\lim_{N\to\infty}\frac1{N^4}
+  \left(\frac{N(N+1)}2\right)^2=\frac14.
+\end{align*}
 \problem{13.1.4}{210}{设 $f$ 在 $[a,b]$ 可积，$F(x,y)=f(x)$，证明 $F$ 在 $[a,b]\times[c,d]$ 可积。}
-\basis{定理3.1.9（Darboux 第二充要条件）}
+\basis{定理3.1.9（二重积分可积的第二充要条件）}
 \begin{proof}
-若 $d=c$ 或 $a=b$，零面积区域积分为0。否则给定 $\eps>0$，由一元可积性取 $x$ 轴划分 $P$ 使 $\sum_i\omega_i\Delta x_i<\eps/(d-c)$。沿 $y$ 轴任取划分。因 $F$ 与 $y$ 无关，每个小矩形振幅就是其 $x$ 区间上 $f$ 的振幅，故上下和之差为 $(d-c)\sum_i\omega_i\Delta x_i<\eps$。由判据 $F$ 可积，且其积分为 $(d-c)\displaystyle\int_a^bf(x)\dd x$。
+若 $a=b$ 或 $c=d$，区域面积为零，积分取零。以下设 $a<b,\ c<d$。由一元可积性，可取 $x$ 轴划分 $P_x$ 使 $\sum_i\omega_i\Delta x_i<\eps/(d-c)$。沿 $y$ 轴任取划分 $P_y$。记 $P=P_x\times P_y$ 的小矩形为 $\Delta D_{ij}$，其面积 $\Delta\sigma_{ij}=\Delta x_i\Delta y_j$。由于 $F$ 与 $y$ 无关，$F$ 在 $\Delta D_{ij}$ 上的振幅 $\omega_{ij}(F)$ 等于 $f$ 在第 $i$ 个 $x$ 区间上的振幅 $\omega_i$。因此 Darboux 大和与小和之差为
+\[
+S_F(P)-s_F(P)=\sum_{i,j}\omega_{ij}(F)\Delta\sigma_{ij}
+=(d-c)\sum_i\omega_i\Delta x_i<\eps.
+\]
+由定理3.1.9可知 $F$ 可积。又在任何这样的小块上，$F$ 的上、下确界等于对应 $x$ 小区间上 $f$ 的上、下确界，因此
+$S_F(P)=(d-c)S_f(P_x)$，$s_F(P)=(d-c)s_f(P_x)$。令两轴划分模长趋于零，得积分为 $(d-c)\displaystyle\int_a^bf(x)\dd x$。
 \end{proof}
 \problem{13.1.5}{210}{设 $f,g$ 在零边界闭区域 $D$ 可积，证明 $\max(f,g)$ 与 $\min(f,g)$ 可积。}
-\basis{命题3.2.1（线性）、3.2.6（绝对值可积性）}
+\basis{定理3.1.8（二重积分可积的第一充要条件）}
 \begin{proof}
-由线性 $f-g$ 可积，再由绝对值可积性 $|f-g|$ 可积。使用恒等式
-\[\max(f,g)=\tfrac12(f+g+|f-g|),\quad\min(f,g)=\tfrac12(f+g-|f-g|),\]
-再次由线性即可。
+设 $H=\max(f,g)$，$h=\min(f,g)$。因为 $f,g$ 在 $D$ 上有界，$H,h$ 也在 $D$ 上有界。
+对 $D$ 的任一划分 $P$，记小区域为 $\Delta D_i$，面积为 $\Delta\sigma_i$。记 $u$ 在 $\Delta D_i$ 上的振幅为 $\omega_i(u)=\sup_{\Delta D_i}u-\inf_{\Delta D_i}u$。
+令 $d_i=\max\{\omega_i(f),\omega_i(g)\}$。任取 $\vect p,\vect q\in\Delta D_i$，有
+\[
+f(\vect q)-d_i\le f(\vect p)\le f(\vect q)+d_i,\qquad
+g(\vect q)-d_i\le g(\vect p)\le g(\vect q)+d_i.
+\]
+分别取最大值和最小值，得 $|H(\vect p)-H(\vect q)|\le d_i$，$|h(\vect p)-h(\vect q)|\le d_i$。
+因此对 $u=H,h$，都有
+\[
+0\le S_u(P)-s_u(P)=\sum_i\omega_i(u)\Delta\sigma_i
+\le\sum_i\omega_i(f)\Delta\sigma_i+\sum_i\omega_i(g)\Delta\sigma_i.
+\]
+由于 $f,g$ 可积，由定理3.1.8，右端随 $\lambda(P)\to0$ 而趋于零。再用同一定理，知 $H,h$ 在 $D$ 上可积。
 \end{proof}
 
 \subsection*{13.2 重积分的性质与计算}
@@ -31,9 +63,10 @@
 \item $x+y\ge3>\e$，所以 $\ln(x+y)>1$，其平方严格大于本身，积分平方项严格较大。
 \end{enumerate}
 \problem{13.2.3}{217}{估计：(1) $\displaystyle\iint_{[0,1]^2}xy(x+y)\dd x\dd y$；(2) 在 $|x|+|y|\le10$ 上积分 $1/(100+\cos^2x+\cos^2y)$；(3) 在单位球上积分 $1/(1+x^2+y^2+z^2)$。}
-\basis{推论3.2.5（积分上下界）、命题3.2.4}
+\basis{命题3.2.4（保序性）、推论3.2.5（积分上下界）、定理3.2.10}
 \begin{enumerate}
-\item $0\le xy(x+y)\le2$，基本估计 $0\le I\le2$。若保留结构，$xy(x+y)\le2xy$ 给出 $I\le1/2$；直接计算实际为 $1/3$。
+\item 在单位正方形上 $2xy\le x+y\le2$。乘以非负的 $xy$，即有 $2x^2y^2\le xy(x+y)\le2xy$。利用积分的保序性和矩形上的累次积分，
+\[\frac29=2\left(\int_0^1x^2\dd x\right)^2\le I\le2\left(\int_0^1x\dd x\right)^2=\frac12.\]
 \item 区域面积200，分母在 $[100,102]$ 内，所以 $100/51\le I\le2$。
 \item 单位球体积 $4\pi/3$，被积函数在 $[1/2,1]$ 内，故 $2\pi/3\le I\le4\pi/3$。
 \end{enumerate}
@@ -55,8 +88,8 @@
 \item $\displaystyle\int_0^1\dd x\displaystyle\int_0^{1-x}\dd y\displaystyle\int_0^{x+y}f\dd z$，改为依次按 $y,x,z$ 积分；
 \item $\displaystyle\int_{-1}^1\dd x\displaystyle\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\dd y\displaystyle\int_{\sqrt{x^2+y^2}}^1f\dd z$，改为依次按 $x,y,z$ 积分。
 \end{enumerate}}
-\basis{定理3.2.10、3.2.12；命题3.2.2（区域分割）}
-以下均假设所用累次积分存在，边界取闭、开不影响积分。
+\basis{定理3.2.10、3.2.12（重积分化为累次积分）；命题3.2.2（区域可加性）}
+以下设 $f$ 在相应区域上可积，且所需的内层积分均存在（例如 $f$ 在相应闭区域上连续）。以二重积分为例，记积分区域为 $D$，外接闭矩形为 $\widetilde D$，将 $f$ 延拓为 $\widetilde f$：在 $D$ 上等于 $f$，在 $\widetilde D\setminus D$ 上等于零。这样可以在 $\widetilde D$ 上按新次序作累次积分，内层只积分原区域内的线段；遇到分成几段的情形，按区域可加性逐段计算。三重积分同理。
 \begin{enumerate}
 \item 区域 $a\le y\le x\le b$，结果 $\displaystyle\int_a^b\dd y\displaystyle\int_y^bf(x,y)\dd x$。
 \item 原区域满足 $y^2\le2ax$ 且 $(x-a)^2+y^2\ge a^2$。水平线在 $0\le y<a$ 时分成两段，故结果是
@@ -64,7 +97,7 @@
 &\int_0^a\dd y\left[\int_{y^2/(2a)}^{a-\sqrt{a^2-y^2}}f\dd x+\int_{a+\sqrt{a^2-y^2}}^{2a}f\dd x\right]\\
 &\quad+\int_a^{2a}\dd y\int_{y^2/(2a)}^{2a}f\dd x.
 \end{align*}
-\item $x\in(\pi,2\pi)$ 时上限为负，须带负号处理。令 $\alpha=\arcsin y$，则结果
+\item $x\in(\pi,2\pi)$ 时上限为负，须带负号处理。分别对上下两片作水平切片，得
 \[\int_0^1\dd y\int_{\arcsin y}^{\pi-\arcsin y}f\dd x
 -\int_{-1}^0\dd y\int_{\pi-\arcsin y}^{2\pi+\arcsin y}f\dd x.\]
 \item 两片组成 $0\le x\le2,x/2\le y\le3-x$，所以结果为 $\displaystyle\int_0^2\dd x\displaystyle\int_{x/2}^{3-x}f\dd y$。
@@ -87,7 +120,8 @@
 \item $\displaystyle\iiint_\Omega z^2\dd V$，$\Omega=\{x^2+y^2+z^2\le R^2,\ x^2+y^2+z^2\le2Rz\}$；
 \item $\displaystyle\iiint_{x^2/a^2+y^2/b^2+z^2/c^2\le1}x^2\dd V$。
 \end{enumerate}}
-\basis{定理3.2.10、3.2.12；定理3.3.2、3.3.9（必要时使用极坐标）}
+\basis{定理3.2.10、3.2.12（累次积分）；例3.2.14、3.2.15（投影法与截面法）}
+以下长度及半轴参数按正数取。
 \begin{enumerate}
 \item $I=\displaystyle\int_0^{p/2}x\dd x\displaystyle\int_{-\sqrt{2px}}^{\sqrt{2px}}y^2\dd y
 =\tfrac23(2p)^{3/2}\displaystyle\int_0^{p/2}x^{5/2}\dd x=p^5/21$。
@@ -95,7 +129,12 @@
 \[I=\int_0^a\frac{a-\sqrt{2ax-x^2}}{\sqrt{2a-x}}\dd x
 =a\int_0^a(2a-x)^{-1/2}\dd x-\int_0^a\sqrt x\dd x
 =a^{3/2}(2\sqrt2-8/3).\]
-\item 令 $u=x+y,v=x-y$，区域变成 $[-1,1]^2$，Jacobian 绝对值 $1/2$。故 $I=\tfrac12\displaystyle\int_{-1}^1\e^u\dd u\displaystyle\int_{-1}^1\dd v=\e-\e^{-1}$。
+\item 固定 $x\in[-1,1]$，有 $|x|-1\le y\le1-|x|$。先对 $y$ 积分，在 $x=0$ 处分段：
+\begin{align*}
+I&=\int_{-1}^1\bigl(\e^{x+1-|x|}-\e^{x-1+|x|}\bigr)\dd x\\
+&=\int_{-1}^0(\e^{2x+1}-\e^{-1})\dd x
++\int_0^1(\e-\e^{2x-1})\dd x=\e-\e^{-1}.
+\end{align*}
 \item 固定 $y$，$y-a\le x\le y$，故
 \[I=\int_a^{3a}\left[\frac{y^3-(y-a)^3}3+ay^2\right]\dd y=14a^4.\]
 \item 垂直积分给出 $I=\tfrac12\displaystyle\int y(x)^2\dd x$。用摆线参数 $\dd x=a(1-\cos t)\dd t$，
@@ -104,15 +143,28 @@
 \item 先对 $x$ 从 $y$ 到1积分，得
 \[I=\int_{-1}^1 y[(1-y)+\e^{(1+y^2)/2}-\e^{y^2}]\dd y=-\int_{-1}^1y^2\dd y=-2/3.\]
 其余各项为关于 $y$ 的奇函数，积分为0。
-\item 有效横坐标为 $1\le x\le2$，下界 $y=\sqrt{2x-x^2}$、上界 $y=x$，故
+\item 当 $0<x\le2$ 时，$x^2+y^2\ge2x$ 及 $y\ge0$ 给出 $y\ge\sqrt{2x-x^2}$。要与 $y\le x$ 同时成立，必须有 $2x-x^2\le x^2$，即 $x\ge1$。$x=0$ 时仅余孤立点 $(0,0)$，不影响积分。因此按 $x$ 投影后，$1\le x\le2,\ \sqrt{2x-x^2}\le y\le x$，故
 \[I=\frac12\int_1^2x^2[x^2-(2x-x^2)]\dd x=\int_1^2(x^4-x^3)\dd x=49/20.\]
 \item $0\le x\le1,0\le y\le x,0\le z\le xy$，故
 \[I=\frac14\int_0^1x^5\dd x\int_0^xy^6\dd y=\frac1{28}\int_0^1x^{12}\dd x=1/364.\]
-\item 取 $t=x+y+z$，截面法给出 $I=\tfrac12\displaystyle\int_0^1t^2/(1+t)^3\dd t$。令 $s=1+t$，积分项为 $s^{-1}-2s^{-2}+s^{-3}$，所以 $I=\tfrac12\ln2-5/16$。
-\item 固定 $z\in[0,h]$，截面为半径 $\sqrt z$ 的圆盘，故 $I=\displaystyle\int_0^hz\cdot\pi z\dd z=\pi h^3/3$。
+\item 向 $xy$ 平面投影得 $x,y\ge0,\ x+y\le1$，竖直方向为 $0\le z\le1-x-y$。依次对 $z,y,x$ 积分得
+\begin{align*}
+I&=\int_0^1\dd x\int_0^{1-x}\dd y\int_0^{1-x-y}\frac{\dd z}{(1+x+y+z)^3}\\
+ &=\frac12\int_0^1\dd x\int_0^{1-x}\left[\frac1{(1+x+y)^2}-\frac14\right]\dd y\\
+ &=\frac12\int_0^1\left(\frac1{1+x}-\frac12-\frac{1-x}4\right)\dd x
+ =\frac12\ln2-\frac5{16}.
+\end{align*}
+\item 采用截面法。对固定的 $z\in[0,h]$，截面在 $xy$ 平面上的投影为 $\Omega'_z=\{(x,y):x^2+y^2\le z\}$。由常函数的积分，
+\[
+I=\int_0^h\dd z\iint_{\Omega'_z}z\,\dd x\,\dd y
+=\int_0^hz\,m\Omega'_z\,\dd z
+=\pi\int_0^hz^2\,\dd z=\frac{\pi h^3}{3}.
+\]
 \item 截面半径平方为 $\min(R^2-z^2,2Rz-z^2)$，两者在 $z=R/2$ 相等。因此
 \[I=\pi\int_0^{R/2}z^2(2Rz-z^2)\dd z+\pi\int_{R/2}^Rz^2(R^2-z^2)\dd z=\frac{59\pi R^5}{480}.\]
-\item 令 $(x,y,z)=(au,bv,cw)$，则 $I=a^3bc\displaystyle\iiint_{B_1}u^2\dd V$。球的三坐标对称，$\displaystyle\int u^2=\tfrac13\displaystyle\int r^2=\tfrac13\cdot4\pi\displaystyle\int_0^1r^4\dd r=4\pi/15$，故 $I=4\pi a^3bc/15$。
+\item 固定 $x\in(-a,a)$，截面为 $y^2/b^2+z^2/c^2\le1-x^2/a^2$，其两半轴为 $b\sqrt{1-x^2/a^2}$ 和 $c\sqrt{1-x^2/a^2}$。$x^2$ 在截面上为常数，故
+\[I=\pi bc\int_{-a}^a x^2\left(1-\frac{x^2}{a^2}\right)\dd x
+=2\pi bc\left(\frac{a^3}3-\frac{a^3}5\right)=\frac{4\pi a^3bc}{15}.\]
 \end{enumerate}
 \problem{13.2.7}{218}{薄片区域由 $x+y=2,y=x,x$ 轴围成，面密度 $\rho=x^2+y^2$，求质量。}
 \basis{定义3.1.5、例3.1.14（密度积分）、定理3.2.10}
@@ -133,8 +185,13 @@
 \problem{13.2.12}{219}{证明：(1) $\displaystyle\int_a^b\dd x\displaystyle\int_a^xf(y)\dd y=\displaystyle\int_a^bf(y)(b-y)\dd y$；(2) $\displaystyle\int_0^a\dd y\displaystyle\int_0^y\e^{a-x}f(x)\dd x=\displaystyle\int_0^a(a-x)\e^{a-x}f(x)\dd x$，$a>0$。}
 \basis{定理3.2.10（交换积分次序）}
 \begin{proof}
+按教材题设，$f$ 在 $\R$ 上连续，以下各三角形上的累次积分均可换序。
 \begin{enumerate}
-\item $a<b$ 时区域 $a\le y\le x\le b$，换序后内层 $x$ 长度为 $b-y$，得所求式。$a>b$ 时将两个有向积分分别反向，换序所得同一代数恒等式仍成立；$a=b$ 时两侧均0。
+\item $a<b$ 时区域 $a\le y\le x\le b$，换序后内层 $x$ 长度为 $b-y$，得所求式。$a>b$ 时两个积分反向后，区域变为 $b\le x\le y\le a$，于是
+\[
+\int_b^a\dd x\int_x^af(y)\dd y=\int_b^a(y-b)f(y)\dd y=\int_a^b(b-y)f(y)\dd y.
+\]
+$a=b$ 时两侧均为零。
 \item 区域 $0\le x\le y\le a$，固定 $x$ 的 $y$ 长度为 $a-x$。被积函数与 $y$ 无关，故换序即得结果。
 \end{enumerate}
 \end{proof}
@@ -156,7 +213,7 @@
 积分后下界为 $1-\tfrac12(1/5)^2=49/50$，上界为1。
 \end{proof}
 \problem{13.2.16}{219}{区域 $D$ 在两轴投影长 $l_x,l_y$，$(\alpha,\beta)\in D$。证明 $|\displaystyle\iint_D(x-\alpha)(y-\beta)\dd A|\le l_xl_y mD$，且不超过 $l_x^2l_y^2/4$。}
-\basis{命题3.2.6、3.2.4}
+\basis{命题3.2.6、3.2.4、3.2.2、定理3.2.10}
 \begin{proof}
 第一式由 $|x-\alpha|\le l_x,|y-\beta|\le l_y$ 及积分的绝对值不等式直接得到。第二式不能由 $mD\le l_xl_y$ 配合第一式推出，须改用投影矩形 $[a,b]\times[c,d]\supset D$：
 \begin{align*}
@@ -177,9 +234,9 @@
 \problem{13.2.18}{219}{证明 $\displaystyle\iint_{[a,b]^2}\e^{f(x)-f(y)}\dd A\ge(b-a)^2$。}
 \basis{命题3.2.4、定理3.2.10}
 \begin{proof}
-交换 $x,y$ 后积分值不变。两式平均，利用 $\e^t+\e^{-t}\ge2$，得
+按教材题设，$f$ 在 $[a,b]$ 上连续。先交换积分次序，再对调积分变量的记号，积分值不变。两式平均，利用 $\e^t+\e^{-t}\ge2$，得
 \[I=\frac12\iint[\e^{f(x)-f(y)}+\e^{f(y)-f(x)}]\dd A\ge\iint1\dd A=(b-a)^2.\]
-当 $a<b$ 时等号恰在 $f$ 恒定时成立。
+当 $a<b$ 时，等号要求连续非负函数 $\e^{f(x)-f(y)}+\e^{f(y)-f(x)}-2$ 处处为零，即任意 $x,y$ 都有 $f(x)=f(y)$；反之常函数显然取等号。
 \end{proof}
 \problem{13.2.19}{219}{在 $\Omega=[0,1]^n$ 上计算 $(1)\ \displaystyle\int_\Omega\sum_i x_i^2\dd V$；$(2)\ \displaystyle\int_\Omega(\sum_i x_i)^2\dd V$。}
 \basis{命题3.2.1、推论3.2.13}

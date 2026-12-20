@@ -31,17 +31,17 @@ D=\left\{y\in E:\int_a^{+\infty}f(x,y)\,\dd x\text{ 收敛}\right\}.
 \]
 在收敛域上，$I(y)$ 是由该反常积分确定的函数。
 \end{definition}
-对于这个函数，也可研究它的连续性、可导性与可积性。
+对于这个函数，我们的重点是研究它的连续性、可导性与可积性。在这一点上，可以与Part1中的函数项级数类比。
 
 \subsection*{一致收敛}
 设 $f(x,y)$ 在 $[a,+\infty)\times[c,d]$ 上连续，且对于每个 $y\in[c,d]$，反常积分
 \[
 I(y)=\int_a^{+\infty}f(x,y)\,\dd x
 \]
-都收敛。
+都收敛(点态收敛)。
 
 \begin{definition}
-若对任意 $\varepsilon>0$，都存在 $A_0=A_0(\varepsilon)>a$，使对于所有 $A>A_0$ 以及所有 $y\in[c,d]$，都有
+若对任意 $\varepsilon>0$，都存在 $A_0=A_0(\varepsilon)>a$且$A_0>0$，使对于所有 $A>A_0$ 以及所有 $y\in[c,d]$，都有
 \[
 \left|\int_a^A f(x,y)\,\dd x-I(y)\right|<\varepsilon,
 \]
@@ -52,9 +52,9 @@ I(y)=\int_a^{+\infty}f(x,y)\,\dd x
 \left|\int_A^{+\infty}f(x,y)\,\dd x\right|<\varepsilon
 \qquad(A>A_0,\ y\in[c,d]).
 \]
-这里 $A_0$ 只依赖于 $\varepsilon$，不依赖于 $y$。参变量集合也可换成一般的集合 $E$，定义中的 $y\in[c,d]$ 相应改为 $y\in E$。
+这里 $A_0$ 只依赖于 $\varepsilon$，不依赖于 $y$。参变量集合也可换成一般的区间 $E$，定义中的 $y\in[c,d]$ 相应改为 $y\in E$。
 
-将定义中的量词依次否定可知，反常积分在 $E$ 上不一致收敛，当且仅当存在 $\varepsilon_0>0$，使对于任意 $A_0>a$，总能找到 $A>A_0$ 与 $y_A\in E$，满足
+将定义中的量词依次否定可知，反常积分在 $E$ 上\textbf{不一致收敛}，当且仅当存在 $\varepsilon_0>0$，使对于任意 $A_0>a$，总能找到 $A>A_0$ 与 $y_A\in E$，满足
 \[
 \left|\int_a^A f(x,y_A)\,\dd x-I(y_A)\right|\ge\varepsilon_0.
 \]
@@ -66,11 +66,20 @@ I(y)=\int_a^{+\infty}f(x,y)\,\dd x
 \[
 \left|\int_a^{A_1}f(x,y_1)\,\dd x-I(y_1)\right|\ge\varepsilon_0.
 \]
-再在阈值 $A_1+1$ 之后选取 $A_2>A_1+1$ 和相应的 $y_2$，使
+再取 $A_2>A_1+1$ 和相应的 $y_2$，使
 \[
 \left|\int_a^{A_2}f(x,y_2)\,\dd x-I(y_2)\right|\ge\varepsilon_0.
 \]
 如此逐次选取，得到严格递增且趋于 $+\infty$ 的数列 $A_n$ 及相应的 $y_n$，每一项的积分误差都不小于 $\varepsilon_0$。反之，若这些数列存在，则任意阈值之后仍有误差不小于 $\varepsilon_0$ 的一项，所以不一致收敛。
+也就是说
+\begin{proposition}
+	若$I(y)$不一致收敛当且仅当可以找到数列 $A_n\to+\infty$ 与 $y_n\in E$，使对所有 $n$ 都有
+	\[
+	\left|\int_a^{A_n}f(x,y_n)\,\dd x-I(y_n)\right|\ge\varepsilon_0.
+	\]
+\end{proposition}
+证明如上.
+
 
 \begin{example}
 求含参变量反常积分
@@ -132,7 +141,7 @@ A_n=n,\qquad\alpha_n=\frac1n.
 以下设对于每个固定的 $y\in[c,d]$，$f(x,y)$ 在任意有限区间 $[a,A]$ 上可积。
 
 \begin{theorem}[Cauchy 收敛原理]\label{thm:p2c5-uniform-cauchy}
-含参变量反常积分 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛，当且仅当对于任意 $\varepsilon>0$，存在与 $y$ 无关的 $A_0>a$，使对任意 $A_2>A_1>A_0$ 及任意 $y\in[c,d]$，都有
+(Cauchy 收敛原理)含参变量反常积分 $\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$ 在 $[c,d]$ 上一致收敛，当且仅当对于任意 $\varepsilon>0$，存在与 $y$ 无关的 $A_0>a$，使对任意 $A_2>A_1>A_0$ 及任意 $y\in[c,d]$，都有
 \[
 \left|\int_{A_1}^{A_2}f(x,y)\,\dd x\right|<\varepsilon.
 \]
@@ -183,7 +192,7 @@ a<B_1<A_1<B_2<A_2<\cdots,\qquad B_n\to+\infty,
 \begin{proof}
 第一个条件就是将 Cauchy 收敛原理中的量词依次否定。
 
-若该条件成立，先取阈值 $M_1>a+1$，选出 $A_1>B_1>M_1$ 及 $y_1$，使相应积分的绝对值不小于 $\varepsilon_0$。再取 $M_2>A_1+1$，选出 $A_2>B_2>M_2$ 及 $y_2$，使同一不等式成立。
+若该条件成立，先取 $M_1>a+1$，选出 $A_1>B_1>M_1$ 及 $y_1$，使相应积分的绝对值不小于 $\varepsilon_0$。再取 $M_2>A_1+1$，选出 $A_2>B_2>M_2$ 及 $y_2$，使同一不等式成立。
 
 如此递推，每一步取 $M_n>A_{n-1}+1$，再选出 $A_n>B_n>M_n$ 及 $y_n$，便得到所需数列。由于相邻区间之间至少相隔 $1$，$B_n\to+\infty$。
 
@@ -191,7 +200,7 @@ a<B_1<A_1<B_2<A_2<\cdots,\qquad B_n\to+\infty,
 \end{proof}
 
 \begin{theorem}[Weierstrass 判别法]
-若存在非负函数 $F(x)$，使
+(Weierstrass 判别法)若存在非负函数 $F(x)$，使
 \[
 |f(x,y)|\le F(x),\qquad x\ge a,\quad y\in[c,d],
 \]
@@ -255,8 +264,7 @@ a<B_1<A_1<B_2<A_2<\cdots,\qquad B_n\to+\infty,
 当 $A_2>A_1>A_0$ 时，由积分第二中值定理，存在 $\xi\in[A_1,A_2]$，使
 \begin{align*}
 \int_{A_1}^{A_2}f(x,y)g(x,y)\,\dd x
-&=g(A_1,y)\int_{A_1}^{\xi}f(x,y)\,\dd x\\
-&\quad+g(A_2,y)\int_{\xi}^{A_2}f(x,y)\,\dd x.
+&=g(A_1,y)\int_{A_1}^{\xi}f(x,y)\,\dd x+g(A_2,y)\int_{\xi}^{A_2}f(x,y)\,\dd x.
 \end{align*}
 因此
 \begin{align*}
@@ -270,8 +278,7 @@ a<B_1<A_1<B_2<A_2<\cdots,\qquad B_n\to+\infty,
 \item 在 Dirichlet 条件下，对任意 $v\ge u\ge a$，有
 \begin{align*}
 \left|\int_u^v f(x,y)\,\dd x\right|
-&=\left|\int_a^v f(x,y)\,\dd x-\int_a^u f(x,y)\,\dd x\right|\\
-&\le2M.
+&=\left|\int_a^v f(x,y)\,\dd x-\int_a^u f(x,y)\,\dd x\right|\le2M.
 \end{align*}
 由 $g$ 一致趋于零，给定 $\varepsilon>0$，可取与 $y$ 无关的 $A_0$，使当 $x>A_0$ 时，对所有 $y$ 都有 $|g(x,y)|<\varepsilon/(4M)$。
 
@@ -391,7 +398,7 @@ I(y)=\int_a^{+\infty}f(x,y)\,\dd x
 \begin{proof}
 用反证法。不妨设 $f(x,y)\ge0$；若 $f\le0$，对 $-f$ 使用下面的论证即可。
 
-若原积分不一致收敛，则存在 $\varepsilon_0>0$，使任意阈值之后仍能找到某个截断点与参变量，其尾积分不小于 $\varepsilon_0$。由于 $f\ge0$，尾积分随截断点增大而不增，所以对每个整数 $n>a$，都能找到 $y_n\in[c,d]$，使
+若原积分不一致收敛，则存在 $\varepsilon_0>0$，$\forall A>a\wedge A>0,\exists y\in [c,d]$使得其尾积分不小于 $\varepsilon_0$。由于 $f\ge0$，尾积分随截断点增大而不增，所以对每个整数 $n>a$，都能找到 $y_n\in[c,d]$，使
 \[
 \int_n^{+\infty}f(x,y_n)\,\dd x\ge\varepsilon_0.
 \]
@@ -509,22 +516,11 @@ u_n(y)=\int_{a_{n-1}}^{a_n}f(x,y)\,\dd x.
 由引理~\ref{lem:p2c5-integral-to-series}，级数 $\displaystyle\sum_{n=1}^{\infty}u_n(y)$ 在 $[c,d]$ 上一致收敛于 $I(y)$，而每个 $u_n$ 都连续。因此 $I$ 连续、可积，并可逐项积分，得到
 \begin{align*}
 \int_c^d I(y)\,\dd y
-&=\int_c^d\sum_{n=1}^{\infty}u_n(y)\,\dd y\\
-&=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\dd y\\
+&=\int_c^d\sum_{n=1}^{\infty}u_n(y)\,\dd y=\sum_{n=1}^{\infty}\int_c^d u_n(y)\,\dd y\\
 &=\sum_{n=1}^{\infty}\int_{a_{n-1}}^{a_n}
-\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
+\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x=\int_a^{+\infty}\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x.
 \end{align*}
-还需说明最后的分段级数确实给出反常积分。由一致收敛的 Cauchy 条件，对任意 $\varepsilon>0$，当 $B>A>A_0$ 时，对所有 $y\in[c,d]$ 有
-\[
-\left|\int_A^B f(x,y)\,\dd x\right|<\frac\varepsilon{d-c}.
-\]
-在有限矩形上交换积分次序，便有
-\begin{align*}
-\left|\int_A^B\left[\int_c^d f(x,y)\,\dd y\right]\,\dd x\right|
-&=\left|\int_c^d\left[\int_A^B f(x,y)\,\dd x\right]\,\dd y\right|\\
-&<\varepsilon.
-\end{align*}
-所以右端反常积分收敛。沿截断点 $a_n$ 取极限，其值正是上面的级数之和，故等式成立。
+
 \end{proof}
 
 \begin{theorem}[两个无穷积分限的积分次序交换]

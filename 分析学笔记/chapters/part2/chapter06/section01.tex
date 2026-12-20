@@ -81,22 +81,24 @@
 \end{proof}
 
 \subsection*{Fourier 系数与 Fourier 级数}
-设 $f$ 是周期为 $2\pi$ 的实值函数，且在 $[-\pi,\pi]$ 上 Riemann 可积。利用上述正交关系，确定形式展开
+\begin{definition}
+	设 $f$ 是周期为 $2\pi$ 的实值函数，且在 $[-\pi,\pi]$ 上 Riemann 可积。利用上述正交关系，确定形式展开
 \[
 f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)
 \]
 中的系数。
+\end{definition}
 
 对有限三角多项式
 \[
-T_m(x)=\frac{a_0}{2}+\sum_{n=1}^{m}(a_n\cos nx+b_n\sin nx),
+S_m(x)=\frac{a_0}{2}+\sum_{n=1}^{m}(a_n\cos nx+b_n\sin nx),
 \]
-要求 $f-T_m$ 与 $1,\cos x,\sin x,\ldots,\cos mx,\sin mx$ 都正交。由前面的正交关系，对于 $1\leq k\leq m$，得到
+要求 $f-S_m$ 与 $1,\cos x,\sin x,\ldots,\cos mx,\sin mx$ 都正交。由前面的正交关系，对于 $1\leq k\leq m$，得到
 \begin{align*}
-\langle f,1\rangle&=\langle T_m,1\rangle
+\langle f,1\rangle&=\langle S_m,1\rangle
 =\frac{a_0}{2}\cdot 2\pi=\pi a_0,\\
-\langle f,\cos kx\rangle&=\langle T_m,\cos kx\rangle=\pi a_k,\\
-\langle f,\sin kx\rangle&=\langle T_m,\sin kx\rangle=\pi b_k.
+\langle f,\cos kx\rangle&=\langle S_m,\cos kx\rangle=\pi a_k,\\
+\langle f,\sin kx\rangle&=\langle S_m,\sin kx\rangle=\pi b_k.
 \end{align*}
 因此得到 Euler--Fourier 系数
 \begin{align*}

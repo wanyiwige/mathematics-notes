@@ -1,7 +1,7 @@
 \subsection*{14.3 Green、Gauss 与 Stokes 公式}
 \problem{14.3.1}{290}{用 Green 公式计算：
 \begin{enumerate}
-\item $\displaystyle\oint_L(x^2+y^2)\dd x-(x^2+y^2)\dd y$，$L$ 为 $(1,1),(3,2),(2,5)$ 三角形边界，逆时针；
+\item $\displaystyle\oint_L(x+y)^2\dd x-(x^2+y^2)\dd y$，$L$ 为 $(1,1),(3,2),(2,5)$ 三角形边界，逆时针；
 \item $\displaystyle\oint_{x^2+y^2=a^2}xy^2\dd x-x^2y\dd y$，逆时针；
 \item $\displaystyle\oint_L(x^2y\cos x+2xy\sin x-y^2\e^x)\dd x+(x^2\sin x-2y\e^x)\dd y$，$L$ 为星形线 $x^{2/3}+y^{2/3}=a^{2/3}$，逆时针；
 \item $\displaystyle\int_L\e^x[(1-\cos y)\dd x-(y-\sin y)\dd y]$，$L:y=\sin x$，从 $(0,0)$ 到 $(\pi,0)$；
@@ -11,20 +11,36 @@
 \item $\displaystyle\oint_{x^2+y^2=1}[(x-y)\dd x+(x+4y)\dd y]/(x^2+4y^2)$，逆时针；
 \item $\displaystyle\oint_L\e^x[(x\sin y-y\cos y)\dd x+(x\cos y-y\sin y)\dd y]/(x^2+y^2)$，$L$ 为包围原点的逆时针简单光滑闭曲线。
 \end{enumerate}}
-\basis{定理4.3.4、4.3.10；例4.3.12（挖去奇点）}
+\basis{定理4.3.4（Green 公式）、例4.3.8（补线）、例4.3.12（挖去奇点）}
+记被积式为 $P\dd x+Q\dd y$。正向闭路上积分为 $\iint_D(Q_x-P_y)\dd x\dd y$。开弧要先补成闭路，若内部有奇点，还须扣除相应小邻域。
 \begin{enumerate}
-\item $Q_x-P_y=-2(x+y)$。三角形面积 $7/2$，重心 $(2,8/3)$，线性函数的积分为面积乘重心值，所以 $I=-2(7/2)(14/3)=-98/3$。
+\item $Q_x-P_y=-4x-2y$。由 Green 公式，并令 $(x,y)=(1+2u+v,1+u+4v)$，则 $\partial(x,y)/\partial(u,v)=7$，积分域为 $u,v\ge0,\ u+v\le1$。故
+\[
+I=-7\int_0^1\dd u\int_0^{1-u}(6+10u+12v)\dd v=-\frac{140}{3}.
+\]
 \item $Q_x-P_y=-4xy$，圆盘关于两轴对称，积分为0。
-\item 直接求导有 $Q_x=P_y$，被积式也是 $\dd(x^2y\sin x-y^2\e^x)$，所以闭路积分为0。
+\item $Q_x=2x\sin x+x^2\cos x-2y\e^x=P_y$。星形线分段光滑，故 $I=\iint_D(Q_x-P_y)\dd x\dd y=0$。
 \item 补上从 $(\pi,0)$ 返回原点的 $x$ 轴线段，其积分为0，所得闭路为顺时针。$Q_x-P_y=-y\e^x$，故
 \[I=\int_0^\pi\dd x\int_0^{\sin x}y\e^x\dd y
 =\frac12\int_0^\pi\e^x\sin^2x\dd x=\frac{\e^\pi-1}5.\]
-\item $Q_x=P_y=-1$，全平面有势。取原函数 $U=x^3/3-xy-y/2+\sin(2y)/4$，两端相减得 $8/3$。
+\item 沿 $x$ 轴从 $(2,0)$ 返回 $(0,0)$，记补线为 $C$。闭路顺时针，且 $Q_x=P_y=-1$。由 Green 公式
+\[
+I+\int_C x^2\dd x=-\iint_D(Q_x-P_y)\dd x\dd y=0,
+\qquad I=-\int_2^0 x^2\dd x=\frac83.
+\]
 \item 补上原点到 $(2a,0)$ 的底边，形成逆时针半圆边界。底边积分 $\displaystyle\int_0^{2a}-bx\dd x=-2ba^2$。旋度 $Q_x-P_y=b-a$，半圆面积 $\pi a^2/2$，所以 $I=(b-a)\pi a^2/2+2ba^2$。
 \item 令 $X=2x,Y=y$，形式变为 $\tfrac12(X\dd Y-Y\dd X)/(X^2+Y^2)$。变换后曲线仍正向包围原点一次，挖去小圆应用 Green 公式得角形式积分 $2\pi$，所以结果为 $\pi$。
-\item 形式拆成 $\tfrac12\dd\ln(x^2+4y^2)+(x\dd y-y\dd x)/(x^2+4y^2)$。前一项闭路积分0，后一项令 $X=x,Y=2y$，等于半个角形式，故结果为 $\pi$。
-\item \textbf{原题按印刷的负号不能得到与 $L$ 无关的常数。} 将 $\dd y$ 系数改为 $\e^x(x\cos y+y\sin y)/(x^2+y^2)$ 后，记新形式为 $\omega_+$。直接求偏导可验 $\dd\omega_+=0$（原点外）；小圆极限为 $2\pi$，故 $\displaystyle\oint_L\omega_+=2\pi$。原题则是
-\[I=2\pi-2\oint_L\frac{\e^xy\sin y}{x^2+y^2}\dd y.\]
+\item 拆为 $\tfrac12\dd\ln(x^2+4y^2)+(x\dd y-y\dd x)/(x^2+4y^2)$。第一项的原函数沿闭路单值，积分为零。第二项令 $X=x,Y=2y$，变为 $\tfrac12(X\dd Y-Y\dd X)/(X^2+Y^2)$。由 Green 公式，椭圆与内部小圆上的逆时针积分相等，故 $I=\tfrac12\cdot2\pi=\pi$。
+\item \textbf{按印刷的负号，积分依赖于曲线。} 设 $D$ 为 $L$ 所围区域，$r^2=x^2+y^2$。暂将 $\dd y$ 系数改为 $Q_+=\e^x(x\cos y+y\sin y)/r^2$，则原系数 $Q=Q_+-2H$，其中 $H=\e^xy\sin y/r^2$。在 $r>0$ 处求导得 $(Q_+)_x=P_y$。令 $C_\eps$ 为逆时针小圆，Green 公式给出
+\[
+\oint_L(P\dd x+Q_+\dd y)=\oint_{C_\eps}(P\dd x+Q_+\dd y)
+=\int_0^{2\pi}\e^{\eps\cos t}\cos(\eps\sin t)\dd t\longrightarrow 2\pi .
+\]
+由于 $H=O(1)$、$H_x=O(1/r)$，小圆上 $\oint H\dd y\to0$，面积积分在原点附近绝对收敛。再对 $H\dd y$ 在挖孔区域用 Green 公式，得原题的值
+\[
+I=2\pi-2\iint_D H_x\,\dd x\dd y
+=2\pi-2\oint_L\frac{\e^xy\sin y}{x^2+y^2}\dd y.
+\]
 它一般依赖曲线。例如对圆 $x=R\cos t,y=R\sin t$，后一积分为
 \[\frac12\int_0^{2\pi}\e^{R\cos t}\sin(R\sin t)\sin2t\dd t=\frac{\pi R^2}4.\]
 最后一步来自 $\operatorname{Im}\e^{R\e^{it}}=\sum_{k\ge0}R^k\sin(kt)/k!$ 的一致收敛及三角正交性。因此圆上原题的值为 $2\pi-\pi R^2/2$，不同半径不同。若参考答案给出 $2\pi$，对应的是修正后的加号版本。
@@ -37,16 +53,21 @@
 \item 上拱从左到右也是顺时针，故 $S=\displaystyle\int y\dd x=a^2\displaystyle\int_0^{2\pi}(1-\cos t)^2\dd t=3\pi a^2$。
 \end{enumerate}
 \problem{14.3.3}{290}{先证明路径无关，再计算：(1) $\displaystyle\int_{(0,0)}^{(1,1)}(x-y)(\dd x-\dd y)$；(2) $\displaystyle\int_{(2,1)}^{(1,2)}\varphi(x)\dd x+\psi(y)\dd y$，两函数连续；(3) $\displaystyle\int_{(1,0)}^{(6,8)}(x\dd x+y\dd y)/\sqrt{x^2+y^2}$，路径不经原点。}
-\basis{定理4.3.11（原函数与路径无关）}
+\basis{定理4.3.11（原函数与路径无关）、定理4.2.3（沿曲线求积）}
+对任一分段光滑路径 $\vect r(t)$，若有单值原函数 $U$，沿每一段均有 $P x'+Q y'=(U\circ\vect r)'$。各段首尾相消，积分只剩 $U(B)-U(A)$；这个方向的证明不要求区域单连通。
 \begin{enumerate}
 \item 原函数 $U=(x-y)^2/2$，两端值均0，结果0。
-\item 选原函数 $U=\displaystyle\int_0^x\varphi(t)\dd t+\displaystyle\int_0^y\psi(t)\dd t$，结果 $\displaystyle\int_2^1\varphi(t)\dd t+\displaystyle\int_1^2\psi(t)\dd t$。
+\item 选原函数 $U=\displaystyle\int_2^x\varphi(t)\dd t+\displaystyle\int_1^y\psi(t)\dd t$，由连续性得 $U_x=\varphi(x),U_y=\psi(y)$。结果为 $\displaystyle\int_2^1\varphi(t)\dd t+\displaystyle\int_1^2\psi(t)\dd t$。
 \item 在去心平面上存在单值原函数 $U=\sqrt{x^2+y^2}$，所以路径无关，即使定义域不是单连通也成立。积分为 $10-1=9$。
 \end{enumerate}
 \problem{14.3.4}{290}{证明 $(2x\cos y+y^2\cos x)\dd x+(2y\sin x-x^2\sin y)\dd y$ 是全平面上的全微分，求原函数。}
 \basis{定理4.3.10、4.3.11}
 \begin{proof}
-由 $U_x=P$ 对 $x$ 积分，得 $U=x^2\cos y+y^2\sin x+C(y)$。再求 $y$ 偏导，除 $C'(y)$ 外恰等于 $Q$，所以取 $C$ 为常数即可。因直接得到全平面上的原函数，已证明形式为全微分。
+全平面单连通，且 $P,Q$ 有连续偏导数。因为
+\[
+P_y=-2x\sin y+2y\cos x=Q_x,
+\]
+由定理4.3.10，所给形式为全微分。由 $U_x=P$ 对 $x$ 积分，得 $U=x^2\cos y+y^2\sin x+C(y)$。再求 $y$ 偏导与 $Q$ 比较，得 $C'(y)=0$，故原函数为 $x^2\cos y+y^2\sin x+C$。
 \end{proof}
 \problem{14.3.5}{290}{证明 $(x\dd x+y\dd y)/(x^2+y^2)$ 在去掉负 $y$ 半轴及原点的裂缝平面上为全微分，并求原函数。}
 \basis{定理4.3.11}
@@ -69,22 +90,30 @@
 \item $(2(1-x^2),8xy,-4xz)$ 对曲线 $x=\e^y,0\le y\le a$ 绕 $x$ 轴旋转所得曲面的通量，法向与正 $x$ 轴成锐角；
 \item $(2x+z,0,z)$ 对 $z=x^2+y^2,0\le z\le1$ 的上侧通量；
 \item $(ax,0,(a+z)^2)/\sqrt{x^2+y^2+z^2}$ 对下半球面半径 $a$ 的外通量；
-\item $\vect{r}/r^3$ 对 (i) 椭球 $x^2+2y^2+3z^2=1$ 外侧，(ii) 抛物面 $1-z/5=(x-2)^2/16+(y-1)^2/9,z\ge0$ 下侧的通量。
+\item $\vect{r}/r^3$ 对 (i) 椭球 $x^2+2y^2+3z^2=1$ 外侧，(ii) 抛物面 $1-z/5=(x-2)^2/16+(y-1)^2/9,z\ge0$ 上侧的通量。
 \end{enumerate}}
-\basis{定理4.3.15（Gauss），例4.3.18的奇点检查方法}
+\basis{定理4.3.15（Gauss 公式）及其后关于空腔和内边界定向的说明}
 \begin{enumerate}
 \item 散度 $2(x+y+z)$，积分为 $3a^4$。
 \item 散度3。令 $u=x-y+z,v=y-z+x,w=z-x+y$，绝对行列式4，像域为单位正八面体，体积 $4/3$。原体积 $1/3$，通量为1。
 \item 补顶面 $z=h$ 取外侧，锥侧外侧即下侧。总体积分为 $2\displaystyle\int_0^h z\cdot\pi z^2\dd z=\pi h^4/2$，因为 $x,y$ 奇对称积分0。顶面通量 $h^2\cdot\pi h^2=\pi h^4$，故侧面为 $-\pi h^4/2$。
 \item 补底盘 $z=0$，该盘通量0。散度3，上半球体积 $2\pi R^3/3$，故结果 $2\pi R^3$。
-\item 场散度为0。补上 $x=1,x=\e^a$ 两盘，前者通量0，后者为 $2(1-\e^{2a})\pi a^2$。曲面通常外法向 $x$ 分量为负，题给为其反向，故题给通量等于后者，即 $2\pi a^2(1-\e^{2a})$。
+\item 场散度为 $-4x+8x-4x=0$。旋转体为 $1\le x\le\e^a,\ y^2+z^2\le(\ln x)^2$，在 $x=1$ 处缩为一点。补上 $x=\e^a$ 处半径为 $a$ 的圆盘，取外侧，其通量为 $2(1-\e^{2a})\pi a^2$。侧面的外法向沿 $( -\ln x/x,y,z)$，其 $x$ 分量为负。由 Gauss 公式，侧面外通量与圆盘通量之和为零；题给方向与外侧相反，故 $I=2\pi a^2(1-\e^{2a})$。
 \item 补顶盘 $z=1$，封闭体散度积分为 $3\operatorname{Vol}=3\pi/2$，顶盘外通量为 $\pi$。侧面外侧为下侧，题给上侧相反，所以 $I=\pi-3\pi/2=-\pi/2$。
-\item 球面上 $r=a$，$\vect{n}=(x,y,z)/a$，可直接积分避开体内原点：
-\[I=\frac1{a^2}\iint_{S^-_a}[ax^2+a^2z+2az^2+z^3]\dd S.\]
-下半球矩为 $\displaystyle\int x^2=\displaystyle\int z^2=2\pi a^4/3$、$\displaystyle\int z=-\pi a^3$、$\displaystyle\int z^3=-\pi a^5/2$，代入得 $I=\pi a^3/2$。也可挖掉原点后应用 Gauss。
-\item (i) 原点外散度0，挖去半径 $\eps$ 的小球，剩余区域可用 Gauss。小球外通量为 $4\pi$，故椭球外通量同为 $4\pi$。
+\item 只在下半球面上求通量，而该面上 $r=a$。将原场在此面上的值延拓为处处光滑的
+\[
+\vect G=\left(x,0,\frac{(a+z)^2}{a}\right),\qquad
+\operatorname{div}\vect G=3+\frac{2z}{a}.
+\]
+这样既不改变所求通量，又避开原场在原点的奇性。给下半球体补上 $z=0$ 的圆盘 $D$，其外法向朝上，$\vect G$ 的通量为 $a\cdot\pi a^2=\pi a^3$。用 Gauss 公式并按高度截面求积，
+\[
+I+\pi a^3=\pi\int_{-a}^0\left(3+\frac{2z}{a}\right)(a^2-z^2)\dd z
+=2\pi a^3-\frac{\pi a^3}{2}.
+\]
+故 $I=\pi a^3/2$。
+\item (i) 当 $r>0$ 时，$\operatorname{div}(\vect r/r^3)=3/r^3-3r^2/r^5=0$。挖去半径 $\eps$ 的小球，对剩余区域用 Gauss 公式。内球面相对该区域的法向指向原点，故 $I-4\pi\eps^2/\eps^2=0$，即 $I=4\pi$。
 
-(ii) 底面椭圆内部包含原点，挖去原点上方小半球。底盘上除原点外法向 $z$ 分量为负，而场的 $z$ 分量为0，通量0。小半球相对其自身外通量为 $2\pi$，所以抛物面上侧通量为 $2\pi$；题取下侧，结果为 $-2\pi$。
+(ii) 由于 $(0-2)^2/16+(0-1)^2/9=13/36<1$，原点在底面椭圆内部，且上方抛物面的高度为正。挖去原点上方足够小的半球；此时底盘（去掉小圆盘后）仍无通量，内半球面法向指向原点，通量为 $-2\pi$。由 Gauss 公式知，抛物面按题取上侧的通量为 $I=2\pi$。
 \end{enumerate}
 \problem{14.3.11}{291}{速度场 $\vect{v}=(yz,xz,xy)$，求通过圆柱 $x^2+y^2\le a^2,0\le z\le h$ 的侧面外通量及全表面外通量。}
 \basis{定理4.3.15、定义4.2.5}
@@ -92,42 +121,61 @@
 \problem{14.3.12}{291}{用 Stokes 公式计算：
 \begin{enumerate}
 \item $\displaystyle\oint_Ly\dd x+z\dd y+x\dd z$，$L$ 为球 $r=a$ 与 $x+y+z=0$ 交圆，从 $x$ 正轴看逆时针；
-\item $\displaystyle\oint_L3z\dd x+5x\dd y-2y\dd z$，$L:x^2+y^2=1,z=x+3$，从 $z$ 正轴看逆时针；
-\item $\displaystyle\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z$，$L:x^2+y^2=a^2,x/a+z/h=1$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_L3z\dd x+5x\dd y-2y\dd z$，$L:x^2+y^2=1,z=y+3$，从 $z$ 正轴看逆时针；
+\item $\displaystyle\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z$，$L:x^2+y^2=a^2,x/a+z/h=1$（$a,h>0$），从 $x$ 正轴看逆时针；
 \item $\displaystyle\oint_L(y^2-z^2)\dd x+(z^2-x^2)\dd y+(x^2-y^2)\dd z$，$L$ 为 $x+y+z=3/2$ 截单位立方体的截痕，从 $x$ 正轴看逆时针；
 \item $\displaystyle\int_L(x^2-yz)\dd x+(y^2-xz)\dd y+(z^2-xy)\dd z$，$L=(a\cos\varphi,a\sin\varphi,h\varphi/(2\pi))$，从 $(a,0,0)$ 到 $(a,0,h)$；
 \item $\displaystyle\oint_L(y^2-z^2)\dd x+(2z^2-x^2)\dd y+(3x^2-y^2)\dd z$，$L:x+y+z=2,|x|+|y|=1$，从 $z$ 正轴看逆时针。
 \end{enumerate}}
-\basis{定理4.3.17（Stokes）、定理4.5.14（有势场）}
+\basis{定理4.3.17（Stokes 公式）及其分片光滑情形}
+以下均按右手法则确定曲面方向，使用 $\oint_{\partial\Sigma}\vect F\cdot\dd\vect r=\iint_{\Sigma}(\nabla\times\vect F)\cdot\vect n\,\dd S$。
 \begin{enumerate}
 \item 旋度 $(-1,-1,-1)$，法向 $(1,1,1)/\sqrt3$，圆面积 $\pi a^2$，故 $I=-\sqrt3\pi a^2$。
-\item 旋度 $(-2,3,5)$，平面上侧面积元 $(-1,0,1)\dd A$，投影为单位盘，故 $I=7\pi$。
-\item 旋度 $(-2,-2,-2)$，上侧面积元 $(h/a,0,1)\dd A$，故 $I=-2\pi a(a+h)$。
+\item 旋度为 $(-2,3,5)$。从 $z$ 正轴看 $L$ 逆时针，按右手定则取 $z$ 分量为正的法向。对平面 $z=y+3$，有向面积元为 $(0,-1,1)\,\dd x\dd y$，所以在单位圆盘上积分得 $I=(-3+5)\pi=2\pi$。
+\item 旋度为 $(-2,-2,-2)$。从 $x$ 正轴看 $L$ 逆时针，故取 $x$ 分量为正的法向。有向面积元 $(h/a,0,1)\,\dd x\dd y$ 满足该定向，在半径 $a$ 的投影圆盘上积分得 $I=-2\pi a(a+h)$。
 \item 旋度 $-2(y+z,z+x,x+y)$。在平面上与单位法向 $(1,1,1)/\sqrt3$ 的点积恒为 $-2\sqrt3$。截面为边长 $1/\sqrt2$ 的正六边形，面积 $3\sqrt3/4$，所以 $I=-9/2$。
-\item 此路径不闭合，不能直接把它当闭路套 Stokes。形式恰为 $\dd U$，$U=(x^3+y^3+z^3)/3-xyz$，故端点相减得 $h^3/3$。若按 Stokes 补上竖线闭合，也得相同结果。
+\item 原螺线 $L$ 不闭合，补上从 $(a,0,h)$ 返回 $(a,0,0)$ 的线段 $C$。可用圆柱上螺线与底圆之间的曲面，再补底圆盘，使其定向边界为 $L+C$（沿公共底圆的积分抵消）。三分量满足
+\[
+\nabla\times\vect F=(-x+x,-y+y,-z+z)=\vect 0.
+\]
+因此由 Stokes 公式，$I+\int_C\vect F\cdot\dd\vect r=0$。在 $C$ 上 $x=a,\ y=0$，只有 $z^2\dd z$ 一项，故 $I=-\int_h^0z^2\dd z=h^3/3$。
 \item 旋度 $(-2y-4z,-2z-6x,-2x-2y)$。平面上侧面积元 $(1,1,1)\dd A$，代入 $z=2-x-y$，点积为 $-2x+2y-12$。投影菱形面积2，线性奇项积分0，故 $I=-24$。
 \end{enumerate}
 \problem{14.3.13}{292}{设 $f>0$ 连续，$L:(x-a)^2+(y-a)^2=1$ 逆时针。证明 $\displaystyle\oint_Lxf(y)\dd y-y/f(x)\dd x\ge2\pi$。}
-\basis{定理4.3.4、命题3.2.4}
+\basis{定理4.3.4（Green 公式的分量计算）、命题3.2.4（保序性）}
 \begin{proof}
-由 Green 公式的分量版本（仅需 $Q_x,P_y$ 连续），积分等于 $\displaystyle\iint_D[f(y)+1/f(x)]\dd A$。圆盘关于 $x,y$ 交换对称，故等于 $\displaystyle\iint_D[f(x)+1/f(x)]\dd A$。对任意正数 $t$，$t+1/t\ge2$，圆盘面积 $\pi$，所以得 $2\pi$ 下界。若仅采用全 $C^1$ 版本的 Green 定理，可先在紧投影区间上一致光滑逼近正函数 $f$，再对边界和区域积分取极限，结论相同。
+记 $D$ 为所围圆盘，$P=-y/f(x),Q=xf(y)$。这里 $f$ 只假定连续，不能直接说 $P,Q\in C^1$。用圆盘的上下两支分别积分，即可得到所需的 Green 分量公式。记 $s(t)=\sqrt{1-(t-a)^2}$，则按逆时针定向，
+\begin{align*}
+\oint_L P\dd x&=\int_{a-1}^{a+1}\bigl[P(x,a-s(x))-P(x,a+s(x))\bigr]\dd x
+=\iint_D\frac{\dd x\dd y}{f(x)},\\
+\oint_L Q\dd y&=\int_{a-1}^{a+1}\bigl[Q(a+s(y),y)-Q(a-s(y),y)\bigr]\dd y
+=\iint_D f(y)\dd x\dd y.
+\end{align*}
+圆盘关于 $y=x$ 对称，将第二式中的 $x,y$ 互换，相加得 $\iint_D[f(x)+1/f(x)]\dd x\dd y$。因 $f(x)>0$，被积函数不小于 $2$，故所求积分不小于 $2\pi$。
 \end{proof}
-\problem{14.3.14}{292}{在 $y=x,y=4x,xy=1,xy=4$ 围成的区域 $D$ 上，$F'=f$。证明 $\displaystyle\oint_{\partial D}F(xy)\dd y/y=\ln2\displaystyle\int_1^4f(u)\dd u$，边界逆时针。}
+\problem{14.3.14}{292}{在 $y=x,y=4x,xy=1,xy=4$ 围成的区域 $D$ 上，设 $F$ 是具有连续导数的一元函数，记 $f=F'$。证明 $\displaystyle\oint_{\partial D}F(xy)\dd y/y=\ln2\displaystyle\int_1^4f(u)\dd u$，边界逆时针。}
 \basis{定理4.3.4、定理3.3.2、例3.3.4}
-\correction{四条曲线在第一、第三象限各围成一块。等式对其中任一单块成立；若 $D$ 包含两块，右侧应乘2。以下取第一象限。}
+\correction{四条曲线在第一、第三象限各围成一块。等式对任一单块成立；若把两块都计入，右侧应乘2。以下取第一象限。}
 \begin{proof}
-Green 公式给出 $I=\displaystyle\iint_Df(xy)\dd A$。令 $u=xy,v=y/x$，$1\le u,v\le4$。逆变换 Jacobian 为 $1/(2v)$，故
-\[I=\int_1^4f(u)\dd u\int_1^4\frac{\dd v}{2v}=\ln2\int_1^4f(u)\dd u.\]
+由题设 $f$ 连续。在这一块区域 $y>0$，令 $P=0,\ Q=F(xy)/y$，则 $Q_x=f(xy)$。由 Green 公式 $I=\iint_D f(xy)\dd x\dd y$。依笔记例3.3.4 令 $u=xy,v=y/x$，得 $1\le u,v\le4$，$x=\sqrt{u/v},\ y=\sqrt{uv}$，故 $\partial(x,y)/\partial(u,v)=1/(2v)$。于是
+\[
+I=\int_1^4f(u)\dd u\int_1^4\frac{\dd v}{2v}=\ln2\int_1^4f(u)\dd u.
+\]
 \end{proof}
 \problem{14.3.15}{292}{封闭曲面 $\Sigma$ 取外法向 $\vect{n}$，固定非零方向 $\vect{l}$，证明 $\displaystyle\iint_\Sigma\cos(\vect{n},\vect{l})\dd S=0$。}
 \basis{定理4.3.15}
 \begin{proof}
 令 $\vect{e}=\vect{l}/|\vect{l}|$，常向量场散度为0，且 $\vect{e}\cdot \vect{n}=\cos(\vect{n},\vect{l})$。由 Gauss 公式该通量为体积分0。
 \end{proof}
-\problem{14.3.16}{292}{区域 $\Omega$ 边界 $\Sigma$ 取外侧，$\vect{r}=(x,y,z),r=|\vect{r}|$。证明 $\displaystyle\iiint_\Omega r^{-1}\dd V=\tfrac12\displaystyle\iint_\Sigma\cos(\vect{r},\vect{n})\dd S$。}
+\problem{14.3.16}{292}{区域 $\Omega$ 由分片光滑的封闭曲面 $\Sigma$ 所围成，$\Sigma$ 取外侧，$\vect{r}=(x,y,z),r=|\vect{r}|$。证明 $\displaystyle\iiint_\Omega r^{-1}\dd V=\tfrac12\displaystyle\iint_\Sigma\cos(\vect{r},\vect{n})\dd S$。}
 \basis{定理4.3.15}
 \begin{proof}
-在 $r>0$，$\operatorname{div}(\vect{r}/r)=3/r-r^2/r^3=2/r$，且场与法向内积即方向夹角余弦。若原点不在闭区域，直接用 Gauss 即可。若原点在内部，先删去 $B_\eps$；内球面通量绝对值 $4\pi\eps^2\to0$，被删体积分 $4\pi\displaystyle\int_0^\eps r\dd r\to0$，再取极限得结论。原点在光滑边界时用局部半球截除，估计仍为 $O(\eps^2)$。
+为同时处理原点在内部、边界上或区域外的情形，令 $\vect F_\eps=\vect r/\sqrt{r^2+\eps^2}$（$\eps>0$）。它在全空间光滑，由 Gauss 公式，
+\[
+\iint_\Sigma \frac{\vect r\cdot\vect n}{\sqrt{r^2+\eps^2}}\,\dd S
+=\iiint_\Omega \frac{2r^2+3\eps^2}{(r^2+\eps^2)^{3/2}}\,\dd V.
+\]
+在 $r\ge\delta>0$ 的部分，两端被积函数分别一致趋于 $\cos(\vect r,\vect n)$ 与 $2/r$。在 $r<\delta$ 的曲面上，左端被积式绝对值不超过 $1$，面积随 $\delta\downarrow0$ 趋于零；右端不超过 $3/r$，其在 $\Omega\cap B_\delta$ 上的积分不超过 $6\pi\delta^2$。先令 $\eps\downarrow0$，再令 $\delta\downarrow0$，即得所证。这里余弦在原点的取值不影响积分。
 \end{proof}
 \problem{14.3.17}{292}{设 $P,Q,R\in C^1(\R^3)$，任意光滑曲面上通量均为0。证明 $P_x+Q_y+R_z=0$。}
 \basis{定理4.3.15、连续函数的保号性}
@@ -138,5 +186,5 @@ Green 公式给出 $I=\displaystyle\iint_Df(xy)\dd A$。令 $u=xy,v=y/x$，$1\le
 \[S=\frac12\oint_L\begin{vmatrix}\dd x&\dd y&\dd z\\\cos\alpha&\cos\beta&\cos\gamma\\x&y&z\end{vmatrix}.\]}
 \basis{定理4.3.17}
 \begin{proof}
-令单位法向 $\vect{n}=(\cos\alpha,\cos\beta,\cos\gamma)$，取 $\vect{F}=\tfrac12\vect{n}\times\vect{r}$。分量计算或叉积恒等式给出 $\operatorname{curl}\vect{F}=\vect{n}$。由 Stokes，$\displaystyle\oint \vect{F}\cdot\dd\vect{r}=\displaystyle\iint_D\vect{n}\cdot \vect{n}\dd S=S$。而 $2\vect{F}\cdot\dd\vect{r}=\det(\dd\vect{r},\vect{n},\vect{r})$，即题中行列式。
+令单位法向 $\vect{n}=(\cos\alpha,\cos\beta,\cos\gamma)$，取 $\vect{F}=\tfrac12\vect{n}\times\vect{r}$。分量计算或叉积恒等式给出 $\operatorname{rot}\vect{F}=\vect{n}$。由 Stokes，$\displaystyle\oint \vect{F}\cdot\dd\vect{r}=\displaystyle\iint_D\vect{n}\cdot \vect{n}\dd S=S$。而 $2\vect{F}\cdot\dd\vect{r}=\det(\dd\vect{r},\vect{n},\vect{r})$，即题中行列式。
 \end{proof}

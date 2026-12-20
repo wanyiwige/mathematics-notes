@@ -3,8 +3,9 @@
 陈纪修、於崇华、金路《数学分析》第三版下册，第11—16章用户指定习题。
 
 - 主文档：`数学分析期末复习.pdf`；主源码：`数学分析期末复习.tex`。
-- 247道指定大题，保留全部小问；另收入16.5节3道计算实习。
-- 第11—15章逐题标注当前《分析学笔记》第二部分的具体条目。第16章按用户要求暂不标注笔记引用。
+- 252道指定大题，保留全部小问；另收入16.5节3道计算实习。
+- 第11—15章逐题标注当前《分析学笔记》第二部分的条目；第16章 Fourier 级数部分按笔记第二部分第六章核对，超出该章范围的变换与离散变换沿用教材约定。
+- 方法修订版以各节训练目标为主：以各节笔记的定理名称、记号和证明顺序为准，逐项检验定理的条件。题号不变；有原书扫描可核的抄录错误已作定点修正，详见《方法修订说明》。
 - 末尾有答案速查；目录、PDF书签和题号页码可定位解答。
 
 ## 来源与范围
@@ -22,6 +23,7 @@ xelatex -interaction=nonstopmode -halt-on-error 数学分析期末复习.tex
 xelatex -interaction=nonstopmode -halt-on-error 数学分析期末复习.tex
 python qa/audit.py
 python qa/math_checks.py
+python qa/revised_proof_checks.py
 ```
 
 需要XeLaTeX、ctex及Windows中文字体。数值复核脚本需要SymPy、mpmath；FFT实习脚本需要NumPy、Matplotlib。运行 `python fft_practice.py` 会重新生成实习数值结果及图，计时结果因机器而异。

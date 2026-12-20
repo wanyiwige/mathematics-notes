@@ -2388,7 +2388,7 @@ E|X|\leq(E[X^2])^{1/2}(E1)^{1/2}=(E[X^2])^{1/2}<+\infty.
 \]
 所以 $X$ 可积。结合方差计算公式及其证明，$X$ 可积时，方差有限当且仅当 $E[X^2]<+\infty$。
 \end{example}
-\subsection*{条件期望}
+\section{条件期望}
 
 \begin{mydefinition}{条件期望}{conditional-expectation-given-value}
 设 $X,Y$ 为随机变量。
@@ -2461,7 +2461,7 @@ E\bigl[Z\mathbf 1_{\{Y\in B\}}\bigr]
 则称 $Z$ 为给定 $Y$ 条件下 $X$ 的\textbf{条件期望}，记作 $E(X\mid Y)$。
 \end{mydefinition}
 
-\textbf{注：}\quad 条件期望存在且在几乎处处相等的意义下唯一；这是条件期望的存在唯一性定理。对非负 $X$，亦可通过截断 $X\wedge n$ 的条件期望的极限定义，允许取 $+\infty$。前述离散型或联合密度情形中，取 $m(y)=E(X\mid Y=y)$ 得到上述意义的条件期望；在无关的零概率取值上可任意指定 $m$。计算时先求 $m(y)$，再以 $Y$ 代入，所得等式均理解为几乎处处成立。
+\textbf{注：}\quad 条件期望存在且在几乎处处相等的意义下唯一；这是条件期望的存在唯一性定理。对非负 $X$，亦可通过截断 $X\wedge n$ 的条件期望的极限定义，允许取 $+\infty$。前述离散型或联合密度情形中，取 $m(y)=E(X\mid Y=y)$ 得到上述意义的条件期望；若博雷尔集 $A\subseteq\mathbb R$ 满足 $P(Y\in A)=0$，则可在 $A$ 上修改 $m$，只要修改后的函数仍是博雷尔可测的。连续型 $Y$ 的每个单点虽都满足 $P(Y=y)=0$，但不能据此在所有 $y$ 上同时任意修改。计算时先求 $m(y)$，再以 $Y$ 代入，所得等式均理解为几乎处处成立。
 
 \begin{example}[以总和为条件的条件期望]
 由例~\ref{ex:poisson-conditional-mean} 和例~\ref{ex:exponential-conditional-mean}，分别有
@@ -2550,7 +2550,7 @@ EX=\int_{\mathbb R}m(y)f_Y(y)\,\mathrm dy.
 \begin{example}[矿工离开矿井的平均时间]
 矿工身陷有三个门的矿井。走第一条通道需两小时后到达安全地；走第二、第三条通道分别需三小时、五小时后回到原地。设每次回到原地后重新独立地等概率选择一个门，求到达安全地所需的平均时间。
 \begin{proof}
-设 $K$ 为首次选择第一扇门的次数。由各次选择独立，
+设 $K$ 为第一次选中第一扇门时的尝试次数（含成功的那一次）。由各次选择独立，
 \[
 P(K>k)=\left(\frac23\right)^k,\qquad k=0,1,2,\ldots,
 \qquad EK=\sum_{k=0}^\infty P(K>k)=3.
@@ -2573,7 +2573,7 @@ ET=\frac13\bigl[2+(3+ET)+(5+ET)\bigr],
 \begin{example}[随机顾客数量下的营业额]
 设某超市一天的顾客总数为非负整数值随机变量 $N$，且 $EN^2<\infty$。各顾客消费额 $X_1,X_2,\ldots$ 独立同分布，$EX_i=\mu$，$\operatorname{Var}(X_i)=\sigma^2<\infty$。假设 $N$ 与整个序列 $(X_i)_{i\geq1}$ 独立，记全天营业额 $S=\sum_{i=1}^NX_i$，当 $N=0$ 时令 $S=0$。求 $ES$ 和 $\operatorname{Var}(S)$。
 \begin{proof}
-由序列独立性，对每个 $P(N=n)>0$ 的 $n$，$(X_1,\ldots,X_n)$ 在 $N=n$ 条件下的分布与原分布相同。因此
+由 $N$ 与整个序列 $(X_i)_{i\geq1}$ 独立，对每个 $P(N=n)>0$ 的 $n$，$(X_1,\ldots,X_n)$ 在 $N=n$ 条件下的分布与原分布相同。因此
 \begin{align*}
 E(S\mid N=n)&=\sum_{i=1}^nEX_i=n\mu,\\
 E(S^2\mid N=n)

@@ -1,5 +1,5 @@
 % !TEX root = ../../main.tex
-\setchapterimage{}
+\setchapterimage{figure/P2/C3封面图.jpg}
 \setchapterintro{从环同态和理想的对应出发，讨论环的直和、分式环与多项式环，并研究整环及域上多项式的性质。}
 \chapter{环}
 \label{p2:ch3}
@@ -1836,11 +1836,7 @@ f_j(a_1,\ldots,a_{n-1})=0\qquad(0\le j\le m).
 
 记$I'=(x_1^q-x_1,\ldots,x_n^q-x_n)$。每个生成元在$F^n$上恒为零，所以$I'\subseteq I$。
 
-任取$f\in I$。对$f$中的单项式逐一降次：若某个变量$x_i$的指数$e\ge q$，则
-\[
-x_i^e-x_i^{e-q+1}=x_i^{e-q}(x_i^q-x_i)\in I'.
-\]
-因此，模$I'$可把指数$e$降低$q-1$。反复进行，直到该指数小于$q$。逐一处理各变量和各单项式，得到
+任取$f\in I$。对$f$中的单项式逐一降次，反复的使用单变量意义上的带余除法，得到
 \[
 f=\sum_{i=1}^n q_i(x_1,\ldots,x_n)(x_i^q-x_i)+r,
 \]

@@ -1,103 +1,186 @@
 \subsection*{15.2 含参变量的反常积分（全部）}
 \problem{15.2.1}{329}{证明一致收敛：(1) $\displaystyle\int_0^\infty\cos(xy)/(x^2+y^2)\dd x$，$y\ge a>0$；(2) $\displaystyle\int_0^\infty\sin(2x)\e^{-\alpha x}/(x+\alpha)\dd x$，$0\le\alpha\le\alpha_0$；(3) $\displaystyle\int_0^\infty x\sin(x^4)\cos(\alpha x)\dd x$，$a\le\alpha\le b$。}
-\basis{定理5.2.5、5.2.7、5.2.8（Cauchy、Weierstrass、Dirichlet）}
+\basis{定理5.2.7、5.2.8、5.2.10（Weierstrass 与 Dirichlet 判别法）}
 \begin{proof}
 \begin{enumerate}
-\item 绝对值不超过 $(x^2+a^2)^{-1}$，该函数在 $[0,\infty)$ 可积，故一致绝对收敛。
-\item 在 $x\ge1$，$g_\alpha(x)=\e^{-\alpha x}/(x+\alpha)$ 非负递减，且 $g_\alpha(x)\le1/x$ 一致趋0；$\sin2x$ 的原函数一致有界，Dirichlet 判别给出无穷远一致收敛。近0有 $|\sin2x|/(x+\alpha)\le2$，与参数无关，故原点处也有统一控制。
-\item 用积化和差拆为 $\tfrac x2\sin(x^4+\alpha x)+\tfrac x2\sin(x^4-\alpha x)$。记相位 $\phi_\pm=x^4\pm\alpha x$，$|\alpha|\le M=\max(|a|,|b|)$。当 $x\ge A$ 足够大，$|\phi_\pm'|=|4x^3\pm\alpha|\ge2x^3$。分部积分
-\[\int_A^B x\e^{i\phi}\dd x=\left[\frac{x\e^{i\phi}}{i\phi'}\right]_A^B-\int_A^B\left(\frac{x}{i\phi'}\right)'\e^{i\phi}\dd x.\]
-边界项 $O(A^{-2})$，且 $(x/\phi')'=O(x^{-3})$，常数只依赖 $M$，所以尾积分一致为 $O(A^{-2})$。由 Cauchy 判据一致收敛。
+\item 取与参变量 $y$ 无关的比较函数 $F(x)=(x^2+a^2)^{-1}$。对一切 $x\ge0$ 与 $y\ge a$，有
+\[
+\left|\frac{\cos(xy)}{x^2+y^2}\right|\le F(x),\qquad
+\int_0^{+\infty} F(x)\,\dd x=\frac{\pi}{2a}<+\infty.
+\]
+因此，由 Weierstrass 判别法，原积分在 $[a,+\infty)$ 上一致收敛；其绝对值积分也在该区间上一致收敛。
+\item 在 $x=1$ 处分开积分。对 $0<x\le1$ 及 $\alpha\in[0,\alpha_0]$，有
+\[
+\left|\frac{\sin(2x)\e^{-\alpha x}}{x+\alpha}\right|\le\frac{2x}{x+\alpha}\le2,
+\]
+故在有限端点 $0$ 处可用瑕积分的 Weierstrass 判别法。在 $x\ge1$，令 $g(x,\alpha)=\e^{-\alpha x}/(x+\alpha)$。对固定的 $\alpha$，$g$ 关于 $x$ 单调不增；又有 $0\le g(x,\alpha)\le1/x$，故关于 $\alpha$ 一致趋于零。由于
+\[
+\left|\int_1^A\sin(2x)\,\dd x\right|\le1\qquad(A>1),
+\]
+由 Dirichlet 判别法，无穷限积分也在 $[0,\alpha_0]$ 上一致收敛。两部分相加得结论。
+\item 积化和差后，分别考察 $x\sin\phi_\pm(x)$，其中 $\phi_\pm(x)=x^4\pm\alpha x$。为用 Dirichlet 判别法，把相位的导数配进振荡因子：
+\[x\sin\phi_\pm(x)=\bigl(\phi_\pm'(x)\sin\phi_\pm(x)\bigr)
+\frac{x}{4x^3\pm\alpha}.\]
+第一因子在任意截段上的积分是 $-\cos\phi_\pm$ 的端点差，绝对值至多为2。取 $A>0$ 使 $2A^3>\max\{|a|,|b|\}$，则 $x\ge A$ 时
+\[0<\frac{x}{4x^3\pm\alpha}\le\frac1{2x^2},\qquad
+\left(\frac{x}{4x^3\pm\alpha}\right)'=\frac{-8x^3\pm\alpha}{(4x^3\pm\alpha)^2}<0.\]
+故第二因子单调且一致趋零，由定理5.2.8，两个积分在 $[A,\infty)$ 都一致收敛。有限段 $[0,A]$ 上原被积函数连续，结论成立。
 \end{enumerate}
 \end{proof}
 \problem{15.2.2}{329}{证明不一致收敛：(1) $\displaystyle\int_0^\infty x\sin(\alpha x)/[\alpha(1+x^2)]\dd x$，$0<\alpha<\infty$；(2) $\displaystyle\int_0^1x^{-\alpha}\sin(1/x)\dd x$，$0<\alpha<2$。}
-\basis{推论5.2.6（否定 Cauchy 一致判据）、定理5.2.10}
+\basis{推论5.2.6（Cauchy 收敛原理的否定形式）、定理5.2.8、5.2.10}
 \begin{proof}
 \begin{enumerate}
-\item 取 $\alpha=1/A$，截段 $[A,2A]$。令 $x=At$，尾段积分为
-\[\int_1^2\frac{A^3t\sin t}{1+A^2t^2}\dd t.
+\item 固定 $\alpha>0$ 时，$\sin(\alpha x)$ 的截断积分有界，而 $x/[\alpha(1+x^2)]$ 在 $x\ge1$ 单调趋于零，由 Dirichlet 判别法可知原积分收敛。再考察一致收敛性。对于任意 $A_0>0$，取 $A>\max\{A_0,1\}$ 和 $\alpha=1/A$。在 $[A,2A]$ 上令 $x=At$，得
+\[
+\int_A^{2A}\frac{x\sin(\alpha x)}{\alpha(1+x^2)}\,\dd x
+=\int_1^2\frac{A^3t\sin t}{1+A^2t^2}\,\dd t
+\ge\frac{A}{5}\min_{1\le t\le2}\sin t.
 \]
-在 $1\le t\le2$，$\sin t$ 有正常数下界，$A\ge1$ 时该积分至少为 $cA$，不趋0。因此不一致。对每个固定 $\alpha>0$，无穷远由 Dirichlet 可收敛，不与此结论冲突。
-\item 令 $t=1/x$，变成 $\displaystyle\int_1^\infty t^{\alpha-2}\sin t\dd t$。取 $A_n=2n\pi+\pi/6,B_n=2n\pi+5\pi/6$、$\alpha_n=2-1/\ln A_n$。在该段 $\sin t\ge1/2$，且 $t^{\alpha_n-2}=\exp(-\ln t/\ln A_n)$ 一致趋于 $\e^{-1}$，所以积分下界不趋0，违反一致 Cauchy 条件。
+因此可取 $\varepsilon_0=\frac15\min_{1\le t\le2}\sin t>0$，不论怎样增大截断点 $A_0$，仍能找到 $2A>A>A_0$ 和对应的 $\alpha$ 使该截断积分大于 $\varepsilon_0$。由推论5.2.6，原积分不一致收敛。
+\item 令 $t=1/x$，变成 $\displaystyle\int_1^{+\infty} t^{\alpha-2}\sin t\dd t$。固定 $0<\alpha<2$ 时，因 $t^{\alpha-2}\downarrow0$，积分按 Dirichlet 判别法收敛。要检验一致性，取
+\[A_n=2n\pi+\pi/6,\quad B_n=2n\pi+5\pi/6,\quad \alpha_n=2-\frac1{\ln B_n}.\]
+当 $n\ge1$ 时，$\alpha_n\in(0,2)$，且在 $[A_n,B_n]$ 上 $\sin t\ge 1/2$，$t^{\alpha_n-2}\ge B_n^{-1/\ln B_n}=\e^{-1}$。故原积分在 $[1/B_n,1/A_n]$ 上的积分值至少为 $\pi/(3\e)$。两端点都趋零，违反瑕积分的一致 Cauchy 条件。
 \end{enumerate}
 \end{proof}
 \problem{15.2.3}{329}{设 $f$ 在 $(0,\infty)$ 连续，$\displaystyle\int_0^\infty t^\lambda f(t)\dd t$ 在 $\lambda=a,b$ 均收敛，证明在 $[a,b]$ 一致收敛。}
 \basis{定理5.2.5、5.2.8（Abel 判别法）、5.2.10}
 \begin{proof}
-设 $a\le b$，在1处拆分。在 $t\ge1$，写为 $t^bf(t)\,t^{\lambda-b}$，后一因子随 $t$ 单调不增，且在 $0$ 与1之间。前一因子的积分因端点假设收敛，故 Abel 一致判别给出在 $\lambda\in[a,b]$ 上的统一尾控制。
+在 $t=1$ 处分开积分。对无穷限积分，令 $F_b(t)=t^bf(t)$、$g_b(t,\lambda)=t^{\lambda-b}$。由于 $\int_1^{+\infty} F_b(t)\,\dd t$ 与 $\lambda$ 无关，题设的收敛性即给出它关于 $\lambda$ 的一致收敛性。对每个 $\lambda\in[a,b]$，$g_b$ 关于 $t$ 单调不增，且对所有 $t\ge1,\ \lambda\in[a,b]$ 有 $|g_b(t,\lambda)|\le1$。由定理5.2.8的 Abel 判别法，$\int_1^{+\infty} F_b(t)g_b(t,\lambda)\,\dd t$ 一致收敛。
 
-在 $0<t\le1$，写为 $t^af(t)\,t^{\lambda-a}$，后一因子单调不减且不超过1。用瑕积分的 Abel 判别，得到原点处统一控制。具体地，分部积分可将任一截段积分估计为端点 $a$ 或 $b$ 对应原积分尾段上确界的至多两倍，与 $\lambda$ 无关。两端合并即一致收敛。此证明允许端点条件收敛，无须额外假设绝对可积。
+对 $0$ 为瑕点的部分，令 $F_a(t)=t^af(t)$、$g_a(t,\lambda)=t^{\lambda-a}$。由 $\lambda=a$ 时的收敛性，$\int_0^1 F_a(t)\,\dd t$ 关于 $\lambda$ 一致收敛；$g_a$ 关于 $t$ 单调不减，且对所有 $0<t\le1,\ \lambda\in[a,b]$ 有 $|g_a(t,\lambda)|\le1$。由定理5.2.10的 Abel 判别法，$\int_0^1 F_a(t)g_a(t,\lambda)\,\dd t$ 也一致收敛。故原积分在 $[a,b]$ 上一致收敛，不需假定端点处绝对收敛。
 \end{proof}
 \problem{15.2.4}{329}{讨论一致收敛：(1) $\displaystyle\int_0^\infty\cos(xy)/\sqrt x\dd x$，$y\ge y_0>0$；(2) $\displaystyle\int_{-\infty}^\infty\e^{-(x-\alpha)^2}\dd x$，分别在 $a<\alpha<b$、$\alpha\in\R$；(3) $\displaystyle\int_0^1x^{p-1}\ln^2x\dd x$，分别在 $p\ge p_0>0$、$p>0$；(4) $\displaystyle\int_0^\infty\e^{-\alpha x}\sin x\dd x$，分别在 $\alpha\ge\alpha_0>0$、$\alpha>0$。}
-\basis{定理5.2.5、5.2.7、5.2.8、5.2.10}
+\basis{命题5.2.3；定理5.2.5、5.2.7、5.2.8、5.2.10}
 \begin{enumerate}
-\item 一致收敛。近0由 $x^{-1/2}$ 控制；无穷远分部积分，尾绝对值不超过 $C/(y_0\sqrt A)$，一致趋0。
+\item 一致收敛。近0由 $x^{-1/2}$ 控制。对 $x\ge1$，有 $\left|\int_1^x\cos(ty)\dd t\right|\le 2/y_0$，且 $x^{-1/2}$ 单调趋于0，与 $y$ 无关；故无穷远处可用 Dirichlet 判别法。
 \item 有界参数区间上一致收敛：取 $M>\max(|a|,|b|)$，$|x|>2M$ 时 $(x-\alpha)^2\ge x^2/4$，可用 $\e^{-x^2/4}$ 控制。全实轴不一致：对任意截断 $A$，取 $\alpha=2A$，则 $[2A,2A+1]$ 上的积分等于 $\displaystyle\int_0^1\e^{-u^2}\dd u>0$，尾积分不能统一小。
-\item $p\ge p_0$ 时受可积函数 $x^{p_0-1}\ln^2x$ 控制，一致收敛。$p>0$ 时不一致：积分值为 $2/p^3$，随 $p\downarrow0$ 无界，而任意固定截断 $[\delta,1]$ 上积分对 $p\in(0,1]$ 有统一上界，故被删尾不能统一趋0。
-\item $\alpha\ge\alpha_0$ 时由 $\e^{-\alpha_0x}$ 控制，一致绝对收敛。$\alpha>0$ 时不一致：取 $A_n=2n\pi,\alpha_n=1/A_n$，尾积分
-\[\int_{A_n}^\infty\e^{-\alpha_nx}\sin x\dd x=\frac{\e^{-1}}{1+\alpha_n^2}\to\e^{-1}\ne0.\]
+\item $p\ge p_0$ 时，由 $x^{p_0-1}\ln^2x$ 控制。令 $x=\e^{-t}$，该控制函数的积分为 $\int_0^{+\infty} t^2\e^{-p_0t}\dd t=2/p_0^3$，故一致收敛。对所有 $p>0$ 则不一致：同一换元给出
+\[\int_{\e^{-2A}}^{\e^{-A}} x^{p-1}\ln^2 x\dd x
+=\int_A^{2A}t^2\e^{-pt}\dd t\ge A^3\e^{-2}\qquad(p=1/A,\ A>0).\]
+当 $A\to+\infty$ 时，这些截段向0收缩，但积分值并不一致趋于0。
+\item 当 $\alpha\ge\alpha_0$ 时，$\bigl|\e^{-\alpha x}\sin x\bigr|\le \e^{-\alpha_0x}$，由 Weierstrass 判别法一致收敛。若参变量取遍 $(0,+\infty)$，依命题5.2.3取数列 $A_n=2n\pi,\ \alpha_n=1/A_n$，则
+\[
+\left|\int_{A_n}^{+\infty}\e^{-\alpha_nx}\sin x\,\dd x\right|
+=\frac{\e^{-1}}{1+\alpha_n^2}\longrightarrow\e^{-1}>0.
+\]
+因此尾积分并不关于 $\alpha$ 一致趋于零，原积分在 $(0,+\infty)$ 上不一致收敛。
 \end{enumerate}
 \problem{15.2.5}{329}{证明 $F(\alpha)=\displaystyle\int_1^\infty\cos x/x^\alpha\dd x$ 在 $(0,\infty)$ 连续。}
 \basis{定理5.2.8、5.2.14}
 \begin{proof}
-任取 $\alpha_*>0$，限制到紧区间 $[\alpha_*/2,3\alpha_*/2]$。因 $x^{-\alpha}$ 随 $x$ 递减，且 $x^{-\alpha}\le x^{-\alpha_*/2}\to0$ 一致，Dirichlet 判别给出积分在该参数区间一致收敛。有限段被积函数联合连续，故由含参反常积分连续性定理，$F$ 在 $\alpha_*$ 连续。该点任意，得证。
+任取 $\alpha_*>0$，限制到紧区间 $[\alpha_*/2,3\alpha_*/2]$。振荡因子满足 $\left|\int_1^A\cos x\dd x\right|=|\sin A-\sin 1|\le2$。而 $x^{-\alpha}$ 随 $x$ 递减，且 $x^{-\alpha}\le x^{-\alpha_*/2}\to0$ 一致，故按 Dirichlet 判别法，原积分在该参数区间上一致收敛。有限段被积函数联合连续，故由含参反常积分连续性定理，$F$ 在 $\alpha_*$ 连续。该点任意，得证。
 \end{proof}
 \problem{15.2.6}{329}{求 $F(y)=\displaystyle\int_0^\pi\sin x/[x^y(\pi-x)^{2-y}]\dd x$ 的连续范围。}
-\basis{定理5.2.9、5.2.10、5.2.14}
-在0附近与常数倍 $x^{1-y}$ 相当，收敛要求 $y<2$；在 $\pi$ 附近与 $(\pi-x)^{y-1}$ 相当，要求 $y>0$。被积函数非负，无抵消可挽救端点发散，故定义域恰为 $(0,2)$。任意紧子区间 $[\eta,2-\eta]$ 上，两端分别由可积幂函数统一控制，积分一致收敛，从而在整个 $(0,2)$ 连续。
+\basis{定理5.2.10（瑕积分的 Weierstrass 判别法）、定理5.2.14的截断证明}
+记被积函数为 $g(x,y)$。固定 $y$，由 $\sin x\sim x$（$x\to0$）和 $\sin x\sim\pi-x$（$x\to\pi$），得
+\[g(x,y)\sim \pi^{y-2}x^{1-y}\quad(x\to0^+),\qquad
+g(x,y)\sim \pi^{-y}(\pi-x)^{y-1}\quad(x\to\pi^-).\]
+故两端同时可积当且仅当 $0<y<2$。任取 $0<\eta<1$，在参数区间 $[\eta,2-\eta]$ 上，用 $x^{\eta-1}$ 和 $(\pi-x)^{\eta-1}$ 分别作为两个瑕点附近的比较函数。对任意 $0<\delta<1$，有
+\[
+\int_0^\delta g(x,y)\,\dd x+\int_{\pi-\delta}^\pi g(x,y)\,\dd x
+\le \frac{2\delta^\eta}{\eta}\qquad(y\in[\eta,2-\eta]).
+\]
+给定 $\varepsilon>0$，可选与 $y$ 无关的 $\delta>0$，使右端小于 $\varepsilon$。故截断积分在该参数区间上一致收敛于 $F$。由常义含参积分的连续性及连续函数列的一致极限仍连续，$F$ 在每个 $[\eta,2-\eta]$ 上连续，因而连续范围为 $(0,2)$。
 \problem{15.2.7}{330}{若 $\displaystyle\int_0^\infty f(x)\dd x$ 收敛，证明 Laplace 变换 $F(s)=\displaystyle\int_0^\infty\e^{-sx}f(x)\dd x$ 在 $[0,\infty)$ 连续。}
-\basis{定理5.2.8（Abel）、5.2.14}
+\basis{定理5.2.8、5.2.10（Abel 判别法）；定理5.2.14的一致极限法}
 \begin{proof}
-因 $\e^{-sx}$ 对 $x$ 单调且在 $[0,1]$ 内，Abel 判别使积分在全参数集 $s\ge0$ 一致收敛。具体地，由原积分 Cauchy 条件，取 $A$ 使 $H(t)=\displaystyle\int_A^tf(x)\dd x$ 对 $t\ge A$ 一致小；分部积分得 $\displaystyle\int_A^B\e^{-sx}f=\e^{-sB}H(B)+s\displaystyle\int_A^B\e^{-sx}H(x)\dd x$，其绝对值不超过 $2\sup|H|$，也包括 $s=0$。有限段积分关于 $s$ 连续，故其一致极限在每个有限参数点连续，特别在0右连续。
+题设没有假定 $f$ 连续，故先证明截断积分连续。固定 $0<\delta<A$，令 $F_{\delta,A}(s)=\int_\delta^A\e^{-sx}f(x)\dd x$。对 $s,t\ge0$，由中值定理，
+\[|F_{\delta,A}(s)-F_{\delta,A}(t)|\le A|s-t|\int_\delta^A|f(x)|\dd x.\]
+右边的积分在有限截段上有限，故 $F_{\delta,A}$ 连续。
+
+再用 Abel 判别法。原积分与 $s$ 无关，收敛即关于 $s$ 一致收敛；乘子 $\e^{-sx}$ 对 $x$ 单调不增，且对所有 $s\ge0$ 都在 $[0,1]$ 内。因此无穷远处一致收敛；若0也是瑕点，对 $(0,1]$ 用定理5.2.10的 Abel 判别法同样成立。于是 $F_{1/n,n}$ 在 $[0,\infty)$ 上一致趋于 $F$。由连续函数列的一致极限仍连续，$F$ 在 $[0,\infty)$ 连续，特别在0处右连续。
 \end{proof}
 \problem{15.2.8}{330}{证明 $I(t)=\displaystyle\int_0^\infty\cos x/[1+(x+t)^2]\dd x$ 在全实轴可微。}
 \basis{定理5.2.17（反常积分求导）}
 \begin{proof}
 固定任意紧参数区间 $|t|\le M$。在 $x\ge2M+1$，原被积函数受 $C/x^2$ 控制，参数导数受 $C/x^3$ 控制；有限段上两者连续。所以原积分、导数积分均一致绝对收敛，求导定理适用，
-\[I'(t)=-2\int_0^\infty\frac{(x+t)\cos x}{[1+(x+t)^2]^2}\dd x.\]
+\[I'(t)=-2\int_0^{+\infty}\frac{(x+t)\cos x}{[1+(x+t)^2]^2}\dd x.\]
 每个实数都包含在某个这样的紧区间中，故全实轴可微。
 \end{proof}
 \problem{15.2.9}{330}{利用 $(\e^{-ax}-\e^{-bx})/x=\displaystyle\int_a^b\e^{-xy}\dd y$，求其在 $[0,\infty)$ 上的积分，$b>a>0$。}
 \basis{定理5.2.15（换序）}
-右侧非负，且 $y\in[a,b]$ 时由 $\e^{-ax}$ 可积控制，可以换序。结果
-\[I=\int_a^b\dd y\int_0^\infty\e^{-xy}\dd x=\int_a^b\frac{\dd y}{y}=\ln(b/a).\]
+题给恒等式在 $x>0$ 时成立；右端给出 $x=0$ 处的连续补值 $b-a$。在 $y\in[a,b]$ 上，$\e^{-xy}\le\e^{-ax}$，无穷端一致收敛，且被积函数联合连续，故按定理5.2.15换序：
+\[I=\int_a^b\dd y\int_0^{+\infty}\e^{-xy}\dd x=\int_a^b\frac{\dd y}{y}=\ln(b/a).\]
 \problem{15.2.10}{330}{利用 $(\sin bx-\sin ax)/x=\displaystyle\int_a^b\cos(xy)\dd y$，计算 $\displaystyle\int_0^\infty\e^{-px}(\sin bx-\sin ax)\dd x/x$，$p>0,b>a>0$。}
 \basis{定理5.2.15}
-绝对值受有限参数区间上的 $\e^{-px}$ 控制，换序得
-\[I=\int_a^b\frac{p}{p^2+y^2}\dd y=\arctan(b/p)-\arctan(a/p).\]
+由题给恒等式，$\e^{-px}\cos(xy)$ 在 $[0,\infty)\times[a,b]$ 上连续，且绝对值不超过可积上界 $\e^{-px}$；因此内积分关于 $y$ 一致收敛，可用定理5.2.15换序。
+\begin{align*}
+I&=\int_a^b\left[\int_0^{+\infty}\e^{-px}\cos(xy)\dd x\right]\dd y,\\
+\int_0^{+\infty}\e^{-px}\cos(xy)\dd x
+&=\left[\frac{\e^{-px}(-p\cos(xy)+y\sin(xy))}{p^2+y^2}\right]_{0}^{\infty}
+=\frac{p}{p^2+y^2}.
+\end{align*}
+所以 $I=\displaystyle\int_a^b\frac{p}{p^2+y^2}\dd y=\arctan(b/p)-\arctan(a/p)$。
 \problem{15.2.11}{330}{由 $\displaystyle\int_0^\infty(a+x^2)^{-1}\dd x=\pi/(2\sqrt a)$ 推出 $I_n=\displaystyle\int_0^\infty(a+x^2)^{-n-1}\dd x$，$a>0,n\ge1$。}
 \basis{定理5.2.17}
-在 $a$ 的任意正紧区间上各阶参数导数受可积幂函数控制，故可求导 $n$ 次。左侧导数为 $(-1)^nn!I_n$，右侧为 $(-1)^n(2n-1)!!\pi/[2^{n+1}a^{n+1/2}]$。因此
+固定任一 $[a_0,a_1]\subset(0,\infty)$。被积函数关于 $a$ 的第 $j$ 阶导数为 $(-1)^j j!(a+x^2)^{-j-1}$（$0\le j\le n$），其绝对值不超过 $j!(a_0+x^2)^{-j-1}$。此上界在 $x=0$ 附近有界，在无穷远为 $O(x^{-2j-2})$，故每阶积分均一致绝对收敛。各阶导数连续，逐次用定理5.2.17，得
+\[
+(-1)^nn! I_n
+=\frac{\dd^n}{\dd a^n}\left(\frac{\pi}{2\sqrt a}\right)
+=\frac{(-1)^n(2n-1)!!\,\pi}{2^{n+1}a^{n+1/2}} .
+\]
+再用 $(2n)!!=2^n n!$，得
 \[I_n=\frac{(2n-1)!!}{(2n)!!}\frac\pi{2a^{n+1/2}}.\]
 \problem{15.2.12}{330}{计算 $g(\alpha)=\displaystyle\int_1^\infty\arctan(\alpha x)/[x^2\sqrt{x^2-1}]\dd x$。}
-\basis{定理5.2.17、5.2.10}
-原点参数 $g(0)=0$。参数导数为 $1/[x\sqrt{x^2-1}(1+\alpha^2x^2)]$，受 $1/[x\sqrt{x^2-1}]$ 可积控制，所以可求导。令 $x=\sec\theta$，得
-\[g'(\alpha)=\int_0^{\pi/2}\frac{\cos^2\theta}{\cos^2\theta+\alpha^2}\dd\theta
+\basis{定理5.2.7、5.2.17（先消去有限端点的奇性，再积分号下求导）}
+先令 $x=1+u^2$，消去 $x=1$ 处的奇性：
+\[g(\alpha)=\int_0^{+\infty}\frac{2\arctan(\alpha(1+u^2))}{(1+u^2)^2\sqrt{2+u^2}}\dd u.\]
+被积函数及其参数导数均连续，绝对值分别不超过 $\pi/[(1+u^2)^2\sqrt{2+u^2}]$ 和 $2/[(1+u^2)\sqrt{2+u^2}]$，均可积。由定理5.2.17求导，换回 $x$，再令 $x=\sec\theta$，得
+\[g'(\alpha)=\int_1^{+\infty}\frac{\dd x}{x\sqrt{x^2-1}(1+\alpha^2x^2)}
+=\int_0^{\pi/2}\frac{\cos^2\theta}{\cos^2\theta+\alpha^2}\dd\theta.\]
+当 $\alpha\ne0$ 时，将分子写成 $(\cos^2\theta+\alpha^2)-\alpha^2$，令 $v=\tan\theta$，得
+\[g'(\alpha)=\frac\pi2-\alpha^2\int_0^{+\infty}\frac{\dd v}{1+\alpha^2+\alpha^2v^2}
 =\frac\pi2\left(1-\frac{|\alpha|}{\sqrt{1+\alpha^2}}\right).\]
-最后一步用正切代换。积分并使用奇性，得到 $g(\alpha)=\tfrac\pi2[\alpha-\operatorname{sgn}(\alpha)(\sqrt{1+\alpha^2}-1)]$，$g(0)=0$。
+直接代入导数积分可知 $g'(0)=\pi/2$。由 $g(0)=0$ 和 $g$ 的奇性，积分得
+\[g(\alpha)=\frac\pi2\left[\alpha-\operatorname{sgn}(\alpha)(\sqrt{1+\alpha^2}-1)\right].\]
 \problem{15.2.13}{330}{若 $f\in C[0,\infty)$ 且 $f(x)\to0$，证明 $\displaystyle\int_0^\infty[f(ax)-f(bx)]\dd x/x=f(0)\ln(b/a)$，$a,b>0$。}
 \basis{定义5.2.1；反常积分截断法}
 \begin{proof}
-先设 $b>a$，对 $0<\eps<R$ 作换元并消去公共区间：
-\[\int_\eps^R\frac{f(ax)-f(bx)}x\dd x
-=\int_{a\eps}^{b\eps}\frac{f(u)}u\dd u-\int_{aR}^{bR}\frac{f(u)}u\dd u.\]
-第一项与 $f(0)\ln(b/a)$ 的差不超过 $\sup_{u\le b\eps}|f(u)-f(0)|\ln(b/a)$，趋0。第二项绝对值不超过 $\sup_{u\ge aR}|f(u)|\ln(b/a)$，也趋0。故两端反常极限均存在并得公式；$a>b$ 时交换二者，$a=b$ 时为0。无需假定 $f$ 可微或 $f(u)/u$ 本身可积。
+先设 $b>a$，对 $0<\varepsilon<R$ 作换元并消去公共区间：
+\[\int_\varepsilon^R\frac{f(ax)-f(bx)}x\dd x
+=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\dd u-\int_{aR}^{bR}\frac{f(u)}u\dd u.\]
+第一项与 $f(0)\ln(b/a)$ 的差不超过 $\sup_{u\le b\varepsilon}|f(u)-f(0)|\ln(b/a)$，趋0。第二项绝对值不超过 $\sup_{u\ge aR}|f(u)|\ln(b/a)$，也趋0。故两端反常极限均存在并得公式；$a>b$ 时交换二者，$a=b$ 时为0。无需假定 $f$ 可微或 $f(u)/u$ 本身可积。
 \end{proof}
 \problem{15.2.14}{330}{设 $L(c)=\displaystyle\int_0^\infty\e^{-y^2-c^2/y^2}\dd y,c>0$。(1) 用 Gaussian 积分求 $L$；(2) 积分号下求导得到 $L'=-2L$，并计算 $\displaystyle\int_0^\infty\e^{-ay^2-b/y^2}\dd y$，$a,b>0$。}
-\basis{定理5.2.17、例3.4.9（Gaussian）、定理3.4.8}
+\basis{例3.4.9（Poisson 积分）；定理5.2.7、5.2.10、5.2.14、5.2.17}
 \begin{enumerate}
 \item 令 $t=y-c/y$，它从 $-\infty$ 严格增至 $+\infty$，逆函数为 $(t+\sqrt{t^2+4c})/2$。又 $y^2+c^2/y^2=t^2+2c$，故
 \[L(c)=\frac{\e^{-2c}}2\int_\R\e^{-t^2}\left(1+\frac t{\sqrt{t^2+4c}}\right)\dd t=\frac{\sqrt\pi}2\e^{-2c},\]
 奇函数项积分为0。
-\item 在 $c$ 的正紧区间上，导数近0由 $Cy^{-2}\e^{-c_0^2/y^2}$、无穷远由 $Cy^{-2}\e^{-y^2}$ 控制，可以求导。得到 $L'=-2c\displaystyle\int_0^\infty y^{-2}\e^{-y^2-c^2/y^2}\dd y$。令 $u=c/y$，该积分为 $L(c)/c$，所以 $L'=-2L$。由 $c\downarrow0$ 时控制收敛得到 $L(0+)=\sqrt\pi/2$，解方程恢复(1)。最后令 $u=\sqrt a\,y$，
-\[\int_0^\infty\e^{-ay^2-b/y^2}\dd y=\frac{\sqrt\pi}{2\sqrt a}\e^{-2\sqrt{ab}}.\]
+\item 固定 $0<c_0\le c\le c_1$。在 $0<y\le1$，参数导数的绝对值不超过 $2c_1y^{-2}\e^{-c_0^2/y^2}$，令 $v=1/y$ 即知该上界可积；在 $y\ge1$，用 $2c_1\e^{-y^2}$ 控制。故两段的导数积分都一致收敛。把前段用 $v=1/y$ 化为无穷积分后，两段均可用定理5.2.17，得
+\[L'(c)=-2c\int_0^{+\infty} y^{-2}\e^{-y^2-c^2/y^2}\dd y=-2L(c),\]
+末步令 $u=c/y$。为确定常数，注意对 $0\le c\le c_1$，原被积函数不超过 $\e^{-y^2}$，所以两端一致收敛。由截断积分的连续性和一致收敛性，$L(0+)=\int_0^{+\infty}\e^{-y^2}\dd y=\sqrt\pi/2$，解方程得同一结果。最后令 $u=\sqrt a\,y$，
+\[\int_0^{+\infty}\e^{-ay^2-b/y^2}\dd y=\frac{\sqrt\pi}{2\sqrt a}\e^{-2\sqrt{ab}}.\]
 \end{enumerate}
 \problem{15.2.15}{330}{利用 $\displaystyle\int_0^\infty\e^{-t(\alpha^2+x^2)}\dd t=1/(\alpha^2+x^2)$，求 $I=\displaystyle\int_0^\infty\cos(\beta x)/(\alpha^2+x^2)\dd x$，$\alpha>0$。}
-\basis{定理5.2.16（双无穷积分换序）、习题15.2.14}
-绝对值二重积分不超过 $\displaystyle\int_0^\infty(\alpha^2+x^2)^{-1}\dd x<\infty$，故可换序。Gaussian 余弦积分为
-\[\int_0^\infty\e^{-tx^2}\cos(\beta x)\dd x=\frac{\sqrt\pi}{2\sqrt t}\e^{-\beta^2/(4t)}.\]
-该式可对 $\beta$ 求导并对 $x$ 分部积分，得到 $J'(\beta)=-\beta J/(2t)$，结合 $J(0)=\sqrt\pi/(2\sqrt t)$。于是令 $t=y^2$，
-\[I=\frac{\sqrt\pi}2\int_0^\infty t^{-1/2}\e^{-\alpha^2t-\beta^2/(4t)}\dd t
-=\sqrt\pi\int_0^\infty\e^{-\alpha^2y^2-\beta^2/(4y^2)}\dd y
-=\frac\pi{2\alpha}\e^{-\alpha|\beta|}.\]
-$\beta=0$ 时直接积分也相同。
+\basis{定理5.2.16（双无穷积分换序）、定理5.2.17；习题15.2.14}
+设 $K(t,x)=\e^{-t(\alpha^2+x^2)}\cos(\beta x)$。在 $t=0$ 处，内积分
+\[
+\int_0^{+\infty}\cos(\beta x)\,\dd x
+\]
+不收敛，故不能在整个第一象限上直接应用定理5.2.16。先截去 $0\le t<\delta$。
+
+对 $\delta>0$，在 $t\ge\delta,\ x\ge0$ 上有
+\[|K(t,x)|\le\e^{-\alpha^2t}\e^{-\delta x^2}.\]
+右边是两个可积函数的乘积，故两个方向的内积分均一致收敛，绝对值累次积分也有限。依定理5.2.16换序，得
+\begin{align*}
+I_\delta&=\int_0^{+\infty}\frac{\e^{-\delta(\alpha^2+x^2)}\cos(\beta x)}{\alpha^2+x^2}\dd x
+=\int_0^{+\infty}\dd x\int_\delta^{+\infty} K(t,x)\dd t\\
+&=\int_\delta^{+\infty} \e^{-\alpha^2t}J_t(\beta)\dd t,\qquad
+J_t(\beta)=\int_0^{+\infty}\e^{-tx^2}\cos(\beta x)\dd x .
+\end{align*}
+因 $1-\e^{-u}\le u$（$u\ge0$），在 $x=A$ 处分段可得
+\[|I-I_\delta|\le\delta A+\int_A^{+\infty}\frac{\dd x}{x^2}=\delta A+\frac1A.\]
+取 $A=\delta^{-1/2}$，即知 $I_\delta\to I$。
+
+固定 $t>0$，导数积分由 $x\e^{-tx^2}$ 控制。对 $\beta$ 求导，再对 $x$ 分部积分，得
+\[J_t'(\beta)=-\int_0^{+\infty} x\e^{-tx^2}\sin(\beta x)\dd x
+=-\frac{\beta}{2t}J_t(\beta),\qquad J_t(0)=\frac{\sqrt\pi}{2\sqrt t}.\]
+所以 $J_t(\beta)=\dfrac{\sqrt\pi}{2\sqrt t}\e^{-\beta^2/(4t)}$。代回 $I_\delta$。由于 $0<t<\delta$ 处漏掉的积分不超过 $\displaystyle\frac{\sqrt\pi}{2}\int_0^\delta t^{-1/2}\dd t=\sqrt{\pi\delta}$，可以令 $\delta\downarrow0$。再令 $t=y^2$；当 $\beta\ne0$ 时，由习题15.2.14，
+\begin{align*}
+I&=\frac{\sqrt\pi}2\int_0^{+\infty} t^{-1/2}\e^{-\alpha^2t-\beta^2/(4t)}\dd t\\
+&=\sqrt\pi\int_0^{+\infty}\e^{-\alpha^2y^2-\beta^2/(4y^2)}\dd y
+=\frac\pi{2\alpha}\e^{-\alpha|\beta|}.
+\end{align*}
+当 $\beta=0$ 时直接积分得 $I=\pi/(2\alpha)$，与上式相同。

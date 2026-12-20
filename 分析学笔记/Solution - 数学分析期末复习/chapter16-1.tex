@@ -1,7 +1,7 @@
 \section{第十六章：Fourier 级数}
-本章按用户要求暂不标注笔记引用。采用实 Fourier 形式
+本章的系数计算、收敛判别和级数性质分别按《分析学笔记》第二部分第六章第 1--3 节处理。Fourier 变换与离散变换沿用题目及教材约定。采用实 Fourier 形式
 \[f(x)\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx),\quad
-a_n=\frac1\pi\int_{-\pi}^\pi f\cos nx,\quad b_n=\frac1\pi\int_{-\pi}^\pi f\sin nx.\]
+a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos(nx)\,\dd x,\quad b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin(nx)\,\dd x.\]
 半区间 $[0,L]$ 的正弦、余弦系数均取 $2/L$ 倍积分，频率为 $n\pi/L$。符号 $\sim$ 表示系数展开；本章分段光滑题的级数在每一点收敛到周期延拓的左右极限平均，而非自动等于题中任意指定的端点值。
 \subsection*{16.1 函数的 Fourier 展开}
 \problem{16.1.1}{348}{取 $\omega=1$，将半波整流 $f_1=A(\sin x+|\sin x|)/2$、全波整流 $f_2=A|\sin x|$ 在 $[-\pi,\pi]$ 展开。}
@@ -14,9 +14,21 @@ f_1=\frac A\pi+\frac A2\sin x-\frac{2A}\pi\sum_{n\ge1}\frac{\cos2nx}{4n^2-1}.\]
 \problem{16.1.2}{348}{在 $[-\pi,\pi]$ 展开：(1) $\operatorname{sgn}x$；(2) $|\cos x|$；(3) $x^2/2-\pi^2$；(4) $x$（$-\pi\le x<0$），0（$0\le x<\pi$）；(5) $ax$（左半区间），$bx$（右半区间）。}
 \begin{enumerate}
 \item 奇性使 $a_n=0$，$b_n=2(1-(-1)^n)/(\pi n)$，所以 $f\sim(4/\pi)\sum_{k\ge1}\sin((2k-1)x)/(2k-1)$。
-\item 由上题 $|\sin x|$ 平移 $\pi/2$，得 $f=2/\pi+(4/\pi)\sum_{k\ge1}(-1)^{k-1}\cos2kx/(4k^2-1)$。
+\item $|\cos x|$ 偶且以 $\pi$ 为周期，故只需计算常数与偶数次余弦项。由正交系的系数公式，
+\[
+\frac{a_0}{2}=\frac2\pi,\qquad
+a_{2k}=\frac4\pi\int_0^{\pi/2}\cos x\cos 2kx\,\dd x
+=\frac{4(-1)^{k-1}}{\pi(4k^2-1)}.
+\]
+最后一步对积化和差所得的 $\cos((2k-1)x)$、$\cos((2k+1)x)$ 分别积分。故
+$f=2/\pi+(4/\pi)\sum_{k\ge1}(-1)^{k-1}\cos2kx/(4k^2-1)$。
 \item 偶性及两次分部积分给出 $a_n=2(-1)^n/n^2$，平均值为 $-5\pi^2/6$。故 $f=-5\pi^2/6+2\sum_{n\ge1}(-1)^n\cos nx/n^2$。
-\item 写成 $(x-|x|)/2$。由 $x$ 的正弦系数 $2(-1)^{n+1}/n$ 与 $|x|$ 的余弦系数 $2[(-1)^n-1]/(\pi n^2)$，得到
+\item 写成 $(x-|x|)/2$，分别计算奇部和偶部。由系数积分及分部积分，
+\[
+b_n(x)=\frac2\pi\int_0^\pi x\sin nx\,\dd x=\frac{2(-1)^{n+1}}n,\qquad
+a_n(|x|)=\frac2\pi\int_0^\pi x\cos nx\,\dd x=\frac{2[(-1)^n-1]}{\pi n^2}.
+\]
+$|x|$ 的平均值为 $\pi/2$；由线性性得到
 \[f\sim-\frac\pi4+\sum_{n\ge1}\left[\frac{1-(-1)^n}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\right].\]
 周期端点的和为 $-\pi/2$，在0的和为0。
 \item 写成 $((a+b)/2)x+((b-a)/2)|x|$，故平均值为 $(b-a)\pi/4$，且
@@ -66,12 +78,18 @@ b_n=-\frac{n\pi[1-(-1)^n\e^{-3}]}{9+n^2\pi^2}.\]
 \problem{16.1.9}{349}{$f$ 定义在 $(0,\pi/2)$，如何延拓使 Fourier 级数只有：(1) 奇数次余弦；(2) 偶数次正弦？}
 \begin{enumerate}
 \item 先在 $(\pi/2,\pi)$ 定义 $g(x)=-f(\pi-x)$，再对0作偶延拓 $g(-x)=g(x)$，最后周期 $2\pi$ 延拓。偶性消去正弦，$g(x+\pi)=-g(x)$ 消去常数和偶次余弦，所以只剩 $\cos((2n-1)x)$。
-\item 正半段仍取上述反射，但对0作奇延拓。奇性消去余弦，且此时 $g(x+\pi)=g(x)$，故奇数次正弦消失，只剩 $\sin2nx$。端点单点可任意补值，不改变系数。
+\item 正半段仍取上述反射，但对0作奇延拓。奇性消去余弦，且此时 $g(x+\pi)=g(x)$，故奇数次正弦消失，只剩 $\sin2nx$。两问均取 $g(0)=g(\pi/2)=g(\pi)=0$，再按上述奇偶性及周期性补齐端点，使这些对称关系在端点也成立。系数不受有限个点的取值影响；定义系数时，按本章约定假定原函数可积或绝对可积。
 \end{enumerate}
 \problem{16.1.10}{349}{已知 $f$ 的系数 $a_n,b_n$，求：(1) $f(-x)$；(2) $f(x+C)$；(3) $F(x)=\pi^{-1}\displaystyle\int_{-\pi}^\pi f(t)f(x-t)\dd t$ 的系数，假定可换序。}
 \begin{enumerate}
 \item 由换元和三角奇偶性，$\bar a_n=a_n,\bar b_n=-b_n$。
-\item 用加法公式，$\bar a_0=a_0$，$\bar a_n=a_n\cos nC+b_n\sin nC$，$\bar b_n=b_n\cos nC-a_n\sin nC$。
+\item 在系数积分中令 $t=x+C$。因被积函数的周期为 $2\pi$，积分区间仍可取 $[-\pi,\pi]$。由 $\cos(n(t-C))$、$\sin(n(t-C))$ 的加法公式，得
+\[
+\bar a_0=a_0,\quad
+\bar a_n=a_n\cos(nC)+b_n\sin(nC),\quad
+\bar b_n=b_n\cos(nC)-a_n\sin(nC).
+\]
+这一步仅使用系数公式，无须假定原 Fourier 级数逐点收敛。
 \item 直接对 $F$ 的系数作二重积分、换序，并对 $x-t$ 换元，一周积分不变。由 $\cos(n(s+t))$ 与 $\sin(n(s+t))$ 的加法公式，得到
 \[\bar a_0=a_0^2,\quad\bar a_n=a_n^2-b_n^2,\quad\bar b_n=2a_nb_n.\]
 常数项在级数中是 $\bar a_0/2=a_0^2/2$；题定归一化为 $1/\pi$，不能误用 $1/(2\pi)$ 的卷积系数。

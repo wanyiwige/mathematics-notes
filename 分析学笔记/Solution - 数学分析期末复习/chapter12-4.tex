@@ -13,7 +13,7 @@
 \item $f(x,x+y,x+y+z)=0$，求 $z_x,z_y,z_{xx},z_{xy}$。
 \end{enumerate}}
 \basis{定理2.4.1、2.4.2；定理2.2.1}
-下列均在方程成立且隐函数定理对应分母非零的点附近计算；二阶公式还要求相关函数二阶连续可微。通用公式是
+先把各方程移项写成 $F=0$。在方程成立、$F$ 连续可微且相应的 $F_y$ 或 $F_z$ 非零处，隐函数定理保证局部可解。求二阶导数时设 $F$ 二阶连续可微。通用公式是
 \[y'=-F_x/F_y,\quad y''=-\frac{F_{xx}+2F_{xy}y'+F_{yy}(y')^2}{F_y},\]
 \[z_i=-F_i/F_z,\quad z_{ij}=-\frac{F_{ij}+F_{iz}z_j+F_{jz}z_i+F_{zz}z_iz_j}{F_z}.\]
 它们分别来自将原恒等式求导一次、再求导一次。
@@ -21,12 +21,17 @@
 \item $y'=(y^2-\e^x)/(\cos y-2xy)$。
 \item 在 $x,y>0$ 上取对数：$y\ln x=x\ln y$。求导得 $y'\ln x+y/x=\ln y+xy'/y$，故
 \[y'=\frac{\ln y-y/x}{\ln x-x/y}.\]
-分母为零的点不能直接用此式；如 $(\e,\e)$ 必须另作分支分析。
+分母为零且满足原式时，$y\ln x=x$，故 $\ln y=1$，再由 $\ln x=x/\e$ 得 $x=y=\e$（$\ln x$ 的图像与其在 $\e$ 处的切线仅在该点相交）。此处有两支：$y=x$ 的斜率为1；若 $y\ne x$，令 $t=y/x$，则
+\[\ln x=\frac{\ln t}{t-1}=1-\frac{t-1}2+O((t-1)^2),\qquad y=tx.\]
+令 $t\to1$，该支延拓到 $(\e,\e)$，且 $(x-\e)/(t-1)\to-\e/2$、$(y-\e)/(t-1)\to\e/2$，故斜率为 $-1$。原方程在交点不唯一确定一条隐函数曲线。
 \item 移到左端，$F_x=(x+y)/(x^2+y^2)$、$F_y=(y-x)/(x^2+y^2)$，故 $y'=(x+y)/(x-y)$。
 \item 记 $s=x+y$，$a\ne0$。对原式求导后 $a^2(1+y')=(a^2+s^2)y'$，所以
 \[y'=\frac{a^2}{s^2},\qquad y''=-\frac{2a^2(s^2+a^2)}{s^5},\quad s\ne0.\]
 第二式来自 $(a^2s^{-2})'=-2a^2s^{-3}(1+y')$。
-\item 记 $l=\ln(x/y)\ne0$，$z=x/l$，于是 $z_x=(l-1)/l^2$、$z_y=x/(yl^2)$。
+\item 令 $F=x/z-\ln(x/y)$。在 $x/y>0,z\ne0$ 上，$F_z=-x/z^2\ne0$。由隐函数求导公式，
+\[z_x=-\frac{1/z-1/x}{-x/z^2}=\frac{l-1}{l^2},\qquad
+z_y=-\frac{1/y}{-x/z^2}=\frac{x}{yl^2},\]
+其中 $l=\ln(x/y)=x/z\ne0$。
 \item 令 $D=\e^z-xy\ne0$。则
 \[z_x=\frac{yz}D,\quad z_y=\frac{xz}D,\quad
 z_{xx}=\frac{2yz_x-\e^z z_x^2}D,\quad
@@ -49,12 +54,18 @@ z_{xx}=-\frac{\vect{a}^TH_f\vect{a}}{f_3},\quad z_{xy}=-\frac{\vect{a}^TH_f\vect
 \end{enumerate}
 \problem{12.4.3}{166}{设 $\varphi$ 可微，证明 $\varphi(cx-az,cy-bz)=0$ 确定的隐函数 $z=f(x,y)$ 满足 $az_x+bz_y=c$。}
 \basis{定理2.4.2、定理2.2.1}
-\correction{须在通常的正则隐函数意义下讨论，即 $a\varphi_1+b\varphi_2\ne0$。仅假定可微且存在某个解函数，结论并不成立：$\varphi\equiv0$ 时任意 $z$ 都满足原式。}
+\correction{“确定”按局部唯一确定可微隐函数理解。若只要求存在一个可微解而不要求局部唯一，取 $\varphi\equiv0,c=1,z\equiv0$ 即为反例。}
 \begin{proof}
-对 $x,y$ 分别求导：
-\[(a\varphi_1+b\varphi_2)z_x=c\varphi_1,\quad
-(a\varphi_1+b\varphi_2)z_y=c\varphi_2.\]
-第一式乘 $a$，第二式乘 $b$ 后相加，再除以非零的共同系数，即得结论。
+记 $\varphi_1,\varphi_2$ 分别为 $\varphi$ 在 $(cx-az,cy-bz)$ 处关于第一、第二个自变量的偏导数。分别对 $x,y$ 求偏导，得
+\[\begin{cases}
+(a\varphi_1+b\varphi_2)\dfrac{\partial z}{\partial x}=c\varphi_1,\\[5pt]
+(a\varphi_1+b\varphi_2)\dfrac{\partial z}{\partial y}=c\varphi_2.
+\end{cases}\]
+若 $a\varphi_1+b\varphi_2\ne0$，第一式乘 $a$，第二式乘 $b$，相加并约去共同系数即得结论。
+
+若该系数为0，不能作除法。此时仍可利用局部唯一性：把 $(x,y,z)$ 换成 $(x+at,y+bt,z+ct)$，$\varphi$ 的两个自变量都不变。因此对充分小的 $t$，
+\[f(x+at,y+bt)=f(x,y)+ct.\]
+在 $t=0$ 处求导，得 $af_x+bf_y=c$。
 \end{proof}
 \problem{12.4.5}{166}{求方程组确定的隐函数导数：
 \begin{enumerate}
@@ -66,23 +77,40 @@ z_{xx}=-\frac{\vect{a}^TH_f\vect{a}}{f_3},\quad z_{xy}=-\frac{\vect{a}^TH_f\vect
 \end{enumerate}}
 \basis{定理2.4.3、2.4.4（隐函数组）；定理2.2.2}
 \begin{enumerate}
-\item 对方程组求导并除以2，得 $z'=2x+2yy'$、$x+2yy'+3zz'=0$。解得
+\item 以 $y,z$ 为待求函数，两方程关于 $(y,z)$ 的 Jacobi 行列式为 $(-2y)(6z)-4y=-4y(1+3z)$。它非零时，将两式分别对 $x$ 求导，有
+\[\begin{cases}
+-2y\,y'+z'=2x,\\
+4y\,y'+6z\,z'=-2x.
+\end{cases}\]
+解得
 \[y'=-\frac{x(1+6z)}{2y(1+3z)},\quad z'=\frac{x}{1+3z}.\]
 这要求 $y(1+3z)\ne0$。对后一式求导得
 \[z''=\frac{1+3z-3x^2/(1+3z)}{(1+3z)^2},\quad
 y''=\frac{z''-2-2(y')^2}{2y}.\]
 第二个二阶式来自首方程 $z''=2+2(y')^2+2yy''$，与给出的一阶式一起完全确定结果。
-\item $d=x^2-y^2\ne0$ 时由线性方程组解出 $u=-y/d,v=x/d$。于是
-\[u_x=\frac{2xy}{d^2},\quad u_y=-\frac{x^2+y^2}{d^2},\quad
-u_{xx}=-\frac{2y(3x^2+y^2)}{d^3},\quad
-u_{xy}=\frac{2x(x^2+3y^2)}{d^3}.\]
-例如 $u_{xx}=2y/d^2-8x^2y/d^3$，合并即为所列结果。
+\item 记 $M=\begin{pmatrix}x&y\\y&x\end{pmatrix}$、$\vect U=(u,v)^T$、$S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，则 $M\vect U=(0,1)^T$。关于 $(u,v)$ 的 Jacobi 行列式 $d=x^2-y^2$ 非零时，
+\[M^{-1}=\frac1d\begin{pmatrix}x&-y\\-y&x\end{pmatrix},\qquad
+\vect U=\frac1d(-y,x)^T.\]
+直接对原方程组求偏导。因 $M_x=I_2,M_y=S$，得到
+\[M\vect U_x=-\vect U,\qquad M\vect U_y=-S\vect U.\]
+分别左乘 $M^{-1}$，得
+\[\vect U_x=\frac1{d^2}\begin{pmatrix}2xy\\-x^2-y^2\end{pmatrix},\qquad
+\vect U_y=\frac1{d^2}\begin{pmatrix}-x^2-y^2\\2xy\end{pmatrix}.\]
+故 $u_x=2xy/d^2$、$u_y=-(x^2+y^2)/d^2$。对 $M\vect U_x=-\vect U$ 再分别求偏导，
+\[M\vect U_{xx}=-2\vect U_x,\qquad M\vect U_{xy}=-\vect U_y-S\vect U_x.\]
+左乘 $M^{-1}$ 后取第一分量，得
+\[u_{xx}=-\frac{2y(3x^2+y^2)}{d^3},\qquad u_{xy}=\frac{2x(x^2+3y^2)}{d^3}.\]
 \item 在各自内变量处记 $A=f_1,B=f_2,C=g_1,E=g_2$。求导得
 \[(1-xA)u_x-Bv_x=Au,\quad -Cu_x+(1-2vyE)v_x=-C.\]
 令 $\Delta=(1-xA)(1-2vyE)-BC\ne0$，Cramer 法则给出
 \[u_x=\frac{Au(1-2vyE)-BC}{\Delta},\quad v_x=\frac{C(Au-1+xA)}{\Delta}.\]
-\item $u=(x+y)/2,v=(x-y)/2$，故 $z=(x^2-y^2)^2/16$，从而 $z_x=x(x^2-y^2)/4$、$z_y=-y(x^2-y^2)/4$。
-\item 由坐标微分解得 $u_x=x/(x^2+y^2),u_y=y/(x^2+y^2)$，$v_x=-y/(x^2+y^2),v_y=x/(x^2+y^2)$。故
+\item 把 $u+v=x,u-v=y$ 看作隐函数组。关于 $(u,v)$ 的行列式为 $-2$，对两式取全微分，由
+\[\dd u+\dd v=\dd x,\quad \dd u-\dd v=\dd y\]
+得 $\dd u=(\dd x+\dd y)/2,\ \dd v=(\dd x-\dd y)/2$。代入 $\dd z=2uv(v\dd u+u\dd v)$，得到
+\[z_x=uv(u+v)=\frac{x(x^2-y^2)}4,\qquad z_y=uv(v-u)=-\frac{y(x^2-y^2)}4.\]
+\item 对两条坐标方程取全微分，得到
+\[\begin{pmatrix}\dd x\\\dd y\end{pmatrix}=\begin{pmatrix}x&-y\\y&x\end{pmatrix}\begin{pmatrix}\dd u\\\dd v\end{pmatrix}.\]
+行列式 $x^2+y^2=\e^{2u}>0$。解得 $\dd u=(x\dd x+y\dd y)/(x^2+y^2)$、$\dd v=(-y\dd x+x\dd y)/(x^2+y^2)$。代入 $\dd z=2u\dd u+2v\dd v$ 得
 \[z_x=\frac{2(ux-vy)}{x^2+y^2},\quad z_y=\frac{2(uy+vx)}{x^2+y^2}.\]
 $u=\ln\sqrt{x^2+y^2}$，$v$ 为局部角度分支；原点不在参数曲面投影内。
 \end{enumerate}
@@ -91,7 +119,9 @@ $u=\ln\sqrt{x^2+y^2}$，$v$ 为局部角度分支；原点不在参数曲面投�
 \begin{enumerate}
 \item 在 $xyz>0$ 的可微点，令 $s=\sqrt{xyz}$，则
 \[(1-s/x)\dd x+(2-s/y)\dd y+(1-s/z)\dd z=0.\]
-若 $1-s/z\ne0$，有 $\dd z=-[(1-s/x)\dd x+(2-s/y)\dd y]/(1-s/z)$。根号为零的边界点不能沿用这次求导。
+若 $1-s/z\ne0$，有 $\dd z=-[(1-s/x)\dd x+(2-s/y)\dd y]/(1-s/z)$。若 $1-s/z=0$，则 $s=z=xy=x+2y$。若仍有可微解，微分等式的另两个系数也必须为0，故 $y=1,x=2$，这与 $xy=x+2y$ 矛盾。
+
+根号为零时，原方程也不能在该点的整个平面邻域内给出可微函数。若 $x=0,y\ne0$，则 $z=-2y$，附近由连续性 $yz<0$，不允许 $x>0$；$y=0,x\ne0$ 时同理。若 $z=0,xy\ne0$，则 $x=-2y$，附近 $xy<0$，必须有 $z\le0$，从而 $x+2y=2\sqrt{xyz}-z\ge0$，也不能覆盖整个邻域。最后，在原点附近取 $x=y=t$，$0<t<3$，则须 $z\ge0$，但左端为 $(\sqrt z-t)^2+3t-t^2>0$，无解。
 \item 先将第二式写成 $x\sin v-y\sin u=0$（并保留原式要求 $y\sin v\ne0$）。微分后
 \[\dd u+\dd v=\dd x+\dd y,\quad -y\cos u\dd u+x\cos v\dd v=-\sin v\dd x+\sin u\dd y.\]
 令 $D=y\cos u+x\cos v\ne0$，解得
@@ -99,26 +129,36 @@ $u=\ln\sqrt{x^2+y^2}$，$v$ 为局部角度分支；原点不在参数曲面投�
 \[\dd v=\frac{(y\cos u-\sin v)\dd x+(y\cos u+\sin u)\dd y}{D}.\]
 \end{enumerate}
 \problem{12.4.7}{166}{设 $x=x(y),z=z(y)$ 由 $F(y-x,y-z)=0$、$G(xy,z/y)=0$ 确定，求 $x',z'$。}
-\basis{定理2.4.3}
-记 $A=F_1,B=F_2,C=G_1,E=G_2$（均在相应内变量处），$y\ne0$。求导得到
-\[Ax'+Bz'=A+B,\quad yCx'+\frac Ey z'=\frac{Ez}{y^2}-Cx.\]
-令 $\Delta=AE/y-ByC\ne0$。Cramer 法则得
+\basis{定理2.4.4（一个自变量、两个未知函数的隐函数组）}
+按教材第166页，$F,G$ 均有连续偏导数。设 $y\ne0$，记 $A=F_1,B=F_2,C=G_1,E=G_2$，其中 $F_i,G_i$ 分别在 $(y-x,y-z)$、$(xy,z/y)$ 处取值。关于 $(x,z)$ 的 Jacobi 行列式为
+\[\begin{vmatrix}-A&-B\\yC&E/y\end{vmatrix}=-\Delta,\qquad
+\Delta=\frac{AE}y-ByC.\]
+当 $\Delta\ne0$ 时，由一般隐函数组存在定理，$x,z$ 在该点附近由 $y$ 唯一确定，且连续可微。将两式分别对 $y$ 求导并移项，得
+\[\begin{cases}
+Ax'+Bz'=A+B,\\[2pt]
+yCx'+\dfrac Ey z'=\dfrac{Ez}{y^2}-Cx.
+\end{cases}\]
+由 Cramer 法则即得
 \[x'=\frac{(A+B)E/y-B(Ez/y^2-Cx)}\Delta,\quad
 z'=\frac{A(Ez/y^2-Cx)-yC(A+B)}\Delta.\]
 \problem{12.4.9}{166}{对 $Af_{xx}+2Bf_{xy}+Cf_{yy}=0$（$AC-B^2<0$），用 $u=x+\lambda y,v=x+\mu y$ 化为 $f_{uv}=0$，说明 $\lambda,\mu$ 为 $A+2Bt+Ct^2=0$ 的两根。}
 \basis{定理2.2.1（坐标变换的链式法则）}
 \correction{所指定的两条坐标形式及“两有限实根”还要求 $C\ne0$；若 $C=0$，需调整坐标形式。}
-把新函数记为 $U(u,v)$。代入算子后，$U_{uu},U_{uv},U_{vv}$ 的系数依次为
+按教材第166页，设 $f$ 有二阶连续偏导。把新函数记为 $U(u,v)$，用 $\partial_x=\partial_u+\partial_v$、$\partial_y=\lambda\partial_u+\mu\partial_v$ 代入原方程，则$U_{uu},U_{uv},U_{vv}$ 的系数依次为
 \[A+2B\lambda+C\lambda^2,\quad2[A+B(\lambda+\mu)+C\lambda\mu],\quad A+2B\mu+C\mu^2.\]
 当 $C\ne0$，判别式 $4(B^2-AC)>0$，故两根实且相异，变换行列式 $\mu-\lambda\ne0$。由根的和、积，中间系数为 $4(AC-B^2)/C\ne0$，两旁为0，所以方程等价于 $U_{uv}=0$。
 
-若 $C=0$，则 $B\ne0$，可取 $u=y-(A/(2B))x,v=x$。有 $\partial_x=-(A/(2B))\partial_u+\partial_v,\partial_y=\partial_u$，代入即得 $2B U_{uv}=0$。这补全了原假设允许的退化系数情形。
+若 $C=0$，则 $B\ne0$，方程 $A+2Bt=0$ 只有一根，不能取两个形如 $x+ty$ 的独立坐标。改取
+\[u=y,\qquad v=x-\frac{A}{2B}y.\]
+此时变换行列式为 $-1$，$\partial_x=\partial_v$、$\partial_y=\partial_u-\tfrac{A}{2B}\partial_v$。代入得
+\[A U_{vv}+2B\left(U_{uv}-\frac{A}{2B}U_{vv}\right)=2B U_{uv}=0,\]
+仍得 $U_{uv}=0$。
 \problem{12.4.11}{167}{用 $u=x-2\sqrt y,v=x+2\sqrt y$ 变换 $z_{xx}-yz_{yy}=\tfrac12z_y$，$y>0$。}
 \basis{定理2.2.1}
 令 $z=Z(u,v)$，则
 \[z_{xx}=Z_{uu}+2Z_{uv}+Z_{vv},\quad z_y=(-Z_u+Z_v)/\sqrt y,\]
 \[z_{yy}=(Z_{uu}-2Z_{uv}+Z_{vv})/y+(Z_u-Z_v)/(2y^{3/2}).\]
-代入时一阶项正好抵消，剩 $4Z_{uv}=0$，故新方程为 $Z_{uv}=0$。变换行列式 $2/\sqrt y\ne0$，在 $y>0$ 有效。
+代入时一阶项正好抵消，剩 $4Z_{uv}=0$，故新方程为 $Z_{uv}=0$。变换行列式 $2/\sqrt y\ne0$；因 $v-u=4\sqrt y$，新方程的定义区域为 $v>u$，逆变换是 $x=(u+v)/2,\ y=(v-u)^2/16$。
 \problem{12.4.12}{167}{变换方程：
 \begin{enumerate}
 \item $u=x^2+y^2,v=1/x+1/y,w=\ln z-(x+y)$，变换 $yz_x-xz_y=(y-x)z$；
@@ -127,20 +167,25 @@ z'=\frac{A(Ez/y^2-Cx)-yC(A+B)}\Delta.\]
 \end{enumerate}}
 \basis{定理2.2.1}
 \begin{enumerate}
-\item 令 $L=y\partial_x-x\partial_y$。原方程在 $z>0$ 上等价于 $L\ln z=y-x$，故 $Lw=0$。又 $Lu=0$、$Lv=x/y^2-y/x^2$，所以在 $xy\ne0,x\ne y$ 的局部坐标区域，$w_v=0$；该区域变换行列式 $2(y^3-x^3)/(x^2y^2)\ne0$。
+\item 令 $L=y\partial_x-x\partial_y$。原方程在 $z>0$ 上等价于 $L\ln z=y-x$，故 $Lw=0$。又 $Lu=0$、$Lv=x/y^2-y/x^2$，所以在 $xy\ne0,x\ne y$ 的局部坐标区域，$w_v=0$；该区域变换行列式 $2(y^3-x^3)/(x^2y^2)\ne0$。当 $x=y\ne0$ 时 $Lv=0$，此时 $Lw=0$ 仅给出 $0=0$，不能将 $Lv$ 约去。
 \item $\partial_x=\partial_u+\partial_v,\partial_y=\partial_v$，$z=w-v$。线性项二阶导数为零，故方程化为
 \[w_{uu}+\frac{v-u}{u}w_{vv}=0,\quad u\ne0.\]
 \item 令 $L=\partial_x-\partial_y$，则 $Lu=0$，$Lv=-(1+v)/x$，$Lx=1$。由 $z=xw$，
 \[Lz=w-(1+v)w_v,\quad L^2z=\frac{(1+v)^2}{x}w_{vv}.\]
-所以在 $x\ne0,x+y\ne0$ 的局部坐标区域化为 $w_{vv}=0$。$x+y=0$ 时新坐标 Jacobian 为零，不能声称该变换仍是有效坐标。
+所以在 $x\ne0,x+y\ne0$ 的局部坐标区域化为 $w_{vv}=0$。这里 $\partial(u,v)/\partial(x,y)=(x+y)/x^2$。当 $x+y=0$ 时，整条去掉原点的直线都映到 $(0,-1)$，因而不能在这条线上把 $(u,v)$ 当作局部坐标。
 \end{enumerate}
 \problem{12.4.13}{167}{设 $y=f(x,t)$，$t$ 由 $F(x,y,t)=0$ 确定。证明
 \[\frac{\dd y}{\dd x}=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}.\]}
-\basis{定理2.4.3、定理2.2.1}
+\basis{定理2.4.4、定理2.2.1}
 \begin{proof}
-把 $y,t$ 看作 $x$ 的隐函数，有 $y'=f_x+f_tt'$、$F_x+F_yy'+F_tt'=0$。将第一式代入第二式得
+按教材第167页，$f,F$ 的一阶偏导连续。把 $y-f(x,t)=0$、$F(x,y,t)=0$ 联立，它们关于 $(y,t)$ 的 Jacobi 行列式为
+\[\begin{vmatrix}1&-f_t\\ F_y&F_t\end{vmatrix}=F_t+f_tF_y.\]
+当 $F_t+f_tF_y\ne0$ 时，由一般隐函数组存在定理，上述方程组在该点附近唯一确定 $y,t$ 为 $x$ 的连续可微函数。分别对 $x$ 求导，得
+\[\begin{cases}y'=f_x+f_t t',\\ F_x+F_y y'+F_t t'=0.\end{cases}\]
+将第一式代入第二式，得
 \[(F_t+f_tF_y)t'=-F_x-F_yf_x.\]
-在 $F_t+f_tF_y\ne0$ 时解出 $t'$ 再代回，即得公式。此分母也是关于未知数 $(y,t)$ 的隐函数组 Jacobian，故正是所需正则条件。
+将 $t'$ 代回，有
+\[y'=f_x-f_t\frac{F_x+F_yf_x}{F_t+f_tF_y}=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}.\]
 \end{proof}
 \problem{12.4.14}{167}{设 $f\in C^1(\R^2)$。证明存在一对一的连续向量函数 $\vect{G}:\R\to\R^2$，使 $f\circ \vect{G}$ 恒为常数。}
 \basis{定理2.4.1（隐函数定理）、定理2.3.2}

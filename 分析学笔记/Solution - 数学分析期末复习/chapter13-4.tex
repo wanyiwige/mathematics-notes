@@ -1,0 +1,105 @@
+\problem{13.4.3}{244}{设 $D$ 是由第一象限内的抛物线 $y=x^2$，圆周 $x^2+y^2=1$ 以及 $x$ 轴所围的平面区域，证明 $\displaystyle\iint_D\frac{\dd x\,\dd y}{x^2+y^2}$ 收敛。}
+\basis{定义3.4.10（单个奇点的反常二重积分）、命题3.2.4（保序性）、定理3.2.10（累次积分）}
+\begin{proof}
+记 $P_0=(0,0)$，并记 $D_\eps=D\cap\{x\ge\eps\}$。由三条边界可知 $D\subset\{0\le x\le1,\ 0\le y\le x^2\}$。在 $x>0$ 时有
+\[
+0\le\frac1{x^2+y^2}\le\frac1{x^2}.
+\]
+当 $0<\delta<\eps<1$ 时，先以抛物线下方的带状区域作比较。把该带内的比较函数 $x^{-2}$ 在带外补零到矩形 $[\delta,\eps]\times[0,\eps^2]$；其分界曲线面积为零，故可积。由保序性和矩形上的累次积分公式，
+\[
+0\le
+\iint_{D_\delta}\frac{\dd x\,\dd y}{x^2+y^2}
+-\iint_{D_\eps}\frac{\dd x\,\dd y}{x^2+y^2}
+\le\int_\delta^\eps\frac{\dd x}{x^2}\int_0^{x^2}\dd y
+=\eps-\delta.
+\]
+由 Cauchy 收敛准则，截域积分在 $\eps\to0^+$ 时有有限极限 $I$。
+
+还须验证此极限与删域方式无关。若闭曲线 $\gamma$ 围成的邻域 $\sigma$ 含 $P_0$，且 $\rho(\gamma)<\eps$，则 $\sigma$ 在半径为 $\eps$ 的圆盘内，从而 $D_\eps\subset D\setminus\sigma$。又因为 $\sigma$ 包含原点的某个小圆盘，所以可取 $0<\delta<\eps$，使 $D\setminus\sigma\subset D_\delta$：事实上在 $D$ 上 $x^2+y^2\le x^2+x^4$，故 $x$ 足够小时一定落入小圆盘。由上面的估计，$\displaystyle\iint_{D\setminus\sigma}(x^2+y^2)^{-1}\dd x\,\dd y$ 也趋于 $I$。故原反常二重积分收敛。
+\end{proof}
+
+\problem{13.4.4}{244}{判别反常重积分
+\[
+I=\iint_{\R^2}\frac{\dd x\,\dd y}{(1+x^2)(1+y^2)}
+\]
+是否收敛。如果收敛，求其值。}
+\basis{引理3.4.2（非负函数的穷尽法）、定理3.2.10（矩形区域上的累次积分）}
+被积函数连续且非负。取 $D_R=[-R,R]^2$，其边界到原点的最短距离为 $R$，且 $D_R$ 随 $R$ 增大而扩张。在 $D_R$ 上，
+\[
+\iint_{D_R}\frac{\dd x\,\dd y}{(1+x^2)(1+y^2)}
+=\left(\int_{-R}^R\frac{\dd x}{1+x^2}\right)
+ \left(\int_{-R}^R\frac{\dd y}{1+y^2}\right)
+=4\bigl(\arctan R\bigr)^2.
+\]
+右端在 $R\to+\infty$ 时趋于 $\pi^2$。由非负函数的穷尽法，原积分收敛，且 $I=\pi^2$。
+
+\problem{13.4.5}{244}{设 $\displaystyle F(t)=\iint_{\substack{0\le x\le t\\0\le y\le t}}\e^{-tx/y^2}\,\dd x\,\dd y$，求 $F'(t)$。}
+\basis{定理3.3.2（二重积分的变量代换）、定理3.2.10（累次积分）；用截域估计处理 $y=0$}
+设 $t>0$。在 $y>0$ 时被积函数介于 $0$ 与 $1$ 之间。记 $F_\eps(t)$ 为在 $[0,t]\times[\eps,t]$ 上的通常积分，则 $0<\eps'<\eps<t$ 时有
+\[
+0\le F_{\eps'}(t)-F_\eps(t)\le t(\eps-\eps').
+\]
+故 $F_\eps(t)$ 在 $\eps\to0^+$ 时有有限极限，底边上的补值不影响积分。先在 $[0,t]\times[t\delta,t]$（$0<\delta<1$）上作代换
+\[
+x=tu,\qquad y=tv,\qquad
+\frac{\partial(x,y)}{\partial(u,v)}=t^2.
+\]
+此时 $tx/y^2=u/v^2$，新积分区域为 $[0,1]\times[\delta,1]$。令 $\delta\to0^+$，得
+\[
+F(t)=t^2 C,\qquad
+C=\iint_{[0,1]^2}\e^{-u/v^2}\,\dd u\,\dd v
+=\int_0^1v^2(1-\e^{-1/v^2})\,\dd v.
+\]
+其中最后一步先在 $v\ge\delta$ 上对 $u$ 积分，再令 $\delta\to0^+$。由于 $C=F(1)$ 与 $t$ 无关，
+\[
+F'(t)=2tF(1)=\frac{2F(t)}{t}\qquad(t>0).
+\]
+当 $t=0$ 时，区域退化，取 $F(0)=0$，于是 $F'_+(0)=\lim_{t\to0^+}t C=0$。
+
+\problem{13.4.6}{244}{设函数 $f(x)$ 在 $[0,a]$ 上连续，证明
+\[
+\iint_{0\le y\le x\le a}\frac{f(y)}{\sqrt{(a-x)(x-y)}}\,\dd x\,\dd y
+=\pi\int_0^a f(x)\,\dd x.
+\]}
+\basis{定理3.3.2（二重积分的变量代换）、定理3.2.10（累次积分）、定义3.4.10后的奇线删域定义}
+\begin{proof}
+设 $a>0$，记 $D=\{(x,y):0\le y\le x\le a\}$。被积函数可能在 $x=y$ 和 $x=a$ 的两条边上无界。令
+\[
+T(u,y)=\bigl(y+(a-y)u,y\bigr),\qquad 0<u<1,\quad 0\le y<a.
+\]
+此公式在开半平面 $y<a$ 上定义了一一的 $C^1$ 映射，逆变换为 $u=(x-y)/(a-y)$、$y$ 保持不变。其 Jacobian 为 $\partial(x,y)/\partial(u,y)=a-y>0$，且
+\[
+a-x=(a-y)(1-u),\qquad x-y=(a-y)u.
+\]
+所以在避开两条奇线的截域上，换元后的被积函数为 $f(y)w(u)$，其中 $w(u)=[u(1-u)]^{-1/2}$。由 $u=\sin^2\theta$，
+\[
+\int_0^1w(u)\,\dd u=2\int_0^{\pi/2}\dd\theta=\pi.
+\]
+
+取 $R_\eta=[\eta,1-\eta]\times[0,a(1-\eta)]$（$0<\eta<1/2$），记 $D_\eta=T(R_\eta)$。在 $D_\eta$ 上，$a-x$ 与 $x-y$ 均不小于 $a\eta^2$，因此 $D_\eta$ 离两条奇线都有正距离。按通常换元和累次积分公式，
+\[
+\iint_{D_\eta}\frac{f(y)}{\sqrt{(a-x)(x-y)}}\,\dd x\,\dd y
+=\left(\int_\eta^{1-\eta}w(u)\,\dd u\right)
+ \left(\int_0^{a(1-\eta)}f(y)\,\dd y\right).
+\]
+为验证删域极限不依赖于方式，记 $M=\max_{[0,a]}|f|$。固定 $\eta$；两条奇线的删域邻域只要取得足够窄，其所留区域就包含 $D_\eta$。在所留区域中，$D_\eta$ 以外的部分换元后落在
+\[
+\bigl((0,\eta)\cup(1-\eta,1)\bigr)\times[0,a]
+\quad\text{或}\quad
+(0,1)\times[a(1-\eta),a].
+\]
+因此这部分积分的绝对值不超过
+\[
+Ma\left(\int_0^\eta w(u)\,\dd u+\int_{1-\eta}^1w(u)\,\dd u+\pi\eta\right).
+\]
+此界由绝对值的比较得到，且在 $\eta\to0^+$ 时趋于 $0$。从而任意足够窄的删域所得积分趋于同一个有限极限。令上式中的截域参数 $\eta\to0^+$，原积分即为 $\displaystyle\pi\int_0^a f(y)\,\dd y$；把哑变量 $y$ 改写为 $x$，即得所证。
+\end{proof}
+
+\problem{13.4.7}{244}{计算积分 $\displaystyle\int_{\R^n}\e^{-(x_1^2+x_2^2+\cdots+x_n^2)}\,\dd x_1\,\dd x_2\cdots\dd x_n$。}
+\basis{定理3.2.12（$n$ 维闭矩形上的累次积分）、引理3.4.2的非负穷尽思想、例3.4.9（Poisson 积分）}
+被积函数连续且非负。取截域 $\Omega_R=[-R,R]^n$，则 $\Omega_R$ 包含半径为 $R$ 的球，随 $R$ 增大而穷尽 $\R^n$。在截域上，各变量的积分可分离：
+\[
+\int_{\Omega_R}\e^{-(x_1^2+\cdots+x_n^2)}\,\dd x_1\cdots\dd x_n
+=\left(\int_{-R}^R\e^{-s^2}\,\dd s\right)^n.
+\]
+由例3.4.9及偶性，括号内的积分在 $R\to+\infty$ 时趋于 $\sqrt{\pi}$。按非负函数的穷尽思想，任一包含半径为 $R$ 的球的有界截域，其积分均夹在 $[-R/\sqrt n,R/\sqrt n]^n$ 的积分与上述立方体截断积分的上确界之间。因此原积分收敛，值为 $\pi^{n/2}$。
