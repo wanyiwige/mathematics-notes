@@ -898,87 +898,45 @@ N_n=\frac1n\sum_{d\mid n}\mu\left(\frac nd\right)p^d.
 
 \paragraph{考点与思路}
 
-用弗罗贝尼乌斯轨道判定根的次数，再对因子乘积及次数作默比乌斯反演。
+由有限域的次数判定整除关系，合并因子后比较次数。
 
 \paragraph{所用结论与原文依据}
 
-\noteref{c7finitefield}；\noteref{c7frobenius}；\noteref{c7cyclotomic}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+\noteref{c7finitefield}；\noteref{c7simpledeg}；\noteref{c7tower}；\noteref{c7cyclotomic}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
 
 % 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
 
 \begin{proof}
 
-取$f$的一个根$\alpha$。因$f$不可约，将它除以首项系数即得$\alpha$的首一极小多项式，故$[F_p(\alpha):F_p]=n$。取一组基，每个坐标有$p$种取法，因而该域有$p^n$个元素。由有限域的性质，$\alpha^{p^n}=\alpha$。
-
-记$\sigma(a)=a^p$，取使$\sigma^d(\alpha)=\alpha$的最小正整数$d$。若$\sigma^m(\alpha)=\alpha$，写$m=qd+r$，$0\le r<d$，则
-\[
-\alpha=\sigma^{qd+r}(\alpha)=\sigma^r(\alpha).
-\]
-由$d$的最小性知$r=0$。反之，若$d\mid m$，反复应用$\sigma^d(\alpha)=\alpha$即得$\sigma^m(\alpha)=\alpha$。特别地，$d\mid n$。
-
-由于$\sigma$把$\alpha,\alpha^p,\ldots,\alpha^{p^{d-1}}$依次送到下一项，最后一项又送回$\alpha$，对
-\[
-g(X)=\prod_{j=0}^{d-1}(X-\alpha^{p^j})
-\]
-的系数施以$\sigma$只会改变因子的排列。因此每个系数$c$均满足$c^p=c$。多项式$X^p-X$的次数为$p$，而$F_p$的$p$个元素都是它的根，故$c\in F_p$。于是$g\in F_p[X]$。因$g(\alpha)=0$，极小多项式整除$g$，故$n\le d$。再由$d\mid n$得$d=n$。
+记$A_m(X)=X^{p^m}-X$。由\proofref{c7finitefield}{有限域分类定理}，在公共分裂域中，$A_m$的根组成$p^m$元域$K_m$，且$A_m'=-1$，故各根均为单根。
 \begin{enumerate}[label=(\roman*)]
-\item $f\mid X^{p^m}-X$等价于$\alpha^{p^m}=\alpha$，也就是上述轨道的周期$n$整除$m$。
-\item $X^{p^n}-X$的根集为$p^n$元域，且导数为$-1$，所有根均为单根。若$n\mid m$，迭代弗罗贝尼乌斯映射可知每个根也满足$X^{p^m}-X$，故整除成立。
+\item 取$f$的根$\alpha$。由\proofref{c7simpledeg}{单扩张次数公式}，$[F_p(\alpha):F_p]=n$。若$f\mid A_m$，则$F_p(\alpha)\subseteq K_m$，由\proofref{c7tower}{次数乘法公式}得$n\mid m$。
 
-反之，取$p^n$元域乘法群的生成元$\gamma$，它生成整个域，故在$F_p$上的次数为$n$。若整除成立，则$\gamma^{p^m}=\gamma$，由(i)得$n\mid m$。
-\item 由(i)，$X^{p^n}-X$的首一不可约因子恰为次数$d\mid n$的全部首一不可约多项式。又其导数为$-1$，每个因子只出现一次，故
-\[
-X^{p^n}-X=\prod_{d\mid n}P_d(X).
-\]
-\item 依照\proofref{c7cyclotomic}{原笔记“分圆域”节中默比乌斯函数的定义及其后引理的证明}，令$\mu(1)=1$。若$a$含某个素数的平方因子，则令$\mu(a)=0$。若$a$为$k$个不同素数的乘积，则令$\mu(a)=(-1)^k$。
+反之，若$m=kn$，因$F_p(\alpha)$有$p^n$个元素，故$\alpha^{p^n}=\alpha$。迭代$k$次得$\alpha^{p^m}=\alpha$，由$f$不可约得$f\mid A_m$。
 
-当$a=1$时，约数和中只有$\mu(1)$一项。当$a>1$时，设$a$的不同素因子为$q_1,\ldots,q_r$。在$a$的约数中，凡含有平方因子的项对和式都没有贡献。其余约数恰由这$r$个素数各取一次或不取而得到，什么都不取时所得约数为$1$。每多取一个素数，函数值便变一次号。因而展开下面的乘积时，每个子集恰给出相应约数的一项，故
-\begin{align*}
-\sum_{k\mid a}\mu(k)
-&=\prod_{i=1}^r(1+\mu(q_i))\\
-&=(1-1)^r=0.
-\end{align*}
-连同$a=1$的情形，得
+\item 因各根均为单根，$A_n\mid A_m$等价于$K_n\subseteq K_m$。由次数乘法公式，包含关系推出$n\mid m$。反之，若$n\mid m$，对每个$a\in K_n$反复使用$a^{p^n}=a$，即得$a\in K_m$。
+
+\item 由(i)，$A_n$的首一不可约因子恰为次数整除$n$的全部首一不可约多项式。各因子只出现一次，按次数分组得
 \[
-\sum_{k\mid a}\mu(k)=\begin{cases}1,&a=1,\\0,&a>1.\end{cases}
+A_n(X)=\prod_{d\mid n}P_d(X).
 \]
 
-依照\proofref{c7cyclotomic}{原笔记中分圆多项式乘积公式的证明}，把负指数看作取倒数，先在$F_p(X)$中考察
-\[
-H(X)=\prod_{d\mid n}(X^{p^d}-X)^{\mu(n/d)}.
-\]
-固定一个首一不可约多项式$g$，记$\deg g=e$。由(i)，当且仅当$e\mid d$时，$g$整除$X^{p^d}-X$。又因该多项式的导数为$-1$，此时$g$只出现一次。若$e\nmid n$，任何$d\mid n$都不可能是$e$的倍数，故$g$在分子、分母中都不出现。
-
-设$e\mid n$。对每个满足$e\mid d\mid n$的$d$，当$\mu(n/d)$为$1$时，分子中出现一次$g$，为$-1$时，分母中出现一次$g$，为$0$时两者都不出现。故分子中$g$的重数减去分母中$g$的重数为
-\[
-\sum_{e\mid d\mid n}\mu(n/d).
-\]
-令$k=n/d$。由$n=dk$得$n/e=(d/e)k$，所以$k\mid n/e$。反过来，任取$k\mid n/e$，写$n/e=kj$，则$d=n/k=ej$满足$e\mid d\mid n$。这两个取法互逆，因而
+\item 将(iii)代入题中乘积。固定$e\mid n$，只有$e\mid d$时$A_d$才含因子$P_e$。令$k=n/d$，则$d$遍历$e\mid d\mid n$时，$k$恰遍历$n/e$的正约数。由\proofref{c7cyclotomic}{原笔记中默比乌斯函数的约数和公式}，
 \[
 \sum_{e\mid d\mid n}\mu(n/d)
 =\sum_{k\mid n/e}\mu(k)
 =\begin{cases}0,&e<n,\\1,&e=n.\end{cases}
 \]
-因此约去公因子后，次数小于$n$的因子全部消去，次数为$n$的首一不可约多项式各留下一个。由于分子、分母都是首一多项式，约分后常数因子为$1$。按$P_n$的定义便得
+故在$F_p(X)$中合并相同因子，得
 \[
-P_n(X)=\prod_{d\mid n}(X^{p^d}-X)^{\mu(n/d)}.
+\prod_{d\mid n}A_d(X)^{\mu(n/d)}
+=\prod_{e\mid n}P_e(X)^{\sum_{e\mid d\mid n}\mu(n/d)}
+=P_n(X).
 \]
 
-\item 每个不可约多项式除以它的首项系数，就得到与它相伴的首一多项式。两个首一多项式若相伴，比较首项系数知二者相等。故$P_e$恰有$N_e$个次数为$e$的因子，从而$\deg P_e=eN_e$。
-
-对每个$d\mid n$，将(iii)中的$n$换成$d$并比较两边次数，得
+\item 每个相伴类恰有一个首一代表，故$\deg P_n=nN_n$。将(iv)中指数为$-1$的因子移到等式左边，比较两边次数，得
 \[
-p^d=\sum_{e\mid d}eN_e.
-\]
-把每个等式乘以$\mu(n/d)$，再对$d\mid n$求和。由于和式有限，可先固定$e$。此时$eN_e$恰在$e\mid d\mid n$的各项中出现，故
-\begin{align*}
-\sum_{d\mid n}\mu(n/d)p^d
-&=\sum_{d\mid n}\sum_{e\mid d}\mu(n/d)eN_e\\
-&=\sum_{e\mid n}eN_e\sum_{e\mid d\mid n}\mu(n/d)\\
-&=\sum_{e\mid n}eN_e\sum_{k\mid n/e}\mu(k).
-\end{align*}
-由(iv)，当$e<n$时内和为$0$，当$e=n$时内和为$1$，所以右边只剩$nN_n$。这里比较的是多项式的次数，所得等式在整数中成立。两边除以$n$，得
-\[
+nN_n=\sum_{d\mid n}\mu(n/d)p^d,\qquad
 N_n=\frac1n\sum_{d\mid n}\mu(n/d)p^d.
 \]
 \end{enumerate}
@@ -987,7 +945,7 @@ N_n=\frac1n\sum_{d\mid n}\mu(n/d)p^d.
 
 \paragraph{复习提示}
 
-乘积反演在有理函数域中进行；计数反演在整数中进行。
+负指数对应分母中的因子，比较次数时先清去分母。
 
 \subsection{习题23：一族特征2多项式的可约性}
 
@@ -999,42 +957,31 @@ N_n=\frac1n\sum_{d\mid n}\mu(n/d)p^d.
 
 \paragraph{考点与思路}
 
-低次逐项排除因子，高次利用根所在有限域的次数上界。
+用第22题的整除判据限制不可约因子的次数。
 
 \paragraph{所用结论与原文依据}
 
-\noteref{c7finitefield}；\exref{7}{22}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+\exref{7}{22}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
 
 % 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
 
 \begin{proof}
 
-题中$n$取正整数；若允许$n=0$，多项式为1，不属于不可约多项式。
+设$n\ge1$，记$f_n=X^{2^n}+X+1$。因$f_n(0)=f_n(1)=1$，故$f_n$无一次因子，特别地，$f_1$不可约。
 
-对任意正整数$n$，把$0,1$代入$X^{2^n}+X+1$，所得的值均为$1$，故它没有一次因子。$n=1$时它为二次式，因而不可约。
+若$f_2$可约，则必有不可约二次因子。由\exref{7}{22}(i)，该因子也整除$X^4-X$，因而整除$f_2-(X^4-X)=1$，矛盾。
 
-当$n=2$时，若四次式可约，由于没有一次因子，只能分成两个不可约二次式。设$X^2+bX+c$不可约。代入$0$得$c\ne0$，故$c=1$。再代入$1$得$1+b+1=b\ne0$，故$b=1$。于是只需考察$X^2+X+1$。取其根$\alpha$，由
+当$n>2$时，取$f_n$的根$\alpha$，则
 \[
-\alpha^3-1=(\alpha-1)(\alpha^2+\alpha+1)=0
+\alpha^{2^{2n}}=(\alpha+1)^{2^n}=\alpha^{2^n}+1=\alpha.
 \]
-得$\alpha^3=1$，因而
-\[
-\alpha^4+\alpha+1=\alpha+\alpha+1=1\ne0.
-\]
-所以二次式也不整除，四次式不可约。
-
-当$n>2$时，取$f_n=X^{2^n}+X+1$的任一根$\alpha$。在特征2中，
-\begin{align*}
-\alpha^{2^n}&=\alpha+1,\\
-\alpha^{2^{2n}}&=(\alpha+1)^{2^n}=\alpha^{2^n}+1=\alpha.
-\end{align*}
-故$\alpha$属于$2^{2n}$元域，其在$F_2$上的次数至多为$2n$。当$n=3$时，$2n=6<8=2^n$。若$n\ge3$且$2n<2^n$，则$2(n+1)\le4n<2^{n+1}$。由归纳法，对每个$n>2$都有$2n<2^n$。因而$\alpha$的极小多项式是$f_n$的真因子，$f_n$可约。
+由\exref{7}{22}(i)，$\alpha$在$F_2$上的次数整除$2n$。因$2n<2^n=\deg f_n$，其极小多项式为$f_n$的真因子，故$f_n$可约。
 
 \end{proof}
 
 \paragraph{复习提示}
 
-这里根所在域的元素个数为$2^{2n}$，扩张次数才是$2n$。
+四次式没有一次因子时，还需排除二次因子。
 
 \subsection{习题24：有限域中的两平方和}
 
@@ -1046,29 +993,29 @@ N_n=\frac1n\sum_{d\mid n}\mu(n/d)p^d.
 
 \paragraph{考点与思路}
 
-特征2时用平方映射；奇特征时比较两个集合的大小。
+特征为2时用平方映射，其余情形比较两个集合的大小。
 
 \paragraph{所用结论与原文依据}
 
-\noteref{c7finitefield}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
+\noteref{c7frobenius}。原题：《代数学引论》第三版，书页244，扫描PDF第254页。
 
 % 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
 
 \begin{proof}
 
-设域有$q$个元素。若特征为2，若$x^2=y^2$，则$(x-y)^2=x^2-y^2=0$。域中没有非零零因子，故$x=y$。平方映射是有限集合到自身的单射，因而也是满射。任一$a$可写为$b^2=b^2+0^2$。
+设$|F|=q$，任取$a\in F$。若特征为$2$，由\proofref{c7frobenius}{有限域的弗罗贝尼乌斯自同构}，存在$b\in F$使$a=b^2=b^2+0^2$。
 
-若特征不为2，由$x^2-y^2=(x-y)(x+y)$，知$x^2=y^2$当且仅当$y=x$或$y=-x$。对$x\ne0$，因$2x\ne0$，$x$与$-x$不同。故$q-1$个非零元素恰好两两配成一对，每对给出一个不同的平方。把$0$也计入，平方元集合$S$的元素个数为
+若特征不为$2$，令$S=\{x^2:x\in F\}$。因每个非零平方恰有两个平方根$x,-x$，故
 \[
 |S|=1+\frac{q-1}{2}=\frac{q+1}{2}.
 \]
-任取$a$，令$a-S=\{a-s:s\in S\}$。由于$a-(a-s)=s$，映射$s\mapsto a-s$给出$S$到$a-S$的双射，故$|a-S|=|S|$。因此$|S|+|a-S|=q+1>q$，两个集合必相交。取$s=a-t$，其中$s,t\in S$，写$s=b^2,t=c^2$，即得$a=b^2+c^2$。
+又$|a-S|=|S|$，两集合的元素个数之和为$q+1>q$，故必相交。取$b^2=a-c^2\in S\cap(a-S)$，即得$a=b^2+c^2$。
 
 \end{proof}
 
 \paragraph{复习提示}
 
-计数时必须将0也包括在平方集合中。
+计数时须把零计入平方元集合。
 
 \subsection{习题25：纯不可分性的传递性}
 
@@ -1360,85 +1307,52 @@ y=\frac{(x+cy)-(x+dy)}{c-d},\qquad x=(x+cy)-cy,
 
 \paragraph{考点与思路}
 
-使用原笔记的默比乌斯乘积公式；第二问单独保留并说明$n=1$的例外。
+按约数的素因子分组，应用分圆多项式的乘积公式。
 
 \paragraph{所用结论与原文依据}
 
-\noteref{c7cyclotomic}；\exref{7}{22}。原题：《代数学引论》第三版，书页244--245，扫描PDF第254--255页。
+\noteref{c7cyclotomic}。原题：《代数学引论》第三版，书页244--245，扫描PDF第254--255页。
 
 % 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
 
 \begin{proof}
 
-由\proofref{c7cyclotomic}{原笔记“分圆域”节的乘积公式}，在$\Q(X)$中有
+由\proofref{c7cyclotomic}{原笔记中的分圆多项式乘积公式}，
 \[
 \Phi_n(X)=\prod_{d\mid n}(X^d-1)^{\mu(n/d)}.
 \]
-其中指数为$-1$的因子写在分母中。以下还要用到\exref{7}{22}(iv)所证的约数和公式。
-
-设$q$为素数且$q\nmid a$。若$a$含有平方因子，则$qa$也含有同一个平方因子，因而$\mu(qa)=\mu(a)=0$。若$a$为$k$个不同素数的乘积，则$qa$恰有$k+1$个不同的素因子，且各只出现一次。由定义得$\mu(qa)=(-1)^{k+1}=-\mu(a)$。这里$a=1$时取$k=0$。所以只要$q\nmid a$，总有
-\[
-\mu(qa)=-\mu(a).
-\]
-
 \begin{enumerate}[label=(\roman*)]
-\item 令$r=p_1\cdots p_s$，$k=n/r$。任取$d\mid n$，写成
+\item 令$r=p_1\cdots p_s$，$k=n/r$。由\proofref{c7cyclotomic}{默比乌斯函数的定义}，$\mu(n/d)\ne0$当且仅当$n/d$无平方因子，即$n/d\mid r$。故只需取$d=ke$，其中$e\mid r$，从而
 \[
-d=\prod_{i=1}^s p_i^{a_i},\qquad
-\frac nd=\prod_{i=1}^s p_i^{r_i-a_i},\qquad 0\le a_i\le r_i.
+\Phi_n(X)=\prod_{e\mid r}(X^{ke}-1)^{\mu(r/e)}=\Phi_r(X^k).
 \]
-若某个$r_i-a_i\ge2$，则$p_i^2\mid n/d$，故$\mu(n/d)=0$，对应因子等于$1$。其余各项中，每个$a_i$只能取$r_i-1$或$r_i$。从$d$中提出$k=\prod_i p_i^{r_i-1}$后，每个素数$p_i$的指数只能为$0$或$1$，故$d=ke$，其中$e\mid r$。
 
-反之，每个$e\mid r$都给出$d=ke\mid n$，且$n/d=r/e$不含平方因子。因而恰可用$e\mid r$遍历所有指数非零的项。代入原式，得
-\begin{align*}
-\Phi_n(X)
-&=\prod_{e\mid r}(X^{ke}-1)^{\mu(r/e)}\\
-&=\prod_{e\mid r}\bigl((X^k)^e-1\bigr)^{\mu(r/e)}\\
-&=\Phi_r(X^k).
-\end{align*}
-
-\item 因$n$为奇数，$2n$的每个奇约数都是$n$的约数，每个偶约数除以$2$后也都是$n$的约数。反过来，对每个$d\mid n$，$d$和$2d$分别是$2n$的奇约数和偶约数。把这两类因子分开，又因$2\nmid n/d$，由前面的计算得
+\item 因$n$为奇数，$2n$的约数分为$d$和$2d$两类，其中$d\mid n$。由$2\nmid n/d$得$\mu(2n/d)=-\mu(n/d)$，故
 \begin{align*}
 \Phi_{2n}(X)
-&=\prod_{d\mid n}(X^d-1)^{\mu(2n/d)}
-  \prod_{d\mid n}(X^{2d}-1)^{\mu(n/d)}\\
 &=\prod_{d\mid n}\left(\frac{X^{2d}-1}{X^d-1}\right)^{\mu(n/d)}\\
 &=\prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
 \end{align*}
-另一方面，因每个$d\mid n$均为奇数，$(-X)^d-1=-(X^d+1)$，故
-\begin{align*}
-\Phi_n(-X)
-&=\prod_{d\mid n}\bigl[-(X^d+1)\bigr]^{\mu(n/d)}\\
-&=(-1)^{\sum_{d\mid n}\mu(n/d)}
-  \prod_{d\mid n}(X^d+1)^{\mu(n/d)}.
-\end{align*}
-当指数为$-1$时，因$(-1)^{-1}=-1$，仍可这样提出负号。随$d$遍历$n$的正约数，$n/d$也恰好遍历这些约数一次。若$n>1$，则
+当$n>1$时，由\proofref{c7cyclotomic}{约数和公式}得$\sum_{d\mid n}\mu(n/d)=0$。又每个$d\mid n$均为奇数，故
 \[
-\sum_{d\mid n}\mu(n/d)=\sum_{e\mid n}\mu(e)=0.
+\Phi_n(-X)=(-1)^{\sum_{d\mid n}\mu(n/d)}
+\prod_{d\mid n}(X^d+1)^{\mu(n/d)}=\Phi_{2n}(X).
 \]
-因而上式中的符号为$1$，比较两式即得$\Phi_{2n}(X)=\Phi_n(-X)$。
+当$n=1$时，$\Phi_1(-X)=-X-1\ne X+1=\Phi_2(X)$，故此问须补上$n>1$。
 
-若$n=1$，上述和为$\mu(1)=1$，负号没有消去。此时$\Phi_1(-X)=-X-1$，而$\Phi_2(X)=X+1$，故原题第二问须补上$n>1$这一条件。
-
-\item 因$p\nmid n$，$pn$中素因子$p$的指数恰为$1$。对任意$D\mid pn$，若$p\nmid D$，则$D\mid n$。若$p\mid D$，则$D=pd$，其中$d\mid n$。反过来，每个$d\mid n$都给出这两类约数$d,pd$，且两类互不相交。
-
-第一类约数对应的指数为$\mu(pn/d)=-\mu(n/d)$，第二类对应的指数为$\mu(pn/(pd))=\mu(n/d)$。因此
-\begin{align*}
-\Phi_{pn}(X)
-&=\prod_{d\mid n}(X^d-1)^{-\mu(n/d)}
-  \prod_{d\mid n}(X^{pd}-1)^{\mu(n/d)}\\
-&=\frac{\prod_{d\mid n}\bigl((X^p)^d-1\bigr)^{\mu(n/d)}}
-        {\prod_{d\mid n}(X^d-1)^{\mu(n/d)}}\\
-&=\frac{\Phi_n(X^p)}{\Phi_n(X)}.
-\end{align*}
-最后一步分别将乘积公式用于$X^p$和$X$。两边乘以$\Phi_n(X)$，便得到多项式恒等式$\Phi_n(X^p)=\Phi_n(X)\Phi_{pn}(X)$。
+\item 因$p\nmid n$，$pn$的约数恰为$d,pd$（$d\mid n$），且$\mu(pn/d)=-\mu(n/d)$。将两类因子合并，得
+\[
+\Phi_{pn}(X)=\prod_{d\mid n}
+\left(\frac{X^{pd}-1}{X^d-1}\right)^{\mu(n/d)}
+=\frac{\Phi_n(X^p)}{\Phi_n(X)}.
+\]
 \end{enumerate}
 
 \end{proof}
 
 \paragraph{复习提示}
 
-拆分约数时，先检查新添的素数是否整除原数。代入负数时，还须计算所有指数之和。
+在第二问中，负号能否消去取决于约数和。
 
 \subsection{习题33：分圆域的最大实子域}
 
@@ -1450,35 +1364,27 @@ d=\prod_{i=1}^s p_i^{a_i},\qquad
 
 \paragraph{考点与思路}
 
-将单位根视为其与逆元之和上的二次元。
+先求相对次数，再由素数次扩张没有真中间域确定最大实子域。
 
 \paragraph{所用结论与原文依据}
 
-\noteref{c7cyclotomic}；\noteref{c7tower}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
+\noteref{c7cyclotomic}；\noteref{c7tower}；\exref{7}{1}。原题：《代数学引论》第三版，书页245，扫描PDF第255页。
 
 % 原题来自教材扫描本；证明为本册补写，不声称教材给出了原解。
 
 \begin{proof}
 
-由$\zeta^n=1$得$|\zeta|^n=1$，所以$|\zeta|=1$，进而$\bar\zeta=\zeta^{-1}$。令$t=\zeta+\zeta^{-1}=2\operatorname{Re}\zeta\in\R$。将等式$t=\zeta+\zeta^{-1}$两边乘以$\zeta$，得$\zeta^2-t\zeta+1=0$，故$\zeta$满足
+令$t=\zeta+\zeta^{-1}=\zeta+\bar\zeta\in\R$。因$n>2$，$\zeta\notin\R$，而$\zeta^2-t\zeta+1=0$，故$[\Q(\zeta):\Q(t)]=2$。由\proofref{c7cyclotomic}{分圆域次数公式}及\proofref{c7tower}{次数乘法公式}，
 \[
-X^2-tX+1=0,
+[\Q(t):\Q]=\frac{[\Q(\zeta):\Q]}{[\Q(\zeta):\Q(t)]}=\frac{\varphi(n)}2.
 \]
-所以$[\Q(\zeta):\Q(t)]\le2$。若$\zeta$为实数，则由$|\zeta|=1$得$\zeta=\pm1$，其阶至多为$2$，与$\ord(\zeta)=n>2$矛盾。故$\zeta$不是实数，而$\Q(t)\subseteq\R$，故该次数恰为2。由分圆域次数公式与塔式，
-\[
-[\Q(t):\Q]=\frac{[\Q(\zeta):\Q]}2=\frac{\varphi(n)}2.
-\]
-进一步，每个$z\in\Q(\zeta)$唯一写成$a+b\zeta$，$a,b\in\Q(t)\subseteq\R$。若$z$为实数，取共轭并相减得$b(\zeta-\zeta^{-1})=0$。因$\zeta\ne\zeta^{-1}$，有$b=0$，故$z\in\Q(t)$。于是
-\[
-\Q(\zeta)\cap\R=\Q(\zeta+\zeta^{-1}),
-\]
-这正是其最大实子域。
+因$\Q(t)\subseteq\Q(\zeta)\cap\R\subsetneq\Q(\zeta)$，而$2$为素数，由\exref{7}{1}得$\Q(\zeta)\cap\R=\Q(t)$，故$\Q(t)$是最大实子域。
 
 \end{proof}
 
 \paragraph{复习提示}
 
-次数相等之外，还应明确证明所有实元素都属于该子域。
+先验证所求子域包含于实数域。
 
 \subsection{习题34：代数元的可分p次幂}
 
@@ -1866,7 +1772,7 @@ $\zeta^s$的阶为$(p^n-1)/s=p-1$。范数按定义属于$F_p$，且非零，因
 
 \paragraph{考点与思路}
 
-以实基$1,i$计算乘法映射的行列式。
+以实基$1,i$计算范数。
 
 \paragraph{所用结论与原文依据}
 
@@ -1876,21 +1782,14 @@ $\zeta^s$的阶为$(p^n-1)/s=p-1$。范数按定义属于$F_p$，且非零，因
 
 \begin{proof}
 
-任取$z=a+bi\in\C$，$a,b\in\R$。按原笔记的定义，$N_\R^\C(z)$为乘法映射$T_z(w)=zw$作为$\R$线性变换的行列式。由$i^2=-1$，有
-\begin{align*}
-T_z(1)&=a\cdot1+b\cdot i,\\
-T_z(i)&=-b\cdot1+a\cdot i.
-\end{align*}
-依次取这两个像在实基$1,i$下的坐标作为第一列和第二列，所得矩阵为
+取实基$1,i$。由\proofref{c7norm}{范数的定义}，对任意$a+bi\in\C^*$，有
 \[
-\begin{pmatrix}a&-b\\b&a\end{pmatrix},
+N_\R^\C(a+bi)=\begin{vmatrix}a&-b\\ b&a\end{vmatrix}=a^2+b^2>0.
 \]
-故$N_\R^\C(z)=a\cdot a-(-b)b=a^2+b^2$。若$z\ne0$，至少一个实系数非零，所以该值严格大于0，得到$N_\R^\C(\C^*)\subseteq\R^+$。
-
-反之，对任意$r>0$，实数$\sqrt r$为非零复数，且$N_\R^\C(\sqrt r)=(\sqrt r)^2=r$。因此$\R^+\subseteq N_\R^\C(\C^*)$，两边相等。
+反之，任取$r>0$，有$N_\R^\C(\sqrt r)=r$，故$N_\R^\C(\C^*)=\R^+$。
 
 \end{proof}
 
 \paragraph{复习提示}
 
-范数的定义是乘法映射的行列式；本例由此得到模的平方。
+取正实数的平方根即可得到原像。
