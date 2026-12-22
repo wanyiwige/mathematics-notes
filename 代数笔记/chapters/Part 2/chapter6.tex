@@ -1,0 +1,1418 @@
+% !TEX root = ../../main.tex
+% 来源：《代数学引论》第三版，第八章，第246--314页.
+\setchapterimage{}
+\setchapterintro{伽罗瓦对应，多项式的群，根式解与尺规作图，循环扩张和库默尔理论.}
+\chapter{伽罗瓦理论}\label{p2:ch6}
+
+\section{伽罗瓦扩张、基本定理}
+\begin{definition}
+设$K/F$为任一域扩张.$K$的全体$F$自同构关于映射的合成作成一个群，称为$K/F$的\textbf{伽罗瓦群}，记为$\operatorname{Gal}(K/F)$.
+
+设$G$为域$K$的一个自同构群.若对每个$\sigma\in G$都有$\sigma(\alpha)=\alpha$，则称$\alpha$为$G$的一个\textbf{不动元}.全体不动元组成的子域
+\[
+ \operatorname{Inv}(G)=\{\alpha\in K:\sigma(\alpha)=\alpha,\ \forall\sigma\in G\}
+\]
+称为$G$的\textbf{不动域}.
+\end{definition}
+\begin{proof}[验证]
+$0,1$都是不动元.对任意两个不动元$\alpha,\beta$和任意$\sigma\in G$，有
+\[
+ \sigma(\alpha-\beta)=\alpha-\beta,\qquad
+ \sigma(\alpha/\beta)=\alpha/\beta\quad(\beta\ne0).
+\]
+因而$\operatorname{Inv}(G)$是$K$的子域.
+\end{proof}
+
+由定义，$F\subseteq\operatorname{Inv}(\operatorname{Gal}(K/F))$.又若$G_1\subseteq G_2$，则在$G_2$的每一个元素下不动的元，在$G_1$下也不动，故$\operatorname{Inv}(G_1)\supseteq\operatorname{Inv}(G_2)$.
+
+\begin{example}
+设$K=\Q(\sqrt[3]2)$，这里取实根.$K$的$\Q$自同构只能把$\sqrt[3]2$映为$x^3-2$在$K$中的根，而另两个根都不是实数.故$\operatorname{Gal}(K/\Q)=\{1\}$，其不动域为$K$.
+\end{example}
+
+\begin{example}
+设$F=\mathbf F_p(t)$，$g(x)=x^2+tx+t$，$f(x)=g(x^p)$，$E$为$f$在$F$上的分裂域.$f$和$g$在$\mathbf F_p[t]$上都满足关于$t$的艾森斯坦判别法，故在$F$上不可约.又$g'\ne0$，故$g$有两个不同的根，$f$也恰有两个不同的根$\alpha,\beta$.
+\end{example}
+\begin{proof}
+由根的同构定理和分裂域同构定理，$\alpha\mapsto\beta$可扩充为$E$的$F$自同构.它必交换这两个根，且由根的像唯一决定，故$\operatorname{Gal}(E/F)$为二阶群.
+
+令$a=\alpha+\beta,\ b=\alpha\beta$，则$a,b$都不动，且
+\[
+ a^p=\alpha^p+\beta^p=-t,\qquad b^p=t.
+\]
+因$t$不是$F$中元素的$p$次方，$F_1=F(a,b)$真包含$F$.又$\alpha,\beta$为$x^2-ax+b$的根，所以$[E:F_1]=2$.若再添入一个不属于$F_1$的不动元，就得到整个$E$，与$\alpha$不固定矛盾.故不动域恰为$F_1$.
+\end{proof}
+
+\begin{definition}
+若$\operatorname{Inv}(\operatorname{Gal}(E/F))=F$，称$E/F$为\textbf{伽罗瓦扩张}，也说$E$在$F$上是伽罗瓦的.
+\end{definition}
+一般地，令$F_1=\operatorname{Inv}(\operatorname{Gal}(E/F))$，则每个$F$自同构都固定$F_1$，而$F\subseteq F_1$，故$\operatorname{Gal}(E/F_1)=\operatorname{Gal}(E/F)$，从而$E/F_1$是伽罗瓦扩张.
+
+\begin{lemma}\label{p2:artin-bound}
+（阿廷）设$G$为域$K$的有限自同构群，$F=\operatorname{Inv}(G)$，则$[K:F]\leqslant |G|$.
+\end{lemma}
+\begin{proof}
+令$G=\{\sigma_1=1,\sigma_2,\ldots,\sigma_n\}$.任取$u_1,\ldots,u_{n+1}\in K$.若其中有零元，它们已线性相关.否则作矩阵
+\[
+ \begin{pmatrix}
+ \sigma_1(u_1)&\cdots&\sigma_1(u_{n+1})\\
+ \vdots&&\vdots\\
+ \sigma_n(u_1)&\cdots&\sigma_n(u_{n+1})
+ \end{pmatrix}.
+\]
+其列向量$v_1,\ldots,v_{n+1}$在$K$上线性相关.取$r$使前$r$列线性无关，而前$r+1$列线性相关，则有唯一的表示
+\[
+ v_{r+1}=\alpha_1v_1+\cdots+\alpha_rv_r,\qquad \alpha_j\in K.
+\]
+对第$i$行的等式施行任一$\sigma\in G$，得
+\[
+ \sigma\sigma_i(u_{r+1})=\sum\limits_{j=1}^r\sigma(\alpha_j)\sigma\sigma_i(u_j).
+\]
+因$\sigma\sigma_1,\ldots,\sigma\sigma_n$只是$G$的元素的一个排列，调换各行的次序便得
+\[
+ v_{r+1}=\sigma(\alpha_1)v_1+\cdots+\sigma(\alpha_r)v_r.
+\]
+由表示的唯一性，$\sigma(\alpha_j)=\alpha_j$，故各$\alpha_j\in F$.取原等式的第一行，有$u_{r+1}=\sum\limits_{j=1}^r\alpha_ju_j$.于是任意$n+1$个元素在$F$上线性相关.
+\end{proof}
+
+\begin{lemma}\label{p2:indep-emb}
+设$\sigma_1,\ldots,\sigma_r$为域$K$到域$E$的不同的单一同态.把它们看作定义在$K$上、取值于$E$的函数，则它们在$E$上线性无关.
+\end{lemma}
+\begin{proof}
+否则可取$s$使$\sigma_1,\ldots,\sigma_s$线性无关，而$\sigma_{s+1}$唯一地表示为
+\[
+ \sigma_{s+1}(x)=\sum\limits_{i=1}^s\alpha_i\sigma_i(x)\quad(x\in K).
+\]
+不妨设$\alpha_1\ne0$.取$a\in K$使$\sigma_{s+1}(a)\ne\sigma_1(a)$，则$a\ne0$.以$ax$代$x$，两边除以$\sigma_{s+1}(a)$，得
+\[
+ \sigma_{s+1}(x)=\sum\limits_{i=1}^s
+ \frac{\alpha_i\sigma_i(a)}{\sigma_{s+1}(a)}\sigma_i(x).
+\]
+两式中$\sigma_1$的系数不同，与表示的唯一性矛盾.
+\end{proof}
+
+\begin{corollary}\label{p2:emb-bound}
+若$[K:F]=n$，则$K$到扩域$E$的不同$F$嵌入至多有$n$个.特别地，若$S$为$K$的若干自同构的集合，$F$为它们的公共不动域，则$|S|\leqslant[K:F]$.
+\end{corollary}
+\begin{proof}
+取$K/F$的一组基$u_1,\ldots,u_n$.若$r$个不同的$F$嵌入满足
+\[
+ \sum\limits_{i=1}^r\alpha_i\sigma_i(u_j)=0,\qquad j=1,\ldots,n,\quad\alpha_i\in E,
+\]
+则$F$线性映射$\sum\limits_i\alpha_i\sigma_i$在一组基上为零，故恒为零.由引理\ref{p2:indep-emb}，各$\alpha_i=0$.于是$r$个向量$(\sigma_i(u_1),\ldots,\sigma_i(u_n))$在$E$上线性无关，故$r\leqslant n$.
+\end{proof}
+
+\begin{theorem}\label{p2:gal-order}
+\begin{enumerate}
+\item 若$K/F$为有限伽罗瓦扩张，则$|\operatorname{Gal}(K/F)|=[K:F]$.
+\item 若$G$为域$K$的有限自同构群，$F=\operatorname{Inv}(G)$，则$K/F$为有限伽罗瓦扩张，且$G=\operatorname{Gal}(K/F)$.
+\item 若有限扩张$K/F$有一个$F$自同构群$G$，使$|G|=[K:F]$，则$K/F$为伽罗瓦扩张，且$G=\operatorname{Gal}(K/F)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 由推论\ref{p2:emb-bound}知$\operatorname{Gal}(K/F)$有限.因其不动域为$F$，再用引理\ref{p2:artin-bound}，得
+\[
+ |\operatorname{Gal}(K/F)|\leqslant[K:F]\leqslant|\operatorname{Gal}(K/F)|.
+\]
+\item 由$G\subseteq\operatorname{Gal}(K/F)$得
+\[
+ F\subseteq\operatorname{Inv}(\operatorname{Gal}(K/F))\subseteq\operatorname{Inv}(G)=F.
+\]
+又由上述引理和推论，$[K:F]=|G|$.由第1条，$G$与$\operatorname{Gal}(K/F)$同阶，故相等.
+\item 令$F_1=\operatorname{Inv}(G)$，则$F\subseteq F_1$.由第2条，$[K:F_1]=|G|=[K:F]$，故$[F_1:F]=1$，即$F_1=F$.
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{p2:gal-over-middle}
+设$E/F$为有限伽罗瓦扩张，$G=\operatorname{Gal}(E/F)$，$L$为中间域.则$E/L$也为伽罗瓦扩张，且
+\[
+ \operatorname{Gal}(E/L)=H=\{\sigma\in G:\sigma(\alpha)=\alpha,\ \forall\alpha\in L\}.
+\]
+\end{lemma}
+\begin{proof}
+令$L_1=\operatorname{Inv}(H)$，则$L\subseteq L_1$.由定理\ref{p2:gal-order}，
+\[
+ [E:L_1]=|H|,\qquad [L_1:F]=[G:H].
+\]
+作左陪集分解$G=\bigcup\limits_{i=1}^r\sigma_iH$.同一陪集的元素在$L$上诱导同一个$F$嵌入.反之，若$\sigma_i|_L=\sigma_j|_L$，则$\sigma_j^{-1}\sigma_i\in H$，故$i=j$.
+
+于是有$r$个不同的$F$嵌入$L\to E$.由推论\ref{p2:emb-bound}，
+\[
+ [G:H]=r\leqslant[L:F]\leqslant[L_1:F]=[G:H].
+\]
+故$L=L_1$，即$H$的不动域为$L$.
+\end{proof}
+
+\begin{theorem}\label{p2:gal-main}
+\textbf{伽罗瓦基本定理：}设$E/F$为有限伽罗瓦扩张，$G=\operatorname{Gal}(E/F)$.
+\begin{enumerate}
+\item $G$的子群与$E/F$的中间域之间有一一对应，称为\textbf{伽罗瓦对应}.下列两个映射互逆：
+\[
+ H\longmapsto\operatorname{Inv}(H),\qquad K\longmapsto\operatorname{Gal}(E/K).
+\]
+\item 这个对应反包含，即$H_1\subseteq H_2\iff\operatorname{Inv}(H_1)\supseteq\operatorname{Inv}(H_2)$.
+\item 若$H$对应于$K$，则$[E:K]=|H|,\ [K:F]=[G:H]$.
+\item 对任一$\sigma\in G$，$\sigma H\sigma^{-1}$对应于$\sigma(K)$.称$K$和$\sigma(K)$在$F$上\textbf{共轭}.
+\item $H$在$G$中正规当且仅当$K/F$为伽罗瓦扩张.此时限制映射诱导同构
+\[
+ G/H\longrightarrow\operatorname{Gal}(K/F),\qquad \sigma H\longmapsto\sigma|_K.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 由定理\ref{p2:gal-order}第2条及引理\ref{p2:gal-over-middle}分别得
+\[
+ \operatorname{Gal}(E/\operatorname{Inv}(H))=H,\qquad \operatorname{Inv}(\operatorname{Gal}(E/K))=K.
+\]
+\item 子群扩大时，公共不动元减少.反过来，固定较大子域的自同构也固定较小子域，故由第1条得逆向包含.
+\item 因$E/K$为伽罗瓦扩张，$[E:K]=|H|$.将$[E:F]=|G|$两边分别除以$[E:K]$和$|H|$，得$[K:F]=[G:H]$.
+\item 记$H'=\operatorname{Gal}(E/\sigma(K))$.对$\tau\in H,\ \alpha\in K$，
+\[
+ (\sigma\tau\sigma^{-1})(\sigma(\alpha))=\sigma(\tau(\alpha))=\sigma(\alpha).
+\]
+故$\sigma H\sigma^{-1}\subseteq H'$.对$\sigma(K)$及$\sigma^{-1}$用同一论证，得$\sigma^{-1}H'\sigma\subseteq H$，故两者相等.
+\item 若$H$正规，则由第4条，对每个$\sigma\in G$都有$\sigma(K)=K$.故限制映射$G\to\operatorname{Gal}(K/F)$为群同态，核为$H$，从而
+\[
+ [K:F]=[G:H]\leqslant|\operatorname{Gal}(K/F)|\leqslant[K:F].
+\]
+所以诱导的单同态是满的，且由定理\ref{p2:gal-order}知$K/F$为伽罗瓦扩张.
+
+反之，若$K/F$为伽罗瓦扩张，则已有$[K:F]$个不同的$F$自同构.若某个$\sigma\in G$使$\sigma(K)\ne K$，则$\sigma|_K$给出另一个$F$嵌入$K\to E$，与推论\ref{p2:emb-bound}矛盾.故$\sigma(K)=K$，由第4条知$H$正规.
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{p2:gal-roots}
+设$E/F$为有限伽罗瓦扩张，$G=\operatorname{Gal}(E/F)$.任一$\alpha\in E$在$F$上的极小多项式可分，其全部根恰为$\sigma(\alpha)$（$\sigma\in G$）.
+\end{lemma}
+\begin{proof}
+记$\alpha$在$G$作用下的不同像为$\alpha_1=\alpha,\ldots,\alpha_r$，作
+\[
+ g_\alpha(x)=\prod\limits_{i=1}^r(x-\alpha_i).
+\]
+任一$\sigma\in G$只置换这些像，故$g_\alpha$的系数属于$\operatorname{Inv}(G)=F$.若$f\in F[x]$且$f(\alpha)=0$，则
+\[
+ f(\sigma(\alpha))=\sigma(f(\alpha))=0.
+\]
+因此$g_\alpha\mid f$.取$f$为$\alpha$的极小多项式，又有$f\mid g_\alpha$，两者首一，故相等.
+\end{proof}
+
+\begin{theorem}\label{p2:gal-sep}
+有限扩张$E/F$是伽罗瓦扩张当且仅当它可分且正规，也即$E$是$F$上某个可分多项式的分裂域.
+\end{theorem}
+\begin{proof}
+若$E/F$为伽罗瓦扩张，则由引理\ref{p2:gal-roots}，每个元素的极小多项式都可分且在$E$中分裂，故$E/F$可分且正规.
+
+反之，任取$\alpha\in E\setminus F$.其极小多项式次数大于$1$，由正规性和可分性，它在$E$中有异于$\alpha$的根$\alpha_2$.由根的同构定理有$F$同构
+\[
+ F(\alpha)\longrightarrow F(\alpha_2),\qquad \alpha\longmapsto\alpha_2.
+\]
+因$E/F$有限正规，$E$是某个$F$上多项式的分裂域，在上述两个中间域上仍为该多项式的分裂域.由定理\ref{p2:splitting-isomorphism}，此同构可扩充为$E$的$F$自同构.故$\alpha$不是不动元，因而$\operatorname{Inv}(\operatorname{Gal}(E/F))=F$.
+
+最后，取有限个生成元的不同极小多项式之积即得所求可分多项式.反之，可分多项式的分裂域由可分元生成且正规.
+\end{proof}
+
+\begin{definition}
+设$\sigma:E\to L,\ \tau:K\to L$为两个$F$嵌入.$L$中同时包含$\sigma(E),\tau(K)$的所有子域之交称为它们的\textbf{复合域}，记为$\sigma(E)\tau(K)$.
+\end{definition}
+复合域一般与嵌入的选取有关.若$E/F$有限正规，设$E$为$f\in F[x]$的分裂域，$\alpha_1,\ldots,\alpha_n$为$f$在$\sigma(E)$中的全部根，则
+\[
+ \sigma(E)\tau(K)=\tau(K)(\alpha_1,\ldots,\alpha_n).
+\]
+右边包含两个像域，且任何包含两个像域的子域都包含右边.它是$f$在$\tau(K)$上的分裂域.更换嵌入时，两个$K$的像之间的$F$同构可扩充为分裂域的同构，故在$F$同构意义下可简记复合域为$EK$.
+
+\begin{theorem}\label{p2:gal-composite}
+若$E/F$为有限伽罗瓦扩张，$K/F$为任意扩张，则$EK/K$为伽罗瓦扩张，且有同构
+\[
+ \operatorname{Gal}(EK/K)\longrightarrow\operatorname{Gal}(E/E\cap K),\qquad \sigma\longmapsto\sigma|_E.
+\]
+\end{theorem}
+\begin{proof}
+设$E$为可分多项式$f\in F[x]$的分裂域，则$EK$为$f$在$K$上的分裂域，故$EK/K$为伽罗瓦扩张.令$K_1=E\cap K$.每个$\sigma\in\operatorname{Gal}(EK/K)$置换$f$的根，故$\sigma(E)=E$，且$\sigma$固定$K_1$.限制映射为同态，若$\sigma|_E=1$，则$\sigma$固定$E,K$，从而固定$EK$.
+
+为证满射，只须证$[EK:K]=[E:K_1]$.因$E/K_1$有限可分，取$E=K_1(\theta)$，则$EK=K(\theta)$.设$g$为$\theta$在$K_1$上的极小多项式.因$E/K_1$正规，$g$的根全在$E$中.
+
+若$g=\psi\varphi$为$K[x]$中的首一分解，则$\psi,\varphi$的系数都是$g$的一部分根的对称多项式，故也属于$E$.从而此分解在$K_1[x]$中，必有一个因式为$1$.故$g$在$K$上仍不可约，于是
+\[
+ [EK:K]=\deg g=[E:K_1].
+\]
+两群同阶，所给单同态即为同构.
+\end{proof}
+
+\section{多项式的伽罗瓦群}
+设$f(x)\in F[x]$为$n$次无重根多项式，$E=F(\alpha_1,\ldots,\alpha_n)$为它的分裂域.由于各根都是代数元，$E$的每个元素都可表成$\psi(\alpha_1,\ldots,\alpha_n)$，其中$\psi\in F[x_1,\ldots,x_n]$.对$\sigma\in\operatorname{Gal}(E/F)$，有
+\[
+ \sigma(\psi(\alpha_1,\ldots,\alpha_n))=\psi(\sigma(\alpha_1),\ldots,\sigma(\alpha_n)).
+\]
+由$f(\sigma(\alpha_i))=0$知$\sigma$在根上引起一个置换$\pi_\sigma$.上式说明根的像决定$\sigma$，又$\pi_{\sigma\tau}=\pi_\sigma\pi_\tau$，故$\sigma\mapsto\pi_\sigma$是到$S_n$中的单同态.
+
+\begin{definition}
+上述单同态的像$G_f$称为多项式$f(x)$在$F$上的\textbf{伽罗瓦群}，简称$f$在$F$上的\textbf{群}.以下将$\sigma$与$\pi_\sigma$等同.
+\end{definition}
+
+\begin{theorem}\label{p2:gal-relations}
+$\pi\in S_n$属于$G_f$的充要条件是它保持根之间在$F$上的一切代数关系，即对每个$g\in F[x_1,\ldots,x_n]$，
+\[
+ g(\alpha_1,\ldots,\alpha_n)=0\ \Longrightarrow\
+ g(\pi(\alpha_1),\ldots,\pi(\alpha_n))=0.
+\]
+\end{theorem}
+\begin{proof}
+必要性由自同构对多项式的作用即得.反之，规定
+\[
+ \sigma:\psi(\alpha_1,\ldots,\alpha_n)\longmapsto
+ \psi(\pi(\alpha_1),\ldots,\pi(\alpha_n)).
+\]
+若$\varphi$也表示同一个元素，则$g=\psi-\varphi$在原来的一组根上取值为零，由假设，在置换后仍取值为零.故此映射与表示法无关.
+
+将$\psi+\varphi,\psi\varphi$分别代入，知$\sigma$保持加法和乘法，且保持常数不动.它的像包含所有的根，因而为$E$.域的单一同态是单射，故$\sigma$为$F$自同构，且$\pi_\sigma=\pi$.
+\end{proof}
+
+\begin{definition}
+若任意两个根都可由$G_f$的某一元素从一个变到另一个，称$G_f$在根上是\textbf{传递的}.令
+\[
+ \Delta=\prod\limits_{i<j}(\alpha_i-\alpha_j),\qquad D(f)=\Delta^2.
+\]
+称$\Delta$为根的\textbf{交错函数}，$D(f)$为$f$的\textbf{判别式}（以下将$f$首一化）.
+\end{definition}
+
+\begin{theorem}\label{p2:gal-disc}
+\begin{enumerate}
+\item $G_f$在全部根上传递当且仅当$f$在$F$上不可约.
+\item $D(f)\in F$.若$\chi(F)\ne2$，则$G_f\subseteq A_n$当且仅当$D(f)$在$F$中可开平方，且$\operatorname{Gal}(E/F(\Delta))=G_f\cap A_n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 由引理\ref{p2:gal-roots}，$\alpha_1$的全部像恰为其极小多项式的根.它们遍历$f$的全部根当且仅当这个极小多项式就是$f$.
+\item 若$\pi$有$r$个逆序，则将各差按原次序写出时，恰有$r$项改变符号，故
+\[
+ \pi(\Delta)=(-1)^r\Delta,\qquad \pi(\Delta^2)=\Delta^2.
+\]
+因不动域为$F$，$D(f)\in F$.若$\chi(F)\ne2$，因$\Delta\ne0$，固定$\Delta$的恰是偶置换.故$G_f\subseteq A_n$等价于$\Delta\in F$，也即$D(f)$在$F$中可开平方.
+\end{enumerate}
+\end{proof}
+
+判别式是根的对称多项式，可用系数表示.将根的差的平方相乘，按基本对称多项式整理，得
+\begin{align*}
+ D(x^2+bx+c)&=b^2-4c,\\
+ D(x^3+ax^2+bx+c)&=-4a^3c+a^2b^2+18abc-4b^3-27c^2.
+\end{align*}
+平移不改变根的差.若$\chi(F)\ne3$，三次式中令$x=y-a/3$，得$y^3+py+q$，其判别式为$-4p^3-27q^2$.若$\chi(F)\ne2$，四次式$x^4+ax^3+bx^2+cx+d$中令$x=y-a/4$，得$y^4+py^2+qy+r$，其判别式为
+\[
+ 16p^4r-4p^3q^2-128p^2r^2+144pq^2r-27q^4+256r^3.
+\]
+
+二次式不可约时群为$S_2$，否则为单位群.三次式完全分裂时群为单位群，分为一次式和一个不可约二次式时群为$S_2$.若三次式不可约，由传递性，群的阶被$3$整除，故只有$A_3,S_3$两种可能.在特征不为$2$时，判别式在$F$内可开平方对应于$A_3$，否则对应于$S_3$.
+
+设$\chi(F)\ne2$，$f=x^4+px^2+qx+r$不可约.由传递性，$4\mid |G_f|$.为区别各种可能，将四个根分成两对，作
+\[
+ \alpha=(\alpha_1+\alpha_2)(\alpha_3+\alpha_4),\quad
+ \beta=(\alpha_1+\alpha_3)(\alpha_2+\alpha_4),\quad
+ \gamma=(\alpha_1+\alpha_4)(\alpha_2+\alpha_3).
+\]
+任一根的置换只置换这三个数，故以它们为根的首一三次式属于$F[x]$.称它为$f$的\textbf{三次预解式}.记$e_i$为四个根的第$i$个基本对称多项式，则$e_1=0,e_2=p,e_3=-q,e_4=r$.展开得
+\begin{align*}
+ \alpha+\beta+\gamma&=2e_2=2p,\\
+ \alpha\beta+\beta\gamma+\gamma\alpha&=e_2^2+e_1e_3-4e_4=p^2-4r,\\
+ \alpha\beta\gamma&=e_1e_2e_3-e_3^2-e_1^2e_4=-q^2.
+\end{align*}
+因而$g(x)=(x-\alpha)(x-\beta)(x-\gamma)=x^3-2px^2+(p^2-4r)x+q^2$.又
+\begin{align*}
+ \beta-\alpha&=(\alpha_3-\alpha_2)(\alpha_4-\alpha_1),\\
+ \gamma-\alpha&=(\alpha_3-\alpha_1)(\alpha_4-\alpha_2),\\
+ \gamma-\beta&=(\alpha_2-\alpha_1)(\alpha_4-\alpha_3).
+\end{align*}
+三式相乘再平方得$D(g)=D(f)\ne0$，故这三个数互异.
+
+令$K=F(\alpha,\beta,\gamma)$，以$1,2,3,4$表示四个根，记
+\[
+ V=\{e,(12)(34),(13)(24),(14)(23)\}.
+\]
+$V$中的元素保持三种分对不变，而$(12),(123),(1234)$分别在三种分对上引起对换、三轮换、对换.同类置换只差根的重新编号，故
+\[
+ H=\operatorname{Gal}(E/K)=G_f\cap V,\qquad G_f/H\cong\operatorname{Gal}(K/F).
+\]
+
+\begin{theorem}\label{p2:quartic-group}
+在上述条件下，适当排列根的次序后，$G_f$由下表确定.
+\[
+\begin{array}{c|c}
+ \text{条件}&G_f\\ \hline
+ g\text{不可约},\ \sqrt{D(g)}\notin F&S_4\\
+ g\text{不可约},\ \sqrt{D(g)}\in F&A_4\\
+ g\text{有不可约二次因式},\ f\text{在}K\text{上不可约}&
+ \langle(13),(1234)\rangle\cong D_4\\
+ g\text{有不可约二次因式},\ f\text{在}K\text{上可约}&\langle(1234)\rangle\\
+ g\text{完全分裂}&V
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 若$g$不可约，则$3\mid[K:F]$，又$4\mid|G_f|$，故$|G_f|$为$12$或$24$.因$S_4$唯一的指数为$2$的子群是$A_4$（所有对换共轭且生成$S_4$），由$D(g)=D(f)$及定理\ref{p2:gal-disc}即得前两种情形.
+\item 若$g=\psi(x)(x-\gamma)$，$\psi$为不可约二次式，则$[K:F]=2$，$|G_f|=2|H|\leqslant8$.因$V$中非单位元都不固定任何一个根，$H$作用下每个根有$|H|$个不同像.故$f$在$K$上不可约当且仅当$|H|=4$.
+
+此时$G_f$为$S_4$的西罗$2$子群，与$\langle(13),(1234)\rangle$共轭.若$f$在$K$上可约，则$|G_f|=4$.又
+\[
+ D(g)=\psi(\gamma)^2D(\psi)
+\]
+在$F$中不可开平方，故$G_f$含奇置换.四阶传递群中每个非单位元都不固定根，故其中的奇置换只能是四轮换，于是$G_f$为循环群.
+\item 若$g$完全分裂，则$K=F$，故$G_f=H\subseteq V$.因$4\mid |G_f|$，得$G_f=V$.
+\end{enumerate}
+\end{proof}
+
+\begin{example}
+求下列多项式在$\Q$上的群.
+\begin{enumerate}
+\item $x^4+2x^2+4x+2$由艾森斯坦判别法对$2$不可约.预解式为
+\[
+ x^3-4x^2-4x+16=(x-4)(x-2)(x+2),
+\]
+故$G_f=V$.
+\item $f=x^4+8x+12$的预解式为$g=x^3-48x+64$.模$5$后$g$无根，故在$\Q$上不可约.$f$在实数上最小值为$12-6\sqrt[3]2>0$，故没有一次因式.若分为两个有理二次因式，对应分对的两根之和各为有理数，$g$便有有理根，矛盾.故$f$不可约.由
+\[
+ D(g)=-4(-48)^3-27\cdot64^2=2^{12}3^4
+\]
+得$G_f=A_4$.
+\item $f=x^4+2x^2+2$对$2$满足艾森斯坦判别法.预解式为$x(x^2-4x-4)$，故$K=\Q(\sqrt2)$.因$f$无实根，若在$K$上可约，只能有分解
+\[
+ f=(x^2+ax+b)(x^2-ax+c),\qquad a(c-b)=0.
+\]
+若$a=0$，则$b,c$为$z^2-2z+2$的根，不在实域$K$中.故$b=c$，于是$b^2=2,\ a^2=2b-2$，只能有$a^2=2(\sqrt2-1)$.施行$\sqrt2\mapsto-\sqrt2$，左边仍为实数的平方而右边为负，矛盾.故$G_f\cong D_4$.
+\end{enumerate}
+\end{example}
+
+\begin{example}
+求上例第3式的分裂域$E$的全部中间域及相应的子群.
+\end{example}
+\begin{proof}
+将$\alpha,-\alpha,\beta,-\beta$依次记为$1,2,3,4$，其中
+\[
+ \alpha^2=i-1,\quad\beta^2=-i-1,\quad\alpha\beta=\sqrt2.
+\]
+于是$E=\Q(\alpha,\beta)$，$[E:\Q(i)]=4$.固定$i$时可分别交换两对根，将$i$变为$-i$时则交换这两对根.两种情形各有四个置换，合计已达群的阶，故
+\[
+ G_f=\{e,(12),(34),(12)(34),(13)(24),(14)(23),(1324),(1423)\}.
+\]
+令$Z=\langle(1324)\rangle,\ V_1=\langle(12),(34)\rangle$.$V,V_1$分别固定$\alpha\beta,i$，而$(1324)$同时改变$\alpha\beta$与$i$的符号，故固定$i\sqrt2$.这三个群均为四阶，故相应的二次域分别为$\Q(\sqrt2),\Q(i),\Q(\sqrt{-2})$.
+
+五个二阶子群的不动域次数都为$4$.其中$(12),(34)$分别固定$\beta,\alpha$，$(12)(34)$固定$\sqrt2,i$.又$(13)(24)$固定$\alpha+\beta$，且
+\[
+ (\alpha+\beta)^2=-2+2\sqrt2.
+\]
+故$\Q(\alpha+\beta)$包含$\Q(\sqrt2)$，而上式右边在$\Q(\sqrt2)$内不可开平方，故$\Q(\alpha+\beta)$为四次域.以$(1324)$共轭，得$\langle(14)(23)\rangle$对应于$\Q(\beta-\alpha)$.
+
+下两图中同一位置表示相互对应的子群与子域，连线表示包含关系.
+\begin{center}
+\begin{tikzpicture}[x=2.65cm,y=1.05cm,every node/.style={font=\small,inner sep=2pt}]
+\foreach \dy/\h/\a/\b/\c/\d/\e/\u/\v/\w/\l in
+{0/{\{e\}}/{\langle(14)(23)\rangle}/{\langle(13)(24)\rangle}/{\langle(12)(34)\rangle}/{\langle(12)\rangle}/{\langle(34)\rangle}/V/Z/{V_1}/{G_f},
+-4/{E}/{\Q(\alpha-\beta)}/{\Q(\alpha+\beta)}/{\Q(\sqrt2,i)}/{\Q(\beta)}/{\Q(\alpha)}/{\Q(\sqrt2)}/{\Q(\sqrt{-2})}/{\Q(i)}/{\Q}}
+{
+
+\begin{scope}[shift={(0,\dy)}]
+\node(t) at (0,0) {$\h$};
+\node(a) at (-2,-1) {$\a$};\node(b) at (-1,-1) {$\b$};
+\node(c) at (0,-1) {$\c$};\node(d) at (1,-1) {$\d$};\node(e) at (2,-1) {$\e$};
+\node(u) at (-1,-2) {$\u$};\node(v) at (0,-2) {$\v$};\node(w) at (1,-2) {$\w$};
+\node(l) at (0,-3) {$\l$};
+\draw (t)--(a)--(u)--(l)--(v)--(c)--(t)--(b)--(u)--(c)--(w)--(l)
+(t)--(d)--(w)--(e)--(t);
+\end{scope}
+
+}
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+\section{有限域的伽罗瓦群及其子域}
+\begin{definition}
+若伽罗瓦扩张$E/K$的伽罗瓦群为循环群，则称$E/K$为\textbf{循环扩张}.
+\end{definition}
+
+\begin{theorem}\label{p2:gal-finite}
+$p^n$元有限域$F$是素域$\mathbf F_p$上的循环扩张，其伽罗瓦群由弗罗贝尼乌斯自同构$\sigma(\alpha)=\alpha^p$生成.
+\end{theorem}
+\begin{proof}
+$F$是可分多项式$x^{p^n}-x$的分裂域，故$F/\mathbf F_p$为伽罗瓦扩张.若$\sigma(\alpha)=\alpha$，则$\alpha$为$x^p-x$的根.素域的$p$个元素都满足此式，故恰为它的全部根.于是
+\[
+ \operatorname{Inv}(\langle\sigma\rangle)=\mathbf F_p,\qquad
+ \operatorname{Gal}(F/\mathbf F_p)=\langle\sigma\rangle,\qquad |\langle\sigma\rangle|=n.
+\]
+\end{proof}
+
+\begin{theorem}
+以$\mathbf F_{p^n}$表示$p^n$元域，记它的弗罗贝尼乌斯自同构为$\sigma$.
+\begin{enumerate}
+\item 对$n$的每个正因子$d$，恰有一个$p^d$元子域$\mathbf F_{p^d}$，它由$x^{p^d}-x$的全部根组成，对应于$\langle\sigma^d\rangle$.
+\item $\operatorname{Gal}(\mathbf F_{p^d}/\mathbf F_p)\cong\langle\sigma\rangle/\langle\sigma^d\rangle$，由$\sigma|_{\mathbf F_{p^d}}$生成.
+\item $\mathbf F_{p^d}\supseteq\mathbf F_{p^{d'}}$当且仅当$d'\mid d$.令$r=(d,d'),\ m=[d,d']$，则
+\[
+ \mathbf F_{p^d}\cap\mathbf F_{p^{d'}}=\mathbf F_{p^r},\qquad
+ \mathbf F_{p^d}\mathbf F_{p^{d'}}=\mathbf F_{p^m}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 循环群$\langle\sigma\rangle$只有一个指数为$d$的子群$\langle\sigma^d\rangle$.其不动域在素域上的次数为$d$，故有$p^d$个元素.而$\sigma^d(\alpha)=\alpha$即$\alpha^{p^d}=\alpha$，故这些元素恰为所述多项式的全部根.
+\item 循环群的子群都正规，由伽罗瓦基本定理的限制同态即得.
+\item 由反包含性，所求条件为$\langle\sigma^d\rangle\subseteq\langle\sigma^{d'}\rangle$，即$d'\mid d$.交域对应于两子群生成的群$\langle\sigma^r\rangle$，复合域对应于两子群的交$\langle\sigma^m\rangle$，故得两式.
+\end{enumerate}
+\end{proof}
+
+若$m\mid n$，则$\operatorname{Gal}(\mathbf F_{p^n}/\mathbf F_{p^m})=\langle\sigma^m\rangle$，其阶为$n/m$.若$(p,n)=1$，$\zeta$为本原$n$次单位根，$m$为$p$模$n$的阶，则$\mathbf F_p(\zeta)/\mathbf F_p$为$m$次循环扩张.对任意特征为$p$的域$K$，由定理\ref{p2:gal-composite}，
+\[
+ \operatorname{Gal}(K(\zeta)/K)\cong
+ \operatorname{Gal}(\mathbf F_p(\zeta)/(\mathbf F_p(\zeta)\cap K)).
+\]
+右边是$m$阶循环群的子群，故$K(\zeta)/K$也是循环扩张，次数整除$m$.
+
+\section{方程的根可用根式解的判别准则}
+\begin{definition}
+设$K=F(\alpha)$为有限单扩张，$n=[K:F]$.若$\alpha^n=a\in F$，则称$K/F$为\textbf{单根式扩张}.若存在中间域链
+\[
+ F=F_0\subseteq F_1\subseteq\cdots\subseteq F_r=K
+\]
+使每个$F_i/F_{i-1}$都是单根式扩张，则称$K/F$为\textbf{根式扩张}，称上式为一条\textbf{根式扩张链}.
+
+若$f\in F[x]$的分裂域$E$包含在某一根式扩张$K/F$中，则称$f$的根在$F$上\textbf{可用根式解}.
+\end{definition}
+
+\begin{example}
+$x^2-3x+5$的根为$(3\pm\sqrt{-11})/2$，都属于$\Q(\sqrt{-11})$.又$x^4+2x^2+2$的根为$\pm\alpha,\pm\beta$，其中$\alpha=\sqrt{i-1},\ \beta=\sqrt2/\alpha$.其分裂域本身有根式扩张链
+\[
+ \Q\subset\Q(i)\subset\Q(i,\sqrt2)\subset\Q(i,\sqrt2,\alpha).
+\]
+\end{example}
+
+若$F_i=F_{i-1}(\alpha_i)$，$\alpha_i^{n_i}\in F_{i-1}$，$n_i=[F_i:F_{i-1}]$，则$F_i$的元素都是$1,\alpha_i,\ldots,\alpha_i^{n_i-1}$的$F_{i-1}$线性组合.逐层代入便可用四则运算和开方表示它们.反过来，按运算次序添加所开的各次方根，也得到一条域链，但开方次数未必等于扩张次数，后面构造单位根和循环扩张时须注意这一区别.
+
+若单根式扩张的次数$n=rs$，$r,s>1$，令$L=F(\alpha^r)$，则
+\[
+ [L:F]\leqslant s,\qquad [K:L]\leqslant r.
+\]
+两者的积为$n$，故同时取等号.这样可以把根式扩张链加细到每一步的次数都是素数.
+
+\begin{theorem}\label{p2:gal-cyclo}
+设$E$为$x^n-1$在$\Q$上的分裂域，则$\operatorname{Gal}(E/\Q)\cong(\Z/n\Z)^*$.
+\end{theorem}
+\begin{proof}
+取本原$n$次单位根$\zeta$，则$E=\Q(\zeta)$.分圆多项式$\Phi_n$不可约，故$\zeta$的共轭元恰为$\zeta^\nu,\ (\nu,n)=1$.每一个这样的像唯一确定一个自同构$\sigma_\nu$，且
+\[
+ \sigma_\nu\sigma_\mu(\zeta)=\sigma_\nu(\zeta^\mu)=\zeta^{\nu\mu}.
+\]
+因$\sigma_\nu=\sigma_\mu$当且仅当$\nu\equiv\mu\pmod n$，故$\sigma_\nu\mapsto\bar\nu$为所求同构.
+\end{proof}
+
+\begin{definition}
+若伽罗瓦扩张$E/F$的伽罗瓦群为交换群，则称$E/F$为\textbf{阿贝尔扩张}.
+\end{definition}
+\begin{corollary}
+若$\chi(F)=0$，则$x^n-1$在$F$上的分裂域$K$为阿贝尔扩张，且$[K:F]\mid\varphi(n)$.
+\end{corollary}
+\begin{proof}
+沿用定理中的$E$，则$K=EF$.由定理\ref{p2:gal-composite}，$\operatorname{Gal}(K/F)\cong\operatorname{Gal}(E/E\cap F)$，后者为$(\Z/n\Z)^*$的子群.
+\end{proof}
+
+\begin{theorem}\label{p2:cyclic-radical}
+设$p$为素数，$F$包含$p$个不同的$p$次单位根，则$F$上任意$p$次循环扩张$K$都是单根式扩张.
+\end{theorem}
+\begin{proof}
+取本原$p$次单位根$\zeta$.由$x^p-1$无重根知$p\ne0$于$F$中.令$\operatorname{Gal}(K/F)=\langle\sigma\rangle$，取$\theta\in K\setminus F$.因$[K:F]=p$，故$K=F(\theta)$.作\textbf{拉格朗日预解式}
+\[
+ (\zeta,\theta)=\theta+\zeta\sigma(\theta)+\cdots+\zeta^{p-1}\sigma^{p-1}(\theta).
+\]
+因$\sigma(\zeta)=\zeta,\ \sigma^p=1$，循环调换各项得
+\[
+ \sigma((\zeta,\theta))=\zeta^{-1}(\zeta,\theta),\qquad
+ \sigma((\zeta,\theta)^p)=(\zeta,\theta)^p.
+\]
+所以只要$(\zeta,\theta)\ne0$，它就不属于$F$，而其$p$次方属于$F$.
+
+为保证非零，将$\zeta$依次换成$\zeta^\nu$，$\nu=0,\ldots,p-1$.将所得$p$式相加，$\sigma^j(\theta)$的系数为$\sum\limits_{\nu=0}^{p-1}\zeta^{j\nu}$，当$j=0$时为$p$，当$1\leqslant j<p$时为$0$.故
+\[
+ (1,\theta)+(\zeta,\theta)+\cdots+(\zeta^{p-1},\theta)=p\theta.
+\]
+若除第一项外各项都为零，则$\theta=(1,\theta)/p\in F$，矛盾.故有$\nu\ne0$使$\alpha=(\zeta^\nu,\theta)\ne0$.于是$K=F(\alpha)$，$\alpha^p\in F$.
+\end{proof}
+
+\begin{theorem}\label{p2:solvable-radical}
+（伽罗瓦）设$\chi(F)=0$，$E/F$为有限伽罗瓦扩张.若$\operatorname{Gal}(E/F)$可解，则$E$包含在$F$的某个根式扩张中.
+\end{theorem}
+\begin{proof}
+对$n=[E:F]$归纳.$n=1$时结论成立.设$n>1$，以$p_1,\ldots,p_t$表示$n$的全部不同素因子，令$m=p_1\cdots p_t$，取本原$m$次单位根$\zeta$.因
+\[
+ [F(\zeta):F]\leqslant\varphi(m)<n
+\]
+且$F(\zeta)/F$为阿贝尔扩张，由归纳假设，存在根式扩张$L/F$包含$F(\zeta)$.
+
+作复合域$EL$.由定理\ref{p2:gal-composite}，$H=\operatorname{Gal}(EL/L)$同构于$\operatorname{Gal}(E/F)$的一个子群，因而可解.取合成群列
+\[
+ H=H_0\supset H_1\supset\cdots\supset H_r=\{1\},
+\]
+其中$H_i\triangleleft H_{i-1}$，$H_{i-1}/H_i$为素数阶循环群.对应的中间域为
+\[
+ L=L_0\subset L_1\subset\cdots\subset L_r=EL.
+\]
+由伽罗瓦基本定理，$\operatorname{Gal}(L_i/L_{i-1})\cong H_{i-1}/H_i$.其阶整除$|H|$，从而整除$n$，必为某个$p_j$.因$L$中已有本原$p_j$次单位根$\zeta^{m/p_j}$，由定理\ref{p2:cyclic-radical}，每一步都是单根式扩张.接上$L/F$的根式扩张链，便得包含$E$的根式扩张$EL/F$.
+\end{proof}
+
+\begin{theorem}\label{p2:binomial-gal}
+若$F$包含$n$个不同的$n$次单位根，$a\in F^*$，则$x^n-a$的分裂域$E$在$F$上是循环扩张，次数整除$n$.若$x^n-a$不可约，则次数为$n$.
+\end{theorem}
+\begin{proof}
+取本原$n$次单位根$\zeta$及$x^n-a$的一根$\theta$.全部根为$\zeta^\nu\theta$，故$E=F(\theta)$.每个自同构由$\sigma_\nu(\theta)=\zeta^\nu\theta$唯一决定，且
+\[
+ \sigma_\nu\sigma_\mu(\theta)=\sigma_\nu(\zeta^\mu\theta)
+ =\zeta^{\mu+\nu}\theta.
+\]
+故$\sigma_\nu\mapsto\bar\nu$是到加法群$\Z/n\Z$的单同态.若原式不可约，则$[E:F]=[F(\theta):F]=n$.
+\end{proof}
+\begin{corollary}
+若$n=p$为素数，则$a$在$F$中可开$p$次方时$E=F$，否则$E/F$为$p$次循环扩张.
+\end{corollary}
+\begin{proof}
+次数只能为$1$或$p$.只要一个根在$F$内，其余各根也都在$F$内，故次数为$1$恰当$a\in F^{*p}$.
+\end{proof}
+
+\begin{lemma}\label{p2:radical-closure}
+设$K/F$为根式扩张，若$\chi(F)>0$，再假定根式扩张链的每一步次数与$\chi(F)$互素.则$K/F$的正规闭包$E/F$的伽罗瓦群可解.
+\end{lemma}
+\begin{proof}
+将链加细，设$F_i=F_{i-1}(\alpha_i)$，$\alpha_i^{p_i}=a_{i-1}\in F_{i-1}$，$[F_i:F_{i-1}]=p_i$为素数，$F_t=K$.各二项式可分，故$K/F$可分，$E/F$为伽罗瓦扩张.记$G=\operatorname{Gal}(E/F)$.
+
+因$E/F_{i-1}$正规，$x^{p_i}-a_{i-1}$在$E$中分裂.用各根除以$\alpha_i$，知$E$含本原$p_i$次单位根$\zeta_i$.令
+\[
+ K_0=F(\zeta_1,\ldots,\zeta_t),\qquad
+ K_i=K_{i-1}(\sigma(\alpha_i):\sigma\in G).
+\]
+$K_0/F$为阿贝尔扩张，因为它是相应单位根的分裂域.各$K_i$在$G$作用下保持不变，故在$F$上正规.又$K_t$包含$K$，由正规闭包的极小性，$K_t=E$.
+
+将$\alpha_i$的不同像逐一添加到$K_{i-1}$中.因$F_{i-1}\subseteq K_{i-1}$，有
+\[
+ \sigma(\alpha_i)^{p_i}=\sigma(a_{i-1})\in K_{i-1}.
+\]
+又$\zeta_i\in K_{i-1}$，由上面的推论，每次添加所得扩张为$p_i$次循环扩张或平凡扩张.由伽罗瓦对应，这条加细的域链给出一条子群列，各相邻商群都是循环群，最上面的商群为$\operatorname{Gal}(K_0/F)$，也是交换群.故$G$可解.
+\end{proof}
+
+\begin{theorem}\label{p2:radical-test}
+\textbf{方程的根可用根式解的判别准则：}设$\chi(F)=0$，$E$为$f\in F[x]$的分裂域，则$f$的根可用根式解当且仅当$\operatorname{Gal}(E/F)$可解.
+\end{theorem}
+\begin{proof}
+充分性由定理\ref{p2:solvable-radical}即得.反之，若$E$包含在根式扩张$K/F$中，取$K/F$的正规闭包$\bar E$.由引理\ref{p2:radical-closure}，$\bar G=\operatorname{Gal}(\bar E/F)$可解.因$E/F$为伽罗瓦扩张，故
+\[
+ \operatorname{Gal}(E/F)\cong\bar G/\operatorname{Gal}(\bar E/E).
+\]
+可解群的商群可解，故结论成立.
+\end{proof}
+
+\noindent\textbf{说明：}通常意义下逐次开方所得的链，未必每一步都满足开方次数等于扩张次数.在特征$0$时，先添加各开方次数的全部单位根，再按层添加各根及其共轭元.由定理\ref{p2:binomial-gal}，每次添加得到循环扩张，沿用上述引理的子群列论证，所得正规扩张的群可解.由定理\ref{p2:solvable-radical}，它包含在一条符合定义的根式扩张链中.
+
+若$\chi(F)=p>0$，设$E$为可分多项式的分裂域.上述两个方向分别有如下结论.
+\begin{enumerate}
+\item 若$\operatorname{Gal}(E/F)$可解且$[E:F]$的每个素因子都小于$p$，则根可用根式解.事实上，归纳中$\varphi(m)=\prod\limits_j(p_j-1)$的素因子仍小于$p$，且$m$与$p$互素，故添加单位根后仍可应用归纳假设.
+\item 若$E$包含在一条每步次数均与$p$互素的根式扩张链中，则$\operatorname{Gal}(E/F)$可解.此时引理\ref{p2:radical-closure}的可分性条件已满足，取商群的证明不变.
+\end{enumerate}
+
+\section{$n$次一般方程的群}
+\begin{definition}
+设$t_1,\ldots,t_n$是$F$上代数无关的未定元.称
+\[
+ f(x)=x^n+t_1x^{n-1}+\cdots+t_n=0
+\]
+为$F$上的\textbf{$n$次一般方程}.讨论它的群时，基域是有理函数域$F(t_1,\ldots,t_n)$.
+\end{definition}
+
+\begin{theorem}\label{p2:generic-gal}
+$n$次一般方程的多项式在$F(t_1,\ldots,t_n)$上可分，其伽罗瓦群为$S_n$.
+\end{theorem}
+\begin{proof}
+先取独立未定元$x_1,\ldots,x_n$，令$K=F(x_1,\ldots,x_n)$.每个$\pi\in S_n$由$x_i\mapsto x_{\pi(i)}$给出多项式环的$F$自同构，并按$\varphi/\psi\mapsto\pi(\varphi)/\pi(\psi)$唯一开拓到$K$.不同置换给出不同自同构，且保持乘法次序.
+
+令$F_1=\operatorname{Inv}(S_n)$，以$\sigma_1,\ldots,\sigma_n$表示$x_i$的基本对称多项式.因$F(\sigma_1,\ldots,\sigma_n)\subseteq F_1$，得
+\[
+ [K:F(\sigma_1,\ldots,\sigma_n)]\geqslant[K:F_1]=n!.
+\]
+另一方面，$K$是多项式
+\[
+ \prod\limits_{i=1}^n(x-x_i)=x^n-\sigma_1x^{n-1}+\cdots+(-1)^n\sigma_n
+\]
+在$F(\sigma_1,\ldots,\sigma_n)$上的分裂域，次数不超过$n!$.故$F_1=F(\sigma_1,\ldots,\sigma_n)$.
+
+设$f$的根为$u_1,\ldots,u_n$，则其分裂域$E=F(u_1,\ldots,u_n)$.作满同态
+\[
+ \eta:F[x_1,\ldots,x_n]\longrightarrow F[u_1,\ldots,u_n],
+ \qquad x_i\longmapsto u_i.
+\]
+由根与系数的关系，$\eta(\sigma_i)=(-1)^it_i$.若$\eta(g)=0$，作
+\[
+ \psi=\prod\limits_{\pi\in S_n}\pi(g).
+\]
+这是对称多项式，故可写为$\varphi(\sigma_1,\ldots,\sigma_n)$.乘积中含因子$g$，故
+\[
+ 0=\eta(\psi)=\varphi(-t_1,t_2,\ldots,(-1)^nt_n).
+\]
+因各$t_i$代数无关，$\varphi$为零多项式，故$\psi=0$.多项式环无零因子，必有$\pi(g)=0$，从而$g=0$.
+
+所以$\eta$为同构，开拓到商域后将$K$映到$E$，将$F_1$映到$F(t_1,\ldots,t_n)$.特别地，各$u_i$互异，且两扩张的伽罗瓦群同构.
+\end{proof}
+
+\begin{theorem}
+（阿贝尔--鲁菲尼定理）$n\geqslant5$时，特征$0$的域上的$n$次一般方程不能用根式解.
+\end{theorem}
+\begin{proof}
+$n\geqslant5$时，$A_n$是非交换单群，故不可解，包含它的$S_n$也不可解.由定理\ref{p2:generic-gal}及定理\ref{p2:radical-test}即得.
+\end{proof}
+
+\begin{example}
+求三次一般方程$x^3+t_1x^2+t_2x+t_3=0$的根，设$\chi(F)\ne2,3$.
+\end{example}
+\begin{proof}
+令$x=y-t_1/3$，得$g(y)=y^3+py+q$，其中
+\[
+ p=t_2-\frac{t_1^2}3,\qquad q=\frac{2t_1^3-9t_1t_2+27t_3}{27}.
+\]
+记$F_1=F(t_1,t_2,t_3)$，$E$为分裂域，$\beta_1,\beta_2,\beta_3$为$g$的根.群$S_3$的子群$A_3=\langle(123)\rangle$对应于$F_2=F_1(\sqrt D)$，其中$D=-4p^3-27q^2$.故$E/F_2$为三次循环扩张.添加本原三次单位根$\omega=(-1+\sqrt{-3})/2$，因所添次数至多为$2$，$E(\omega)/F_2(\omega)$仍为三次循环扩张.
+
+对$(123)$作拉格朗日预解式
+\[
+ U=\beta_1+\omega\beta_2+\omega^2\beta_3,\qquad
+ V=\beta_1+\omega^2\beta_2+\omega\beta_3.
+\]
+由$\beta_1+\beta_2+\beta_3=0$及$1+\omega+\omega^2=0$，
+\begin{align*}
+ U^3+V^3&=(U+V)(U+\omega V)(U+\omega^2V)
+ =27\beta_1\beta_2\beta_3=-27q,\\
+ UV&=\beta_1^2+\beta_2^2+\beta_3^2-\beta_1\beta_2-\beta_2\beta_3-\beta_3\beta_1=-3p.
+\end{align*}
+故$U^3,V^3$是$z^2+27qz-27p^3=0$的两根，即
+\[
+ U^3=-\frac{27}2q+\frac32\sqrt{-3D},\qquad
+ V^3=-\frac{27}2q-\frac32\sqrt{-3D}.
+\]
+开立方时须配对使$UV=-3p$.解出
+\[
+ \beta_1=\frac{U+V}3,\quad
+ \beta_2=\frac{\omega^2U+\omega V}3,\quad
+ \beta_3=\frac{\omega U+\omega^2V}3.
+\]
+改变配对只使三个根循环置换.原方程的根为$\beta_i-t_1/3$.
+\end{proof}
+
+\begin{example}
+求四次一般方程$x^4+t_1x^3+t_2x^2+t_3x+t_4=0$的根，设$\chi(F)\ne2,3$.
+\end{example}
+\begin{proof}
+令$x=y-t_1/4$，得$g(y)=y^4+py^2+qy+r$，其中
+\[
+ p=t_2-\frac38t_1^2,\quad q=t_3-\frac12t_1t_2+\frac18t_1^3,\quad
+ r=t_4-\frac14t_1t_3+\frac1{16}t_1^2t_2-\frac3{256}t_1^4.
+\]
+设$\beta_1,\ldots,\beta_4$为$g$的根.$S_4$的四元正规子群$V$对应于三次预解式$h=z^3-2pz^2+(p^2-4r)z+q^2$的分裂域.用上例求出它的三个根
+\[
+ \theta_1=(\beta_1+\beta_2)(\beta_3+\beta_4),\quad
+ \theta_2=(\beta_2+\beta_3)(\beta_1+\beta_4),\quad
+ \theta_3=(\beta_1+\beta_3)(\beta_2+\beta_4).
+\]
+在$V$的作用下，$\beta_1+\beta_2$只取它本身及$\beta_3+\beta_4$两个值.它们的和为零，积为$\theta_1$，故都是$z^2+\theta_1=0$的根.同理，令
+\[
+ A=\beta_1+\beta_2=\sqrt{-\theta_1},\quad
+ B=\beta_2+\beta_3=\sqrt{-\theta_2},\quad
+ C=\beta_1+\beta_3=\sqrt{-\theta_3}.
+\]
+由$\beta_2+\beta_3=-(\beta_1+\beta_4)$，
+\[
+ ABC=-(\beta_1+\beta_2)(\beta_1+\beta_4)(\beta_1+\beta_3)
+ =-\sum\limits_{i<j<k}\beta_i\beta_j\beta_k=q.
+\]
+按$ABC=q$选取平方根的符号，再解线性方程组，得
+\[
+ \begin{aligned}
+ \beta_1&=(A-B+C)/2,&\beta_2&=(A+B-C)/2,\\
+ \beta_3&=(-A+B+C)/2,&\beta_4&=(-A-B-C)/2.
+ \end{aligned}
+\]
+原方程的根为$\beta_i-t_1/4$.
+\end{proof}
+
+\section{尺规作图}
+\begin{definition}
+给定平面上的有限点集$S_0$，其中至少有两个不同的点.只允许用无刻度的直尺和圆规作下列图形：
+\begin{enumerate}
+\item 过已知的两点作直线；
+\item 以已知的一点为圆心，以已知两点间的距离为半径作圆.
+\end{enumerate}
+两直线、一直线与一圆或两圆的孤立交点称为可用尺规\textbf{直接从$S_0$作出}的点.若可以把每次所得的点加入已知点集，经有限次这样的作图得到$P$，则称$P$可用\textbf{尺规从$S_0$作出}.
+\end{definition}
+
+取两个已知点为原点和实轴上的单位点，将平面上的点$(a,b)$与复数$a+bi$等同.由平移单位线段、作垂线和等分线段，可作出一切有理坐标点.由$z=a+bi$向两轴作垂线，再作对称点或旋转直角，可作出$a,b,\bar z$.
+
+设$S_0=\{0,1,z_1,\ldots,z_n\}$，$z_j=a_j+b_ji$.因$a_j=(z_j+\bar z_j)/2,\ b_j=(z_j-\bar z_j)/(2i)$，令
+\[
+ F_0=\Q(a_1,\ldots,a_n,b_1,\ldots,b_n),\qquad
+ F_1=\Q(i,z_1,\ldots,z_n,\bar z_1,\ldots,\bar z_n)=F_0(i).
+\]
+
+\begin{theorem}\label{p2:construct-tower}
+复数$z$可用尺规从$S_0$作出的充要条件是存在一条二次根式扩张链
+\[
+ F_1\subset F_2\subset\cdots\subset F_r=K,\qquad
+ [F_{j+1}:F_j]=2,
+\]
+使$z\in K$.允许$K=F_1$.
+\end{theorem}
+\begin{proof}
+必要性.先设$z=\alpha+\beta i$可直接作出.由已知点所作直线和圆的方程分别为
+\[
+ ax+by+c=0,\qquad x^2+y^2+dx+ey+f=0,
+\]
+系数均在$F_0$内.事实上，过两点的直线方程由两点的坐标确定，圆的半径平方为两坐标差的平方和.
+\begin{enumerate}
+\item 两直线相交时，解二元一次方程组得$\alpha,\beta\in F_0$.
+\item 直线与圆相交时，不妨设$b\ne0$.将$y=-(ax+c)/b$代入圆的方程，得到$F_0$上的二次方程.因交点为实坐标点，$\alpha,\beta\in F_0(\sqrt D)$，其中$D\in F_0,\ D\geqslant0$.
+\item 两圆相交时，两方程相减得
+\[
+ (d-d')x+(e-e')y+f-f'=0.
+\]
+两圆不重合且相交，故这是一条直线的方程，化为第2种情形.
+\end{enumerate}
+每一步至多添加一个实平方根.逐次把新坐标加入实系数域，再添加$i$，略去相等的相邻域，便得所求的链.
+
+充分性.先证由$0,1,a,b$能作出实数$a\pm b,ab,a/b$（$b\ne0$）及$\sqrt a$（$a>0$）.加减可由截取线段完成，改变符号只须作关于原点的对称点，故乘除法只考虑$a,b>0$.
+\begin{enumerate}
+\item 过$(b,0)$作平行于连接$(1,0),(0,a)$的直线，交纵轴于$(0,r)$.由相似三角形，$r/b=a$，故$r=ab$.
+\item 过$(1,0)$作平行于连接$(b,0),(0,a)$的直线，交纵轴于$(0,s)$，则$s=a/b$.
+\item 以$0,1+a$为直径的两端点作半圆，过$1$作垂线交半圆于$(1,r)$.由直角三角形斜边上的高的性质，$r^2=1\cdot a$，故$r=\sqrt a$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+\foreach \shiftx/\low/\high in {0/a/r,5/s/a}{
+\begin{scope}[xshift=\shiftx cm]
+\draw[->](0,0)node[below left]{$O$}--(3.7,0)node[right]{$x$};
+\draw[->](0,0)--(0,2.8)node[above]{$y$};
+\draw(0,1)node[left]{$\low$}--(1.35,0)node[below]{$1$};
+\draw(0,2.2)node[left]{$\high$}--(2.97,0)node[below]{$b$};
+\end{scope}}
+\begin{scope}[xshift=10cm]
+\draw[->](0,0)node[below left]{$O$}--(4.2,0)node[right]{$x$};
+\draw[->](0,0)--(0,2.8)node[above]{$y$};
+\draw(3.6,0)node[below]{$1+a$} arc(0:180:1.8);
+\draw(1,0)node[below]{$1$}--(1,{sqrt(2.6)})node[above left]{$(1,r)$};
+\fill(1.8,0)circle(1.3pt)node[below]{$m$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+于是$F_0$中各数及$F_1$中各点都可作出.若$F_{j+1}/F_j$为二次扩张，配方后可写为$F_{j+1}=F_j(\theta)$，$\theta^2=a+bi\in F_j$.设$\theta=\alpha+\beta i$，则
+\[
+ \alpha^2-\beta^2=a,\qquad 2\alpha\beta=b,\qquad
+ \alpha^2+\beta^2=\sqrt{a^2+b^2}.
+\]
+因而
+\[
+ \alpha^2=\frac{\sqrt{a^2+b^2}+a}{2},\qquad
+ \beta^2=\frac{\sqrt{a^2+b^2}-a}{2}.
+\]
+若$F_j$的元素均可作出，则$a,b$可作出，开平方并按$2\alpha\beta=b$配合符号，便得$\theta$.又$F_{j+1}$的元素形如$u+v\theta$，其实部和虚部均由实数的四则运算得到.归纳即得结论.
+\end{proof}
+
+以下令$F=\Q(z_1,\ldots,z_n,\bar z_1,\ldots,\bar z_n)$，则$F_1=F(i)$.
+\begin{corollary}
+若$z$可用尺规从$S_0$作出，则$z$在$F$上代数，且$[F(z):F]$为$2$的方幂.
+\end{corollary}
+\begin{proof}
+因$[F(i):F]$为$1$或$2$，上一定理中$[K:F]$为$2$的方幂，而$[F(z):F]$整除$[K:F]$.
+\end{proof}
+
+\begin{theorem}\label{p2:construct-gal}
+$z$可用尺规从$S_0$作出当且仅当$z$属于$F$上某个有限伽罗瓦扩张$E$，使$|\operatorname{Gal}(E/F)|=2^m$.
+\end{theorem}
+\begin{proof}
+若$z$可作出，取上述二次扩张链的正规闭包.在引理\ref{p2:radical-closure}的构造中，每一步只添平方根，而二次单位根$\pm1$已在$F$内.故正规闭包的次数仍为$2$的方幂.
+
+反之，有限$2$群可解，其合成群列的每个因子群均为二阶群.由伽罗瓦对应得
+\[
+ F=F'_0\subset F'_1\subset\cdots\subset F'_m=E,\qquad [F'_{j+1}:F'_j]=2.
+\]
+将每一项换为$F'_j(i)$，相邻次数至多为$2$，因为原来的二次方程在扩大基域后仍成立.去掉重复项，由定理\ref{p2:construct-tower}即得.
+\end{proof}
+
+\begin{example}
+不能用尺规三等分任意给定角.
+\end{example}
+\begin{proof}
+取单位圆，令$a=\cos\theta,\ b=\cos(\theta/3)$.若能三等分$\theta$，则可将所得半径的端点向横轴投影作出$b$.由三倍角公式
+\[
+ a=4b^3-3b.
+\]
+特别取可作出的$\theta=\pi/3$，则$a=1/2$.令$u=2b$，得$u^3-3u-1=0$.这个首一整系数三次式的有理根只能为$\pm1$，代入均不成立，故它不可约.于是$[\Q(b):\Q]=3$，不是$2$的方幂.仅此一例即排除了适用于任意角的作法.
+\end{proof}
+
+\begin{theorem}
+正$n$边形（$n>2$）可用尺规作出当且仅当
+\[
+ n=2^ep_1\cdots p_r,\qquad e\geqslant0,
+\]
+其中$p_i$为互不相同的费马素数，即形如$1+2^{2^s}$的素数，允许$r=0$.
+\end{theorem}
+\begin{proof}
+将中心取为原点，一个顶点取为$1$，则相邻顶点为$\zeta=\cos(2\pi/n)+i\sin(2\pi/n)$，其余顶点是它的幂.故只须判定本原$n$次单位根能否作出.
+
+设$n=2^e\prod\limits_i p_i^{e_i}$，$p_i$为不同奇素数.若$\zeta$可作出，则
+\[
+ [\Q(\zeta):\Q]=\varphi(n)=\varphi(2^e)\prod\limits_i p_i^{e_i-1}(p_i-1)
+\]
+是$2$的方幂，故各$e_i=1$且$p_i=1+2^k$.若$k=2^su$，$u>1$为奇数，则$1+2^{2^s}$整除$1+(2^{2^s})^u$，与$p_i$为素数矛盾.故$k=2^s$.
+
+反之，此时$\varphi(n)$为$2$的方幂，且$\Q(\zeta)/\Q$为伽罗瓦扩张，由定理\ref{p2:construct-gal}知$\zeta$可作出.
+\end{proof}
+
+\begin{example}
+求本原五次单位根.令$\eta_1=\zeta+\zeta^4,\ \eta_2=\zeta^2+\zeta^3$，则
+\[
+ \eta_1+\eta_2=-1,\qquad \eta_1\eta_2=\zeta+\zeta^2+\zeta^3+\zeta^4=-1.
+\]
+故$\eta_1,\eta_2$为$x^2+x-1=0$的两根.再解$x^2-\eta_jx+1=0$，得
+\[
+ \zeta,\zeta^4=\frac{-1+\sqrt5\pm i\sqrt{2(5+\sqrt5)}}4,\qquad
+ \zeta^2,\zeta^3=\frac{-1-\sqrt5\pm i\sqrt{2(5-\sqrt5)}}4.
+\]
+第一式中取正号即得第一象限的顶点.
+\end{example}
+
+\begin{example}
+求本原十七次单位根，并作正十七边形.
+\end{example}
+\begin{proof}
+设$E=\Q(\zeta)$，$\zeta$为本原十七次单位根.因$3^8\equiv-1\pmod{17}$，$3$模$17$的阶为$16$.令$\sigma(\zeta)=\zeta^3$，则$G=\langle\sigma\rangle$.对子群列
+\[
+ G\supset\langle\sigma^2\rangle\supset\langle\sigma^4\rangle
+ \supset\langle\sigma^8\rangle\supset\{1\}
+\]
+有相应的二次扩张链$\Q=F_0\subset F_1\subset F_2\subset F_3\subset F_4=E$.
+
+先将十六个根按$\sigma$的偶次幂和奇次幂分成两组，令
+\[
+ x_1=\sum\limits_{j=0}^7\sigma^{2j}(\zeta),\qquad
+ x_1+\sigma(x_1)=-1.
+\]
+因$\sigma^{j+8}(\zeta)=\sigma^j(\zeta)^{-1}$，互逆的根在同一组，故$x_1\sigma(x_1)$展开的$64$项中没有$1$.又此积在$\sigma$下不变，$\zeta,\ldots,\zeta^{16}$构成一组有理基（将通常的幂基乘以$\zeta$），故各幂的系数相同，均为$64/16=4$.于是
+\[
+ x_1\sigma(x_1)=-4,\qquad x_1=\frac{-1+\sqrt{17}}2,\qquad
+ \sigma(x_1)=\frac{-1-\sqrt{17}}2.
+\]
+这里适当选取$\zeta$使$x_1$取较大根.由次数知$F_1=\Q(x_1)$.
+
+再将各组按$\langle\sigma^4\rangle$的作用各分为两组.把指数模$17$化简，得
+\begin{align*}
+ y_1&=\zeta+\zeta^{13}+\zeta^{16}+\zeta^4,&
+ \sigma^2(y_1)&=\zeta^9+\zeta^{15}+\zeta^8+\zeta^2,\\
+ \sigma(y_1)&=\zeta^3+\zeta^5+\zeta^{14}+\zeta^{12},&
+ \sigma^3(y_1)&=\zeta^{10}+\zeta^{11}+\zeta^7+\zeta^6.
+\end{align*}
+前两组之和为$x_1$，相乘时指数之和模$17$恰遍历$1,\ldots,16$，故积为$-1$.因此
+\[
+ y_1=\frac{x_1+\sqrt{x_1^2+4}}2,\qquad
+ \sigma^2(y_1)=\frac{x_1-\sqrt{x_1^2+4}}2.
+\]
+两根不同，故$y_1$不被$\sigma^2$固定，$F_2=F_1(y_1)$.选定$y_1$后，$\sigma(y_1)$的符号也随之确定.将$y_1^2$展开，四个平方项之和为$\sigma^2(y_1)$，两对互逆项贡献$4$，其余项贡献$2\sigma(y_1)$，故
+\[
+ x_1y_1=y_1^2-1=3+\sigma^2(y_1)+2\sigma(y_1),\qquad
+ \sigma(y_1)=\frac{\sigma(x_1)+\sqrt{\sigma(x_1)^2+4}}2.
+\]
+
+令$z_1=\zeta+\zeta^{-1}$，则$\sigma^4(z_1)=\zeta^{13}+\zeta^4$.两者之和为$y_1$，积为$\sigma(y_1)$，故
+\[
+ z_1=\frac{y_1+\sqrt{y_1^2-4\sigma(y_1)}}2,\qquad F_3=F_2(z_1).
+\]
+最后$\zeta,\zeta^{-1}$为$x^2-z_1x+1=0$的两根，故可取
+\[
+ \zeta=\frac{z_1+i\sqrt{4-z_1^2}}2.
+\]
+所用各步只须解二次方程，作出$\zeta$后依次作出它的各次幂，便得全部顶点.
+\end{proof}
+
+\section{具有对称群的整系数多项式的存在}
+设$f\in F[x]$为$n$次无重根多项式，$E=F(\alpha_1,\ldots,\alpha_n)$为它的分裂域.引入$n$个独立未定元$u_1,\ldots,u_n$，令$K=F(u_1,\ldots,u_n)$，作
+\[
+ \theta=\sum\limits_{i=1}^n\alpha_i u_i,\qquad
+ \pi\theta=\sum\limits_{i=1}^n\alpha_{\pi(i)}u_i,\qquad
+ R(x)=\prod\limits_{\pi\in S_n}(x-\pi\theta).
+\]
+因各根不同，比较$u_i$的系数可知这$n!$个值互异.$R$的系数作为$u_i$的多项式，其各项系数是$\alpha_i$的对称多项式，故$R\in F[u_1,\ldots,u_n][x]$.
+
+\begin{theorem}\label{p2:gal-resolvent}
+设$g_1$为$\theta$在$K$上的极小多项式.
+\begin{enumerate}
+\item 由限制映射可将$\operatorname{Gal}(EK/K)$与$\operatorname{Gal}(E/F)$等同，记此群为$G$.
+\item $\pi\in G$当且仅当$g_1(\pi\theta)=0$.
+\item $EK=K(\theta)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item $K$中不属于$F$的有理函数在$F$上超越，而$E/F$代数，故$E\cap K=F$.应用定理\ref{p2:gal-composite}即得.
+\item 若$\pi\in G$，则$\pi\theta$为$\theta$的共轭元.反之，由引理\ref{p2:gal-roots}，若$g_1(\pi\theta)=0$，则有$\sigma\in\operatorname{Gal}(EK/K)$使
+\[
+ \sum\limits_i\sigma(\alpha_i)u_i=\sigma(\theta)=\sum\limits_i\alpha_{\pi(i)}u_i.
+\]
+各$u_i$在$E$上线性无关，故$\sigma(\alpha_i)=\alpha_{\pi(i)}$，即$\pi\in G$.
+\item 若$\pi\theta=\theta$，则$\pi(i)=i$对每个$i$成立.故$K(\theta)$对应于单位子群，从而$K(\theta)=EK$.
+\end{enumerate}
+\end{proof}
+
+设$f=x^n+a_1x^{n-1}+\cdots+a_n\in\Z[x]$，$p\nmid D(f)$.记系数模$p$所得多项式为$\bar f$.因$D(\bar f)$是$D(f)$的模$p$剩余，$\bar f$仍无重根.以$\bar\alpha_i$表示$\bar f$的根，此记号并未对单个代数数$\alpha_i$定义模$p$运算.
+
+\begin{lemma}
+若$\varphi$为整系数对称多项式，则$\varphi(\bar\alpha_1,\ldots,\bar\alpha_n)$等于整数$\varphi(\alpha_1,\ldots,\alpha_n)$模$p$的剩余.
+\end{lemma}
+\begin{proof}
+由对称多项式基本定理，存在整系数多项式$g$使
+\[
+ \varphi(\alpha_1,\ldots,\alpha_n)=g(-a_1,a_2,\ldots,(-1)^na_n).
+\]
+对$\bar f$的根也有同一恒等式，右端只须将各$a_i$换成$\bar a_i$，故得结论.
+\end{proof}
+
+\begin{theorem}\label{p2:gal-reduction}
+适当排列两组根后，$\bar f$在$\mathbf F_p$上的群$N$是$f$在$\Q$上的群$G$的子群.
+\end{theorem}
+\begin{proof}
+分别在$K=\Q(u_1,\ldots,u_n)$及$\bar K=\mathbf F_p(u_1,\ldots,u_n)$上作上述预解式$R,H$.由引理，$H=\bar R$.将$R$在$K$上分为首一不可约因式之积
+\[
+ R=g_1\cdots g_r,\qquad g_1(\theta)=0.
+\]
+因$R$首一且系数属于$\Z[u_1,\ldots,u_n]$，由高斯引理，各$g_j$也在该环上，故$H=\bar g_1\cdots\bar g_r$.
+
+$H$的根为$n!$个不同的$\pi\bar\theta$.选$\bar g_1$的一个根，重新排列$\bar\alpha_i$使此根为$\bar\theta$.于是$\bar\theta$在$\bar K$上的极小多项式$h_1$整除$\bar g_1$.
+
+若$\pi\in N$，由定理\ref{p2:gal-resolvent}，$h_1(\pi\bar\theta)=0$，故$\bar g_1(\pi\bar\theta)=0$.为说明如何回到特征$0$，令$\pi$置换未定元$u_j\mapsto u_{\pi^{-1}(j)}$，则$\theta$变为$\pi\theta$.因$R$不变，这个置换将$g_1$变为某个$g_j$，故
+\[
+ g_j(\pi\theta)=0,\qquad\bar g_j(\pi\bar\theta)=0.
+\]
+因$H$无重根，两个不同因式模$p$后不能有公共根，必有$j=1$.故$g_1(\pi\theta)=0$，再用定理\ref{p2:gal-resolvent}得$\pi\in G$.
+\end{proof}
+
+\begin{lemma}
+若$n$个文字的传递置换群$G$含一个对换及一个$(n-1)$轮换，则$G=S_n$.
+\end{lemma}
+\begin{proof}
+重新编号使$\tau=(1\,2\,\cdots\,n-1)\in G$.由传递性，可将已有对换的一个文字变成$n$，共轭后得$(k\,n)\in G$.于是
+\[
+ \tau^\nu(k\,n)\tau^{-\nu}=(\tau^\nu(k)\,n)\in G.
+\]
+故$G$含全部$(i\,n)$，从而也含$(i\,n)(j\,n)(i\,n)=(i\,j)$，所以$G=S_n$.
+\end{proof}
+
+\begin{theorem}
+每一正整数$n$都有一个$n$次不可约整系数多项式，它在$\Q$上的群为$S_n$.
+\end{theorem}
+\begin{proof}
+$n=1,2$可取$x,x^2-2$.设$n\geqslant3$.对任意素数$p$，取$\mathbf F_{p^d}^*$的生成元，它在素域上生成整个域，故其极小多项式为$d$次不可约式.据此选取下列首一整系数多项式：
+\begin{enumerate}
+\item $f_1$模$2$为$n$次不可约式；
+\item $f_2$模$3$为$n-1$次不可约式，取$a$使$f_2(a)\not\equiv0\pmod3$；
+\item $f_3$模$5$为二次不可约式.$n$为奇数时取模$5$不可约的$n-2$次式$f_4$；$n$为偶数时取模$5$不可约的$n-3$次式$f_5$，并使$f_5(b)\not\equiv0\pmod5$.
+\end{enumerate}
+令
+\[
+ f=-15f_1+10(x-a)f_2+
+ \begin{cases}
+ 6f_3f_4,&n\text{为奇数},\\
+ 6(x-b)f_3f_5,&n\text{为偶数}.
+ \end{cases}
+\]
+因$-15+10+6=1$，$f$首一.模$2$时$f\equiv f_1$，故$f$在$\Q$上不可约，群$G$传递.
+
+模$3$时$f\equiv(x-a)f_2$.弗罗贝尼乌斯自同构固定$a$，在$f_2$的根上传递，因而为一个$(n-1)$轮换.由定理\ref{p2:gal-reduction}，$G$含这样的轮换.
+
+模$5$时，除可能的一次因式外，两个因式的次数为$2$及奇数$d$，其中$d=n-2$或$n-3$.弗罗贝尼乌斯自同构在两组根上分别引起对换和$d$轮换.取其$d$次幂，后者消去而对换保留.三次约化都无重根，故$G$含一个对换.由引理得$G=S_n$.
+\end{proof}
+
+\begin{example}
+取$f_1=x^4+x+1,\ f_2=x^3-x+1,\ f_3=x^2+x+1,\ f_5=x$，$a=b=1$.模$2$时$f_1$无根，且除以唯一的不可约二次式$x^2+x+1$余$1$.模$3$时$f_2$恒取值$1$，模$5$时$f_3$的判别式$-3$不是平方.故
+\[
+ -15f_1+10(x-1)f_2+6x(x-1)f_3=x^4-10x^3-10x^2-x-25
+\]
+在$\Q$上的群为$S_4$.
+\end{example}
+
+\begin{example}
+求$f=x^6+18x^4+6x^3+2x^2+7x-15$在$\Q$上的群.
+\end{example}
+\begin{proof}
+直接约化得
+\[
+ \begin{aligned}
+ f&\equiv x^6+x+1&&\pmod2,\\
+ f&\equiv x(x^5+2x+1)&&\pmod3,\\
+ f&\equiv x(x^2+2)(x^3+x+1)&&\pmod5.
+ \end{aligned}
+\]
+模$2$的六次式无根，除以$x^2+x+1,\ x^3+x+1,\ x^3+x^2+1$的余式分别为$x,\ x^2+x,\ x^2+1$，故不可约.模$3$的五次因式无根，且不被$x^2+1,\ x^2+x-1,\ x^2-x-1$中任何一个整除，故不可约.模$5$的二次、三次因式均无根，故都不可约.因此群传递，含五轮换及对换，故为$S_6$.
+\end{proof}
+
+\section{诺特方程与循环扩张}
+设$K/F$为$n$次伽罗瓦扩张，$G=\operatorname{Gal}(K/F)$，记$\alpha^\sigma=\sigma(\alpha)$.由迹和范数的共轭元表示，有
+\[
+ T_F^K(\alpha)=\sum\limits_{\sigma\in G}\alpha^\sigma,\qquad
+ N_F^K(\alpha)=\prod\limits_{\sigma\in G}\alpha^\sigma.
+\]
+
+\begin{definition}
+若映射$\eta:G\to K^*$满足\textbf{诺特方程}
+\[
+ \eta(\sigma\tau)=\eta(\sigma)\eta(\tau)^\sigma,\qquad \sigma,\tau\in G,
+\]
+则称$\eta$为$G$到乘法群$K^*$的一个\textbf{叉同态}.
+\end{definition}
+
+\begin{lemma}
+\begin{enumerate}
+\item 叉同态$\eta$是群同态当且仅当它的值全在$F^*$中.
+\item 全体叉同态关于函数的逐点乘法作成交换群$Z$.
+\item 对$\alpha\in K^*$，令$\eta_\alpha(\sigma)=\alpha^\sigma/\alpha$，简记为$\alpha^{\sigma-1}$.则$B=\{\eta_\alpha:\alpha\in K^*\}$为$Z$的子群，且$B\cong K^*/F^*$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item 比较诺特方程和同态条件，消去$\eta(\sigma)$后，所得条件为$\eta(\tau)^\sigma=\eta(\tau)$对一切$\sigma,\tau$成立，即$\eta(\tau)\in\operatorname{Inv}(G)=F$.
+\item 对$\xi,\eta\in Z$，
+\[
+ (\xi\eta)(\sigma\tau)
+ =\xi(\sigma)\eta(\sigma)(\xi(\tau)\eta(\tau))^\sigma.
+\]
+故乘积仍为叉同态.将诺特方程两边取逆，知$\eta^{-1}$也是叉同态，常值$1$为单位元，交换性由$K^*$的交换性得到.
+\item 因$\alpha^{\sigma\tau}=\sigma(\tau(\alpha))$，
+\[
+ \frac{\alpha^{\sigma\tau}}{\alpha}
+ =\frac{\alpha^\sigma}{\alpha}\left(\frac{\alpha^\tau}{\alpha}\right)^\sigma.
+\]
+故$\eta_\alpha\in Z$.又$\eta_{\alpha\beta}=\eta_\alpha\eta_\beta$，故$\alpha\mapsto\eta_\alpha$为$K^*$到$B$的满同态.其核为全体非零不动元$F^*$，故得同构.
+\end{enumerate}
+\end{proof}
+
+\begin{definition}
+称商群$Z/B$为$G$对乘法群$K^*$的\textbf{第一个上同调群}，记为$H^1(G,K^*)$.
+\end{definition}
+
+\begin{theorem}\label{p2:noether-mult}
+若$\eta:G\to K^*$满足诺特方程，则存在$\gamma\in K^*$使
+\[
+ \eta(\sigma)=\gamma^{\sigma-1}\qquad(\sigma\in G).
+\]
+因而$B=Z,\ H^1(G,K^*)=1$.
+\end{theorem}
+\begin{proof}
+由引理\ref{p2:indep-emb}，$G$中各自同构在$K$上线性无关，故$\sum\limits_{\tau\in G}\eta(\tau)\tau$不是零映射.取$\alpha\in K$使
+\[
+ \beta=\sum\limits_{\tau\in G}\eta(\tau)\tau(\alpha)\ne0.
+\]
+对任意$\sigma\in G$，由诺特方程，
+\begin{align*}
+ \beta^\sigma
+ &=\sum\limits_{\tau\in G}\eta(\tau)^\sigma\sigma\tau(\alpha)\\
+ &=\eta(\sigma)^{-1}\sum\limits_{\tau\in G}\eta(\sigma\tau)\sigma\tau(\alpha)\\
+ &=\eta(\sigma)^{-1}\sum\limits_{\rho\in G}\eta(\rho)\rho(\alpha)
+ =\eta(\sigma)^{-1}\beta.
+\end{align*}
+最后一步因$\tau\mapsto\sigma\tau$为$G$的置换.故$\eta(\sigma)=\beta/\beta^\sigma$，取$\gamma=\beta^{-1}$即得.
+\end{proof}
+
+\begin{theorem}\label{p2:hilbert90}
+（希尔伯特定理90）设$K/F$为$n$次循环扩张，$G=\langle\sigma\rangle$.对$\alpha\in K^*$，
+\[
+ N_F^K(\alpha)=1\iff\exists\,\beta\in K^*,\quad
+ \alpha=\beta^{1-\sigma}=\frac{\beta}{\beta^\sigma}.
+\]
+\end{theorem}
+\begin{proof}
+若$\alpha=\beta/\beta^\sigma$，则
+\[
+ N_F^K(\alpha)=\prod\limits_{j=0}^{n-1}
+ \frac{\sigma^j(\beta)}{\sigma^{j+1}(\beta)}
+ =\frac{\beta}{\sigma^n(\beta)}=1.
+\]
+反之，设$N_F^K(\alpha)=1$.令$\eta(1)=1$，并规定
+\[
+ \eta(\sigma^i)=\alpha\alpha^\sigma\cdots\alpha^{\sigma^{i-1}}\quad(i\geqslant1).
+\]
+多乘连续$n$项正好乘以范数$1$，故定义只与$i$模$n$的剩余有关.又
+\[
+ \eta(\sigma^i)\eta(\sigma^j)^{\sigma^i}
+ =\prod\limits_{k=0}^{i-1}\sigma^k(\alpha)
+  \prod\limits_{k=i}^{i+j-1}\sigma^k(\alpha)=\eta(\sigma^{i+j}).
+\]
+由定理\ref{p2:noether-mult}，有$\beta\in K^*$使$\eta(\sigma)=\beta^{1-\sigma}$，而$\eta(\sigma)=\alpha$.
+\end{proof}
+
+\begin{lemma}\label{p2:character-root}
+若$\eta(\sigma)=\alpha^{\sigma-1}$为同态，且$\eta$在$Z$中的阶为$m$，则$[F(\alpha):F]=m$，$\alpha^m\in F^*$.
+\end{lemma}
+\begin{proof}
+$\eta(G)$为$F^*$的有限子群，故为循环群.使每个$\eta(\sigma)$的$m$次方为$1$的最小正整数就是这个循环群的阶.设$\eta(G)=\langle\zeta\rangle$，则$\alpha^\sigma=\eta(\sigma)\alpha$遍历
+\[
+ \alpha,\zeta\alpha,\ldots,\zeta^{m-1}\alpha.
+\]
+由引理\ref{p2:gal-roots}，$\alpha$的次数为$m$.又$(\alpha^m)^\sigma=\eta(\sigma)^m\alpha^m=\alpha^m$，故$\alpha^m\in F^*$.
+\end{proof}
+
+\begin{theorem}
+若$F$含本原$n$次单位根$\zeta$，则每个$n$次循环扩张$K/F$都是单根式扩张.
+\end{theorem}
+\begin{proof}
+取$\operatorname{Gal}(K/F)=\langle\sigma\rangle$，令$\eta(\sigma^i)=\zeta^i$.这是到$F^*$的同态，故为叉同态.由定理\ref{p2:noether-mult}，存在$\alpha\in K^*$使$\eta(\sigma^i)=\alpha^{\sigma^i-1}$.因$\eta$的阶为$n$，由引理\ref{p2:character-root}，$[F(\alpha):F]=n$且$\alpha^n\in F^*$，故$K=F(\alpha)$.
+\end{proof}
+
+\begin{definition}
+若$\eta:G\to K^+$满足\textbf{加法形式的诺特方程}
+\[
+ \eta(\sigma\tau)=\eta(\sigma)+\eta(\tau)^\sigma,
+\]
+称$\eta$为到加法群$K^+$的\textbf{叉同态}.全体这样的映射关于逐点加法所成的群仍记为$Z$.记
+\[
+ \eta_\alpha(\sigma)=\sigma(\alpha)-\alpha,\qquad
+ B=\{\eta_\alpha:\alpha\in K\},\qquad H^1(G,K^+)=Z/B.
+\]
+称$H^1(G,K^+)$为$G$对加法群$K^+$的\textbf{第一个上同调群}.
+\end{definition}
+\begin{proof}[验证]
+两个方程相减，知两个叉同态的差仍为叉同态.又
+\[
+ \sigma\tau(\alpha)-\alpha
+ =\sigma(\alpha)-\alpha+\sigma(\tau(\alpha)-\alpha),
+\]
+故$\eta_\alpha\in Z$.因$\eta_{\alpha+\beta}=\eta_\alpha+\eta_\beta$，且$\eta_\alpha=0$当且仅当$\alpha\in F$，故$B\cong K^+/F^+$.比较加法同态条件，知叉同态为同态当且仅当其值全在$F$内.
+\end{proof}
+
+\begin{theorem}\label{p2:noether-add}
+若$\eta:G\to K^+$满足加法形式的诺特方程，则存在$\beta\in K$使$\eta(\sigma)=(1-\sigma)(\beta)$.故$H^1(G,K^+)=0$.
+\end{theorem}
+\begin{proof}
+因$K/F$有限可分，由定理\ref{p2:trace-separability}可取$\gamma\in K$使$T(\gamma)=T_F^K(\gamma)\ne0$.令
+\[
+ \beta=T(\gamma)^{-1}\sum\limits_{\tau\in G}\eta(\tau)\tau(\gamma).
+\]
+因$T(\gamma)\in F$，对$\sigma\in G$有
+\begin{align*}
+ \beta^\sigma
+ &=T(\gamma)^{-1}\sum\limits_{\tau\in G}
+       \bigl(\eta(\sigma\tau)-\eta(\sigma)\bigr)\sigma\tau(\gamma)\\
+ &=T(\gamma)^{-1}\sum\limits_{\rho\in G}\eta(\rho)\rho(\gamma)
+   -\eta(\sigma)T(\gamma)^{-1}\sum\limits_{\rho\in G}\rho(\gamma)\\
+ &=\beta-\eta(\sigma).
+\end{align*}
+故$\eta(\sigma)=\beta-\beta^\sigma=\eta_{-\beta}(\sigma)$，即$Z=B$.
+\end{proof}
+
+\begin{theorem}\label{p2:trace-zero}
+设$K/F$为$n$次循环扩张，$G=\langle\sigma\rangle$.对$\alpha\in K$，$T_F^K(\alpha)=0$当且仅当存在$\beta\in K$使$\alpha=(1-\sigma)(\beta)$.
+\end{theorem}
+\begin{proof}
+若$\alpha=\beta-\sigma(\beta)$，则各共轭元相加得$\beta-\sigma^n(\beta)=0$.反之，若$T_F^K(\alpha)=0$，令
+\[
+ \eta(1)=0,\qquad\eta(\sigma^i)=\sum\limits_{k=0}^{i-1}\sigma^k(\alpha).
+\]
+连续$n$项之和为零，故定义与指数代表元的选取无关.将前$i$项与接下来的$j$项相加，得
+\[
+ \eta(\sigma^i)+\sigma^i(\eta(\sigma^j))=\eta(\sigma^{i+j}).
+\]
+由定理\ref{p2:noether-add}，$\alpha=\eta(\sigma)=(1-\sigma)(\beta)$.
+\end{proof}
+
+\begin{theorem}\label{p2:artin-schreier}
+设$\chi(F)=p>0$，则每个$p$次循环扩张$K/F$都有一个本原元素$\beta$，其极小多项式为$x^p-x-a$，$a\in F$.
+\end{theorem}
+\begin{proof}
+令$\operatorname{Gal}(K/F)=\langle\sigma\rangle$.因$T_F^K(1)=p=0$，由定理\ref{p2:trace-zero}，存在$\beta$使$\sigma(\beta)=\beta-1$.故$\sigma^i(\beta)=\beta-i$有$p$个不同的值，因而$[F(\beta):F]=p$，$K=F(\beta)$.
+
+令$a=\beta^p-\beta$，则
+\[
+ \sigma(a)=(\beta-1)^p-(\beta-1)=\beta^p-\beta=a.
+\]
+故$a\in F$，而$x^p-x-a$以$\beta$为根且次数为$p$，故为其极小多项式.
+\end{proof}
+
+\section{库默尔理论}
+\begin{definition}
+有限阿贝尔群$G$中各元素的阶的最小公倍数称为$G$的\textbf{指数}.设$F$含$m$个不同的$m$次单位根.若有限阿贝尔扩张$K/F$的伽罗瓦群的指数整除$m$，则称$K/F$为\textbf{库默尔$m$扩张}.
+\end{definition}
+
+\begin{definition}
+称同态$\chi:G\to F^*$为$G$的一个\textbf{特征标}.恒取值$1$的特征标称为\textbf{主特征标}.在运算
+\[
+ (\chi_1\chi_2)(\sigma)=\chi_1(\sigma)\chi_2(\sigma)
+\]
+下，全体特征标作成一个交换群，称为$G$的\textbf{特征标群}，记为$\widehat G$.
+\end{definition}
+
+\begin{lemma}\label{p2:dual-separate}
+若$G$为有限阿贝尔群，其指数整除$m$，且$F$含$m$个不同的$m$次单位根，则
+\[
+ \widehat G\cong G,\qquad
+ \bigcap\limits_{\chi\in\widehat G}\ker\chi=\{1\}.
+\]
+\end{lemma}
+\begin{proof}
+将$G$写成循环群的直积$\langle\sigma_1\rangle\times\cdots\times\langle\sigma_r\rangle$，设$\sigma_i$的阶为$m_i$.因$m_i\mid m$，可在$F$中取本原$m_i$次单位根$\zeta_i$.对$\sigma=\sigma_1^{\nu_1}\cdots\sigma_r^{\nu_r}$，令
+\[
+ \chi_i(\sigma)=\zeta_i^{\nu_i}.
+\]
+由指数模$m_i$相加知$\chi_i$为特征标，其阶为$m_i$.若$\prod\limits_i\chi_i^{k_i}=1$，对$\sigma_j$取值即得$\zeta_j^{k_j}=1$，故$m_j\mid k_j$，各因子都为主特征标.
+
+任取$\chi\in\widehat G$，因$\chi(\sigma_i)^{m_i}=1$，可设$\chi(\sigma_i)=\zeta_i^{k_i}$.于是
+\[
+ \chi(\sigma)=\prod\limits_i\zeta_i^{k_i\nu_i}
+ =\left(\prod\limits_i\chi_i^{k_i}\right)(\sigma).
+\]
+故$\widehat G$为各$\langle\chi_i\rangle$的直积，与$G$同构.若$\sigma$属于所有特征标的核，则各$\zeta_i^{\nu_i}=1$，即各$m_i\mid\nu_i$，故$\sigma=1$.
+\end{proof}
+
+\begin{lemma}
+映射$\sigma\mapsto\widehat\sigma$给出$G$到$\widehat{\widehat G}$的标准同构，其中$\widehat\sigma(\chi)=\chi(\sigma)$.
+\end{lemma}
+\begin{proof}
+由$(\chi_1\chi_2)(\sigma)=\chi_1(\sigma)\chi_2(\sigma)$知$\widehat\sigma$为特征标.由$\chi(\sigma\tau)=\chi(\sigma)\chi(\tau)$知$\widehat{\sigma\tau}=\widehat\sigma\widehat\tau$.此同态的核为所有$\ker\chi$的交，故为单射.由上引理两群同阶，因而为同构.
+\end{proof}
+
+\begin{corollary}\label{p2:dual-full}
+若$\widehat H\subseteq\widehat G$为子群，且$\bigcap\limits_{\chi\in\widehat H}\ker\chi=\{1\}$，则$\widehat H=\widehat G$.
+\end{corollary}
+\begin{proof}
+若$\widehat\sigma,\widehat\tau$限制到$\widehat H$后相同，则$\sigma\tau^{-1}$属于上述交，故$\sigma=\tau$.因此$\widehat H$至少有$|G|$个不同的特征标，故$|\widehat H|\geqslant|G|=|\widehat G|$.
+\end{proof}
+
+设$K/F$为库默尔$m$扩张，$G=\operatorname{Gal}(K/F)$.每个特征标也是叉同态，由定理\ref{p2:noether-mult}，存在$\theta_\chi\in K^*$使
+\[
+ \chi(\sigma)=\theta_\chi^{\sigma-1}.
+\]
+因$\chi^m=1$，$\theta_\chi^m$在$G$下不变.令
+\[
+ M_K=\{\theta\in K^*:\theta^m\in F^*\},\quad
+ N_K=M_K^m,\qquad F^{*m}=\{a^m:a\in F^*\}.
+\]
+
+\begin{lemma}
+\begin{enumerate}
+\item $M_K/F^*\cong\widehat G$，同构由$\theta\mapsto\chi_\theta$诱导，其中$\chi_\theta(\sigma)=\theta^\sigma/\theta$.
+\item 若$\chi_1,\ldots,\chi_r$生成$\widehat G$，则$\theta_{\chi_1},\ldots,\theta_{\chi_r}$与$F^*$生成$M_K$.
+\item $M_K/F^*\cong N_K/F^{*m}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item 若$\theta\in M_K$，则$(\theta^\sigma/\theta)^m=1$.因所有$m$次单位根都在$F$中，故此叉同态为特征标.由上述诺特方程的解知映射为满同态，其核恰为$F^*$.
+\item 若$\chi_\theta=\prod\limits_i\chi_i^{k_i}$，则$\theta/\prod\limits_i\theta_{\chi_i}^{k_i}$在此同态的核中，故属于$F^*$.
+\item $\theta\mapsto\theta^m$满射到$N_K$.若$\theta^m=a^m$，$a\in F^*$，则$\theta/a$为$m$次单位根，故$\theta\in F^*$.因此$F^{*m}$的原像恰为$F^*$，由同态基本定理得结论.
+\end{enumerate}
+\end{proof}
+
+以$N^{1/m}$表示所有$x^m-a$（$a\in N$）的根的全体.
+\begin{theorem}
+设$K/F$为库默尔$m$扩张，$\chi_1,\ldots,\chi_r$生成$\widehat G$，则
+\[
+ K=F(M_K)=F(N_K^{1/m})=F(\theta_{\chi_1},\ldots,\theta_{\chi_r}),
+ \qquad\widehat G\cong N_K/F^{*m}.
+\]
+\end{theorem}
+\begin{proof}
+若$\sigma$固定各$\theta_{\chi_i}$，则$\chi_i(\sigma)=1$，故每个特征标在$\sigma$上都取值$1$.由引理\ref{p2:dual-separate}知$\sigma=1$，由伽罗瓦对应，各$\theta_{\chi_i}$生成$K$.又同一元素的各$m$次方根只相差一个属于$F$的单位根，故$N_K^{1/m}=M_K$.最后的同构由上引理即得.
+\end{proof}
+
+\begin{theorem}
+设$F$含$m$个不同的$m$次单位根，$F^{*m}\subseteq N\subseteq F^*$，$N$为乘法子群且$[N:F^{*m}]$有限.则$K=F(N^{1/m})$为有限库默尔$m$扩张，且$M_K=N^{1/m}$.
+\end{theorem}
+\begin{proof}
+取$N$模$F^{*m}$的陪集代表元$a_1,\ldots,a_s$.若$a=a_ib^m$，则$b\sqrt[m]{a_i}$为$a$的一个$m$次方根，其余根只相差单位根.故
+\[
+ K=F(\sqrt[m]{a_1},\ldots,\sqrt[m]{a_s}),\qquad [K:F]\leqslant m^s.
+\]
+各$x^m-a_i$可分且在$K$中分裂，故$K/F$为伽罗瓦扩张.取本原$m$次单位根$\zeta$，对每个所添的根$\theta$，若$\sigma(\theta)=\zeta^r\theta,\ \tau(\theta)=\zeta^s\theta$，则
+\[
+ \sigma\tau(\theta)=\zeta^{r+s}\theta=\tau\sigma(\theta),\qquad
+ \sigma^m(\theta)=\zeta^{rm}\theta=\theta.
+\]
+故$G$交换且指数整除$m$.
+
+令$M=N^{1/m}\subseteq M_K$.映射$\theta\mapsto\chi_\theta$在$M$上的像记为$\widehat H$.若$\sigma$属于$\widehat H$中所有特征标的核，则$\sigma$固定$M$，从而固定$K=F(M)$，故$\sigma=1$.由推论\ref{p2:dual-full}，$\widehat H=\widehat G$.于是每个$\theta\in M_K$都与某个$\theta'\in M$给出同一特征标，故$\theta/\theta'\in F^*\subseteq M$，即$M_K=M$.
+\end{proof}
+
+\noindent\textbf{说明：}若$\bar a_i$是$N/F^{*m}$的一组独立生成元，阶为$m_i$，写$m=m_iq_i$，则$a_i^{m_i}=b_i^m$，故$a_i/b_i^{q_i}$为$m_i$次单位根.写$a_i=(\zeta^{\nu_i}b_i)^{q_i}$，有
+\[
+ x^m-a_i=\prod\limits_{j=0}^{q_i-1}
+ (x^{m_i}-\zeta^{m_i j+\nu_i}b_i).
+\]
+所以选定的$\sqrt[m]{a_i}$是某个$x^{m_i}-c_i$的根，因而可将$K$写为$F(\sqrt[m_1]{c_1},\ldots,\sqrt[m_r]{c_r})$.
+
+\medskip
+设$\chi(F)=p>0$，$K/F$为$p^n$次阿贝尔扩张，$G=\operatorname{Gal}(K/F)$为初等$p$群，即每个非单位元的阶都是$p$.这时称同态$\chi:G\to\mathbf F_p^+$为$G$的\textbf{加法特征标}，全体加法特征标关于逐点加法作成群$\widehat G$.
+
+将$G$看成$\mathbf F_p$上的向量空间，取一组基，则各坐标函数构成$\widehat G$的一组基.故$\widehat G\cong G$，且非单位元至少有一个坐标非零.因此各特征标的核之交为$\{1\}$，推论\ref{p2:dual-full}中限制特征标并比较阶的证明仍适用.
+
+由定理\ref{p2:noether-add}，对每个$\chi$存在$\theta_\chi\in K$使
+\[
+ \chi(\sigma)=\sigma(\theta_\chi)-\theta_\chi.
+\]
+两解之差在$G$下不动，而添加$F$的元素不改变等式，故全部解为$\theta_\chi+F$.记
+\[
+ \mathcal P(\theta)=\theta^p-\theta,\quad
+ M_K=\{\theta\in K:\mathcal P(\theta)\in F\},\quad N_K=\mathcal P(M_K).
+\]
+以$\mathcal P^{-1}(N)$表示各$x^p-x-a$（$a\in N$）的全部根.
+
+\begin{lemma}
+令$\chi_\theta(\sigma)=\sigma(\theta)-\theta$.则$\chi_\theta$为加法特征标当且仅当$\theta\in M_K$，并且
+\[
+ \widehat G\cong M_K/F^+\cong N_K/\mathcal P(F^+).
+\]
+\end{lemma}
+\begin{proof}
+因$\chi_\theta(\sigma)^p-\chi_\theta(\sigma)=\sigma(\mathcal P(\theta))-\mathcal P(\theta)$，故所有$\chi_\theta(\sigma)$属于$\mathbf F_p$当且仅当$\mathcal P(\theta)$在$G$下不动.此时加法诺特方程即为同态条件.
+
+由上述解的表示，$\theta\mapsto\chi_\theta$为满同态，核为$F^+$.又$\mathcal P$为加法同态，若$\mathcal P(\theta)=\mathcal P(a)$，$a\in F$，则$(\theta-a)^p=\theta-a$，故$\theta-a\in\mathbf F_p$，从而$\theta\in F$.这说明$\mathcal P(F^+)$在$M_K$中的原像为$F^+$，故得第二个同构.
+\end{proof}
+
+\begin{theorem}
+若$\chi_1,\ldots,\chi_r$生成$\widehat G$，则
+\[
+ K=F(M_K)=F(\mathcal P^{-1}(N_K))=F(\theta_{\chi_1},\ldots,\theta_{\chi_r}),
+ \qquad\widehat G\cong N_K/\mathcal P(F^+).
+\]
+\end{theorem}
+\begin{proof}
+若$\sigma$固定各$\theta_{\chi_i}$，则$\chi_i(\sigma)=0$，故每个$\chi=\sum\limits_i e_i\chi_i$都满足$\chi(\sigma)=0$.于是$\sigma=1$，由伽罗瓦对应，各$\theta_{\chi_i}$生成$K$.因$\mathcal P(\theta)=a$的全部解为$\theta+\mathbf F_p$，故$\mathcal P^{-1}(N_K)=M_K$.同构由上引理得到.
+\end{proof}
+
+\begin{theorem}
+设$N$为$F^+$的子群，包含$\mathcal P(F^+)$，且$[N:\mathcal P(F^+)]$有限.令$K=F(\mathcal P^{-1}(N))$，则
+\begin{enumerate}
+\item $K/F$为有限阿贝尔扩张，其伽罗瓦群为初等$p$群；
+\item $\mathcal P^{-1}(N)=M_K$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item 选$a_1,\ldots,a_r$使其陪集生成$N/\mathcal P(F^+)$，取$\mathcal P(\theta_i)=a_i$.任意$a\in N$可写为
+\[
+ a=\sum\limits_i k_ia_i+\mathcal P(c),\qquad k_i\in\mathbf F_p,\ c\in F.
+\]
+因$k_i^p=k_i$，有
+\[
+ \mathcal P\left(\sum\limits_i k_i\theta_i+c\right)
+ =\sum\limits_i k_i\mathcal P(\theta_i)+\mathcal P(c)=a.
+\]
+故$F(\theta_1,\ldots,\theta_r)$含$x^p-x-a$的一根，也含它的全部根，因而等于$K$.各多项式的导数为$-1$，故$K/F$有限可分且正规.
+
+对所添的每一个根$\theta$，设$\sigma(\theta)=\theta+j,\ \tau(\theta)=\theta+k$，其中$j,k\in\mathbf F_p$.于是
+\[
+ \sigma\tau(\theta)=\theta+j+k=\tau\sigma(\theta),\qquad
+ \sigma^p(\theta)=\theta+pj=\theta.
+\]
+故$G$交换，每个非单位元的阶均为$p$，从而$[K:F]=|G|$为$p$的方幂.
+\item 令$M=\mathcal P^{-1}(N)$.因$F^+\subseteq M\subseteq M_K$，映射$\theta\mapsto\chi_\theta$在$M$上的核为$F^+$.若$\sigma$使所有$\theta\in M$都满足$\chi_\theta(\sigma)=0$，则$\sigma$固定$F(M)=K$，故$\sigma=1$.
+
+由特征标群的推论，$M$的像为整个$\widehat G$.任给$\theta\in M_K$，可取$\theta'\in M$使$\chi_\theta=\chi_{\theta'}$，于是$\theta-\theta'\in F^+\subseteq M$，故$M_K=M$.
+\end{enumerate}
+\end{proof}
