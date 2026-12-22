@@ -1,62 +1,151 @@
 \subsection*{16.4 Fourier 变换与 Fourier 积分（全部）}
 \problem{16.4.1}{374}{求 Fourier 变换：(1) $f=A$ 在 $0<x<\delta$，其他为0；(2) $f=\e^{-a|x|},a>0$；(3) $f=\e^{-ax^2},a>0$；(4) $f=\e^{-2x}$ 在 $x\ge0$，其他为0；(5) $f=A\cos\omega_0x$ 在 $|x|\le\delta$，其他为0，$\delta=\pi/\omega_0$。}
-采用教材约定 $\widehat f(\omega)=\displaystyle\int_\R f(x)\e^{-i\omega x}\dd x$，逆变换系数为 $1/(2\pi)$。
+{\small\noindent《课后习题答案解析》第238--239页。}\par
+取 $\displaystyle \widehat f(\omega)=\int_{-\infty}^\infty f(x)\e^{-i\omega x}\dd x$。
 \begin{enumerate}
-\item 直接积分得 $\widehat f=A(1-\e^{-i\omega\delta})/(i\omega)$，$\omega=0$ 时连续补值 $A\delta$。
-\item 在负、正半轴分别积分，得 $\widehat f=1/(a-i\omega)+1/(a+i\omega)=2a/(a^2+\omega^2)$。
-\item 令 $J(\omega)=\widehat f(\omega)$。导数被可积函数 $|x|\e^{-ax^2}$ 控制，故可以依笔记的含参积分求导法在积分号下求导。利用 $(\e^{-ax^2})'=-2ax\e^{-ax^2}$ 及分部积分，
+\item 只在脉冲区间积分。当 $\omega\ne0$ 时，
 \[
-J'(\omega)=\frac{i}{2a}\int_\R(\e^{-ax^2})'\e^{-i\omega x}\dd x
-=-\frac{\omega}{2a}J(\omega),
+ \widehat f(\omega)=A\int_0^\delta\e^{-i\omega x}\dd x
+ =A\left[\frac{\e^{-i\omega x}}{-i\omega}\right]_0^\delta
+ =\frac A{i\omega}(1-\e^{-i\omega\delta}).
 \]
-边界项由 $\e^{-ax^2}\to0$ 消失。再由 Gauss 积分 $J(0)=\sqrt{\pi/a}$ 解此方程，得
-$\widehat f(\omega)=\sqrt{\pi/a}\,\e^{-\omega^2/(4a)}$。
-\item $\widehat f=\displaystyle\int_0^\infty\e^{-(2+i\omega)x}\dd x=1/(2+i\omega)$。
-\item 要使 $\delta>0$，教材此写法要求 $\omega_0>0$；若允许负频率，应改为 $\delta=\pi/|\omega_0|$。用余弦的复指数分解，
-\[\widehat f(\omega)=A\left[\frac{\sin((\omega-\omega_0)\delta)}{\omega-\omega_0}+\frac{\sin((\omega+\omega_0)\delta)}{\omega+\omega_0}\right].\]
-各零分母项按连续极限取 $\delta$。
+$\omega=0$ 时直接得 $A\delta$。
+\item 按 $|x|$ 的符号分开。因 $a>0$，两端指数项均趋于零，故
+\begin{align*}
+ \widehat f(\omega)&=\int_0^\infty\e^{-(a+i\omega)x}\dd x
+ +\int_{-\infty}^0\e^{(a-i\omega)x}\dd x\\
+ &=\frac1{a+i\omega}+\frac1{a-i\omega}=\frac{2a}{a^2+\omega^2}.
+\end{align*}
+\item 虚部为奇函数且绝对可积，积分为零。实部取 $t=\sqrt a\,x$，再用教材例15.2.8（推导见15.2.15）得
+\begin{align*}
+ \widehat f(\omega)&=\int_{-\infty}^\infty\e^{-ax^2}\cos\omega x\dd x\\
+ &=\frac2{\sqrt a}\int_0^\infty\e^{-t^2}\cos\left(2\frac{\omega}{2\sqrt a}t\right)\dd t
+ =\sqrt{\frac\pi a}\e^{-\omega^2/(4a)}.
+\end{align*}
+\item 负半轴上函数为零，故
+\[
+ \widehat f(\omega)=\int_0^\infty\e^{-(2+i\omega)x}\dd x
+ =\left[-\frac{\e^{-(2+i\omega)x}}{2+i\omega}\right]_0^\infty=\frac1{2+i\omega}.
+\]
+\item 按 $\delta>0$ 取 $\omega_0>0$。虚部在对称区间积分为零。将实部积化和差，
+\begin{align*}
+ \widehat f(\omega)&=A\int_{-\delta}^\delta\cos(\omega_0x)\cos(\omega x)\dd x\\
+ &=\frac A2\int_{-\delta}^\delta[\cos((\omega_0-\omega)x)+\cos((\omega_0+\omega)x)]\dd x\\
+ &=A\left[\frac{\sin((\omega-\omega_0)\delta)}{\omega-\omega_0}
+ +\frac{\sin((\omega+\omega_0)\delta)}{\omega+\omega_0}\right].
+\end{align*}
+当 $\omega=\pm\omega_0$ 时，零分母对应项的极限为 $\delta$，另一项含 $\sin(2\pi)=0$，故结果为 $A\delta$。若允许负频率，正半宽应写成 $\pi/|\omega_0|$。
 \end{enumerate}
 \problem{16.4.2}{374}{求 $f(x)=\e^{-ax}$（$x\ge0,a>0$）的正弦与余弦变换。}
-按教材定义 $F_s(\omega)=\displaystyle\int_0^\infty f(x)\sin\omega x\dd x$、$F_c(\omega)=\displaystyle\int_0^\infty f(x)\cos\omega x\dd x$，对 $\e^{-(a-i\omega)x}$ 积分后分别取虚部、实部，得到
-\[F_s(\omega)=\frac\omega{a^2+\omega^2},\qquad F_c(\omega)=\frac a{a^2+\omega^2}.\]
-本教材这两个变换前不带 $\sqrt{2/\pi}$ 或2，须与逆变换的 $2/\pi$ 配套。
+{\small\noindent《课后习题答案解析》第239页。}\par
+先求正弦变换。由于 $a>0$，原函数在无穷端的值为零，
+\begin{align*}
+ F_s(\omega)&=\int_0^\infty\e^{-ax}\sin\omega x\dd x\\
+ &=\left[\frac{\e^{-ax}(-a\sin\omega x-\omega\cos\omega x)}{a^2+\omega^2}\right]_0^\infty
+ =\frac{\omega}{a^2+\omega^2}.
+\end{align*}
+再求余弦变换，
+\begin{align*}
+ F_c(\omega)&=\int_0^\infty\e^{-ax}\cos\omega x\dd x\\
+ &=\left[\frac{\e^{-ax}(-a\cos\omega x+\omega\sin\omega x)}{a^2+\omega^2}\right]_0^\infty
+ =\frac{a}{a^2+\omega^2}.
+\end{align*}
 \problem{16.4.3}{375}{设 $f_1(x)=\e^{-x}$（$x\ge0$），负半轴为0；$f_2(x)=\sin x$ 在 $[0,\pi/2]$，其他为0，求卷积 $f_1*f_2$。}
-卷积定义为 $\displaystyle\int_\R f_1(x-t)f_2(t)\dd t$。两因子同时非零要求 $0\le t\le\pi/2$ 且 $t\le x$。所以 $x\le0$ 时结果0；$x>0$ 时令 $m=\min(x,\pi/2)$，
-\[(f_1*f_2)(x)=\e^{-x}\int_0^m\e^t\sin t\dd t
-=\frac{\e^{-x}}2[\e^m(\sin m-\cos m)+1].\]
-即在 $0<x\le\pi/2$ 为 $(\sin x-\cos x+\e^{-x})/2$，在 $x\ge\pi/2$ 为 $(\e^{\pi/2}+1)\e^{-x}/2$。两段在拼接点一致。
+{\small\noindent《课后习题答案解析》第239页。}\par
+由卷积的交换律，取正弦所在区间为积分区间，
+\[
+ F(x)=(f_2*f_1)(x)=\int_0^{\pi/2}\sin t\,f_1(x-t)\dd t .
+\]
+当 $x\le0$ 时，除可能的端点外 $x-t<0$，故积分为零。
 
+当 $x>\pi/2$ 时，整个区间上 $x-t>0$，故
+\[
+ F(x)=\e^{-x}\int_0^{\pi/2}\e^t\sin t\dd t
+ =\frac{\e^{-x}}2[\e^t(\sin t-\cos t)]_0^{\pi/2}
+ =\frac{\e^{-x}}2(1+\e^{\pi/2}).
+\]
+当 $0<x\le\pi/2$ 时，只有 $0\le t\le x$ 有贡献，将上限改为 $x$ 得
+\[
+ F(x)=\frac{\e^{-x}}2[\e^t(\sin t-\cos t)]_0^x
+ =\frac12(\sin x-\cos x+\e^{-x}).
+\]
+综上，
+\[
+ (f_1*f_2)(x)=
+ \begin{cases}
+ 0,&x\le0,\\
+ (\sin x-\cos x+\e^{-x})/2,&0<x\le\pi/2,\\
+ \e^{-x}(1+\e^{\pi/2})/2,&x>\pi/2.
+ \end{cases}
+\]
 \subsection*{16.5 快速 Fourier 变换（全部）}
 \problem{16.5.1}{380}{说明离散 Fourier 变换 $X(j)=\sum_{n=0}^{N-1}x(n)\e^{-2\pi i nj/N}$ 是 Fourier 变换离散近似形式的推广。}
-在 $[t_0,t_0+N\Delta t]$ 采样 $x(n)=f(t_0+n\Delta t)$。对截断 Fourier 积分作矩形和，在频率 $\omega_j=2\pi j/(N\Delta t)$ 上得到
-\[\widehat f(\omega_j)\approx\Delta t\,\e^{-i\omega_jt_0}\sum_{n=0}^{N-1}x(n)\e^{-2\pi i nj/N}
-=\Delta t\,\e^{-i\omega_jt_0}X(j).\]
-去掉采样间隔和起点相位后的有限和，就是 DFT。作为有限维变换，它可独立于积分近似精确定义；近似误差取决于时间截断、采样间隔和函数正则性。
+{\small\noindent《课后习题答案解析》第240页。}\par
+取采样间距 $\Delta x>0$。先把 Fourier 积分按等距分点写成矩形和的近似形式，
+\[
+ \widehat f(\omega)=\int_{-\infty}^\infty f(x)\e^{-i\omega x}\dd x
+ \approx\sum_{m=-\infty}^\infty f(m\Delta x)\e^{-2\pi i m\omega\Delta x/(2\pi)}\Delta x .
+\]
+可先在有限区间取和，再在尾部可忽略时放宽截断。取频率 $\omega_j=2\pi j/(N\Delta x)$，令 $W=\e^{-2\pi i/N}$，则 $W^N=1$。把整数唯一写成 $m=kN+n$，$0\le n<N$，则 $W^{mj}=W^{nj}$。若采样和绝对收敛或仅有有限项，按余数分组得
+\[
+ \widehat f(\omega_j)\approx\sum_{n=0}^{N-1}W^{nj}
+ \underbrace{\sum_{k\in\Z}f((kN+n)\Delta x)\Delta x}_{x(n)}
+ =\sum_{n=0}^{N-1}x(n)\e^{-2\pi i nj/N}.
+\]
+把这样的分组和推广到任意 $N$ 个数 $x(n)$，右端就是离散 Fourier 变换。等号只用于离散和的重排。
 \problem{16.5.2}{380}{证明 $N^{-1}\sum_{n=0}^{N-1}\e^{-2\pi i nj/N}\e^{2\pi i nk/N}=\delta_{jk}$，$0\le j,k<N$。}
+{\small\noindent《课后习题答案解析》第240页。}\par
 \begin{proof}
-若 $j=k$，每项为1，归一化后为1。若 $j\ne k$，令 $q=\e^{2\pi i(k-j)/N}$，则 $q\ne1$ 但 $q^N=1$。有限等比和为 $(1-q^N)/(1-q)=0$，故归一化后为0。
+若 $j=k$，每个乘积都为 $1$，平均值为 $1$。
+
+若 $j\ne k$，由 $0<|k-j|<N$ 知 $\xi=\e^{2\pi i(k-j)/N}\ne1$，而 $\xi^N=1$。于是
+\[
+ \frac1N\sum_{n=0}^{N-1}\e^{-2\pi i nj/N}\e^{2\pi i nk/N}
+ =\frac1N\sum_{n=0}^{N-1}\xi^n=\frac{1-\xi^N}{N(1-\xi)}=0.
+\]
+两种情形合起来正是 $\delta_{jk}$。
 \end{proof}
 \problem{16.5.3}{380}{设 $N=pq$，构造只需 $O((p+q)N)$ 运算的 DFT 算法。}
-写 $n=r+ps$（$0\le r<p,0\le s<q$）、$k=t+qu$（$0\le t<q,0\le u<p$），记 $W_m=\e^{-2\pi i/m}$。因 $\e^{-2\pi isu}=1$，可分解为
-\[A_r(t)=\sum_{s=0}^{q-1}x(r+ps)W_q^{st},\qquad
-X(t+qu)=\sum_{r=0}^{p-1}[W_N^{rt}A_r(t)]W_p^{ru}.\]
-先计算 $p$ 个 $q$ 点 DFT，朴素代价 $pq^2=Nq$；乘 $N$ 个旋转因子，再计算 $q$ 个 $p$ 点 DFT，代价 $qp^2=Np$。总计 $O(N(p+q))$，相较直接 $O(N^2)$ 降低。全部原下标由两组分解唯一表示，因此输出没有遗漏。
+{\small\noindent《课后习题答案解析》第240--241页。}\par
+记 $W=\e^{-2\pi i/N}$。按原解对频率和样本分别作带余除法，
+\[
+ j=j_1q+j_0,\quad n=n_1p+n_0,\qquad
+ 0\le j_1,n_0<p,\quad 0\le j_0,n_1<q.
+\]
+因 $W^{n_1pj_1q}=1$，展开指数并先对 $n_1$ 求和，
+\begin{align*}
+ X(j)&=\sum_{n_0=0}^{p-1}\sum_{n_1=0}^{q-1}x(n_1p+n_0)W^{(n_1p+n_0)(j_1q+j_0)}\\
+ &=\sum_{n_0=0}^{p-1}W^{jn_0}
+ \underbrace{\sum_{n_1=0}^{q-1}x(n_1p+n_0)W^{n_1pj_0}}_{Y(n_0,j_0)} .
+\end{align*}
+先对每一对 $(n_0,j_0)$ 存下 $Y$。内和与 $j_1$ 无关，同余的输出可共用。原解计数时还须计入 $n_0$ 的 $p$ 种取值，共有 $pq=N$ 个内和，每个至多 $q-1$ 次乘法。
+
+再对每个 $j$ 取余数 $j_0$，查出相应的 $p$ 个内和并计算外和。因 $n_0=0$ 无需乘法，外层至多 $N(p-1)$ 次乘法。两层加法次数也不超过 $N(q-1)+N(p-1)$，从而总运算量为 $O((p+q)N)$。
 \problem{16.5.4}{380}{对 $N=8$ 具体写出以2为底的 FFT 计算流程。}
-令 $W_8=\e^{-\pi i/4}$，先按二进制位反转顺序排输入：
-\[a^{(0)}=(x_0,x_4,x_2,x_6,x_1,x_5,x_3,x_7).\]
-进行三层蝶形。每个蝶形将 $(A,B)$ 换为 $(A+wB,A-wB)$：
+{\small\noindent《课后习题答案解析》第241页。}\par
+令 $W=\e^{-2\pi i/8}=\e^{-i\pi/4}$。因 $W^4=-1,W^8=1$，将相隔 $4$ 的样本配成一对，
+\[
+ X(j)=\sum_{r=0}^3W^{jr}\bigl[x(r)+(-1)^jx(r+4)\bigr].
+\]
+$j=2k$ 时用和，$j=2k+1$ 时用差并提出 $W^r$。两个长度为 $4$ 的变换都以 $W^2$ 为根。依次计算如下。
 \begin{enumerate}
-\item 第一层配对 $(0,1),(2,3),(4,5),(6,7)$，旋转因子均1。
-\item 第二层配对 $(0,2),(1,3),(4,6),(5,7)$，旋转因子依次为 $1,W_8^2,1,W_8^2$。
-\item 第三层配对 $(0,4),(1,5),(2,6),(3,7)$，旋转因子依次为 $1,W_8,W_8^2,W_8^3$。
+\item 对 $i=0,1,2,3$ 置
+\[
+ x_1(i)=x(i)+x(i+4),\qquad x_1(i+4)=W^i[x(i)-x(i+4)] .
+\]
+\item 在两组内再将相隔 $2$ 的数配对。对 $i=0,1,4,5$ 置
+\[
+ x_2(i)=x_1(i)+x_1(i+2),\qquad x_2(i+2)=W^{2i}[x_1(i)-x_1(i+2)] .
+\]
+第二组的 $i$ 多 $4$，乘子多出的 $W^8$ 等于 $1$。
+\item 最后相邻两项求和与差。前两层先按 $j$ 的最低位、再按次低位分组，故输出顺序为
+\[
+\begin{array}{c|cc}
+ i&x_2(i)+x_2(i+1)&x_2(i)-x_2(i+1)\\\hline
+ 0&X(0)&X(4)\\
+ 2&X(2)&X(6)\\
+ 4&X(1)&X(5)\\
+ 6&X(3)&X(7)
+\end{array}
+\]
 \end{enumerate}
-每层先读取该层输入，再同时产生下一层，不能用已覆盖的值计算同一蝶形另一输出。最终自然顺序结果即 $X_0,\ldots,X_7$。共12个蝶形，每个两次复加法，非平凡乘法可由因子的具体值进一步简化。
-\subsection*{16.5 计算实习题}
-本节“全部”另收入教材独立列出的三道计算实习。实现和实际数值结果保存在本册同目录的 \texttt{fft\_practice.py}、\texttt{fft-results.json}，图见附图。
-\problem{16.5.实习1}{380}{对 $N=32,64,128$ 生成实序列，作 FFT 并绘制原序列、频谱；把小于阈值 $\delta_0$ 的频谱项置0再逆变换，改变阈值比较影响。}
-取可复现序列 $x_k=\sin(2\pi3k/N)+0.4\cos(2\pi7k/N)+0.05\sin(2\pi11k/N)$。采用未归一化正变换 $X_j=\sum x_kW_N^{kj}$ 与归一化逆变换。其非零幅值为 $N/2,0.2N,0.025N$，各出现于正负频率配对位置。选择阈值 $0.02N,0.1N,0.3N$：分别保留全部信号、删去0.05振幅项、再删去0.4振幅项。因此均方根误差理论上分别为0、$0.05/\sqrt2$、$\sqrt{(0.4^2+0.05^2)/2}$。实际浮点误差及各 $N$ 结果由脚本记录。增大阈值会丢失较弱频率成分，逆变换保留的是筛选后的频谱所代表的信号。
-\problem{16.5.实习2}{380}{对 $N=32,64,128$ 生成两个实序列，分别直接计算及用 FFT 计算卷积，并比较时间。}
-取上述 $x_k$ 与 $y_k=\e^{-k/N}$。按有限序列的线性卷积计算，结果长度 $2N-1$；FFT 必须补零到 $M\ge2N-1$（取下一二次幂），然后计算 $\operatorname{IFFT}(\operatorname{FFT}(x)\operatorname{FFT}(y))$，取前 $2N-1$ 项。若只作 $N$ 点变换，所得为循环卷积，不能直接与线性卷积比较。脚本同时核对这两种情况，并记录多次重复后的中位耗时；小规模计时包含函数调用开销，不能仅凭一次运行证明渐近复杂度。理论代价直接法 $O(N^2)$、FFT 法 $O(N\log N)$。
-\problem{16.5.实习3}{380}{用 FFT 计算 $\sum_{n=0}^m(-1)^nx^{2n+1}/(2n+1)!$ 与 $\sum_{n=0}^m(-1)^nx^{2n}/(2n)!$ 的乘积，并与 $\sin(2x)/2$ 的 Taylor 系数比较。}
-把两多项式系数按次数排成数组，补零后用线性卷积即得乘积。实算取 $m=8$，输出长度34；使用64点 FFT 足够避免循环折叠。对次数 $d\le2m+1$，任一贡献项只涉及两个原级数在截断以内的系数，故必须与 $\sin(2x)/2=\sum_{n\ge0}(-1)^n2^{2n}x^{2n+1}/(2n+1)!$ 相符。更高次数可能缺少原无穷乘积的贡献，不能要求仍与 Taylor 系数一致。脚本用直接卷积、FFT卷积和理论系数三方核对，并保存绝对误差。
-\begin{figure}[htbp]\centering\includegraphics[width=0.98\linewidth]{fft-practice.pdf}\caption{计算实习1：128点序列、频谱及不同阈值重建误差。}\end{figure}

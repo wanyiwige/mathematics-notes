@@ -1,96 +1,232 @@
 \section{第十六章：Fourier 级数}
-本章的系数计算、收敛判别和级数性质分别按《分析学笔记》第二部分第六章第 1--3 节处理。Fourier 变换与离散变换沿用题目及教材约定。采用实 Fourier 形式
+Fourier 变换与离散变换沿用题目及教材约定。采用实 Fourier 形式
 \[f(x)\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx),\quad
 a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos(nx)\,\dd x,\quad b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin(nx)\,\dd x.\]
 半区间 $[0,L]$ 的正弦、余弦系数均取 $2/L$ 倍积分，频率为 $n\pi/L$。符号 $\sim$ 表示系数展开；本章分段光滑题的级数在每一点收敛到周期延拓的左右极限平均，而非自动等于题中任意指定的端点值。
 \subsection*{16.1 函数的 Fourier 展开}
 \problem{16.1.1}{348}{取 $\omega=1$，将半波整流 $f_1=A(\sin x+|\sin x|)/2$、全波整流 $f_2=A|\sin x|$ 在 $[-\pi,\pi]$ 展开。}
-因 $|\sin x|$ 偶且周期 $\pi$，只有偶次余弦。计算
-\[a_0=\frac4\pi,\quad a_{2n}=\frac2\pi\int_0^\pi\sin x\cos2nx\dd x=-\frac4{\pi(4n^2-1)}.\]
-故
-\[f_2=\frac{2A}\pi-\frac{4A}\pi\sum_{n\ge1}\frac{\cos2nx}{4n^2-1},\quad
-f_1=\frac A\pi+\frac A2\sin x-\frac{2A}\pi\sum_{n\ge1}\frac{\cos2nx}{4n^2-1}.\]
-两函数的周期延拓连续，等式对全部实数成立。
-\problem{16.1.2}{348}{在 $[-\pi,\pi]$ 展开：(1) $\operatorname{sgn}x$；(2) $|\cos x|$；(3) $x^2/2-\pi^2$；(4) $x$（$-\pi\le x<0$），0（$0\le x<\pi$）；(5) $ax$（左半区间），$bx$（右半区间）。}
+{\small\noindent《课后习题答案解析》第221--222页。}\par
 \begin{enumerate}
-\item 奇性使 $a_n=0$，$b_n=2(1-(-1)^n)/(\pi n)$，所以 $f\sim(4/\pi)\sum_{k\ge1}\sin((2k-1)x)/(2k-1)$。
-\item $|\cos x|$ 偶且以 $\pi$ 为周期，故只需计算常数与偶数次余弦项。由正交系的系数公式，
+\item 半波整流在负半周为零，在正半周等于 $A\sin x$，故 $\displaystyle a_0=A\int_0^\pi\sin x\dd x/\pi=2A/\pi$。利用积化和差，
 \[
-\frac{a_0}{2}=\frac2\pi,\qquad
-a_{2k}=\frac4\pi\int_0^{\pi/2}\cos x\cos 2kx\,\dd x
-=\frac{4(-1)^{k-1}}{\pi(4k^2-1)}.
+ a_n=\frac A{2\pi}\int_0^\pi[\sin((1+n)x)+\sin((1-n)x)]\dd x
+ =\begin{cases}-2A/[\pi(n^2-1)],&n\text{ 偶},\\0,&n\text{ 奇}.\end{cases}
 \]
-最后一步对积化和差所得的 $\cos((2k-1)x)$、$\cos((2k+1)x)$ 分别积分。故
-$f=2/\pi+(4/\pi)\sum_{k\ge1}(-1)^{k-1}\cos2kx/(4k^2-1)$。
-\item 偶性及两次分部积分给出 $a_n=2(-1)^n/n^2$，平均值为 $-5\pi^2/6$。故 $f=-5\pi^2/6+2\sum_{n\ge1}(-1)^n\cos nx/n^2$。
-\item 写成 $(x-|x|)/2$，分别计算奇部和偶部。由系数积分及分部积分，
+当 $n=1$ 时第二个正弦恒为零。由正弦正交性，$\displaystyle b_1=A\int_0^\pi\sin^2x\dd x/\pi=A/2$，$n\ge2$ 时 $b_n=0$。故
 \[
-b_n(x)=\frac2\pi\int_0^\pi x\sin nx\,\dd x=\frac{2(-1)^{n+1}}n,\qquad
-a_n(|x|)=\frac2\pi\int_0^\pi x\cos nx\,\dd x=\frac{2[(-1)^n-1]}{\pi n^2}.
+ f_1(x)=\frac A\pi+\frac A2\sin x-\frac{2A}\pi\sum_{k=1}^\infty\frac{\cos2kx}{4k^2-1}.
 \]
-$|x|$ 的平均值为 $\pi/2$；由线性性得到
-\[f\sim-\frac\pi4+\sum_{n\ge1}\left[\frac{1-(-1)^n}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\right].\]
-周期端点的和为 $-\pi/2$，在0的和为0。
-\item 写成 $((a+b)/2)x+((b-a)/2)|x|$，故平均值为 $(b-a)\pi/4$，且
-\[a_n=\frac{(b-a)[(-1)^n-1]}{\pi n^2},\qquad b_n=\frac{(a+b)(-1)^{n+1}}n.\]
-周期端点的和为 $(b-a)\pi/2$，在0的和为0。
+\item 全波整流为偶函数，$b_n=0$。余弦系数由正半周加倍得 $a_0=4A/\pi$，$a_{2k-1}=0$，$a_{2k}=-4A/[\pi(4k^2-1)]$，所以
+\[
+ f_2(x)=\frac{2A}\pi-\frac{4A}\pi\sum_{k=1}^\infty\frac{\cos2kx}{4k^2-1}.
+\]
+两函数连续且分段光滑，故可取等号。
+\end{enumerate}
+\problem{16.1.2}{348}{在 $[-\pi,\pi]$ 展开：(1) $\operatorname{sgn}x$；(2) $|\cos x|$；(3) $x^2/2-\pi^2$；(4) $x$（$-\pi\le x<0$），0（$0\le x<\pi$）；(5) $ax$（左半区间），$bx$（右半区间）。}
+{\small\noindent《课后习题答案解析》第222--223页。}\par
+以下正频率下标从 $1$ 起，记 $d_n=(-1)^n$。
+\begin{enumerate}
+\item 奇性给出全部 $a_n=0$，而 $\displaystyle b_n=\frac2\pi\int_0^\pi\sin nx\dd x=2(1-d_n)/(n\pi)$。只保留奇次项，
+\[
+ f(x)\sim\frac4\pi\sum_{k=1}^\infty\frac{\sin((2k-1)x)}{2k-1}.
+\]
+\item 由偶性 $b_n=0$，$\displaystyle a_0=\frac4\pi\int_0^{\pi/2}\cos x\dd x=4/\pi$。在 $\pi/2$ 处分开，后段令 $t=\pi-x$，得
+\[
+ a_n=\frac{2(1+d_n)}\pi\int_0^{\pi/2}\cos x\cos nx\dd x .
+\]
+奇次消失。对 $n=2k$ 将积写成 $\frac12[\cos((2k-1)x)+\cos((2k+1)x)]$，积分得 $(-1)^{k+1}/(4k^2-1)$。故
+\[
+ f(x)\sim\frac2\pi-\frac4\pi\sum_{k=1}^\infty\frac{(-1)^k}{4k^2-1}\cos2kx.
+\]
+\item 函数为偶函数，故 $b_n=0$。直接积分得 $a_0=\frac2\pi[x^3/6-\pi^2x]_0^\pi=-5\pi^2/3$。常数项与余弦正交，分部积分两次，
+\[
+ a_n=\frac1\pi\int_0^\pi x^2\cos nx\dd x
+ =-\frac2{n\pi}\int_0^\pi x\sin nx\dd x=\frac{2d_n}{n^2}.
+\]
+故 $f(x)\sim-5\pi^2/6+\sum_{n\ge1}2d_n\cos(nx)/n^2$。
+\item 只在负半轴积分，$a_0=[x^2/(2\pi)]_{-\pi}^0=-\pi/2$，且
+\begin{align*}
+ a_n&=\frac1\pi\left[\frac{x\sin nx}n+\frac{\cos nx}{n^2}\right]_{-\pi}^0=\frac{1-d_n}{\pi n^2},\\
+ b_n&=\frac1\pi\left[-\frac{x\cos nx}n+\frac{\sin nx}{n^2}\right]_{-\pi}^0=-\frac{d_n}n .
+\end{align*}
+所以
+\[
+ f(x)\sim-\frac\pi4+\frac2\pi\sum_{k=0}^\infty\frac{\cos((2k+1)x)}{(2k+1)^2}
+ +\sum_{n=1}^\infty\frac{(-1)^{n+1}}n\sin nx .
+\]
+\item 在零点分段。因 $x\cos nx$ 为奇函数，左右积分异号，而 $x\sin nx$ 为偶函数，左右积分同号。代入上问的边界值，
+\[
+ a_0=\frac{\pi(b-a)}2,\quad a_n=\frac{(a-b)(1-d_n)}{\pi n^2},\quad b_n=-\frac{(a+b)d_n}n.
+\]
+故
+\[
+ f(x)\sim\frac{\pi(b-a)}4+\frac{2(a-b)}\pi\sum_{k=0}^\infty\frac{\cos((2k+1)x)}{(2k+1)^2}
+ +(a+b)\sum_{n=1}^\infty\frac{(-1)^{n+1}}n\sin nx .
+\]
 \end{enumerate}
 \problem{16.1.3}{348}{展开为正弦级数：(1) $\pi+x$ 在 $[0,\pi]$；(2) $\e^{-2x}$ 在 $[0,\pi]$；(3) $2x$ 在 $[0,\pi/2)$，$\pi$ 在 $[\pi/2,\pi]$；(4) $\cos(\pi x/2)$ 在 $[0,1)$，0在 $[1,2]$。}
+{\small\noindent《课后习题答案解析》第223页。}\par
+在 $[0,l]$ 上作奇延拓，用 $\displaystyle b_n=(2/l)\int_0^lf(x)\sin(n\pi x/l)\dd x$。
 \begin{enumerate}
-\item $b_n=(2/\pi)\displaystyle\int_0^\pi(\pi+x)\sin nx\dd x=2[1-2(-1)^n]/n$，展开为 $\sum b_n\sin nx$。
-\item 由 $\displaystyle\int\e^{-2x}\sin nx\dd x=\e^{-2x}(-2\sin nx-n\cos nx)/(n^2+4)$，
-\[b_n=\frac{2n[1-(-1)^n\e^{-2\pi}]}{\pi(n^2+4)}.\]
-\item 分成两段积分，边界余弦项相消，得 $b_n=4\sin(n\pi/2)/(\pi n^2)-2(-1)^n/n$。
-\item 此处 $L=2$，基函数为 $\sin(n\pi x/2)$，系数无须再乘 $2/\pi$。积化和差得
-\[b_n=\frac1\pi\left[\frac{1-\cos((n+1)\pi/2)}{n+1}+\frac{1-\cos((n-1)\pi/2)}{n-1}\right],\]
-第二分式在 $n=1$ 按极限取0，此时 $b_1=1/\pi$。
+\item 分部积分，剩下的余弦在全段积分为零，故
+\[
+ b_n=\frac2\pi\left[-\frac{(\pi+x)\cos nx}n\right]_0^\pi
+ =\frac{2[1-2(-1)^n]}n,\qquad
+ f(x)\sim2\sum_{n\ge1}\frac{1-2(-1)^n}n\sin nx .
+\]
+\item 用指数与正弦乘积的原函数，
+\[
+ b_n=\frac2\pi\left[\frac{\e^{-2x}(-2\sin nx-n\cos nx)}{4+n^2}\right]_0^\pi
+ =\frac{2n[1-(-1)^n\e^{-2\pi}]}{\pi(4+n^2)}.
+\]
+所以 $f(x)\sim\frac2\pi\sum_{n\ge1}\frac{n[1-(-1)^n\e^{-2\pi}]}{4+n^2}\sin nx$。
+\item 分段后在前段分部积分。分界点两侧函数值同为 $\pi$，所以边界项抵消，
+\begin{align*}
+ b_n&=\frac2\pi\left(\int_0^{\pi/2}2x\sin nx\dd x+\int_{\pi/2}^\pi\pi\sin nx\dd x\right)\\
+ &=\frac2\pi\left(-\frac{\pi(-1)^n}n+\frac2n\int_0^{\pi/2}\cos nx\dd x\right).
+\end{align*}
+故 $f(x)\sim\sum_{n\ge1}\left[\frac{2(-1)^{n+1}}n+\frac4{\pi n^2}\sin\frac{n\pi}2\right]\sin nx$。
+\item 此处 $l=2$，正弦基为 $\sin(n\pi x/2)$。当 $n=1$ 时
+$\displaystyle b_1=\frac12\int_0^1\sin(\pi x)\dd x=1/\pi$。当 $n\ge2$ 时，积化和差得
+\[
+ b_n=\frac1\pi\left[\frac{1-\cos((n+1)\pi/2)}{n+1}
+ +\frac{1-\cos((n-1)\pi/2)}{n-1}\right]
+ =\frac{2(n-\sin(n\pi/2))}{\pi(n^2-1)} .
+\]
+所以
+\[
+ f(x)\sim\frac1\pi\sin\frac{\pi x}2+\frac2\pi\sum_{n\ge2}
+ \frac{n-\sin(n\pi/2)}{n^2-1}\sin\frac{n\pi x}2 .
+\]
 \end{enumerate}
-以上正弦级数在开区间连续点等于原函数，在0与右端点均收敛为0（奇延拓的左右平均）；题中原端点非零时不可写成端点处的函数等式。
 \problem{16.1.4}{348}{展开为余弦级数：(1) $x(\pi-x)$ 在 $[0,\pi]$；(2) $\e^x$ 在 $[0,\pi]$；(3) $\sin2x$ 在 $[0,\pi/4)$，1在 $[\pi/4,\pi/2]$；(4) $x-\pi/2+|x-\pi/2|$ 在 $[0,\pi]$。}
+{\small\noindent《课后习题答案解析》第223--224页。}\par
+作偶延拓，$\displaystyle a_n=(2/l)\int_0^lf(x)\cos(n\pi x/l)\dd x$，常数项为 $a_0/2$。
 \begin{enumerate}
-\item 平均值 $\pi^2/6$，分部积分两次得 $a_n=-2[1+(-1)^n]/n^2$，故
-\[f(x)=\frac{\pi^2}6-2\sum_{n\ge1}\frac{1+(-1)^n}{n^2}\cos nx.\]
-\item 平均值 $(\e^\pi-1)/\pi$，由指数余弦原函数得 $a_n=2[(-1)^n\e^\pi-1]/[\pi(1+n^2)]$。
-\item $L=\pi/2$，基函数 $\cos2nx$。令 $u=2x$，平均值为 $1/2+1/\pi$，
-\[a_n=\frac2\pi\left\{\frac12\left[\frac{1-\cos((1+n)\pi/2)}{1+n}+\frac{1-\cos((1-n)\pi/2)}{1-n}\right]-\frac{\sin(n\pi/2)}n\right\}.\]
-零分母分式按极限0解释；这是将 $\displaystyle\int_0^{\pi/2}\sin u\cos nu$ 用积化和差计算，再加 $\displaystyle\int_{\pi/2}^\pi\cos nu$ 所得。
-\item 原函数前半段为0，后半段为 $2x-\pi$。平均值 $\pi/4$，系数
-\[a_n=\frac2\pi\int_{\pi/2}^\pi(2x-\pi)\cos nx\dd x=\frac{4[(-1)^n-\cos(n\pi/2)]}{\pi n^2}.\]
+\item $a_0=\frac2\pi[\pi x^2/2-x^3/3]_0^\pi=\pi^2/3$。分部积分两次，
+\[
+ a_n=-\frac2{n\pi}\int_0^\pi(\pi-2x)\sin nx\dd x
+ =-\frac{2(1+(-1)^n)}{n^2}.
+\]
+奇数项为零，故 $f(x)\sim\pi^2/6-\sum_{k\ge1}\cos(2kx)/k^2$。
+\item $a_0=2(\e^\pi-1)/\pi$，而
+\[
+ a_n=\frac2\pi\left[\frac{\e^x(\cos nx+n\sin nx)}{1+n^2}\right]_0^\pi
+ =\frac{2[\e^\pi(-1)^n-1]}{\pi(1+n^2)}.
+\]
+所以 $f(x)\sim(\e^\pi-1)/\pi+\frac2\pi\sum_{n\ge1}\frac{\e^\pi(-1)^n-1}{1+n^2}\cos nx$。
+\item 此时 $l=\pi/2$，令 $t=2x$。有 $a_0=(4/\pi)(1/2+\pi/4)$，且
+\[
+ a_n=\frac2\pi\left(\int_0^{\pi/2}\sin t\cos nt\dd t+\int_{\pi/2}^\pi\cos nt\dd t\right).
+\]
+$n=1$ 时两项分别为 $1/2,-1$，故 $a_1=-1/\pi$。当 $n\ge2$ 时，前项用积化和差得 $(1-n\sin(n\pi/2))/(1-n^2)$，后项为 $-\sin(n\pi/2)/n$。通分后
+\[
+ f(x)\sim\frac1\pi+\frac12-\frac{\cos2x}\pi+
+ \frac2\pi\sum_{n\ge2}\frac{\sin(n\pi/2)/n-1}{n^2-1}\cos2nx .
+\]
+\item 在前半段为零，后半段为 $2x-\pi$。故 $a_0=(2/\pi)[x^2-\pi x]_{\pi/2}^\pi=\pi/2$。分部积分的端点项为零，
+\[
+ a_n=-\frac4{n\pi}\int_{\pi/2}^\pi\sin nx\dd x
+ =\frac4{\pi n^2}[(-1)^n-\cos(n\pi/2)].
+\]
+所以 $f(x)\sim\pi/4+\frac4\pi\sum_{n\ge1}\frac{(-1)^n-\cos(n\pi/2)}{n^2}\cos nx$。
 \end{enumerate}
-上述余弦延拓在端点连续，故等式在整个给定闭区间成立。
 \problem{16.1.6}{348}{在指定区间作 Fourier 展开：(1) $(\pi-x)/2$，$[0,2\pi]$；(2) $x^2$，$[0,2\pi]$；(3) $x$，$[0,1]$；(4) $\e^{3x}$ 在 $[-1,0)$，0在 $[0,1)$；(5) $C$ 在 $[-T,0)$，0在 $[0,T)$。}
+{\small\noindent《课后习题答案解析》第225--226页。}\par
+设区间长为 $P$，则频率为 $2n\pi/P$，系数积分前乘 $2/P$。
 \begin{enumerate}
-\item 均值0，分部积分得 $a_n=0,b_n=1/n$，故 $f\sim\sum_{n\ge1}\sin nx/n$。周期端点和为0。
-\item 两次分部积分给出平均值 $4\pi^2/3,a_n=4/n^2,b_n=-4\pi/n$，故
-\[f\sim\frac{4\pi^2}3+\sum_{n\ge1}\left(\frac4{n^2}\cos nx-\frac{4\pi}n\sin nx\right).\]
-周期端点和为 $2\pi^2$。
-\item 周期1，频率 $2\pi n$，平均值 $1/2$，$a_n=0,b_n=-1/(\pi n)$，故 $f\sim1/2-(1/\pi)\sum\sin(2\pi nx)/n$，端点和 $1/2$。
-\item 周期2，频率 $n\pi$。直接积分 $\e^{3x}\cos n\pi x$ 及正弦，得
-\[\frac{a_0}2=\frac{1-\e^{-3}}6,\quad a_n=\frac{3[1-(-1)^n\e^{-3}]}{9+n^2\pi^2},\quad
-b_n=-\frac{n\pi[1-(-1)^n\e^{-3}]}{9+n^2\pi^2}.\]
-在0的和为 $1/2$，在周期端点的和为 $\e^{-3}/2$。
-\item 周期 $2T$，频率 $n\pi/T$。平均值 $C/2$，$a_n=0,b_n=C[(-1)^n-1]/(n\pi)$，所以 $f\sim C/2-(2C/\pi)\sum_{k\ge1}\sin((2k-1)\pi x/T)/(2k-1)$，跳点和均为 $C/2$。
+\item 平均值为零。分部积分，$\displaystyle a_n=(2n\pi)^{-1}\int_0^{2\pi}\sin nx\dd x=0$，而
+\[
+ b_n=\left[-\frac{(\pi-x)\cos nx}{2n\pi}\right]_0^{2\pi}=\frac1n .
+\]
+故 $f(x)\sim\sum_{n\ge1}\sin(nx)/n$。
+\item $a_0=[x^3/(3\pi)]_0^{2\pi}=8\pi^2/3$。利用全周期上 $\displaystyle \int_0^{2\pi}x\cos nx\dd x=0$，分部积分得
+\[
+ a_n=-\frac2{n\pi}\int_0^{2\pi}x\sin nx\dd x=\frac4{n^2},\quad
+ b_n=\left[-\frac{x^2\cos nx}{n\pi}\right]_0^{2\pi}=-\frac{4\pi}n .
+\]
+所以 $f(x)\sim4\pi^2/3+4\sum_{n\ge1}(\cos(nx)/n^2-\pi\sin(nx)/n)$。
+\item $\displaystyle a_0=2\int_0^1x\dd x=1$。取 $q=2n\pi$，分部积分后余下整周期正弦、余弦的积分均为零，故
+\[
+ a_n=[2x\sin(qx)/q]_0^1=0,\qquad b_n=[-2x\cos(qx)/q]_0^1=-1/(n\pi).
+\]
+即 $f(x)\sim1/2-\pi^{-1}\sum_{n\ge1}\sin(2n\pi x)/n$。
+\item 令 $q=n\pi$，负半段给出 $a_0=(1-\e^{-3})/3$，并有
+\begin{align*}
+ a_n&=\left[\frac{\e^{3x}(3\cos qx+q\sin qx)}{9+q^2}\right]_{-1}^0
+ =\frac{3[1-(-1)^n\e^{-3}]}{9+q^2},\\
+ b_n&=\left[\frac{\e^{3x}(3\sin qx-q\cos qx)}{9+q^2}\right]_{-1}^0
+ =-\frac{q[1-(-1)^n\e^{-3}]}{9+q^2}.
+\end{align*}
+故
+\[
+ f(x)\sim\frac{1-\e^{-3}}6+\sum_{n\ge1}
+ \frac{1-(-1)^n\e^{-3}}{9+n^2\pi^2}(3\cos n\pi x-n\pi\sin n\pi x).
+\]
+\item $a_0=C$。取 $q=n\pi/T$，有 $a_n=C[\sin(qx)]_{-T}^0/(Tq)=0$，
+$b_n=-C[\cos(qx)]_{-T}^0/(Tq)=C[(-1)^n-1]/(n\pi)$，故
+\[
+ f(x)\sim\frac C2-\frac{2C}\pi\sum_{k\ge1}\frac1{2k-1}\sin\frac{(2k-1)\pi x}T .
+\]
 \end{enumerate}
 \problem{16.1.8}{349}{周期 $2\pi$ 函数证明：(1) 若 $f(x+\pi)=f(x)$，则奇数次 $a_n,b_n$ 为0；(2) 若 $f(x+\pi)=-f(x)$，则偶数次 $a_n,b_n$ 为0。}
+{\small\noindent《课后习题答案解析》第226--227页。}\par
 \begin{proof}
-将系数积分拆成两段，在第二段换元 $x=t+\pi$。因 $\cos(n(t+\pi))=(-1)^n\cos nt$，正弦也同样变化，(1)时系数乘子为 $1+(-1)^n$，故奇数次消失；(2)时为 $1-(-1)^n$，故偶数次消失，且常数项也为0。所有等式可按几乎处处成立理解，因为单点值不影响积分。
+在零点分开，在负半段令 $t=x+\pi$，得
+\begin{align*}
+ \pi a_m&=\int_0^\pi f(t-\pi)\cos(mt-m\pi)\dd t+\int_0^\pi f(t)\cos mt\dd t,\\
+ \pi b_m&=\int_0^\pi f(t-\pi)\sin(mt-m\pi)\dd t+\int_0^\pi f(t)\sin mt\dd t .
+\end{align*}
+\begin{enumerate}
+\item 取 $m=2n-1$，此时 $f(t-\pi)=f(t)$，而两个三角因子平移后都反号。故每行两项抵消，$a_{2n-1}=b_{2n-1}=0$。
+\item 取 $m=2n$，此时 $f(t-\pi)=-f(t)$，两个三角因子平移后都不变，故 $a_{2n}=b_{2n}=0$。第一行取 $m=0$ 还得 $a_0=0$。
+\end{enumerate}
 \end{proof}
 \problem{16.1.9}{349}{$f$ 定义在 $(0,\pi/2)$，如何延拓使 Fourier 级数只有：(1) 奇数次余弦；(2) 偶数次正弦？}
+{\small\noindent《课后习题答案解析》第227--228页。}\par
 \begin{enumerate}
-\item 先在 $(\pi/2,\pi)$ 定义 $g(x)=-f(\pi-x)$，再对0作偶延拓 $g(-x)=g(x)$，最后周期 $2\pi$ 延拓。偶性消去正弦，$g(x+\pi)=-g(x)$ 消去常数和偶次余弦，所以只剩 $\cos((2n-1)x)$。
-\item 正半段仍取上述反射，但对0作奇延拓。奇性消去余弦，且此时 $g(x+\pi)=g(x)$，故奇数次正弦消失，只剩 $\sin2nx$。两问均取 $g(0)=g(\pi/2)=g(\pi)=0$，再按上述奇偶性及周期性补齐端点，使这些对称关系在端点也成立。系数不受有限个点的取值影响；定义系数时，按本章约定假定原函数可积或绝对可积。
-\end{enumerate}
-\problem{16.1.10}{349}{已知 $f$ 的系数 $a_n,b_n$，求：(1) $f(-x)$；(2) $f(x+C)$；(3) $F(x)=\pi^{-1}\displaystyle\int_{-\pi}^\pi f(t)f(x-t)\dd t$ 的系数，假定可换序。}
-\begin{enumerate}
-\item 由换元和三角奇偶性，$\bar a_n=a_n,\bar b_n=-b_n$。
-\item 在系数积分中令 $t=x+C$。因被积函数的周期为 $2\pi$，积分区间仍可取 $[-\pi,\pi]$。由 $\cos(n(t-C))$、$\sin(n(t-C))$ 的加法公式，得
+\item 先要求延拓函数 $F$ 为偶函数，以消去正弦项。把余弦积分在 $\pi/2$ 处分开，后一段令 $t=\pi-x$，因 $\cos(2n(\pi-t))=\cos2nt$，
 \[
-\bar a_0=a_0,\quad
-\bar a_n=a_n\cos(nC)+b_n\sin(nC),\quad
-\bar b_n=b_n\cos(nC)-a_n\sin(nC).
+ a_{2n}=\frac2\pi\int_0^{\pi/2}[F(x)+F(\pi-x)]\cos2nx\dd x .
 \]
-这一步仅使用系数公式，无须假定原 Fourier 级数逐点收敛。
-\item 直接对 $F$ 的系数作二重积分、换序，并对 $x-t$ 换元，一周积分不变。由 $\cos(n(s+t))$ 与 $\sin(n(s+t))$ 的加法公式，得到
-\[\bar a_0=a_0^2,\quad\bar a_n=a_n^2-b_n^2,\quad\bar b_n=2a_nb_n.\]
-常数项在级数中是 $\bar a_0/2=a_0^2/2$；题定归一化为 $1/\pi$，不能误用 $1/(2\pi)$ 的卷积系数。
+为使上式连同 $n=0$ 都为零，可取 $F(\pi-x)=-f(x)$。再按偶性反射即得下表第一行。
+\item 要消去余弦项，取 $F$ 为奇函数。因 $\sin((2n-1)(\pi-t))=\sin((2n-1)t)$，同样分段换元得
+\[
+ b_{2n-1}=\frac2\pi\int_0^{\pi/2}[F(x)+F(\pi-x)]\sin((2n-1)x)\dd x .
+\]
+仍在右半段取反号反射，再按奇性延至负轴。
+\end{enumerate}
+\[
+\begin{array}{c|cccc}
+ &(-\pi,-\pi/2)&(-\pi/2,0)&(0,\pi/2)&(\pi/2,\pi)\\\hline
+ (1)&-f(\pi+x)&f(-x)&f(x)&-f(\pi-x)\\
+ (2)&f(\pi+x)&-f(-x)&f(x)&-f(\pi-x)
+\end{array}
+\]
+各分点取零，再以 $2\pi$ 为周期延拓。有限个点的取值不改变系数。
+\problem{16.1.10}{349}{已知 $f$ 的系数 $a_n,b_n$，求：(1) $f(-x)$；(2) $f(x+C)$；(3) $F(x)=\pi^{-1}\displaystyle\int_{-\pi}^\pi f(t)f(x-t)\dd t$ 的系数，假定可换序。}
+{\small\noindent《课后习题答案解析》第228--229页。}\par
+记变换后的系数为 $\bar a_n,\bar b_n$。
+\begin{enumerate}
+\item 令 $t=-x$，反转积分限，利用余弦偶、正弦奇，得
+\[
+ \bar a_n=\frac1\pi\int_{-\pi}^\pi f(t)\cos nt\dd t=a_n,\qquad
+ \bar b_n=-\frac1\pi\int_{-\pi}^\pi f(t)\sin nt\dd t=-b_n.
+\]
+\item 将积分区间平移为 $[-\pi-C,\pi-C]$。由周期性系数不变。令 $t=x+C$，展开差角得
+\begin{align*}
+ \bar a_n&=\frac1\pi\int_{-\pi}^\pi f(t)\cos(nt-nC)\dd t=a_n\cos nC+b_n\sin nC,\\
+ \bar b_n&=\frac1\pi\int_{-\pi}^\pi f(t)\sin(nt-nC)\dd t=b_n\cos nC-a_n\sin nC .
+\end{align*}
+常数系数为 $a_0$。
+\item 先交换次序，
+\[
+ \bar a_n=\frac1\pi\int_{-\pi}^\pi f(t)
+ \left[\frac1\pi\int_{-\pi}^\pi f(x-t)\cos nx\dd x\right]\dd t .
+\]
+$n=0$ 时内括号为 $a_0$，所以 $\bar a_0=a_0^2$。对 $n>0$ 令 $u=x-t$，用周期性和 $\cos(nu+nt)$ 的和角公式，内括号为 $a_n\cos nt-b_n\sin nt$。正弦积分换序后内括号为 $b_n\cos nt+a_n\sin nt$，故
+\begin{align*}
+ \bar a_n&=\frac1\pi\int_{-\pi}^\pi f(t)(a_n\cos nt-b_n\sin nt)\dd t=a_n^2-b_n^2,\\
+ \bar b_n&=\frac1\pi\int_{-\pi}^\pi f(t)(b_n\cos nt+a_n\sin nt)\dd t=2a_nb_n .
+\end{align*}
 \end{enumerate}

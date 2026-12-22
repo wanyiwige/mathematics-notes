@@ -1,129 +1,206 @@
 \subsection*{15.3 Euler 积分（全部）}
 \problem{15.3.1}{340}{计算：(1) $\displaystyle\int_0^1\sqrt{x-x^2}\dd x$；(2) $\displaystyle\int_0^\pi(3-\cos x)^{-1/2}\dd x$；(3) $\displaystyle\int_0^1(1-x^n)^{-1/n}\dd x$，$n>1$；(4) $\displaystyle\int_0^\infty x^{m-1}/(1+x^n)\dd x$，$n>m>0$；(5) $\displaystyle\int_0^\infty x^{1/4}/(1+x)^2\dd x$；(6) $\displaystyle\int_0^{\pi/2}\sin^7x\cos^{1/2}x\dd x$；(7) $\displaystyle\int_0^\infty x^m\e^{-x^n}\dd x$，$m,n>0$；(8) $\displaystyle\int_0^1x^{p-1}(1-x^n)^{q-1}\dd x$，$p,q,n>0$。}
 \basis{定义5.3.1、5.3.6；命题5.3.5、5.3.9、5.3.10；定理5.3.11、5.3.14}
-先通过换元辨认 Euler 积分的两类标准形式：第一类为 Beta 函数，第二类为 Gamma 函数。计算中使用 Beta 函数与 Gamma 函数的关系式、Gamma 函数的递推公式以及 $\Gamma(1/2)$ 的值：
-\[B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad
-\Gamma(s+1)=s\Gamma(s),\quad \Gamma(1/2)=\sqrt\pi.\]
+{\small\noindent《课后习题答案解析》第213--215页。}\par
 \begin{enumerate}
-\item $I=B(3/2,3/2)=\pi/8$。
-\item 令 $t=\tan(x/2)$，再令 $t=\tan\theta/\sqrt2$，得到
-\[I=\sqrt2\int_0^{+\infty}\frac{\dd t}{\sqrt{(1+t^2)(1+2t^2)}}
-=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-\tfrac12\sin^2\theta}}.\]
-为凑出 Beta 积分，令 $\sin\theta=\sqrt2u/\sqrt{1+u^2}$，则 $0\le u\le1$，
-\[\dd\theta=\frac{\sqrt2\dd u}{(1+u^2)\sqrt{1-u^2}},\qquad
-1-\tfrac12\sin^2\theta=\frac1{1+u^2}.\]
-于是 $I=\sqrt2\displaystyle\int_0^1(1-u^4)^{-1/2}\dd u$。再令 $v=u^4$，
-\[I=\frac{\sqrt2}4B(1/4,1/2)=\frac{\Gamma(1/4)^2}{4\sqrt\pi},\]
-末步用余元公式 $\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2$。
-\item 令 $t=x^n$，$I=B(1/n,1-1/n)/n=\pi/[n\sin(\pi/n)]$。
-\item 令 $t=x^n$，用命题5.3.5的无穷限表示及余元公式，
-\[I=\frac1n\int_0^{+\infty}\frac{t^{m/n-1}}{1+t}\dd t=\frac1nB(m/n,1-m/n)
-=\frac{\pi}{n\sin(m\pi/n)}.\]
-\item 比较命题5.3.5的无穷限表示中的指数，$p-1=1/4,\ p+q=2$，得 $p=5/4,\ q=3/4$。由 Gamma 函数的递推公式和余元公式，
+\item 拆开根式，得
 \[
-I=B(5/4,3/4)=\frac{\Gamma(5/4)\Gamma(3/4)}{\Gamma(2)}
-=\frac14\Gamma(1/4)\Gamma(3/4)=\frac{\pi\sqrt2}4.
+ \int_0^1x^{1/2}(1-x)^{1/2}\dd x=B(3/2,3/2)
+ =\frac{\Gamma^2(3/2)}{\Gamma(3)}=\frac{\Gamma^2(1/2)}8=\frac\pi8.
 \]
-\item 用 Beta 的三角表示，$2p-1=1/2,\ 2q-1=7$，故
-\[I=\frac12B(3/4,4)=\frac{3\Gamma(3/4)}{\Gamma(19/4)}
-=\frac{3\cdot4^4}{3\cdot7\cdot11\cdot15}=\frac{256}{1155}.\]
-\item $t=x^n$，得 $I=\Gamma((m+1)/n)/n$。
-\item $t=x^n$，得 $I=B(p/n,q)/n=\Gamma(p/n)\Gamma(q)/[n\Gamma(p/n+q)]$。
+\item 令 $\sqrt t=(1-\cos x)/2$，则 $x=2\arcsin t^{1/4}$，$3-\cos x=2(1+\sqrt t)$。故
+\[
+ \dd x=\frac{\dd t}{2t^{3/4}\sqrt{1-\sqrt t}},\qquad
+ I=\frac1{2\sqrt2}\int_0^1t^{-3/4}(1-t)^{-1/2}\dd t
+ =\frac{B(1/4,1/2)}{2\sqrt2}.
+\]
+\item 令 $t=x^n$，因 $0<1/n<1$，由余元公式得
+\[
+ I=\frac1n\int_0^1t^{1/n-1}(1-t)^{-1/n}\dd t
+ =\frac1n B(1/n,1-1/n)=\frac\pi{n\sin(\pi/n)}.
+\]
+\item 令 $x^{n/2}=\tan\theta$，则 $1+x^n=\sec^2\theta$，恰好约去微分中的因子。再取 $t=\sin^2\theta$，
+\begin{align*}
+ I&=\frac2n\int_0^{\pi/2}\sin^{2m/n-1}\theta\cos^{1-2m/n}\theta\dd\theta\\
+ &=\frac1n\int_0^1 t^{m/n-1}(1-t)^{-m/n}\dd t
+ =\frac\pi{n\sin(m\pi/n)}.
+\end{align*}
+\item 令 $t=x/(1+x)$，则 $x=t/(1-t)$，$\dd x=(1-t)^{-2}\dd t$，故
+\[
+ I=\int_0^1 t^{1/4}(1-t)^{-1/4}\dd t=B(5/4,3/4)
+ =\frac{\Gamma(1/4)\Gamma(3/4)}4=\frac\pi{2\sqrt2}.
+\]
+\item 令 $t=\sin^2x$，从原式中提出 $\sin x\cos x\dd x=\dd t/2$，得
+\[
+ I=\frac12\int_0^1t^3(1-t)^{-1/4}\dd t
+ =\frac{\Gamma(4)\Gamma(3/4)}{2\Gamma(19/4)}
+ =\frac{3!\,4^4}{2\cdot15\cdot11\cdot7\cdot3}=\frac{256}{1155}.
+\]
+\item 令 $t=x^n$，$x^m\dd x=t^{(m+1)/n-1}\dd t/n$，故
+\[
+ I=\frac1n\int_0^\infty t^{(m+1)/n-1}\e^{-t}\dd t=\frac1n\Gamma((m+1)/n).
+\]
+\item 令 $t=x^n$，两限仍为 $0,1$，且 $x^{p-1}\dd x=t^{p/n-1}\dd t/n$，故
+\[
+ I=\frac1n\int_0^1t^{p/n-1}(1-t)^{q-1}\dd t=\frac1n B(p/n,q).
+\]
 \end{enumerate}
 \problem{15.3.2}{340}{证明 $\displaystyle\int_0^\infty\e^{-x^n}\dd x=\Gamma(1/n)/n$，并推出 $n\to\infty$ 时积分趋1。}
 \basis{定义5.3.6、命题5.3.8、5.3.9}
+{\small\noindent《课后习题答案解析》第215页。}\par
 \begin{proof}
-令 $t=x^n$，得左侧 $\Gamma(1/n)/n=\Gamma(1+1/n)$。由 Gamma 在1连续，极限为 $\Gamma(1)=1$。
+对正整数 $n$ 取 $t=x^n$，由定义及递推公式，
+\[
+ \int_0^\infty\e^{-x^n}\dd x
+ =\frac1n\int_0^\infty\e^{-t}t^{1/n-1}\dd t
+ =\frac1n\Gamma(1/n)=\Gamma(1+1/n).
+\]
+因 $1+1/n\to1$，由 $\Gamma$ 在 $1$ 处连续，极限为 $\Gamma(1)=1$。
 \end{proof}
 \problem{15.3.3}{340}{证明 Gamma 在 $s>0$ 可微，并且对任意 $n\ge1$，$\Gamma^{(n)}(s)=\displaystyle\int_0^\infty x^{s-1}\e^{-x}(\ln x)^n\dd x$。}
 \basis{定义5.3.6；定理5.2.7、5.2.10、5.2.17（推证命题5.3.8）}
+{\small\noindent《课后习题答案解析》第215页。}\par
 \begin{proof}
-固定 $0<a<b$，令 $s\in[a,b]$。被积函数对 $s$ 的第 $k$ 阶导数为 $x^{s-1}\e^{-x}(\ln x)^k$。对每个整数 $k\ge0$，
+对 $x^{s-1}\e^{-x}$ 求一次偏导得到 $x^{s-1}\e^{-x}\ln x$。任取 $0<s_0\le s\le S_0$，则
 \[
-\bigl|x^{s-1}\e^{-x}(\ln x)^k\bigr|\le
-\begin{cases}
- x^{a-1}|\ln x|^k,&0<x\le1,\\
- x^{b-1}\e^{-x}(\ln x)^k,&x\ge1.
-\end{cases}
+ |x^{s-1}\e^{-x}\ln x|\le
+ \begin{cases}x^{s_0-1}|\ln x|,&0<x\le1,\\
+ x^{S_0}\e^{-x},&x\ge1.\end{cases}
 \]
-上段令 $x=\e^{-t}$，其上界的积分为 $\int_0^{+\infty} t^k\e^{-at}\dd t=k!/a^{k+1}$；下段的上界在无穷远为 $O(\e^{-x/2})$。故每一阶的积分在 $[a,b]$ 上均一致收敛。
+前者用 $x=\e^{-t}$ 得 $\displaystyle \int_0^\infty t\e^{-s_0t}\dd t<\infty$，后者由 Gamma 积分收敛。故偏导积分内闭一致收敛，可在积分号下求一次导数。
 
-在 $(0,1]$ 仍用 $x=\e^{-t}$ 将积分化为 $\int_0^{+\infty}\e^{-st}\e^{-\e^{-t}}\dd t$，从而两段都满足定理5.2.17的连续性条件。对 $k=0,1,\ldots,n-1$ 逐次应用该定理，换回 $x$，得
-\[\Gamma^{(n)}(s)=\int_0^{+\infty} x^{s-1}\e^{-x}(\ln x)^n\dd x.\]
-因 $[a,b]\subset(0,\infty)$ 任意，结论对一切 $s>0$ 成立。
+设已得 $n-1$ 阶公式。再求偏导增加一个 $\ln x$ 因子。在 $(0,1]$ 上控制函数的积分为
+\[
+ \int_0^1 x^{s_0-1}|\ln x|^n\dd x=\int_0^\infty t^n\e^{-s_0t}\dd t
+ =\Gamma(n+1)/s_0^{n+1}.
+\]
+在 $[1,\infty)$ 上由 $\ln x\le x$ 得控制函数 $x^{S_0+n-1}\e^{-x}$，仍可积。故再用求导定理即得
+\[
+ \Gamma^{(n)}(s)=\int_0^\infty x^{s-1}\e^{-x}(\ln x)^n\dd x .
+\]
 \end{proof}
 \problem{15.3.4}{340}{证明 $s\to\infty$ 时 $\Gamma(s)\to+\infty$。}
-\basis{定义5.3.6、积分保序性}
+\basis{命题5.3.8、5.3.9；习题15.3.3的二阶导数公式}
+{\small\noindent《课后习题答案解析》第215--216页。}\par
 \begin{proof}
-对 $s\ge1$，保留正积分的区间 $[2,3]$，得
-\[\Gamma(s)\ge\int_2^3x^{s-1}\e^{-x}\dd x\ge2^{s-1}(\e^{-2}-\e^{-3})\to+\infty.\]
+因 $\Gamma(1)=\Gamma(2)=1$，由上题和 Rolle 定理，存在 $x_0\in(1,2)$ 使 $\Gamma'(x_0)=0$。又
+\[
+ \Gamma''(s)=\int_0^\infty x^{s-1}\e^{-x}\ln^2x\dd x>0
+\]
+因被积函数非负且在 $(1,2)$ 严格为正。故 $\Gamma'$ 严格递增，$s>x_0$ 时 $\Gamma'(s)>0$，从而 $\Gamma$ 递增。
+
+当 $s\ge2$ 时令 $m=\lfloor s\rfloor$，此时 $m>x_0$，所以
+\[
+ (m-1)!=\Gamma(m)\le\Gamma(s)\le\Gamma(m+1)=m!.
+\]
+左端随 $s$ 趋于正无穷，结论成立。
 \end{proof}
 \problem{15.3.5}{340}{计算 $\displaystyle\int_0^1\ln\Gamma(x)\dd x$。}
 \basis{定理5.3.14（余元公式）、命题5.3.9}
-先检查瑕点。由 $\Gamma(x)=\Gamma(1+x)/x$ 及 $\Gamma$ 在1处连续且 $\Gamma(1)=1$，近0有 $\ln\Gamma(x)=-\ln x+O(1)$，而 $x=1$ 是常点，故原积分收敛。换元 $x\mapsto1-x$ 后，瑕点移到1，所得积分也收敛。令原积分为 $I$，两式相加并用余元公式，
-\[2I=\int_0^1\ln[\Gamma(x)\Gamma(1-x)]\dd x=\ln\pi-\int_0^1\ln\sin(\pi x)\dd x.\]
-后者为 $-\ln2$：若 $J=\displaystyle\int_0^{\pi/2}\ln\sin t\dd t$，由 $\ln\sin t+\ln\cos t=\ln\sin2t-\ln2$、两者积分相等，得到 $2J=J-(\pi/2)\ln2$。所以 $I=\tfrac12\ln(2\pi)$。
+{\small\noindent《课后习题答案解析》第216页。}\par
+因 $\ln\Gamma(x)=\ln\Gamma(1+x)-\ln x$，零端可积。记原积分为 $I$，取 $x=1-t$ 得 $\displaystyle I=\int_0^1\ln\Gamma(1-x)\dd x$。两式相加，用余元公式，
+\begin{align*}
+ 2I&=\int_0^1\ln[\Gamma(x)\Gamma(1-x)]\dd x\\
+ &=\ln\pi-\frac1\pi\int_0^\pi\ln\sin u\dd u=\ln\pi+\ln2 .
+\end{align*}
+末步在 $\pi/2$ 处分开，用对称性和15.1.8中的对数积分。因此 $I=\ln\sqrt{2\pi}$。
 \problem{15.3.6}{340}{确定 $p>0$ 使 $\displaystyle\iiint_{B_1}(1-x^2-y^2-z^2)^{-p}\dd V$ 收敛，并计算。}
 \basis{定理3.3.9（球坐标换元）；定义5.3.1、命题5.3.9、5.3.10、定理5.3.11}
-先在半径 $R<1$ 的球上作球坐标换元，再令 $R\uparrow1$。由非负性，原积分等于
-\[4\pi\lim_{R\uparrow1}\int_0^R r^2(1-r^2)^{-p}\dd r.\]
-唯一可能的瑕点是 $r=1$。由于
+{\small\noindent《课后习题答案解析》第216页。}\par
+先取半径 $R<1$ 的球作球坐标变换，再令 $R\uparrow1$，
 \[
-\lim_{r\to1^-}\frac{r^2(1-r^2)^{-p}}{(1-r)^{-p}}=2^{-p},
+ I=\int_0^{2\pi}\dd\theta\int_0^\pi\sin\varphi\dd\varphi
+ \int_0^1\frac{r^2\dd r}{(1-r^2)^p}
+ =4\pi\int_0^1\frac{r^2\dd r}{(1-r^2)^p}.
 \]
-它与 $\int_0^1(1-r)^{-p}\,\dd r$ 同敛散，故收敛域为 $0<p<1$。在此范围内令 $t=r^2$，按第一类 Euler 积分的定义，
-\[I=2\pi B(3/2,1-p)=\frac{\pi^{3/2}\Gamma(1-p)}{\Gamma(5/2-p)}.\]
+零端无奇性。因 $r^2/(1+r)^p\to2^{-p}$，在 $1$ 处与 $(1-r)^{-p}$ 同敛散，故恰在 $0<p<1$ 时收敛。此时令 $t=r^2$，
+\[
+ I=2\pi\int_0^1t^{1/2}(1-t)^{-p}\dd t=2\pi B(3/2,1-p).
+\]
 \problem{15.3.7}{340}{确定正数 $\alpha,\beta,\gamma$ 使 $I=\displaystyle\iiint_{x,y,z\ge0}(1+x^\alpha+y^\beta+z^\gamma)^{-1}\dd V$ 收敛并计算。}
 \basis{定理3.3.9；引理3.4.2的非负截域法；命题5.3.5、定理5.3.11}
-令 $u=x^\alpha,v=y^\beta,w=z^\gamma$，记 $a=1/\alpha,b=1/\beta,c=1/\gamma,s=a+b+c$。在正卦限内部，体积元变为
-\[\dd V=\frac{u^{a-1}v^{b-1}w^{c-1}}{\alpha\beta\gamma}\dd u\dd v\dd w.\]
-分母只依赖 $t=u+v+w$，故取 $\rho=u/t$，$\sigma=v/(v+w)$，于是
-\[u=t\rho,\quad v=t(1-\rho)\sigma,\quad w=t(1-\rho)(1-\sigma).\]
-此变换把 $t>0,\ 0<\rho,\sigma<1$ 一一映到正卦限内部，Jacobian 的绝对值为 $t^2(1-\rho)$。先在
-\[\delta\le t\le1/\delta,\qquad \delta\le\rho,\sigma\le1-\delta\qquad(0<\delta<1/2)\]
-上换元。被积函数非负，令 $\delta\downarrow0$，这些区域的像逐渐充满正卦限内部，坐标面不影响积分。于是
+{\small\noindent《课后习题答案解析》第216--217页。}\par
+记 $a=1/\alpha,b=1/\beta,c=1/\gamma,s=a+b+c$。先令 $x=u^{2a},y=v^{2b},z=w^{2c}$，第一卦限仍映到第一卦限，三个导数相乘得
+\[
+ I=\frac8{\alpha\beta\gamma}\iiint_{u,v,w>0}
+ \frac{u^{2a-1}v^{2b-1}w^{2c-1}}{1+u^2+v^2+w^2}\dd u\dd v\dd w .
+\]
+再令 $u=r\sin\varphi\cos\theta,v=r\sin\varphi\sin\theta,w=r\cos\varphi$。乘上 $r^2\sin\varphi$ 后分成三因子。可先截去坐标面及两径向端点，在球坐标矩形上积分，再按非负性扩域。两个角积分分别取 $t=\sin^2\theta,\sin^2\varphi$，得
 \begin{align*}
-\alpha\beta\gamma I
-&=\int_0^{+\infty}\frac{t^{s-1}}{1+t}\dd t
-\int_0^1\rho^{a-1}(1-\rho)^{b+c-1}\dd\rho
-\int_0^1\sigma^{b-1}(1-\sigma)^{c-1}\dd\sigma\\
-&=B(a,b+c)B(b,c)\int_0^{+\infty}\frac{t^{s-1}}{1+t}\dd t .
+ A&=\int_0^{\pi/2}\sin^{2b-1}\theta\cos^{2a-1}\theta\dd\theta
+ =\tfrac12 B(b,a),\\
+ B_0&=\int_0^{\pi/2}\sin^{2a+2b-1}\varphi\cos^{2c-1}\varphi\dd\varphi
+ =\tfrac12 B(a+b,c).
 \end{align*}
-由于 $a,b,c>0$，两个 Beta 因子均有限且严格为正，故只需判定 $t$ 的反常积分。它在有限瑕点 $0$ 处与 $\int_0^1t^{s-1}\,\dd t$ 同敛散，在无穷远处与 $\int_1^{+\infty} t^{s-2}\,\dd t$ 同敛散。前者因 $s>0$ 收敛；后者收敛当且仅当 $s<1$。在收敛域内，按命题5.3.5的无穷限表示，$t$ 的积分等于 $B(s,1-s)$；用定理5.3.11化简三个 Beta 因子，得
-\[I=\frac{\Gamma(1/\alpha)\Gamma(1/\beta)\Gamma(1/\gamma)\Gamma(1-s)}{\alpha\beta\gamma},\quad
-\frac1\alpha+\frac1\beta+\frac1\gamma<1.\]
+二者均有限且为正。径向积分为
+\[
+ C=\int_0^1\frac{r^{2s-1}}{1+r^2}\dd r+\int_1^\infty\frac{r^{2s-1}}{1+r^2}\dd r .
+\]
+前段因 $2s-1>-1$ 收敛，后段与 $r^{2s-3}$ 同阶，故充要条件为 $s<1$。此时令 $t=r^2$ 得 $\displaystyle C=\frac12\int_0^\infty t^{s-1}/(1+t)\dd t=\frac12B(s,1-s)$。于是
+\begin{align*}
+ I&=\frac{B(a,b)B(a+b,c)B(s,1-s)}{\alpha\beta\gamma}\\
+ &=\frac{\Gamma(a)\Gamma(b)\Gamma(c)\Gamma(1-s)}{\alpha\beta\gamma}.
+\end{align*}
+按原解的注，径向积分也可取 $r=\tan\theta$，得到 $\displaystyle \int_0^{\pi/2}\sin^{2s-1}\theta\cos^{1-2s}\theta\dd\theta=\tfrac12B(s,1-s)$。
 \problem{15.3.8}{340}{在 $D=\{x,y\ge0,x+y\le1\}$ 上计算 $\displaystyle\iint_Dx^{m-1}y^{n-1}(1-x-y)^{p-1}\dd A$，$m,n,p>0$。}
 \basis{定理3.3.2（换元）、定义5.3.1、定理5.3.11}
-令 $x=u,y=(1-u)v$，则 $1-x-y=(1-u)(1-v)$，Jacobian 为 $1-u$。此变换把开单位正方形一一映到三角形内部。为避开各边可能的奇性，先在 $[\delta,1-\delta]^2$ 上换元，再利用非负性令 $\delta\downarrow0$，得
+{\small\noindent《课后习题答案解析》第217--218页。}\par
+令 $u=x+y,v=y/(x+y)$，则 $x=u(1-v),y=uv$。三角形内部对应 $0<u,v<1$，且
+\[
+ \frac{\partial(x,y)}{\partial(u,v)}
+ =\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u .
+\]
+非负被积函数可由内部截域取极限。代入并合并 $u$ 的幂，
 \begin{align*}
-I&=\int_0^1 u^{m-1}(1-u)^{n+p-1}\dd u\int_0^1 v^{n-1}(1-v)^{p-1}\dd v\\
-&=B(m,n+p)B(n,p)=\frac{\Gamma(m)\Gamma(n)\Gamma(p)}{\Gamma(m+n+p)} .
+ I&=\int_0^1u^{m+n-1}(1-u)^{p-1}\dd u
+ \int_0^1v^{n-1}(1-v)^{m-1}\dd v\\
+ &=B(m+n,p)B(n,m)=\frac{\Gamma(m)\Gamma(n)\Gamma(p)}{\Gamma(m+n+p)} .
 \end{align*}
-由于 $m,n,p>0$，两个 Beta 积分都收敛。
+原解另给出 $p>1$ 时的算法。因 $\displaystyle (1-x-y)^{p-1}=(p-1)\int_0^{1-x-y}z^{p-2}\dd z$，可在 $x,y,z\ge0,x+y+z\le1$ 上积 $(p-1)x^{m-1}y^{n-1}z^{p-2}$。令 $x=u^2,y=v^2,z=w^2$，体积元乘 $8uvw$。再照上题取球坐标，半径上限为 $1$。两个角积分依次为 $\tfrac12 B(n,m)$ 和 $\tfrac12B(m+n,p-1)$，故
+\[
+ I=2(p-1)B(n,m)B(m+n,p-1)\int_0^1r^{2m+2n+2p-3}\dd r
+ =\frac{(p-1)B(n,m)B(m+n,p-1)}{m+n+p-1}.
+\]
+由 Gamma 递推公式约去 $p-1$ 与 $m+n+p-1$，得到同一结果。
 \problem{15.3.9}{340}{证明 $\displaystyle\int_0^{\pi/2}\tan^\alpha x\dd x=\pi/[2\cos(\alpha\pi/2)]$，$|\alpha|<1$。}
 \basis{命题5.3.5、定理5.3.11、5.3.14}
+{\small\noindent《课后习题答案解析》第218--219页。}\par
 \begin{proof}
-Beta 三角表示给出 $I=\tfrac12B((1+\alpha)/2,(1-\alpha)/2)$；两参数正恰为 $|\alpha|<1$。由余元公式，$I=\pi/[2\sin(\pi(1+\alpha)/2)]=\pi/[2\cos(\alpha\pi/2)]$。
+将正切幂写成 $\sin^\alpha x\cos^{-\alpha}x$，由 $|\alpha|<1$，两端幂次都大于 $-1$。令 $u=(1+\alpha)/2$，则 $0<u<1$。用 Beta 三角积分与余元公式，
+\[
+ I=\tfrac12B(u,1-u)=\tfrac12\Gamma(u)\Gamma(1-u)
+ =\frac\pi{2\sin(\pi u)}=\frac\pi{2\cos(\alpha\pi/2)} .
+\]
 \end{proof}
 \problem{15.3.10}{340}{设 $0<\alpha<2,0<k<1$，证明
 \[\int_0^\pi\left(\frac{\sin\varphi}{1+\cos\varphi}\right)^{\alpha-1}\frac{\dd\varphi}{1+k\cos\varphi}
 =\frac\pi{1+k}\left(\frac{1+k}{1-k}\right)^{\alpha/2}\frac1{\sin(\alpha\pi/2)}.\]}
 \basis{命题5.3.5、定理5.3.11、5.3.14}
+{\small\noindent《课后习题答案解析》第219页。}\par
 \begin{proof}
-令 $t=\tan(\varphi/2)$，则 $\sin\varphi/(1+\cos\varphi)=t$。再令 $t=\sqrt{(1+k)/(1-k)}\,u$，得
+令 $t=\tan(\varphi/2)$，则 $\sin\varphi/(1+\cos\varphi)=t$，$\cos\varphi=(1-t^2)/(1+t^2)$，$\dd\varphi=2\dd t/(1+t^2)$。再令 $q=\sqrt{(1+k)/(1-k)}$，$t=q\tan\theta$，则
 \begin{align*}
-I&=2\int_0^{+\infty}\frac{t^{\alpha-1}}{(1+k)+(1-k)t^2}\dd t\\
-&=\frac{2}{1+k}\left(\frac{1+k}{1-k}\right)^{\alpha/2}
-\int_0^{+\infty}\frac{u^{\alpha-1}}{1+u^2}\dd u .
+ I&=2\int_0^\infty\frac{t^{\alpha-1}\dd t}{1+k+(1-k)t^2}
+ =\frac{2q^\alpha}{1+k}\int_0^{\pi/2}\tan^{\alpha-1}\theta\dd\theta\\
+ &=\frac{2q^\alpha}{1+k}\int_0^{\pi/2}\sin^{\alpha-1}\theta\cos^{1-\alpha}\theta\dd\theta
+ =\frac{q^\alpha}{1+k}B(\alpha/2,1-\alpha/2)\\
+ &=\frac{q^\alpha}{1+k}\frac{\pi}{\sin(\alpha\pi/2)} .
 \end{align*}
-令 $v=u^2$，由 $0<\alpha<2$，两个 Beta 参数都为正。由无穷限表示和余元公式，
-\[\int_0^{+\infty}\frac{u^{\alpha-1}}{1+u^2}\dd u=\frac12B(\alpha/2,1-\alpha/2)=\frac{\pi}{2\sin(\alpha\pi/2)}.\]
-代回即为所求。
+这里 $0<\alpha/2<1$，故两端收敛且可用余元公式。
 \end{proof}
 \problem{15.3.11}{340}{设 $0\le h<1,n\ge3$ 为整数，证明 $\displaystyle\int_0^h(1-t^2)^{(n-3)/2}\dd t\ge(\sqrt\pi/2)\Gamma((n-1)/2)h/\Gamma(n/2)$。}
 \basis{定义5.3.1、命题5.3.10、定理5.3.11；积分保序性}
+{\small\noindent《课后习题答案解析》第219--220页。}\par
 \begin{proof}
-令 $g(t)=(1-t^2)^{(n-3)/2}$（$n=3$ 时取 $g\equiv1$），它在 $[0,1]$ 非增。$h=0$ 时成立；$0<h<1$ 时，$[0,h]$ 上平均值不小于 $[h,1]$ 上平均值，因为 $g(s)\ge g(t)$ 对 $s\le h\le t$ 成立，双重积分即得
-\[(1-h)\int_0^hg\ge h\int_h^1g,\quad\text{即}\quad\int_0^hg\ge h\int_0^1g.\]
-而 $\displaystyle\int_0^1g=\tfrac12B(1/2,(n-1)/2)=(\sqrt\pi/2)\Gamma((n-1)/2)/\Gamma(n/2)$，代入得证。
+$h=0$ 时两边为零。设 $0<h<1$，令 $t=hu$。因 $1-h^2u^2\ge1-u^2$ 且 $(n-3)/2\ge0$，故
+\[
+ I=h\int_0^1(1-h^2u^2)^{(n-3)/2}\dd u
+ \ge h\int_0^1(1-u^2)^{(n-3)/2}\dd u .
+\]
+再令 $u=\sin\theta$，微分增加一个余弦因子，故右端为
+\[
+ h\int_0^{\pi/2}\cos^{n-2}\theta\dd\theta
+ =\frac h2 B(1/2,(n-1)/2)
+ =\frac{\sqrt\pi}2\frac{\Gamma((n-1)/2)}{\Gamma(n/2)}h .
+\]
 \end{proof}
