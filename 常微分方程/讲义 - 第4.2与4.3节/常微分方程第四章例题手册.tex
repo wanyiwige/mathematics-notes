@@ -1,0 +1,386 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{14576A}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={常微分方程第四章例题手册}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{常微分方程\quad 第四章}\fancyhead[R]{\small 非齐次问题与常系数线性方程组}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{16pt}\setlength{\parskip}{.45em}
+\newcommand{\page}[1]{\clearpage\section*{\color{ink}#1}\pdfbookmark[1]{#1}{page\thepage}}
+\newcounter{ex}
+\newcommand{\ex}[1]{\refstepcounter{ex}\subsection*{\color{ink}例 \theex\quad #1}}
+\newcommand{\sol}{\par\noindent\textbf{解}\quad}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\X}{\boldsymbol{x}}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+\begin{center}
+{\Large 常微分方程第四章例题手册}\\[6pt]
+{\LARGE\bfseries\color{ink}非齐次问题与常系数线性方程组}
+\end{center}
+\noindent 依《常微分方程》完整原稿第 4.2、4.3 节编排，例题另配。例 1--6 练习逆算子，例 7--17 分类求解二阶、三阶方程组，例 18--21 为综合题。
+
+\section*{\color{ink}方程组分类速查}
+对实矩阵 $A$，在复数域上求 $\chi_A(\lambda)=\det(\lambda I-A)$ 的根。根 $\lambda$ 的重数称为代数重数 $m_\lambda$。解 $(A-\lambda I)v=0$ 所得解空间称为特征子空间，其维数为
+\[
+ g_\lambda=\dim\ker(A-\lambda I)=n-\operatorname{rank}(A-\lambda I).
+\]
+下表的 $s$ 是不同特征值的个数，$g=\sum_\lambda g_\lambda$ 是最多能取出的线性无关特征向量个数。共轭复根分别计数，最后取实解。
+
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{cccccl}
+\toprule
+阶数 & 例 & $s$ & $g$ & 各根的 $m_\lambda$ & 解的特点\\\midrule
+2&7&2&2&$1+1$&两个实指数解\\
+2&8&1&2&$2$&纯量矩阵\\
+2&9&1&1&$2$&补一个含 $t$ 的解\\
+2&10&2&2&$1+1$&共轭复根，取实部和虚部\\\midrule
+3&11&3&3&$1+1+1$&三个不同实根\\
+3&12&2&3&$2+1$&二重根给出两个独立方向\\
+3&13&2&2&$2+1$&二重根须补一个解\\
+3&14&1&3&$3$&纯量矩阵\\
+3&15&1&2&$3$&最高只出现 $t$\\
+3&16&1&1&$3$&最高出现 $t^2/2$\\
+3&17&3&3&$1+1+1$&一实根与一对共轭复根\\
+\bottomrule
+\end{tabular}\end{center}
+每个根满足 $1\le g_\lambda\le m_\lambda$。三阶实矩阵若有非实根，其共轭根也出现，余下一个根必为实根。若全为实根，重数只有表中三种分拆。特别地，三重根时仅凭特征多项式还不能断定解里有几次的 $t$。
+
+\page{§4.2\quad 解析展开法与代换法}
+记 $D=\mathrm d/\mathrm dt$。写 $P(D)^{-1}f$ 表示取方程 $P(D)x=f$ 的一个特解。求特解时可略去积分常数，最后加上齐次通解。以下 $C_j$ 均为任意实常数。
+\ex{多项式右端，展开到哪一项}
+求 $x''-x=t^2+1$ 的通解。
+\sol 齐次特征根为 $\pm1$。因为 $D^3(t^2+1)=0$，把 $1/(1-z^2)$ 在零点展开时，只需保留到二次项。于是
+\begin{align*}
+ x_p&=-\frac1{1-D^2}(t^2+1)\\
+ & =-(1+D^2)(t^2+1)=-t^2-3.
+\end{align*}
+故 $x=C_1e^t+C_2e^{-t}-t^2-3$。
+
+\ex{常数项为零，先分出积分算子}
+求 $x''+x'=t^2$ 的通解。
+\sol $P(D)=D(1+D)$ 在 $D=0$ 处有零因子。只对 $(1+D)^{-1}$ 展开，再作一次积分，得
+\begin{align*}
+ x_p&=\frac1D(1-D+D^2)t^2\\
+ &=\int(t^2-2t+2)\,\mathrm dt=\frac{t^3}{3}-t^2+2t.
+\end{align*}
+齐次根为 $0,-1$，故 $x=C_1+C_2e^{-t}+t^3/3-t^2+2t$。
+
+\ex{指数项和三角项分别代换}
+求 $x''+4x=3e^t+6\cos t$ 的通解。
+\sol 因 $De^t=e^t$，而 $D^2\cos t=-\cos t$，两个分母均非零，故
+\[
+ x_p=\frac3{1^2+4}e^t+\frac6{4-1}\cos t.
+\]
+由齐次根 $\pm2\ii$ 得
+\[
+ x=C_1\cos2t+C_2\sin2t+\tfrac35e^t+2\cos t.
+\]
+
+\page{§4.2\quad 二项式法与共振}
+由 $D(e^{at}v)=e^{at}(D+a)v$ 反复求导，得到
+\[
+ P(D)(e^{at}v)=e^{at}P(D+a)v.
+\]
+若 $a$ 是 $m$ 重根，写 $P(D+a)=D^m Q(D)$，其中 $Q(0)\ne0$。先求 $Q(D)^{-1}$ 对余下函数的作用，再积分 $m$ 次。
+\ex{指数乘多项式，移位后单根}
+求 $x''-x'=te^t$ 的通解。
+\sol 令 $x_p=e^tv$。因为 $P(D+1)=(D+1)D$，所以
+\[
+ v=\frac1D\frac1{1+D}t=\int(t-1)\,\mathrm dt=\tfrac12t^2-t.
+\]
+齐次根为 $0,1$，故 $x=C_1+C_2e^t+e^t(t^2/2-t)$。
+
+\ex{指数对应二重根}
+求 $x''-2x'+x=(t+1)e^t$ 的通解。
+\sol $P(D)=(D-1)^2$。令 $x_p=e^tv$ 后，$v''=t+1$，两次积分得
+\[
+ v'=\tfrac12t^2+t,\qquad v=\tfrac16t^3+\tfrac12t^2.
+\]
+两次略去的常数分别产生 $te^t,e^t$，均已包含在齐次通解中，故
+\[
+ x=e^t(C_1+C_2t+t^3/6+t^2/2).
+\]
+
+\ex{三角函数与齐次解同频}
+求 $x''+4x=\cos2t$ 的通解。
+\sol 直接代入 $D^2=-4$ 会使分母为零。把右端换成 $e^{2\ii t}$，设复特解为 $e^{2\ii t}v$，则
+\[
+ D(D+4\ii)v=1,\qquad v=\frac1D\frac1{4\ii}=\frac{t}{4\ii}.
+\]
+因系数为实数，取复特解的实部即得 $t\sin(2t)/4$。所以
+\[
+ x=C_1\cos2t+C_2\sin2t+\tfrac14t\sin2t.
+\]
+
+\page{§4.3\quad 二阶实根的三种情况}
+以下各题给出 $A$，求 $\X'=A\X$ 的实通解。$e_j$ 表示第 $j$ 个标准列向量。若 $Av=\lambda v$，则 $e^{\lambda t}v$ 是解。若各解在 $t=0$ 的取值构成一组基，就能唯一配出任意初值，因而得到基本解组。
+\ex{两个特征值，两个线性无关特征向量}
+\[
+ A=\m{0&1\\1&0},\qquad \chi_A(\lambda)=\lambda^2-1.
+\]
+\sol 写 $v=(a,b)\T$。当 $\lambda=1$ 时 $b=a$，当 $\lambda=-1$ 时 $b=-a$。分别取 $a=1$，所得两列的行列式为 $-2$。故
+\[
+ \X=C_1e^t\m{1\\1}+C_2e^{-t}\m{1\\-1}.
+\]
+\ex{一个特征值，两个线性无关特征向量}
+\[
+ A=\m{1&0\\0&1},\qquad \chi_A(\lambda)=(\lambda-1)^2.
+\]
+\sol $A-I=0$，故 $a,b$ 均可自由选取。取 $e_1,e_2$ 即得
+\[
+ \X=e^t(C_1e_1+C_2e_2).
+\]
+一个二阶矩阵若在两个独立方向上均作用为乘以 $1$，由线性性它在整个平面上都是恒等变换。
+
+\ex{一个特征值，一个线性无关特征向量}
+\[
+ A=\m{1&1\\0&1},\qquad \chi_A(\lambda)=(\lambda-1)^2.
+\]
+\sol 令 $N=A-I$，则 $Nv=(b,0)\T$。由 $Nv=0$ 得 $b=0$，只能取到一个独立方向 $e_1$。设第二个解为 $e^t(w+tu)$，代入后比较常数项和一次项得
+\[
+ Nw=u,\qquad Nu=0.
+\]
+取 $u=e_1$，由 $Ne_2=e_1$ 可取 $w=e_2$。两个解初值分别为 $e_1,e_2$，故
+\[
+ \X=e^t\m{C_1+C_2t\\C_2},\qquad e^{tA}=e^t\m{1&t\\0&1}.
+\]
+右端矩阵的各列为解，且在零时刻等于 $I$，称为标准解矩阵。
+
+\page{§4.3\quad 二阶复根与三阶互异实根}
+\ex{二阶共轭复根，怎样取两个实解}
+\[
+ A=\m{1&-1\\1&1},\qquad \chi_A(\lambda)=(\lambda-1)^2+1.
+\]
+\sol 对 $\lambda=1+\ii$，第一行给出 $-\ii a-b=0$，取 $v=(1,-\ii)\T$。展开复解得
+\[
+ e^{(1+\ii)t}v=e^t\left[\m{\cos t\\\sin t}+\ii\m{\sin t\\-\cos t}\right].
+\]
+因为 $A$ 为实矩阵，等式两边的实部和虚部分别相等。取实部和虚部的相反数，使初值依次为 $e_1,e_2$，得
+\[
+ \X=e^t\m{\cos t&-\sin t\\\sin t&\cos t}\m{C_1\\C_2}.
+\]
+共轭根给出的复解正是上式展开前复解的共轭，因而不会再增加独立实解。
+
+\ex{三阶，三个特征值，三个线性无关特征向量}
+\[
+ A=\m{1&1&0\\0&0&1\\0&0&-1}.
+\]
+\sol 上三角矩阵的特征多项式为 $(\lambda-1)\lambda(\lambda+1)$。写 $v=(a,b,c)\T$，则
+\[
+ (1-\lambda)a+b=0,\qquad c=\lambda b,\qquad (-1-\lambda)c=0.
+\]
+逐个代入三个根，得到
+\begin{align*}
+ \lambda=1 &: \quad b=c=0, &&v_1=(1,0,0)\T,\\
+ \lambda=0 &: \quad b=-a,\ c=0, &&v_2=(1,-1,0)\T,\\
+ \lambda=-1 &: \quad b=-2a,\ c=-b, &&v_3=(1,-2,2)\T.
+\end{align*}
+三列组成上三角矩阵，对角元之积为 $-2$。因此
+\[
+ \X=C_1e^tv_1+C_2v_2+C_3e^{-t}v_3.
+\]
+零特征值给出常向量解 $v_2$，该项也带一个任意常数。
+
+\page{§4.3\quad 三阶有两个不同特征值}
+\ex{二重根有两个独立方向，共三个特征向量}
+\[
+ A=\m{1&0&1\\0&1&0\\0&0&2},\qquad
+ \chi_A(\lambda)=(\lambda-1)^2(\lambda-2).
+\]
+\sol 对二重根 $1$，有
+\[
+ (A-I)\m{a\\b\\c}=\m{c\\0\\c}=0.
+\]
+只需 $c=0$，故 $a,b$ 自由，可取 $e_1,e_2$。对单根 $2$，方程给出 $a=c,b=0$，取 $v=(1,0,1)\T$。第三列的末分量非零，故它和前两列独立。于是
+\[
+ \X=e^t(C_1e_1+C_2e_2)+C_3e^{2t}v
+ =\m{C_1e^t+C_3e^{2t}\\C_2e^t\\C_3e^{2t}}.
+\]
+
+\ex{二重根只有一个独立方向，共两个独立特征向量}
+\[
+ A=\m{1&1&1\\0&1&0\\0&0&2},\qquad
+ \chi_A(\lambda)=(\lambda-1)^2(\lambda-2).
+\]
+\sol 与上一题相比，第一行第二个元素变为 $1$。此时
+\[
+ N=A-I,\qquad N(a,b,c)\T=(b+c,0,c)\T.
+\]
+由 $c=0,b+c=0$ 得 $b=c=0$，故根 $1$ 只给出 $e_1$。为补出一个解，求 $Nw=e_1$，即 $b+c=1,c=0$。取 $a=0$ 得 $w=e_2$，且 $N^2w=0$。
+
+对根 $2$，由 $b=0,a=b+c$ 仍取 $v=(1,0,1)\T$。三个解的初值为 $e_1,e_2,v$，所以
+\begin{align*}
+ \X&=e^t[C_1e_1+C_2(e_2+te_1)]+C_3e^{2t}v\\
+ &=\m{(C_1+C_2t)e^t+C_3e^{2t}\\C_2e^t\\C_3e^{2t}}.
+\end{align*}
+两题的特征多项式相同，区别在于 $A-I$ 的秩从 $1$ 变为 $2$。
+
+\page{§4.3\quad 三阶只有一个特征值}
+令 $N=A-\lambda I$。三重根时由 Cayley--Hamilton 定理有 $N^3=0$。令 $\X=e^{\lambda t}u$，则 $u'=Nu$。将 $u=c_0+tc_1+t^2c_2/2$ 代入，得
+\[
+ c_1=Nc_0,\qquad c_2=N^2c_0,\qquad Nc_2=0.
+\]
+因此任取初值 $c_0=(C_1,C_2,C_3)\T$，相应的解为
+\[
+ \X=e^{\lambda t}(I+tN+\tfrac12t^2N^2)c_0.
+\]
+\ex{三重根，三个独立特征向量}
+取 $A=I_3$，则 $\chi_A(\lambda)=(\lambda-1)^3$。
+\sol $N=0$，三个标准向量都是特征向量，故
+\[
+ \X=e^t(C_1,C_2,C_3)\T.
+\]
+\ex{三重根，两个独立特征向量}
+\[
+ A=\m{1&1&0\\0&1&0\\0&0&1}.
+\]
+\sol 三个对角元均为 $1$。因 $N(a,b,c)\T=(b,0,0)\T$，特征子空间由 $e_1,e_3$ 张成。又 $Ne_2=e_1$，再作用一次即为零，故 $N^2=0$。
+\[
+ \X=e^t(C_1+C_2t,C_2,C_3)\T.
+\]
+\ex{三重根，一个独立特征向量}
+\[
+ A=\m{1&1&0\\0&1&1\\0&0&1}.
+\]
+\sol 仍为三重根 $1$。此时 $N(a,b,c)\T=(b,c,0)\T$，故核只有一个独立方向 $e_1$。由 $Ne_3=e_2,Ne_2=e_1$ 得 $N^2e_3=e_1$，所以
+\[
+ \X=e^t\m{1&t&t^2/2\\0&1&t\\0&0&1}\m{C_1\\C_2\\C_3}.
+\]
+初值的第三分量为零时，具体解中的二次项也会消失。
+
+\page{§4.3\quad 三阶有一对共轭复根}
+\ex{一实根和一对共轭复根，求通解与标准解矩阵}
+\[
+ A=\m{0&-1&1\\1&0&0\\0&0&1}.
+\]
+\sol 沿 $\lambda I-A$ 的第三行展开，得
+\[
+ \chi_A(\lambda)=(\lambda-1)(\lambda^2+1).
+\]
+对实根 $1$，由 $-b+c=a,\ a=b$ 得 $c=2a$，取 $v=(1,1,2)\T$。
+
+对根 $\ii$，第三行给出 $(1-\ii)c=0$，故 $c=0$。再由 $a=\ii b$ 取 $w=(1,-\ii,0)\T$。复解为
+\[
+ e^{\ii t}w=\m{\cos t\\\sin t\\0}+\ii\m{\sin t\\-\cos t\\0}.
+\]
+取实部、虚部的相反数和实根对应的解作列，得到基本解矩阵
+\[
+ F(t)=\m{\cos t&-\sin t&e^t\\\sin t&\cos t&e^t\\0&0&2e^t}.
+\]
+因 $\det F(0)=2$，通解为 $\X=F(t)(C_1,C_2,C_3)\T$。
+
+\subsection*{怎样使初值矩阵等于单位矩阵}
+给定 $\X(0)=(a,b,c)\T$，由 $F(0)C=\X(0)$ 得
+\[
+ C_3=c/2,\qquad C_1=a-c/2,\qquad C_2=b-c/2.
+\]
+代回通解并分别收集 $a,b,c$ 的系数，得标准解矩阵
+\[
+ e^{tA}=F(t)F(0)^{-1}=
+ \m{\cos t&-\sin t&(e^t-\cos t+\sin t)/2\\
+ \sin t&\cos t&(e^t-\sin t-\cos t)/2\\
+ 0&0&e^t}.
+\]
+这里 $F(0)$ 的第三列是 $v$。若直接将 $C$ 取为初值，第三分量在零时刻就会变成 $2c$。
+
+\page{综合题\quad 混合右端与共振}
+\ex{两个指数项对应不同重数}
+求 $x'''-x''-x'+x=te^t+4e^{-t}$ 的通解。
+\sol 因 $P(D)=(D-1)^2(D+1)$，齐次通解为 $(C_1+C_2t)e^t+C_3e^{-t}$。按右端两项分别求特解。
+
+对 $te^t$，令 $x_{p1}=e^tv$。移位得 $D^2(D+2)v=t$。因 $D^2t=0$，
+\begin{align*}
+ v''&=\frac1{D+2}t=\frac12(1-D/2)t=\frac t2-\frac14,\\
+ v'&=\frac{t^2}4-\frac t4,\qquad
+ v=\frac{t^3}{12}-\frac{t^2}8.
+\end{align*}
+对 $4e^{-t}$，令 $x_{p2}=e^{-t}w$。移位得 $(D-2)^2Dw=4$，取 $w'=4/(-2)^2=1$，故 $w=t$。合并得
+\[
+ x=e^t\left(C_1+C_2t+\frac{t^3}{12}-\frac{t^2}8\right)+e^{-t}(C_3+t).
+\]
+
+\ex{多项式乘三角函数，并指定初值}
+求 $x''+4x=t\cos2t$ 满足 $x(0)=x'(0)=0$ 的解。
+\sol 先解复方程，设复特解 $z=e^{2\ii t}v$，则 $D(D+4\ii)v=t$。与例 6 相比，右端多了 $t$，展开必须保留一阶导数项。
+\begin{align*}
+ v'&=\frac1{4\ii}\left(1-\frac D{4\ii}\right)t
+ =\frac{t}{4\ii}+\frac1{16},\\
+ v&=\frac{t^2}{8\ii}+\frac t{16},\\
+ x_p&=\operatorname{Re}z=\frac{t^2}8\sin2t+\frac t{16}\cos2t.
+\end{align*}
+由 $x_p(0)=0,\ x_p'(0)=1/16$，齐次部分 $C_1\cos2t+C_2\sin2t$ 须满足 $C_1=0,\ 2C_2=-1/16$，故
+\[
+ x=\left(\frac{t^2}8-\frac1{32}\right)\sin2t+\frac t{16}\cos2t.
+\]
+
+\page{综合题\quad 参数改变时的特征子空间}
+\ex{同一个三阶方程组何时需要补解}
+设 $a\in\mathbb R$，求下列方程组的通解，并按线性无关特征向量的个数分类。
+\[
+ \X'=A_a\X,\qquad A_a=\m{1&a&1\\0&1&1\\0&0&a}.
+\]
+\sol 由 $\chi_{A_a}(\lambda)=(\lambda-1)^2(\lambda-a)$，先分出根合并的情形 $a=1$。记 $N=A_a-I$，则
+\[
+ N(x,y,z)\T=(ay+z,z,(a-1)z)\T.
+\]
+因此 $Nv=0$ 等价于 $z=0,\ ay=0$，还须单独讨论 $a=0$。
+
+当 $a\ne1$ 时，对单根 $a$，由 $(A_a-aI)v=0$ 得
+\[
+ z=(a-1)y,\qquad (a-1)x=ay+z=(2a-1)y.
+\]
+取 $y=a-1$，可选 $v_a=(2a-1,a-1,(a-1)^2)\T$。其第三分量非零。
+
+\noindent\textbf{（1）$a=0$。} 此时 $e_1,e_2$ 都是根 $1$ 的特征向量。加上 $v_0$ 共有三个独立特征向量，故
+\[
+ \X=e^t(C_1e_1+C_2e_2)+C_3(-1,-1,1)\T.
+\]
+
+\noindent\textbf{（2）$a\ne0,1$。} 根 $1$ 只给出 $e_1$，加上 $v_a$ 共有两个独立特征向量。因 $Ne_2=ae_1$ 且 $N^2e_2=0$，从初值 $e_2$ 得第二个解，故
+\[
+ \X=e^t[C_1e_1+C_2(e_2+at e_1)]+C_3e^{at}v_a.
+\]
+
+\noindent\textbf{（3）$a=1$。} 此时只有三重根 $1$，核仍由 $e_1$ 张成。由 $Ne_3=e_1+e_2,\ N^2e_3=e_1$，对任意初值 $(C_1,C_2,C_3)\T$ 得
+\[
+ \X=e^t\m{C_1+(C_2+C_3)t+C_3t^2/2\\C_2+C_3t\\C_3}.
+\]
+若将 $a=1$ 直接代入第二种情形，$v_a$ 变为 $e_1$，初值列失去独立性。
+
+\page{综合题\quad 非三角矩阵的三重根}
+\ex{从原矩阵构造基本解组，再解初值问题}
+求 $\X'=A\X$ 的基本解组、标准解矩阵及满足 $\X(0)=(1,2,1)\T$ 的解，其中
+\[
+ A=\m{-1&0&1\\1&-2&2\\1&-1&0}.
+\]
+\sol 沿第一行展开，有
+\begin{align*}
+ \det(\lambda I-A)
+ &=(\lambda+1)[\lambda(\lambda+2)+2]-(\lambda+1)\\
+ &=(\lambda+1)^3.
+\end{align*}
+令 $N=A+I$，则
+\[
+ N=\m{0&0&1\\1&-1&2\\1&-1&1},\qquad
+ N^2=\m{1&-1&1\\1&-1&1\\0&0&0}.
+\]
+由 $Nv=0$ 得 $z=0,x=y$，只有一个独立特征向量。为使三列的递推关系清楚，取 $N^2$ 的非零第一列，从 $e_1$ 连续作用 $N$ 得
+\[
+ w=e_1,\qquad u=Nw=(0,1,1)\T,\qquad v=Nu=(1,1,0)\T,\qquad Nv=0.
+\]
+因 $\det(v,u,w)=1$，对应三个初值可取基本解组
+\[
+ e^{-t}v,\qquad e^{-t}(u+tv),\qquad e^{-t}(w+tu+t^2v/2).
+\]
+为直接代入原坐标中的初值，令 $h=t^2/2$，将 $N,N^2$ 代入矩阵指数，得
+\begin{align*}
+ e^{tA}&=e^{-t}(I+tN+hN^2)\\
+ &=e^{-t}\m{1+h&-h&t+h\\t+h&1-t-h&2t+h\\t&-t&1+t}.
+\end{align*}
+本题初值恰为 $v+u$，故只需相加前两个基本解，得
+\[
+ \X(t)=e^{-t}(u+(1+t)v)=e^{-t}(1+t,2+t,1)\T.
+\]
+虽然基本解组中含二次项，但本题初值在 $\ker N^2$ 中，因而所求解只含一次项。
+\end{document}
