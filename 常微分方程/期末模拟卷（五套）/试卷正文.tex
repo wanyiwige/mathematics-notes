@@ -171,7 +171,7 @@ $3p^2+1>0$，参数可在整个实轴上取值。
 \begin{array}{@{}ll@{}}
 \text{（1）}& (1+x)y'=y(2-y),\quad x>-1\\[3pt]
 \text{（2）}& y'+y/x=x^2y^2,\quad x>0\\[3pt]
-\text{（3）}& (3x^2y+2x\sin y)\,\mathrm dx+(x^3+x^2\cos y+e^y)\,\mathrm dy=0\\[3pt]
+\text{（3）}& (3xy+2y^2+2)\,\mathrm dx+(x^2+2xy)\,\mathrm dy=0,\quad x>0\\[3pt]
 \text{（4）}& y=p^2+\ln p,\quad p=y'>0\\[3pt]
 \text{（5）}& y''+2y'=xe^{-2x}\\[3pt]
 \text{（6）}& x''+4x=3\cos t+4\sin2t
@@ -203,7 +203,11 @@ $3p^2+1>0$，参数可在整个实轴上取值。
 
 \stepa{2}另有 $y=0$。令 $u=1/y$，得 $u'-u/x=-x^2$。设 $u=xv$，得 $v'=-x$，故 $y=1/[x(C-x^2/2)]$。
 
-\stepa{3}两交叉偏导均为 $3x^2+2x\cos y$。对第一项系数关于 $x$ 积分得 $U=x^3y+x^2\sin y+g(y)$。比较第二项得 $g'=e^y$，故 $x^3y+x^2\sin y+e^y=C$。
+\stepa{3}记两系数为 $M,N$。$M_y=3x+4y,\ N_x=2x+2y$，两者不恒等。因 $M_y-N_x=x+2y=N/x$，取只依赖于 $x$ 的积分因子，恰当条件给出
+\[
+ \mu'/\mu=1/x,\qquad \mu=x.
+\]
+乘以 $x$ 后由 $U_y=x^3+2x^2y$ 得 $U=x^3y+x^2y^2+g(x)$。比较 $U_x=xM$ 得 $g'=2x$，故 $x^3y+x^2y^2+x^2=C$。
 
 \stepa{4}由 $\mathrm dy=p\,\mathrm dx=(2p+1/p)\,\mathrm dp$ 得
 \[
@@ -426,7 +430,7 @@ $2+p^{-2}>0$，故每个 $p>0$ 都给出正则参数点。
 \begin{array}{@{}ll@{}}
 \text{（1）}& y'=2x(y+1)(y+2)\\[3pt]
 \text{（2）}& y'=(x-y+1)/(x+y-3)\\[3pt]
-\text{（3）}& (2xy^2+\cos x)\,\mathrm dx+(2x^2y+1/y)\,\mathrm dy=0,\quad y>0\\[3pt]
+\text{（3）}& (2x+y)\,\mathrm dx+(x^2+xy+x+y+1)\,\mathrm dy=0\\[3pt]
 \text{（4）}& y=2p+\ln(1+p),\quad p=y'>0\\[3pt]
 \text{（5）}& (1+x^2)y''+2xy'=2x\\[3pt]
 \text{（6）}& x''+x=t\cos t
@@ -462,7 +466,11 @@ $C=0$ 包含 $-1$，再补 $y=-2$。
 \]
 整理为 $X^2-2XY-Y^2=C_1$，$C_1=0$ 包含除去的直线解。此隐式式子也适用于 $X=0,Y\ne0$，须避开 $X+Y=0$。
 
-\stepa{3}两交叉偏导均为 $4xy$。由 $U_x$ 积分得 $U=x^2y^2+\sin x+g(y)$，比较 $U_y$ 得 $g'=1/y$，故 $x^2y^2+\sin x+\ln y=C$。
+\stepa{3}记两系数为 $M,N$。$M_y=1,\ N_x=2x+y+1$，故 $N_x-M_y=2x+y=M$。令 $\mu=\mu(y)$，由 $(\mu M)_y=(\mu N)_x$ 得 $\mu'=\mu$，取 $\mu=e^y$。
+\[
+ U_x=e^y(2x+y),\qquad U=e^y(x^2+xy)+g(y).
+\]
+由 $U_y=e^yN$ 得 $g'=(y+1)e^y$，故 $g=ye^y$，通解为 $e^y(x^2+xy+y)=C$。
 
 \stepa{4}由 $p\,\mathrm dx=[2+1/(1+p)]\,\mathrm dp$ 得
 \[
@@ -570,7 +578,7 @@ $C=0$ 包含 $-1$，再补 $y=-2$。
 \begin{array}{@{}ll@{}}
 \text{（1）}& (1+x^2)y'=x(1-e^{-y})\\[3pt]
 \text{（2）}& y'-y=xe^{-2x}y^3\\[3pt]
-\text{（3）}& (y e^{xy}+2x)\,\mathrm dx+(x e^{xy}+\cos y)\,\mathrm dy=0\\[3pt]
+\text{（3）}& (x^2+xy+y^2)\,\mathrm dx+(xy-x^2)\,\mathrm dy=0,\quad x>0\\[3pt]
 \text{（4）}& x=p+e^p,\quad p=y'\\[3pt]
 \text{（5）}& xy''+2y'=x\ln x,\quad x>0\\[3pt]
 \text{（6）}& x'''-x''=te^t+2
@@ -597,7 +605,15 @@ $C=0$ 包含 $-1$，再补 $y=-2$。
 
 \stepa{2}先保留零解。令 $u=y^{-2}$，则 $u'+2u=-2xe^{-2x}$。设 $u=e^{-2x}v$，得 $v'=-2x$，故 $y=\pm e^x/\sqrt{C-x^2}$，其中 $C>x^2$。
 
-\stepa{3}交叉偏导均为 $(1+xy)e^{xy}$。由 $U_x$ 可取 $U=e^{xy}+x^2+g(y)$，比较 $U_y$ 得 $g'=\cos y$，故 $e^{xy}+x^2+\sin y=C$。
+\stepa{3}记两系数为 $M,N$，则 $M_y=x+2y,\ N_x=y-2x$。两系数同为二次齐次式，且 $xM+yN=x(x^2+2y^2)>0$，故取积分因子
+\[
+ \mu=\frac1{xM+yN}=\frac1{x(x^2+2y^2)}.
+\]
+令 $u=y/x$，则 $\mathrm dy=u\,\mathrm dx+x\,\mathrm du$。乘以 $\mu$ 后原式化为
+\[
+ \frac{\mathrm dx}{x}+\frac{u-1}{1+2u^2}\,\mathrm du=0.
+\]
+拆开分子积分并还原，得 $\ln x+\tfrac14\ln(1+2y^2/x^2)-\tfrac1{\sqrt2}\arctan(\sqrt2y/x)=C$。
 
 \stepa{4}由 $\mathrm dy=p(1+e^p)\,\mathrm dp$ 并分部积分得
 \[
