@@ -113,176 +113,267 @@
  x=C_1\cos2t+C_2\sin2t+\tfrac14t\sin2t.
 \]
 
-\page{§4.3\quad 二阶实根的三种情况}
-以下各题给出 $A$，求 $\X'=A\X$ 的实通解。$e_j$ 表示第 $j$ 个标准列向量。若 $Av=\lambda v$，则 $e^{\lambda t}v$ 是解。若各解在 $t=0$ 的取值构成一组基，就能唯一配出任意初值，因而得到基本解组。
-\ex{两个特征值，两个线性无关特征向量}
-\[
- A=\m{0&1\\1&0},\qquad \chi_A(\lambda)=\lambda^2-1.
-\]
-\sol 写 $v=(a,b)\T$。当 $\lambda=1$ 时 $b=a$，当 $\lambda=-1$ 时 $b=-a$。分别取 $a=1$，所得两列的行列式为 $-2$。故
-\[
- \X=C_1e^t\m{1\\1}+C_2e^{-t}\m{1\\-1}.
-\]
-\ex{一个特征值，两个线性无关特征向量}
-\[
- A=\m{1&0\\0&1},\qquad \chi_A(\lambda)=(\lambda-1)^2.
-\]
-\sol $A-I=0$，故 $a,b$ 均可自由选取。取 $e_1,e_2$ 即得
-\[
- \X=e^t(C_1e_1+C_2e_2).
-\]
-一个二阶矩阵若在两个独立方向上均作用为乘以 $1$，由线性性它在整个平面上都是恒等变换。
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\vc}{\vect{c}}
+\newcommand{\ve}{\vect{e}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vx}{\vect{x}}
+\newcommand{\vs}{\vect{0}}
+\page{§4.3\quad 常系数线性方程组}
+以下给出系数矩阵 $A$，求 $\vx'=A\vx$ 的实通解。记 $\ve_j$ 为单位矩阵的第 $j$ 列。先在复数域上求解。
 
-\ex{一个特征值，一个线性无关特征向量}
+\subsection*{互异特征值}
+设 $\vx(t)=\vc\,\ee^{\lambda t}$，其中 $\vc\ne\vs$。代入方程组得
 \[
- A=\m{1&1\\0&1},\qquad \chi_A(\lambda)=(\lambda-1)^2.
+ \lambda\vc\,\ee^{\lambda t}=A\vc\,\ee^{\lambda t},
+ \qquad (\lambda I-A)\vc=\vs.
 \]
-\sol 令 $N=A-I$，则 $Nv=(b,0)\T$。由 $Nv=0$ 得 $b=0$，只能取到一个独立方向 $e_1$。设第二个解为 $e^t(w+tu)$，代入后比较常数项和一次项得
+要使齐次线性方程有非零解，必有 $\det(\lambda I-A)=0$。若有 $n$ 个互异的根 $\lambda_i$，分别取相应的特征向量 $\vc^{(i)}$。因这些向量线性无关，故
 \[
- Nw=u,\qquad Nu=0.
+ \vc^{(1)}\ee^{\lambda_1t},\ \ldots,\ \vc^{(n)}\ee^{\lambda_nt}
 \]
-取 $u=e_1$，由 $Ne_2=e_1$ 可取 $w=e_2$。两个解初值分别为 $e_1,e_2$，故
-\[
- \X=e^t\m{C_1+C_2t\\C_2},\qquad e^{tA}=e^t\m{1&t\\0&1}.
-\]
-右端矩阵的各列为解，且在零时刻等于 $I$，称为标准解矩阵。
+在 $t=0$ 时组成可逆矩阵，从而构成基本解组。
 
-\page{§4.3\quad 二阶复根与三阶互异实根}
-\ex{二阶共轭复根，怎样取两个实解}
+\subsection*{重特征根与待定系数}
+设 $\lambda_i$ 的代数重数为 $n_i$，记 $N_i=A-\lambda_iI$。由 Jordan 块的指数函数，设相应的解为
 \[
- A=\m{1&-1\\1&1},\qquad \chi_A(\lambda)=(\lambda-1)^2+1.
+ \vx(t)=\ee^{\lambda_it}\left(\vc_0+\frac{t}{1!}\vc_1+\cdots+
+ \frac{t^{n_i-1}}{(n_i-1)!}\vc_{n_i-1}\right).
 \]
-\sol 对 $\lambda=1+\ii$，第一行给出 $-\ii a-b=0$，取 $v=(1,-\ii)\T$。展开复解得
+代入原方程，消去 $\ee^{\lambda_it}$，比较同次幂的系数，得
 \[
- e^{(1+\ii)t}v=e^t\left[\m{\cos t\\\sin t}+\ii\m{\sin t\\-\cos t}\right].
+ \vc_1=N_i\vc_0,\quad \vc_2=N_i\vc_1,\quad\ldots,\quad
+ N_i\vc_{n_i-1}=\vs.
 \]
-因为 $A$ 为实矩阵，等式两边的实部和虚部分别相等。取实部和虚部的相反数，使初值依次为 $e_1,e_2$，得
+因此先解 $N_i^{n_i}\vc_0=\vs$。在广义特征子空间 $V_i=\ker N_i^{n_i}$ 中取一组基 $\vc^{(i)}_{10},\ldots,\vc^{(i)}_{n_i0}$，再依次计算
 \[
- \X=e^t\m{\cos t&-\sin t\\\sin t&\cos t}\m{C_1\\C_2}.
+ \vc^{(i)}_{jk}=N_i\vc^{(i)}_{j,k-1},\qquad
+ \vect{P}^{(i)}_j(t)=\sum_{k=0}^{n_i-1}\frac{t^k}{k!}\vc^{(i)}_{jk}.
 \]
-共轭根给出的复解正是上式展开前复解的共轭，因而不会再增加独立实解。
+由 $\mathbb C^n=V_1\oplus\cdots\oplus V_s$，各解 $\ee^{\lambda_it}\vect{P}^{(i)}_j(t)$ 在零时刻的取值合成一组基。以下只讨论一个根时略去上标 $(i)$。若把所得基本解组排成矩阵 $F(t)$，则标准解矩阵为 $X(t)=F(t)F(0)^{-1}=\ee^{tA}$。
 
-\ex{三阶，三个特征值，三个线性无关特征向量}
+\page{§4.3\quad 二阶实根}
+\ex{两个互异实根}
 \[
- A=\m{1&1&0\\0&0&1\\0&0&-1}.
+ A=\m{0&1\\1&0}.
 \]
-\sol 上三角矩阵的特征多项式为 $(\lambda-1)\lambda(\lambda+1)$。写 $v=(a,b,c)\T$，则
+\sol 特征方程为 $\det(\lambda I-A)=\lambda^2-1=0$。令 $\vc=(a,b)\T$，则
 \[
- (1-\lambda)a+b=0,\qquad c=\lambda b,\qquad (-1-\lambda)c=0.
+ (\lambda I-A)\vc=\vs
+ \quad\Longleftrightarrow\quad
+ \lambda a-b=0,\qquad -a+\lambda b=0.
 \]
-逐个代入三个根，得到
-\begin{align*}
- \lambda=1 &: \quad b=c=0, &&v_1=(1,0,0)\T,\\
- \lambda=0 &: \quad b=-a,\ c=0, &&v_2=(1,-1,0)\T,\\
- \lambda=-1 &: \quad b=-2a,\ c=-b, &&v_3=(1,-2,2)\T.
-\end{align*}
-三列组成上三角矩阵，对角元之积为 $-2$。因此
+$\lambda_1=1$ 时 $a=b$，$\lambda_2=-1$ 时 $a=-b$。分别取 $a=1$，得基本解组
 \[
- \X=C_1e^tv_1+C_2v_2+C_3e^{-t}v_3.
+ \vc^{(1)}\ee^t=\m{1\\1}\ee^t,\qquad
+ \vc^{(2)}\ee^{-t}=\m{1\\-1}\ee^{-t}.
 \]
-零特征值给出常向量解 $v_2$，该项也带一个任意常数。
+故通解为 $\vx(t)=(C_1\ee^t+C_2\ee^{-t},C_1\ee^t-C_2\ee^{-t})\T$。
 
-\page{§4.3\quad 三阶有两个不同特征值}
-\ex{二重根有两个独立方向，共三个特征向量}
+\ex{二重根，两个线性无关的特征向量}
 \[
- A=\m{1&0&1\\0&1&0\\0&0&2},\qquad
- \chi_A(\lambda)=(\lambda-1)^2(\lambda-2).
+ A=\m{1&0\\0&1}.
+\]
+\sol 特征方程为 $(\lambda-1)^2=0$。由于 $N=A-I=0$，故
+\[
+ \ker N=V=\ker N^2=\mathbb C^2.
+\]
+取 $\vc_{10}=\ve_1,\ \vc_{20}=\ve_2$，递推得
+\[
+ \vc_{11}=N\ve_1=\vs,\qquad \vc_{21}=N\ve_2=\vs.
+\]
+因此 $\vect{P}_1(t)=\ve_1,\ \vect{P}_2(t)=\ve_2$。基本解组为 $\ee^t\ve_1,\ee^t\ve_2$，通解为
+\[
+ \vx(t)=\ee^t\m{C_1\\C_2}.
+\]
+
+\page{§4.3\quad 二阶重根与共轭复根}
+\ex{二重根，只有一个线性无关的特征向量}
+\[
+ A=\m{1&1\\0&1},\qquad \det(\lambda I-A)=(\lambda-1)^2.
 \]
 \sol 对二重根 $1$，有
 \[
- (A-I)\m{a\\b\\c}=\m{c\\0\\c}=0.
+ N=A-I=\m{0&1\\0&0},\qquad N(a,b)\T=(b,0)\T,\qquad N^2=0.
 \]
-只需 $c=0$，故 $a,b$ 自由，可取 $e_1,e_2$。对单根 $2$，方程给出 $a=c,b=0$，取 $v=(1,0,1)\T$。第三列的末分量非零，故它和前两列独立。于是
+故 $\ker N$ 由 $\ve_1$ 张成，而 $V=\ker N^2=\mathbb C^2$。在 $V$ 中取基并计算一次项系数，得
+\begin{align*}
+ \vc_{10}&=\ve_1,&\vc_{11}&=N\ve_1=\vs,&\vect{P}_1(t)&=\ve_1,\\
+ \vc_{20}&=\ve_2,&\vc_{21}&=N\ve_2=\ve_1,&\vect{P}_2(t)&=\ve_2+t\ve_1.
+\end{align*}
+两列初值组成 $I$，故
 \[
- \X=e^t(C_1e_1+C_2e_2)+C_3e^{2t}v
- =\m{C_1e^t+C_3e^{2t}\\C_2e^t\\C_3e^{2t}}.
+ X(t)=\ee^t(\vect{P}_1(t),\vect{P}_2(t))=\ee^t\m{1&t\\0&1},
+ \qquad \vx(t)=\ee^t\m{C_1+tC_2\\C_2}.
 \]
 
-\ex{二重根只有一个独立方向，共两个独立特征向量}
+\ex{两个共轭复根}
+\[
+ A=\m{1&-1\\1&1},\qquad \det(\lambda I-A)=(\lambda-1)^2+1.
+\]
+\sol 特征值为 $1\pm\ii$。对 $\lambda_1=1+\ii$，由
+\[
+ \m{\ii&1\\-1&\ii}\m{a\\b}=\vs
+\]
+得 $b=-\ii a$，取 $\vc^{(1)}=(1,-\ii)\T$。另一根对应的解为下式的共轭：
+\[
+ \vc^{(1)}\ee^{(1+\ii)t}
+ =\ee^t\left[\m{\cos t\\\sin t}+\ii\m{\sin t\\-\cos t}\right].
+\]
+因 $A$ 为实矩阵，实部、虚部各为实解，且在零时刻分别为 $\ve_1,-\ve_2$，故构成实基本解组。通解为
+\[
+ \vx(t)=\ee^t\left[C_1\m{\cos t\\\sin t}+C_2\m{\sin t\\-\cos t}\right].
+\]
+
+\page{§4.3\quad 三阶互异实根与二重根}
+\ex{三个互异实根}
+\[
+ A=\m{1&1&0\\0&0&1\\0&0&-1}.
+\]
+\sol 特征方程为 $(\lambda-1)\lambda(\lambda+1)=0$。由 $(\lambda I-A)\vc=\vs$ 得
+\[
+ (\lambda-1)a=b,\qquad \lambda b=c,\qquad (\lambda+1)c=0.
+\]
+依次代入各根，取 $a=1$，得
+\begin{align*}
+ \lambda_1=1 &: \quad b=c=0, &&\vc^{(1)}=(1,0,0)\T,\\
+ \lambda_2=0 &: \quad b=-a,\ c=0, &&\vc^{(2)}=(1,-1,0)\T,\\
+ \lambda_3=-1 &: \quad b=-2a,\ c=-b, &&\vc^{(3)}=(1,-2,2)\T.
+\end{align*}
+由互异特征值情形的基本解组定理，通解为
+\[
+ \vx(t)=C_1\m{1\\0\\0}\ee^t+C_2\m{1\\-1\\0}+C_3\m{1\\-2\\2}\ee^{-t}.
+\]
+
+\ex{两个特征值，三个线性无关的特征向量}
+\[
+ A=\m{1&0&1\\0&1&0\\0&0&2},\qquad
+ \det(\lambda I-A)=(\lambda-1)^2(\lambda-2).
+\]
+\sol 对 $\lambda_1=1$，令 $N_1=A-I$。由于
+\[
+ N_1(a,b,c)\T=(c,0,c)\T,\qquad N_1^2(a,b,c)\T=(c,0,c)\T,
+\]
+故 $V_1=\ker N_1^2=\ker N_1$ 由 $c=0$ 给出。取 $\vc^{(1)}_{10}=\ve_1,\ \vc^{(1)}_{20}=\ve_2$，则
+\[
+ \vc^{(1)}_{11}=N_1\ve_1=\vs,\qquad \vc^{(1)}_{21}=N_1\ve_2=\vs.
+\]
+对 $\lambda_2=2$，由 $(2I-A)\vc=\vs$ 得 $a=c,b=0$，取 $\vc^{(2)}_{10}=(1,0,1)\T$。合并两个子空间所得的解，通解为
+\[
+ \vx(t)=\ee^t(C_1\ve_1+C_2\ve_2)+C_3\ee^{2t}(1,0,1)\T.
+\]
+
+\page{§4.3\quad 三阶二重根与三重根}
+\ex{两个特征值，两个线性无关的特征向量}
 \[
  A=\m{1&1&1\\0&1&0\\0&0&2},\qquad
- \chi_A(\lambda)=(\lambda-1)^2(\lambda-2).
+ \det(\lambda I-A)=(\lambda-1)^2(\lambda-2).
 \]
-\sol 与上一题相比，第一行第二个元素变为 $1$。此时
+\sol 对 $\lambda_1=1$，有
 \[
- N=A-I,\qquad N(a,b,c)\T=(b+c,0,c)\T.
+ N_1=A-I=\m{0&1&1\\0&0&0\\0&0&1},\qquad
+ N_1^2=\m{0&0&1\\0&0&0\\0&0&1}.
 \]
-由 $c=0,b+c=0$ 得 $b=c=0$，故根 $1$ 只给出 $e_1$。为补出一个解，求 $Nw=e_1$，即 $b+c=1,c=0$。取 $a=0$ 得 $w=e_2$，且 $N^2w=0$。
-
-对根 $2$，由 $b=0,a=b+c$ 仍取 $v=(1,0,1)\T$。三个解的初值为 $e_1,e_2,v$，所以
+由 $N_1\vc=\vs$ 得 $b+c=c=0$，故特征子空间只有一维。由 $N_1^2\vc=\vs$ 只得 $c=0$，故 $V_1$ 是二维的。在 $V_1$ 中取基，依次计算
 \begin{align*}
- \X&=e^t[C_1e_1+C_2(e_2+te_1)]+C_3e^{2t}v\\
- &=\m{(C_1+C_2t)e^t+C_3e^{2t}\\C_2e^t\\C_3e^{2t}}.
+ \vc^{(1)}_{10}&=\ve_1,& \vc^{(1)}_{11}&=N_1\ve_1=\vs,\\
+ \vc^{(1)}_{20}&=\ve_2,& \vc^{(1)}_{21}&=N_1\ve_2=\ve_1.
 \end{align*}
-两题的特征多项式相同，区别在于 $A-I$ 的秩从 $1$ 变为 $2$。
+故二重根给出 $\ee^t\ve_1$ 与 $\ee^t(\ve_2+t\ve_1)$。对 $\lambda_2=2$，由 $(2I-A)\vc=\vs$ 得 $a=b+c,b=0$，取 $(1,0,1)\T$。于是
+\[
+ \vx(t)=C_1\ee^t\ve_1+C_2\ee^t(\ve_2+t\ve_1)+C_3\ee^{2t}\m{1\\0\\1}.
+\]
 
-\page{§4.3\quad 三阶只有一个特征值}
-令 $N=A-\lambda I$。三重根时由 Cayley--Hamilton 定理有 $N^3=0$。令 $\X=e^{\lambda t}u$，则 $u'=Nu$。将 $u=c_0+tc_1+t^2c_2/2$ 代入，得
+\ex{三重根，三个线性无关的特征向量}
+设 $A=I_3$，则 $\det(\lambda I-A)=(\lambda-1)^3$。
+\sol $N=A-I=0$，故 $\ker N=\ker N^3=\mathbb C^3$。取 $\vc_{j0}=\ve_j$，则
 \[
- c_1=Nc_0,\qquad c_2=N^2c_0,\qquad Nc_2=0.
+ \vc_{j1}=N\ve_j=\vs,\qquad \vc_{j2}=N\vc_{j1}=\vs
+ \quad(j=1,2,3).
 \]
-因此任取初值 $c_0=(C_1,C_2,C_3)\T$，相应的解为
+故 $\vect{P}_j(t)=\vc_{j0}+t\vc_{j1}+\frac{t^2}{2!}\vc_{j2}=\ve_j$。基本解组为 $\ee^t\ve_1,\ee^t\ve_2,\ee^t\ve_3$，通解为
 \[
- \X=e^{\lambda t}(I+tN+\tfrac12t^2N^2)c_0.
+ \vx(t)=\ee^t(C_1,C_2,C_3)\T.
 \]
-\ex{三重根，三个独立特征向量}
-取 $A=I_3$，则 $\chi_A(\lambda)=(\lambda-1)^3$。
-\sol $N=0$，三个标准向量都是特征向量，故
-\[
- \X=e^t(C_1,C_2,C_3)\T.
-\]
-\ex{三重根，两个独立特征向量}
-\[
- A=\m{1&1&0\\0&1&0\\0&0&1}.
-\]
-\sol 三个对角元均为 $1$。因 $N(a,b,c)\T=(b,0,0)\T$，特征子空间由 $e_1,e_3$ 张成。又 $Ne_2=e_1$，再作用一次即为零，故 $N^2=0$。
-\[
- \X=e^t(C_1+C_2t,C_2,C_3)\T.
-\]
-\ex{三重根，一个独立特征向量}
-\[
- A=\m{1&1&0\\0&1&1\\0&0&1}.
-\]
-\sol 仍为三重根 $1$。此时 $N(a,b,c)\T=(b,c,0)\T$，故核只有一个独立方向 $e_1$。由 $Ne_3=e_2,Ne_2=e_1$ 得 $N^2e_3=e_1$，所以
-\[
- \X=e^t\m{1&t&t^2/2\\0&1&t\\0&0&1}\m{C_1\\C_2\\C_3}.
-\]
-初值的第三分量为零时，具体解中的二次项也会消失。
 
-\page{§4.3\quad 三阶有一对共轭复根}
-\ex{一实根和一对共轭复根，求通解与标准解矩阵}
+\page{§4.3\quad 三重根的向量多项式解}
+\ex{三重根，两个线性无关的特征向量}
+\[
+ A=\m{1&1&0\\0&1&0\\0&0&1},\qquad \det(\lambda I-A)=(\lambda-1)^3.
+\]
+\sol 令 $N=A-I$。因 $N(a,b,c)\T=(b,0,0)\T$，故 $\ker N$ 由 $\ve_1,\ve_3$ 张成。再作用一次 $N$ 得零，故 $N^2=N^3=0$。在 $V=\ker N^3=\mathbb C^3$ 中取标准基，得
+\[
+\begin{array}{c|c|c|c}
+ \vc_{j0}&\vc_{j1}=N\vc_{j0}&\vc_{j2}=N\vc_{j1}&\vect{P}_j(t)\\\hline
+ \ve_1&\vs&\vs&\ve_1\\
+ \ve_2&\ve_1&\vs&\ve_2+t\ve_1\\
+ \ve_3&\vs&\vs&\ve_3
+\end{array}
+\]
+由于每个二次项系数都为零，通解为
+\[
+ \vx(t)=\ee^t\sum_{j=1}^3 C_j\vect{P}_j(t)=\ee^t(C_1+tC_2,C_2,C_3)\T.
+\]
+\ex{三重根，只有一个线性无关的特征向量}
+\[
+ A=\m{1&1&0\\0&1&1\\0&0&1},\qquad \det(\lambda I-A)=(\lambda-1)^3.
+\]
+\sol 令 $N=A-I$。依次作用于 $\vc=(a,b,c)\T$，得
+\[
+ N\vc=(b,c,0)\T,\qquad N^2\vc=(c,0,0)\T,\qquad N^3\vc=\vs.
+\]
+故 $\ker N$ 由 $\ve_1$ 张成，而 $V=\mathbb C^3$。取 $\vc_{j0}=\ve_j$，得
+\[
+\begin{array}{c|c|c|c}
+ \vc_{j0}&\vc_{j1}=N\vc_{j0}&\vc_{j2}=N\vc_{j1}&\vect{P}_j(t)\\\hline
+ \ve_1&\vs&\vs&\ve_1\\
+ \ve_2&\ve_1&\vs&\ve_2+t\ve_1\\
+ \ve_3&\ve_2&\ve_1&\ve_3+t\ve_2+\frac{t^2}{2!}\ve_1
+\end{array}
+\]
+将 $\ee^t\vect{P}_j(t)$ 依次排成列，零时刻为单位矩阵，故
+\[
+ X(t)=\ee^t\m{1&t&t^2/2!\\0&1&t\\0&0&1},\qquad
+ \vx(t)=X(t)(C_1,C_2,C_3)\T.
+\]
+
+\page{§4.3\quad 一实根和一对共轭复根}
+\ex{求实基本解组、通解与标准解矩阵}
 \[
  A=\m{0&-1&1\\1&0&0\\0&0&1}.
 \]
-\sol 沿 $\lambda I-A$ 的第三行展开，得
+\sol 沿第三行展开，得特征方程
 \[
- \chi_A(\lambda)=(\lambda-1)(\lambda^2+1).
+ \det(\lambda I-A)=(\lambda-1)(\lambda^2+1)=0.
 \]
-对实根 $1$，由 $-b+c=a,\ a=b$ 得 $c=2a$，取 $v=(1,1,2)\T$。
+令 $\vc=(a,b,c)\T$。方程 $(\lambda I-A)\vc=\vs$ 即
+\[
+ \lambda a+b-c=0,\qquad -a+\lambda b=0,\qquad (\lambda-1)c=0.
+\]
+对 $\lambda_1=1$，有 $a=b,c=2a$，取 $\vc^{(1)}=(1,1,2)\T$。
 
-对根 $\ii$，第三行给出 $(1-\ii)c=0$，故 $c=0$。再由 $a=\ii b$ 取 $w=(1,-\ii,0)\T$。复解为
+对 $\lambda_2=\ii$，有 $c=0,b=-\ii a$，取 $\vc^{(2)}=(1,-\ii,0)\T$。对 $\lambda_3=-\ii$ 取 $\vc^{(3)}=\overline{\vc^{(2)}}$。由
 \[
- e^{\ii t}w=\m{\cos t\\\sin t\\0}+\ii\m{\sin t\\-\cos t\\0}.
+ \vc^{(2)}\ee^{\ii t}
+ =\m{\cos t\\\sin t\\0}+\ii\m{\sin t\\-\cos t\\0}
 \]
-取实部、虚部的相反数和实根对应的解作列，得到基本解矩阵
+取实部和虚部，再添上 $\vc^{(1)}\ee^t$，得到实基本解矩阵与通解
 \[
- F(t)=\m{\cos t&-\sin t&e^t\\\sin t&\cos t&e^t\\0&0&2e^t}.
+ F(t)=\m{\cos t&\sin t&\ee^t\\\sin t&-\cos t&\ee^t\\0&0&2\ee^t},
+ \qquad \vx(t)=F(t)\m{C_1\\C_2\\C_3}.
 \]
-因 $\det F(0)=2$，通解为 $\X=F(t)(C_1,C_2,C_3)\T$。
-
-\subsection*{怎样使初值矩阵等于单位矩阵}
-给定 $\X(0)=(a,b,c)\T$，由 $F(0)C=\X(0)$ 得
+由 $\ee^{tA}F(0)=F(t)$，为求标准解矩阵，先计算
 \[
- C_3=c/2,\qquad C_1=a-c/2,\qquad C_2=b-c/2.
+ F(0)=\m{1&0&1\\0&-1&1\\0&0&2},\qquad
+ F(0)^{-1}=\m{1&0&-1/2\\0&-1&1/2\\0&0&1/2}.
 \]
-代回通解并分别收集 $a,b,c$ 的系数，得标准解矩阵
+矩阵相乘得
 \[
- e^{tA}=F(t)F(0)^{-1}=
- \m{\cos t&-\sin t&(e^t-\cos t+\sin t)/2\\
- \sin t&\cos t&(e^t-\sin t-\cos t)/2\\
- 0&0&e^t}.
+ X(t)=F(t)F(0)^{-1}=
+ \m{\cos t&-\sin t&(\ee^t-\cos t+\sin t)/2\\
+ \sin t&\cos t&(\ee^t-\sin t-\cos t)/2\\
+ 0&0&\ee^t}.
 \]
-这里 $F(0)$ 的第三列是 $v$。若直接将 $C$ 取为初值，第三分量在零时刻就会变成 $2c$。
 
 \page{综合题\quad 混合右端与共振}
 \ex{两个指数项对应不同重数}
@@ -314,178 +405,193 @@
  x=\left(\frac{t^2}8-\frac1{32}\right)\sin2t+\frac t{16}\cos2t.
 \]
 
-\page{综合题\quad 参数改变时的特征子空间}
-\ex{同一个三阶方程组何时需要补解}
+\page{§4.3 综合题\quad 含参数的方程组}
+\ex{参数改变时的广义特征子空间}
 设 $a\in\mathbb R$，求下列方程组的通解，并按线性无关特征向量的个数分类。
 \[
- \X'=A_a\X,\qquad A_a=\m{1&a&1\\0&1&1\\0&0&a}.
+ \vx'=A_a\vx,\qquad A_a=\m{1&a&1\\0&1&1\\0&0&a}.
 \]
-\sol 由 $\chi_{A_a}(\lambda)=(\lambda-1)^2(\lambda-a)$，先分出根合并的情形 $a=1$。记 $N=A_a-I$，则
-\[
- N(x,y,z)\T=(ay+z,z,(a-1)z)\T.
-\]
-因此 $Nv=0$ 等价于 $z=0,\ ay=0$，还须单独讨论 $a=0$。
+\sol 特征方程为 $(\lambda-1)^2(\lambda-a)=0$。令 $\vc=(x,y,z)\T$。
 
-当 $a\ne1$ 时，对单根 $a$，由 $(A_a-aI)v=0$ 得
+\textbf{（1）$a\ne1$。} 对二重根 $\lambda_1=1$，记 $N_1=A_a-I$，则
+\begin{align*}
+ N_1\vc&=(ay+z,z,(a-1)z)\T,\\
+ N_1^2\vc&=((2a-1)z,(a-1)z,(a-1)^2z)\T.
+\end{align*}
+因 $a-1\ne0$，由 $N_1^2\vc=\vs$ 得 $z=0$。在 $V_1$ 中取基 $\ve_1,\ve_2$，得
+\[
+ \vc^{(1)}_{11}=N_1\ve_1=\vs,\qquad
+ \vc^{(1)}_{21}=N_1\ve_2=a\ve_1.
+\]
+对单根 $\lambda_2=a$，由 $(aI-A_a)\vc=\vs$ 得
 \[
  z=(a-1)y,\qquad (a-1)x=ay+z=(2a-1)y.
 \]
-取 $y=a-1$，可选 $v_a=(2a-1,a-1,(a-1)^2)\T$。其第三分量非零。
+取 $y=a-1$，得 $\vc^{(2)}_{10}=(2a-1,a-1,(a-1)^2)\T$。
 
-\noindent\textbf{（1）$a=0$。} 此时 $e_1,e_2$ 都是根 $1$ 的特征向量。加上 $v_0$ 共有三个独立特征向量，故
+若 $a=0$，两列一次项系数均为零，有三个独立特征向量，故
 \[
- \X=e^t(C_1e_1+C_2e_2)+C_3(-1,-1,1)\T.
+ \vx(t)=\ee^t(C_1\ve_1+C_2\ve_2)+C_3(-1,-1,1)\T.
+\]
+若 $a\ne0$，由 $N_1\vc=\vs$ 还须 $y=0$，共两个独立特征向量，故
+\[
+ \vx(t)=\ee^t[C_1\ve_1+C_2(\ve_2+at\ve_1)]+C_3\ee^{at}\vc^{(2)}_{10}.
+\]
+\textbf{（2）$a=1$。} 此时只有三重根 $1$。令 $N=A_1-I$，则
+\[
+ N\vc=(y+z,z,0)\T,\quad N^2\vc=(z,0,0)\T,\quad N^3\vc=\vs.
+\]
+故 $\ker N$ 仅由 $\ve_1$ 张成。在 $V=\mathbb C^3$ 中取标准基，由 $N\ve_1=\vs,\ N\ve_2=\ve_1,\ N\ve_3=\ve_1+\ve_2,\ N^2\ve_3=\ve_1$ 得
+\[
+ \vx(t)=\ee^t\left[C_1\ve_1+C_2(\ve_2+t\ve_1)
+ +C_3\left(\ve_3+t(\ve_1+\ve_2)+\frac{t^2}{2!}\ve_1\right)\right].
 \]
 
-\noindent\textbf{（2）$a\ne0,1$。} 根 $1$ 只给出 $e_1$，加上 $v_a$ 共有两个独立特征向量。因 $Ne_2=ae_1$ 且 $N^2e_2=0$，从初值 $e_2$ 得第二个解，故
-\[
- \X=e^t[C_1e_1+C_2(e_2+at e_1)]+C_3e^{at}v_a.
-\]
-
-\noindent\textbf{（3）$a=1$。} 此时只有三重根 $1$，核仍由 $e_1$ 张成。由 $Ne_3=e_1+e_2,\ N^2e_3=e_1$，对任意初值 $(C_1,C_2,C_3)\T$ 得
-\[
- \X=e^t\m{C_1+(C_2+C_3)t+C_3t^2/2\\C_2+C_3t\\C_3}.
-\]
-若将 $a=1$ 直接代入第二种情形，$v_a$ 变为 $e_1$，初值列失去独立性。
-
-\page{综合题\quad 非三角矩阵的三重根}
-\ex{从原矩阵构造基本解组，再解初值问题}
-求 $\X'=A\X$ 的基本解组、标准解矩阵及满足 $\X(0)=(1,2,1)\T$ 的解，其中
+\page{§4.3 综合题\quad 由基本解组求标准解矩阵}
+\ex{三重根与指定初值}
+求 $\vx'=A\vx$ 的基本解组、标准解矩阵及满足 $\vx(0)=(1,2,1)\T$ 的解，其中
 \[
  A=\m{-1&0&1\\1&-2&2\\1&-1&0}.
 \]
-\sol 沿第一行展开，有
+\sol 沿第一行展开，得
 \begin{align*}
  \det(\lambda I-A)
  &=(\lambda+1)[\lambda(\lambda+2)+2]-(\lambda+1)\\
  &=(\lambda+1)^3.
 \end{align*}
-令 $N=A+I$，则
+对三重根 $-1$，计算
 \[
- N=\m{0&0&1\\1&-1&2\\1&-1&1},\qquad
- N^2=\m{1&-1&1\\1&-1&1\\0&0&0}.
+ N=A+I=\m{0&0&1\\1&-1&2\\1&-1&1},\quad
+ N^2=\m{1&-1&1\\1&-1&1\\0&0&0},\quad N^3=0.
 \]
-由 $Nv=0$ 得 $z=0,x=y$，只有一个独立特征向量。为使三列的递推关系清楚，取 $N^2$ 的非零第一列，从 $e_1$ 连续作用 $N$ 得
+由 $N(a,b,c)\T=\vs$ 得 $c=0,a=b$，故只有一个独立特征向量。由 $N^3=0$ 得 $V=\mathbb C^3$。取 $\vc_{j0}=\ve_j$，分别读取 $N,N^2$ 的第 $j$ 列，得
 \[
- w=e_1,\qquad u=Nw=(0,1,1)\T,\qquad v=Nu=(1,1,0)\T,\qquad Nv=0.
+ \begin{array}{c|c|c}
+ \vc_{j0}&\vc_{j1}=N\vc_{j0}&\vc_{j2}=N\vc_{j1}\\\hline
+ \ve_1&(0,1,1)\T&(1,1,0)\T\\
+ \ve_2&(0,-1,-1)\T&(-1,-1,0)\T\\
+ \ve_3&(1,2,1)\T&(1,1,0)\T
+ \end{array}
 \]
-因 $\det(v,u,w)=1$，对应三个初值可取基本解组
+令 $h=t^2/2!$，把三个解 $\ee^{-t}(\vc_{j0}+t\vc_{j1}+h\vc_{j2})$ 排成列。因初值列正好是标准基，这三个解构成基本解组，所得矩阵即
 \[
- e^{-t}v,\qquad e^{-t}(u+tv),\qquad e^{-t}(w+tu+t^2v/2).
+ X(t)=\ee^{-t}\m{1+h&-h&t+h\\t+h&1-t-h&2t+h\\t&-t&1+t}.
 \]
-为直接代入原坐标中的初值，令 $h=t^2/2$，将 $N,N^2$ 代入矩阵指数，得
+将第一列、第二列的两倍与第三列相加，得
 \begin{align*}
- e^{tA}&=e^{-t}(I+tN+hN^2)\\
- &=e^{-t}\m{1+h&-h&t+h\\t+h&1-t-h&2t+h\\t&-t&1+t}.
+ \vx(t)&=X(t)(1,2,1)\T\\
+ &=\ee^{-t}\left[\m{1\\2\\1}+t\m{1\\1\\0}
+ +h(1-2+1)\m{1\\1\\0}\right]\\
+ &=\ee^{-t}(1+t,2+t,1)\T.
 \end{align*}
-本题初值恰为 $v+u$，故只需相加前两个基本解，得
-\[
- \X(t)=e^{-t}(u+(1+t)v)=e^{-t}(1+t,2+t,1)\T.
-\]
-虽然基本解组中含二次项，但本题初值在 $\ker N^2$ 中，因而所求解只含一次项。
+
 \page{§4.3 进阶\quad 二重根只有一个特征方向}
-\ex{先分开两个根，再为二重根补一个解}
-求下列方程组的通解及满足 $\X(0)=(3,2,4)\T$ 的解。
+\ex{分别求两个广义特征子空间}
+求下列方程组的通解及满足 $\vx(0)=(3,2,4)\T$ 的解。
 \[
- \X'=A\X,\qquad A=\m{1&-1&1\\2&0&-1\\2&-1&0}.
+ \vx'=A\vx,\qquad A=\m{1&-1&1\\2&0&-1\\2&-1&0}.
 \]
-\sol 在 $\lambda I-A$ 中用第三行减去第二行，提出公因子 $\lambda-1$，得
+\sol 在 $\lambda I-A$ 中用第三行减去第二行，得
 \begin{align*}
- \chi_A(\lambda)
+ \det(\lambda I-A)
  &=(\lambda-1)\begin{vmatrix}\lambda-1&1&-1\\-2&\lambda&1\\0&-1&1\end{vmatrix}\\
  &=(\lambda-1)[(\lambda-1)(\lambda+1)+2-2]
  =(\lambda-1)^2(\lambda+1).
 \end{align*}
-\textbf{求两个特征子空间。} 记 $N=A-I$。对二重根 $1$，方程为
+\textbf{（1）$\lambda_1=1,\ n_1=2$。} 计算
 \[
- N(a,b,c)\T=(-b+c,\,2a-b-c,\,2a-b-c)\T=0.
+ N_1=A-I=\m{0&-1&1\\2&-1&-1\\2&-1&-1},\qquad
+ N_1^2=\m{0&0&0\\-4&0&4\\-4&0&4}.
 \]
-第一式给出 $c=b$，代入第二式得 $a=b$。只有一个自由变量，取 $v=(1,1,1)\T$。对单根 $-1$，由 $(A+I)(a,b,c)\T=0$ 得
+由 $N_1(a,b,c)\T=\vs$ 得 $c=b,\ 2a=b+c$，即 $a=b=c$。由 $N_1^2(a,b,c)\T=\vs$ 则只需 $a=c$。故
 \[
- 2a-b+c=0,\qquad 2a+b-c=0.
+ V_1=\{(a,b,a)\T:a,b\in\mathbb C\}.
 \]
-两式相加得 $a=0$，再得 $b=c$，取 $w=(0,1,1)\T$。
+分别令 $(a,b)=(1,0),(0,1)$，取零次项向量并递推，得
+\begin{align*}
+ \vc^{(1)}_{10}&=(1,0,1)\T,& \vc^{(1)}_{11}&=N_1\vc^{(1)}_{10}=(1,1,1)\T,\\
+ \vc^{(1)}_{20}&=(0,1,0)\T,& \vc^{(1)}_{21}&=N_1\vc^{(1)}_{20}=(-1,-1,-1)\T.
+\end{align*}
+\textbf{（2）$\lambda_2=-1,\ n_2=1$。} 由 $(A+I)\vc=\vs$ 得 $2a-b+c=0,\ 2a+b-c=0$。相加得 $a=0$，故 $b=c$。取 $\vc^{(2)}_{10}=(0,1,1)\T$。
 
-\textbf{补出第三个解。} 设 $e^t(u+tv)$ 为解。消去两边相同的 $e^t$ 后，须有 $v=Nu+tNv$。因 $Nv=0$，只需求 $Nu=v$，即
+将各列代入向量多项式，得通解
 \[
- c-b=1,\qquad 2a-b-c=1.
+ \vx(t)=\ee^t\left[C_1\m{1+t\\t\\1+t}+C_2\m{-t\\1-t\\-t}\right]
+ +C_3\ee^{-t}\m{0\\1\\1}.
 \]
-代入 $c=b+1$ 得 $a=b+1$。取 $b=0$ 得 $u=(1,0,1)\T$。其余选法只给 $u$ 加上 $bv$，产生的额外项已包含在 $e^tv$ 中。
-
-因 $\det(v,u,w)=-1$，三列初值独立，故通解为
+令 $t=0$ 得 $C_1=3,\ C_2+C_3=2,\ C_1+C_3=4$，故 $C_3=1,C_2=1$。所求解为
 \[
- \X=e^t[C_1v+C_2(u+tv)]+C_3e^{-t}w.
-\]
-由初值有 $C_1+C_2=3,\ C_1+C_3=2,\ C_1+C_2+C_3=4$。用第三式依次减去前两式得 $C_3=1,C_2=2$，从而 $C_1=1$。故
-\[
- \X=e^t(3+2t,1+2t,3+2t)\T+e^{-t}(0,1,1)\T.
+ \vx(t)=\ee^t(3+2t,1+2t,3+2t)\T+\ee^{-t}(0,1,1)\T.
 \]
 
 \page{§4.3 进阶\quad 三重根有两个特征方向}
-\ex{两个独立特征向量中，哪一个能用来补解}
-求下列方程组的通解及满足 $\X(0)=(4,0,1)\T$ 的解。
+\ex{由三列零次项向量求一次项和二次项}
+求下列方程组的通解及满足 $\vx(0)=(4,0,1)\T$ 的解。
 \[
- \X'=A\X,\qquad A=\m{2&1&-2\\1&2&-2\\1&1&-1}.
+ \vx'=A\vx,\qquad A=\m{2&1&-2\\1&2&-2\\1&1&-1}.
 \]
-\sol 令 $s=\lambda-1$。在 $\lambda I-A$ 中，第一行、第二行分别减去第三行，得
+\sol 记 $s=\lambda-1$。在 $\lambda I-A$ 中，第一、二行分别减去第三行，再将提出公因子后的前两行加到第三行，得
 \[
- \chi_A(\lambda)=
+ \det(\lambda I-A)=
  \begin{vmatrix}s&0&-s\\0&s&-s\\-1&-1&s+2\end{vmatrix}
- =s^2\begin{vmatrix}1&0&-1\\0&1&-1\\-1&-1&s+2\end{vmatrix}=s^3.
+ =s^2\begin{vmatrix}1&0&-1\\0&1&-1\\0&0&s\end{vmatrix}=s^3.
 \]
-最后一步把前两行加到第三行。因此 $1$ 为三重根。令 $N=A-I$，有
+对三重根 $1$，有
 \[
+ N=A-I=\m{1&1&-2\\1&1&-2\\1&1&-2},\quad
  N(a,b,c)\T=(a+b-2c)(1,1,1)\T.
 \]
-特征向量满足 $a+b=2c$。令 $a=c+d,\ b=c-d$，得到
+由 $a+b=2c$ 得 $(a,b,c)\T=c(1,1,1)\T+(a-c)(1,-1,0)\T$，故特征子空间为二维。记 $\vect{p}=(1,1,1)\T$。因 $N\vect{p}=\vs$，对任意 $\vc$ 都有
 \[
- (a,b,c)\T=c\,v+d\,w,\qquad v=(1,1,1)\T,\quad w=(1,-1,0)\T.
+ N^2\vc=(a+b-2c)N\vect{p}=\vs,\qquad N^3\vc=\vs.
 \]
-两向量独立，故已有 $e^tv,e^tw$ 两个解。
-
-\textbf{选取能写成 $Nu$ 的特征向量。} 若尝试取 $e^t(u+tw)$，就要解 $Nu=w$。但 $Nu$ 的三个分量总相等，$w$ 的三个分量却不同，此方程无解。
-
-由上式知 $N$ 的像空间恰为 $\operatorname{span}\{v\}$。改求 $Nu=v$，只需 $a+b-2c=1$，可取 $u=e_1$。又 $Nv=0$，所以 $N^2u=0$。由于 $Nu\ne0$，$u$ 在特征子空间之外，故 $v,w,u$ 构成一组基。通解为
+故 $V=\ker N^3=\mathbb C^3$。在 $V$ 中取标准基，依次计算
+\begin{align*}
+ \vc_{10}&=\ve_1,&\vc_{11}&=N\ve_1=\vect{p},&\vc_{12}&=N\vect{p}=\vs,\\
+ \vc_{20}&=\ve_2,&\vc_{21}&=N\ve_2=\vect{p},&\vc_{22}&=N\vect{p}=\vs,\\
+ \vc_{30}&=\ve_3,&\vc_{31}&=N\ve_3=-2\vect{p},&\vc_{32}&=-2N\vect{p}=\vs.
+\end{align*}
+于是三个向量多项式分别为 $\ve_1+t\vect{p},\ve_2+t\vect{p},\ve_3-2t\vect{p}$。虽然一次项系数都与 $\vect{p}$ 共线，但零次项向量线性无关，故通解为
 \[
- \X=e^t[(C_1+C_3t)v+C_2w+C_3u].
+ \vx(t)=\ee^t\left[\m{C_1\\C_2\\C_3}+t(C_1+C_2-2C_3)\vect{p}\right].
 \]
-由初值逐行得到
+令 $t=0$ 得 $C_1=4,C_2=0,C_3=1$。故一次项系数为 $2\vect{p}$，所求解为
 \[
- C_1+C_2+C_3=4,\qquad C_1-C_2=0,\qquad C_1=1.
-\]
-从末式向前解得 $C_1=C_2=1,\ C_3=2$，因此
-\[
- \X=e^t(4+2t,\,2t,\,1+2t)\T.
+ \vx(t)=\ee^t(4+2t,2t,1+2t)\T.
 \]
 
 \page{§4.3 进阶\quad 三重根只有一个特征方向}
-\ex{连续解两次非齐次线性方程，补出两个解}
-求下列方程组的通解及满足 $\X(0)=(3,4,6)\T$ 的解。
+\ex{逐列计算二次项系数}
+求下列方程组的通解及满足 $\vx(0)=(3,4,6)\T$ 的解。
 \[
- \X'=A\X,\qquad A=\m{-3&-1&2\\0&-3&1\\-1&-1&0}.
+ \vx'=A\vx,\qquad A=\m{-3&-1&2\\0&-3&1\\-1&-1&0}.
 \]
-\sol 记 $s=\lambda+2$。在 $\lambda I-A$ 中用第一行减去第三行，沿新的第一行展开得
+\sol 记 $s=\lambda+2$。在 $\lambda I-A$ 中用第一行减去第三行，沿第一行展开，得
+\begin{align*}
+ \det(\lambda I-A)
+ &=\begin{vmatrix}s&0&-s\\0&s+1&-1\\1&1&s-2\end{vmatrix}\\
+ &=s[(s+1)(s-2)+1]+s(s+1)=s^3.
+\end{align*}
+故 $-2$ 为三重根。令 $N=A+2I$，则
 \[
- \chi_A(\lambda)=
- \begin{vmatrix}s&0&-s\\0&s+1&-1\\1&1&s-2\end{vmatrix}
- =s[(s+1)(s-2)+1]+s(s+1)=s^3.
+ N=\m{-1&-1&2\\0&-1&1\\-1&-1&2},\qquad
+ N^2=\m{-1&0&1\\-1&0&1\\-1&0&1}.
 \]
-故唯一的特征值为 $-2$。令 $N=A+2I$，则
-\[
- N(a,b,c)\T=(-a-b+2c,\,-b+c,\,-a-b+2c)\T.
-\]
-\textbf{第一步，求 $Nv=0$。} 第二式给出 $b=c$，第一式随即给出 $a=c$。于是只能取到一个独立特征向量 $v=(1,1,1)\T$。
+由 $N(a,b,c)\T=\vs$ 得 $b=c,\ a+b=2c$，故 $a=b=c$。记 $\vect{p}=(1,1,1)\T$，则 $N^2(a,b,c)\T=(c-a)\vect{p}$。因 $N\vect{p}=\vs$，故 $N^3=0$。
 
-\textbf{第二步，求 $Nu=v$。} 由 $c-b=1$ 得 $c=b+1$。代入 $-a-b+2c=1$ 得 $a=b+1$。取 $b=0$，得 $u=(1,0,1)\T$。
-
-\textbf{第三步，求 $Nw=u$。} 这次右端第二个分量为零，故 $c=b$。由 $-a-b+2c=1$ 得 $a=b-1$。取 $b=1$，得 $w=(0,1,1)\T$。
-
-\textbf{按初值递推。} 令 $\X=e^{-2t}Y$，则 $Y'=NY$。将 $Y=c_0+tc_1+t^2c_2/2$ 代入得 $c_1=Nc_0,\ c_2=N^2c_0,\ Nc_2=0$。分别从 $v,u,w$ 出发，因 $Nw=u,Nu=v,Nv=0$，且 $\det(v,u,w)=-1$，通解为
+在 $V=\ker N^3=\mathbb C^3$ 中取 $\vc_{j0}=\ve_j$，先求 $\vc_{j1}=N\ve_j$，再求 $\vc_{j2}=N\vc_{j1}$，得
+\begin{align*}
+ \vc_{11}&=(-1,0,-1)\T,&\vc_{12}&=-N\ve_1-N\ve_3=-\vect{p},\\
+ \vc_{21}&=(-1,-1,-1)\T,&\vc_{22}&=-N\vect{p}=\vs,\\
+ \vc_{31}&=(2,1,2)\T,&\vc_{32}&=2N\ve_1+N\ve_2+2N\ve_3=\vect{p}.
+\end{align*}
+令 $h=t^2/2!$。将 $\ee^{-2t}(\vc_{j0}+t\vc_{j1}+h\vc_{j2})$ 依次排成列，得通解
 \[
- \X=e^{-2t}\left[C_1v+C_2(u+tv)+C_3\left(w+tu+\tfrac12t^2v\right)\right].
+ \vx(t)=\ee^{-2t}\m{1-t-h&-t&2t+h\\-h&1-t&t+h\\-t-h&-t&1+2t+h}
+ \m{C_1\\C_2\\C_3}.
 \]
-由初值得 $C_1+C_2=3,\ C_1+C_3=4,\ C_1+C_2+C_3=6$，故 $C_3=3,C_2=2,C_1=1$。收集同次幂得
+零时刻的解矩阵为 $I$，故 $(C_1,C_2,C_3)=(3,4,6)$。一次项系数为 $3\vc_{11}+4\vc_{21}+6\vc_{31}=(5,2,5)\T$，二次项中 $3\vc_{12}+4\vc_{22}+6\vc_{32}=3\vect{p}$，所以
 \[
- \X=e^{-2t}\left[\m{3\\4\\6}+t\m{5\\2\\5}+\frac{3t^2}{2}\m{1\\1\\1}\right].
+ \vx(t)=\ee^{-2t}\left[\m{3\\4\\6}+t\m{5\\2\\5}+\frac{3t^2}{2!}\m{1\\1\\1}\right].
 \]
 \end{document}
