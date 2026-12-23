@@ -1,0 +1,440 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.05cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,fancyhdr}
+\usetikzlibrary{decorations.markings,arrows.meta}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{常微分方程\quad 期末模拟卷}\fancyhead[R]{\version}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.36em}
+\definecolor{ink}{HTML}{154D69}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vx}{\boldsymbol{x}}
+\newcommand{\q}[2]{\par\medskip{\color{ink}\bfseries #1、#2}\quad}
+\newcommand{\parthead}[1]{\clearpage\begin{center}{\Large\bfseries\color{ink} #1}\end{center}}
+\newcommand{\stepa}[1]{\par\smallskip\textbf{（#1）}\enspace}
+\newcommand{\axes}[2]{\draw[->](-2.4,0)--(2.45,0)node[right]{$#1$};\draw[->](0,-2.1)--(0,2.2)node[above]{$#2$};}
+\newcommand{\curveA}{\begin{center}\begin{tikzpicture}[scale=.72]
+\draw[->](-2,0)--(2,0)node[right]{$x$};\draw[->](0,-1.3)--(0,3.4)node[above]{$y$};
+\foreach \k in {-1,0,1}{\draw[ink,thick,domain=-1.4:1.4,samples=45] plot (\x,{\x*\x+\k});\node[below left,fill=white,inner sep=1pt] at(0,\k){\scriptsize $\k$};}
+\end{tikzpicture}\end{center}}
+\newcommand{\curveB}{\begin{center}\begin{tikzpicture}[scale=.78]\axes{x}{y}
+\foreach \k in {-1,1}{\draw[ink,thick,domain=-.68:2.3,samples=40] plot (\x,{\k*exp(-\x)});\node[left]at(0,\k){\scriptsize $\k$};}
+\draw[ink,thick](-2.2,0)--(2.2,0);
+\end{tikzpicture}\end{center}}
+\tikzset{flow/.style={ink,thick,postaction={decorate},decoration={markings,mark=at position .54 with {\arrow{Stealth}}}}}
+\newcommand{\phase}[1]{\begin{center}\begin{tikzpicture}[scale=.88]\axes{u}{v}
+\ifcase#1\or
+\foreach \a in {-1,1}{\draw[flow](0,1.9*\a)--(0,0);\draw[flow](0,0)--(2.1*\a,0);
+\foreach \b in {-1,1}{\foreach \k in {.35,1.2}{\draw[flow,domain={\k/1.9}:2.1,samples=55]plot({\a*\x},{\b*\k/\x});}}}
+\or
+\foreach \r in {.55,1.12,1.8}{\draw[flow] (\r,0) arc (0:360:\r);}
+\or
+\foreach \a in {-1,1}{\draw[flow](0,1.95*\a)--(0,0);\draw[flow](2.15*\a,0)--(0,0);
+\foreach \b in {-1,1}{\foreach \k in {.35,1.2}{\draw[flow,domain={sqrt(1.65/\k)}:0,samples=40]plot({\a*\x},{\b*\k*\x*\x});}}}
+\or
+\foreach \a in {0,60,...,300}{\draw[flow,domain=0:3.6,samples=80]plot({2*exp(-\x)*cos(\a+deg(\x))},{2*exp(-\x)*sin(\a+deg(\x))});}
+\or
+\foreach \a in {0,30,...,330}{\draw[flow](0,0)--(\a:1.9);}
+\fi
+\fill(0,0)circle(1.7pt);\end{tikzpicture}\end{center}}
+\begin{document}
+\parthead{常微分方程期末模拟卷（一）}
+姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
+
+\q{一}{求解下列方程（每小题 5 分，共 30 分）}
+求实通解，可用隐式或参数形式表示。注意可能遗漏的常值解。第（5）题用降阶法，第（6）题用算子法。
+\[
+\begin{array}{@{}ll@{}}
+\text{（1）}\;y'=2x(1+y^2) & \qquad\text{（2）}\;y'-y=e^x\\[7pt]\text{（3）}\;(2x+y)\,\mathrm dx+(x+2y)\,\mathrm dy=0 & \qquad\text{（4）}\;x=(y')^2\quad(x>0)\\[7pt]\text{（5）}\;y''=2xy'\!/(1+x^2) & \qquad\text{（6）}\;x''-x=t^2
+\end{array}
+\]
+\q{二}{（10 分）}求 $y'=2x$ 的通解，写出过 $(0,1)$ 的解，并画出分别经过 $(0,-1),(0,0),(0,1)$ 的积分曲线。
+
+\q{三}{（14 分）}给定 $\vx'=\m{0&1\\0&0}\vx+\m{0\\1}$，对应齐次系统的两个解向量是 $X(t)=\m{1&t\\0&1}$ 的两列。证明常数变易特解公式，并求一个特解及通解。
+
+\q{四}{（14 分）}求 $\vx'=A\vx$ 的实基本解组及通解。若有重根，写出广义特征子空间的基和向量多项式的系数计算过程。
+\[
+ A=\m{1&1&0\\0&1&0\\0&0&-1}.
+\]
+\q{五}{（12 分）}设 $x'=t+x,\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Picard 定理保证的存在且唯一的区间，从 $\varphi_0(t)=0$ 出发，依次求 $\varphi_1,\varphi_2,\varphi_3$。
+
+\q{六}{（12 分）}求系统 $x'=x-1,\ y'=-y$ 的平衡点，判断类型及稳定性，画出带方向的相图。
+
+\q{七}{（8 分）}两个齐次方程组 $\vx'=A_1(t)\vx$ 和 $\vx'=A_2(t)\vx$ 有同一个基本解矩阵，证明 $A_1(t)=A_2(t)$。
+\ifanswers
+\parthead{模拟卷（一）\quad 参考解答}
+\q{一}{方程求解}以下 $C,C_1,C_2$ 为任意实常数，解取在原方程有意义的区间上。记 $D=\mathrm d/\mathrm dt$。
+\stepa{1}分离得 $\mathrm dy/(1+y^2)=2x\,\mathrm dx$，故 $\arctan y=x^2+C$，即 $y=\tan(x^2+C)$，取连续分支。
+\stepa{2}齐次解为 $Ce^x$。令 $y=C(x)e^x$，得 $C'e^x=e^x$，故 $y=(x+C)e^x$。
+\stepa{3}两交叉偏导均为 $1$。由 $U_x=2x+y$ 得 $U=x^2+xy+g(y)$。比较 $U_y=x+2y$ 得 $g'=2y$，故 $x^2+xy+y^2=C$。
+\stepa{4}令 $p=y'$，则 $x=p^2$，$\mathrm dy=p\,\mathrm dx=2p^2\,\mathrm dp$。故 $y=C+\frac23p^3=C\pm\frac23x^{3/2}$。
+\stepa{5}令 $p=y'$，则 $p'=2xp/(1+x^2)$。分离得 $\ln|p|=\ln(1+x^2)+C$，并入 $p=0$ 得 $p=C_1(1+x^2)$。故 $y=C_1(x+x^3/3)+C_2$。
+\stepa{6}齐次根为 $\pm1$。因 $D^3t^2=0$，$x_p=-(1-D^2)^{-1}t^2=-(1+D^2)t^2=-t^2-2$。故 $x=C_1e^t+C_2e^{-t}-t^2-2$。
+
+\q{二}{积分曲线}积分得 $y=x^2+C$。过 $(0,1)$ 时 $C=1$。三条曲线的顶点依次为 $(0,-1),(0,0),(0,1)$，均在 $x<0$ 时递减，$x>0$ 时递增。\curveA
+\parthead{模拟卷（一）\quad 第三、四题}
+\q{三}{常数变易法}
+两列都是齐次解，且 $\det X(t)=1$，故 $X$ 为基本解矩阵。
+记系统为 $\vx'=A\vx+f$。设 $\vx_p=X(t)c(t)$，由 $X'=AX$ 得
+\begin{align*}
+ AXc+Xc'&=AXc+f,\\
+ c'&=X^{-1}f,\qquad
+ \vx_p(t)=X(t)\int_0^tX^{-1}(s)f(s)\,\mathrm ds.
+\end{align*}
+取积分常数为零即得一个特解。任意解与该特解之差满足齐次方程，故加上齐次通解即得到全部解。
+\[
+ X^{-1}(s)f(s)=\m{1&-s\\0&1}\m{0\\1}=\m{-s\\1},\qquad
+ c(t)=\int_0^tX^{-1}(s)f(s)\,\mathrm ds=\m{-t^2/2\\t}.
+\]
+左乘 $X(t)$ 即得
+\[
+ \vx_p(t)=\m{t^2/2\\t},\qquad
+ \vx(t)=\m{1&t\\0&1}\m{C_1\\C_2}+\vx_p(t).
+\]
+
+\q{四}{常系数线性方程组}记 $e_j$ 为第 $j$ 个标准列向量。特征多项式为 $(\lambda-1)^2(\lambda+1)$。令 $N=A-I$，则 $N(a,b,c)^T=(b,0,-2c)^T$，$N^2(a,b,c)^T=(0,0,4c)^T$。故 $V_1=\ker N^2$ 取基 $e_1,e_2$，一次项依次为 $0,e_1$。根 $-1$ 取 $e_3$。
+因此通解为
+\[
+ \vx=e^t[C_1e_1+C_2(e_2+te_1)]+C_3e^{-t}e_3.
+\]
+三个常数各自的系数向量函数即所求基本解组。它们在 $t=0$ 的取值线性无关，故能唯一配出任意初值。
+
+\parthead{模拟卷（一）\quad 第五至七题}
+\q{五}{Picard 迭代}右端在矩形上连续，且 $|f_x|\le1$，满足关于 $x$ 的 Lipschitz 条件。由 $|t+x|\le2$，在 $(1,1)$ 处取等号。故
+\[
+ M=2,\quad h=\min\{1,1/M\}=1/2,\qquad I=[-1/2,1/2].
+\]
+将上一次结果代入积分式 $\varphi_{k+1}(t)=0+\displaystyle\int_0^t [s+\varphi_k(s)]\,\mathrm ds$，逐项积分得
+\begin{align*}
+ \varphi_1(t)&=t^2/2,\\
+ \varphi_2(t)&=t^2/2+t^3/6,\\
+ \varphi_3(t)&=t^2/2+t^3/6+t^4/24.
+\end{align*}
+\q{六}{平衡点与相图}令两个右端同时为零，得平衡点 $(1,0)$。令 $u=x-1,v=y$，则 $u'=u,v'=-v$。特征值 $1,-1$ 异号，故为不稳定鞍点。$u=C_1e^t,v=C_2e^{-t}$，轨线满足 $uv=C$；纵轴流入、横轴流出。
+\phase{1}
+\q{七}{作业题 3.2.2}设公共基本解矩阵为 $X$。各列同时满足两组方程，故 $A_1X=X'=A_2X$。因基本解矩阵处处可逆，右乘 $X^{-1}$ 即得 $A_1=A_2$。
+
+\fi
+
+\parthead{常微分方程期末模拟卷（二）}
+姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
+
+\q{一}{求解下列方程（每小题 5 分，共 30 分）}
+求实通解，可用隐式或参数形式表示。注意可能遗漏的常值解。第（5）题用降阶法，第（6）题用算子法。
+\[
+\begin{array}{@{}ll@{}}
+\text{（1）}\;y'=y^2\cos x & \qquad\text{（2）}\;y'+y=y^2\\[7pt]\text{（3）}\;(2xy+1)\,\mathrm dx+(x^2+1)\,\mathrm dy=0 & \qquad\text{（4）}\;y=(y')^2\quad(y>0)\\[7pt]\text{（5）}\;y''=(y')^2 & \qquad\text{（6）}\;x''+4x=3\cos t
+\end{array}
+\]
+\q{二}{（10 分）}令 $p=y'$。求 $y=xp-p^2$ 的直线解族、$p$-判别曲线及奇解，并说明相切关系。
+
+\q{三}{（14 分）}已知方程 $x''+x=1$ 对应齐次方程的基本解组为 $\cos t,\sin t$。化为二维一阶系统，推导常数变易法的特解公式，求原方程的一个特解及通解。
+
+\q{四}{（14 分）}求 $\vx'=A\vx$ 的实基本解组及通解。若有重根，写出广义特征子空间的基和向量多项式的系数计算过程。
+\[
+ A=\m{0&1&0\\1&0&0\\0&0&2}.
+\]
+\q{五}{（12 分）}设 $x'=1+\sqrt{\lvert x\rvert},\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Peano 定理保证的存在区间。将该区间左右两半各等分成 $n$ 段，写出 $n=1,2$ 时的 Euler 折线 $\varphi_1,\varphi_2$ 的分段表达式。
+
+\q{六}{（12 分）}求系统 $x'=-y,\ y'=x$ 的平衡点，判断类型及稳定性，画出带方向的相图。
+
+\q{七}{（8 分）}设 $a_1,a_2$ 连续，$x$ 是 $x''+a_1(t)x'+a_2(t)x=0$ 的非零解。证明若 $x(t_0)=0$，则 $x'(t_0)\ne0$。
+\ifanswers
+\parthead{模拟卷（二）\quad 参考解答}
+\q{一}{方程求解}以下 $C,C_1,C_2$ 为任意实常数，解取在原方程有意义的区间上。记 $D=\mathrm d/\mathrm dt$。
+\stepa{1}先保留 $y=0$。非零解满足 $-1/y=\sin x+C$，重记常数得 $y=1/(C-\sin x)$。
+\stepa{2}另有 $y=0$。非零时令 $u=1/y$，得 $u'-u=-1$。令 $u=C(x)e^x$，则 $C'=-e^{-x}$，故 $u=1+Ce^x$，$y=(1+Ce^x)^{-1}$。
+\stepa{3}两交叉偏导均为 $2x$。由 $U_x=2xy+1$ 得 $U=x^2y+x+g(y)$，比较 $U_y$ 得 $g'=1$。故 $x^2y+x+y=C$。
+\stepa{4}设 $p=y'\ne0$，则 $p\,\mathrm dx=2p\,\mathrm dp$，故 $x=2p+C$，$y=(x-C)^2/4$，取 $x\ne C$ 的区间。
+\stepa{5}令 $p=y'$，则 $p'=p^2$。$p=0$ 给出常数解。若 $p\ne0$，则 $p=-1/(x+C_1)$，故 $y=C_2-\ln|x+C_1|$。
+\stepa{6}在 $\cos t$ 上代入 $D^2=-1$ 得 $x_p=3\cos t/(4-1)=\cos t$。齐次根为 $\pm2\mathrm i$，故 $x=C_1\cos2t+C_2\sin2t+\cos t$。
+
+\q{二}{奇解}固定 $p=C$ 得直线族 $y=Cx-C^2$。令 $F=xp-p^2-y$，由 $F_p=x-2p=0$ 得 $p=x/2$。代回 $F=0$ 得 $y=x^2/4$。其导数为 $x/2$，确为解。又 $x^2/4-(Cx-C^2)=(x-2C)^2/4$，故每点都有一条取 $C=x/2$ 的直线与它相切，而整条抛物线不在直线族中，故为奇解。
+\parthead{模拟卷（二）\quad 第三、四题}
+\q{三}{常数变易法}
+令 $\vx=(x,x')^T$，则
+\[
+ \vx'=\m{0&1\\-1&0}\vx+\m{0\\1},\qquad X(t)=\m{\cos t&\sin t\\-\sin t&\cos t}.
+\]
+这里把每个齐次解与它的导数依次排成一列。
+记系统为 $\vx'=A\vx+f$。设 $\vx_p=X(t)c(t)$，由 $X'=AX$ 得
+\begin{align*}
+ AXc+Xc'&=AXc+f,\\
+ c'&=X^{-1}f,\qquad
+ \vx_p(t)=X(t)\int_0^tX^{-1}(s)f(s)\,\mathrm ds.
+\end{align*}
+取积分常数为零即得一个特解。任意解与该特解之差满足齐次方程，故加上齐次通解即得到全部解。
+\[
+ X^{-1}(s)f(s)=\m{-\sin s\\\cos s},\qquad
+ c(t)=\int_0^tX^{-1}(s)f(s)\,\mathrm ds=\m{\cos t-1\\\sin t}.
+\]
+取 $X(t)c(t)$ 的第一分量，有
+\[
+ x_p(t)=\cos t(\cos t-1)+\sin^2 t=1-\cos t.
+\]
+所以 $x=C_1\cos t+C_2\sin t+1-\cos t$。
+
+\q{四}{常系数线性方程组}记 $e_j$ 为第 $j$ 个标准列向量。特征方程为 $(\lambda^2-1)(\lambda-2)=0$。前两行给出 $b=\lambda a,\ a=\lambda b$，末行给出 $(2-\lambda)c=0$。对 $1,-1,2$ 分别取 $(1,1,0)^T,(1,-1,0)^T,e_3$。
+因此通解为
+\[
+ \vx=C_1e^t(1,1,0)^T+C_2e^{-t}(1,-1,0)^T+C_3e^{2t}e_3.
+\]
+三个常数各自的系数向量函数即所求基本解组。它们在 $t=0$ 的取值线性无关，故能唯一配出任意初值。
+
+\parthead{模拟卷（二）\quad 第五至七题}
+\q{五}{Peano 逼近}右端在矩形上连续，由 $1+\sqrt{|x|}\le2$，在 $(0,1)$ 处取等号。故
+\[
+ M=2,\quad h=\min\{1,1/M\}=1/2,\qquad I=[-1/2,1/2].
+\]
+从零点向左右分别作折线，每段斜率取出发点处的 $f$ 值。初始斜率为 $1$，故 $\varphi_1(t)=t$。当 $n=2$ 时，步长为 $1/4$，内侧两段仍为 $t$。在 $t=\pm1/4$ 处函数值为 $\pm1/4$，两侧外段斜率均为 $1+\sqrt{1/4}=3/2$。故
+\[
+ \varphi_2(t)=\begin{cases}
+ -1/4+\frac32(t+1/4),&-1/2\le t\le-1/4,\\
+ t,&-1/4\le t\le1/4,\\
+ 1/4+\frac32(t-1/4),&1/4\le t\le1/2.
+ \end{cases}
+\]
+\q{六}{平衡点与相图}令两个右端同时为零，得平衡点 $(0,0)$。特征值为 $\pm\mathrm i$。令 $u=x,v=y$，有 $(u^2+v^2)'=0$，在 $(1,0)$ 处向上，故轨线为逆时针圆。原点是稳定但非渐近稳定的中心。
+\phase{2}
+\q{七}{作业题 3.4.2}若还有 $x'(t_0)=0$，则 $x$ 与零解在 $t_0$ 的函数值和一阶导数都相同。由线性方程初值问题唯一性，两解在整个区间重合，与 $x$ 为非零解矛盾。
+
+\fi
+
+\parthead{常微分方程期末模拟卷（三）}
+姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
+
+\q{一}{求解下列方程（每小题 5 分，共 30 分）}
+求实通解，可用隐式或参数形式表示。注意可能遗漏的常值解。第（5）题用降阶法，第（6）题用算子法。
+\[
+\begin{array}{@{}ll@{}}
+\text{（1）}\;y'=x e^{-y} & \qquad\text{（2）}\;xy'=x+y\quad(x>0)\\[7pt]\text{（3）}\;(y+\cos x)\,\mathrm dx+(x+2y)\,\mathrm dy=0 & \qquad\text{（4）}\;x=e^{y'}\\[7pt]\text{（5）}\;xy''=y'\quad(x>0) & \qquad\text{（6）}\;x''-2x'+x=e^t
+\end{array}
+\]
+\q{二}{（10 分）}用幂级数法求 $x''=tx,\ x(0)=1,\ x'(0)=0$ 在 $t=0$ 处的系数递推关系，并写出前三个非零项。
+
+\q{三}{（14 分）}给定 $\vx'=\m{1&0\\0&-1}\vx+\m{e^t\\e^{-t}}$，对应齐次系统的两个解向量是 $X(t)=\m{e^t&0\\0&e^{-t}}$ 的两列。证明常数变易特解公式，并求一个特解及通解。
+
+\q{四}{（14 分）}求 $\vx'=A\vx$ 的实基本解组及通解。若有重根，写出广义特征子空间的基和向量多项式的系数计算过程。
+\[
+ A=\m{0&1&0\\-1&2&0\\0&0&1}.
+\]
+\q{五}{（12 分）}设 $x'=1-x,\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Picard 定理保证的存在且唯一的区间，从 $\varphi_0(t)=0$ 出发，依次求 $\varphi_1,\varphi_2,\varphi_3$。
+
+\q{六}{（12 分）}求系统 $x'=-x,\ y'=-2(y-1)$ 的平衡点，判断类型及稳定性，画出带方向的相图。
+
+\q{七}{（8 分）}设 $L=D^n+a_1(t)D^{n-1}+\cdots+a_n(t)$，且 $Lx_j=f_j$。证明对常数 $C_j$，$x=\sum_{j=1}^m C_jx_j$ 满足 $Lx=\sum_{j=1}^m C_jf_j$。
+\ifanswers
+\parthead{模拟卷（三）\quad 参考解答}
+\q{一}{方程求解}以下 $C,C_1,C_2$ 为任意实常数，解取在原方程有意义的区间上。记 $D=\mathrm d/\mathrm dt$。
+\stepa{1}两边乘 $e^y$，得 $(e^y)'=x$，故 $y=\ln(x^2/2+C)$，要求对数真数为正。
+\stepa{2}令 $y=xu$，则 $x(u+xu')=x+xu$，故 $u'=1/x$，$y=x(\ln x+C)$。
+\stepa{3}交叉偏导均为 $1$。由 $U_x=y+\cos x$ 得 $U=xy+\sin x+g(y)$。由 $g'=2y$ 得 $xy+\sin x+y^2=C$。
+\stepa{4}令 $p=y'$，则 $x=e^p$，$\mathrm dy=pe^p\,\mathrm dp$。分部积分得 $y=(p-1)e^p+C=x\ln x-x+C$，其中 $x>0$。
+\stepa{5}设 $p=y'$，则 $xp'=p$，故 $p=Cx$（含零解）。积分并重记常数得 $y=C_1x^2+C_2$。
+\stepa{6}$P(D)=(D-1)^2$，移位得 $x_p=e^tD^{-2}1=t^2e^t/2$。齐次根 $1$ 为二重根，故 $x=e^t(C_1+C_2t+t^2/2)$。
+
+\q{二}{幂级数}设 $x=\sum_{k\ge0}a_kt^k$。初值给出 $a_0=1,a_1=0$。由常数项得 $2a_2=0$。比较 $t^k$ 的系数得 $(k+2)(k+1)a_{k+2}=a_{k-1}$（$k\ge1$）。故仅下标为 $3$ 的倍数时可能非零，$a_3=1/6,\ a_6=1/180$，所以 $x=1+t^3/6+t^6/180+\cdots$。
+\parthead{模拟卷（三）\quad 第三、四题}
+\q{三}{常数变易法}
+两列都是齐次解，且 $\det X(t)=1$，故 $X$ 为基本解矩阵。
+记系统为 $\vx'=A\vx+f$。设 $\vx_p=X(t)c(t)$，由 $X'=AX$ 得
+\begin{align*}
+ AXc+Xc'&=AXc+f,\\
+ c'&=X^{-1}f,\qquad
+ \vx_p(t)=X(t)\int_0^tX^{-1}(s)f(s)\,\mathrm ds.
+\end{align*}
+取积分常数为零即得一个特解。任意解与该特解之差满足齐次方程，故加上齐次通解即得到全部解。
+\[
+ X^{-1}(s)f(s)=\m{e^{-s}&0\\0&e^s}\m{e^s\\e^{-s}}=\m{1\\1},\qquad
+ c(t)=\int_0^tX^{-1}(s)f(s)\,\mathrm ds=\m{t\\t}.
+\]
+左乘 $X(t)$ 即得
+\[
+ \vx_p(t)=\m{te^t\\te^{-t}},\qquad
+ \vx(t)=\m{e^t&0\\0&e^{-t}}\m{C_1\\C_2}+\vx_p(t).
+\]
+
+\q{四}{常系数线性方程组}记 $e_j$ 为第 $j$ 个标准列向量。特征多项式为 $(\lambda-1)^3$。令 $N=A-I$，则 $N(a,b,c)^T=(b-a,b-a,0)^T$，故 $N^2=0$。在 $\ker N^3$ 中取标准基，一次项为 $-v,v,0$，其中 $v=(1,1,0)^T$，二次项全为零。
+因此通解为
+\[
+ \vx=e^t[C_1(e_1-tv)+C_2(e_2+tv)+C_3e_3].
+\]
+三个常数各自的系数向量函数即所求基本解组。它们在 $t=0$ 的取值线性无关，故能唯一配出任意初值。
+
+\parthead{模拟卷（三）\quad 第五至七题}
+\q{五}{Picard 迭代}右端在矩形上连续，且 $|f_x|\le1$，满足关于 $x$ 的 Lipschitz 条件。由 $|1-x|\le2$，在 $(0,-1)$ 处取等号。故
+\[
+ M=2,\quad h=\min\{1,1/M\}=1/2,\qquad I=[-1/2,1/2].
+\]
+将上一次结果代入积分式 $\varphi_{k+1}(t)=0+\displaystyle\int_0^t [1-\varphi_k(s)]\,\mathrm ds$，逐项积分得
+\begin{align*}
+ \varphi_1(t)&=t,\\
+ \varphi_2(t)&=t-t^2/2,\\
+ \varphi_3(t)&=t-t^2/2+t^3/6.
+\end{align*}
+\q{六}{平衡点与相图}令两个右端同时为零，得平衡点 $(0,1)$。令 $u=x,v=y-1$，则 $u=C_1e^{-t},v=C_2e^{-2t}$。特征值 $-1,-2$，故为渐近稳定的两向结点。$u\ne0$ 时 $v=Cu^2$，另有纵轴，均流向原点。
+\phase{3}
+\q{七}{作业题 3.4.1}每阶导数都满足 $D^k(\sum C_jx_j)=\sum C_jD^kx_j$。分别乘对应的系数函数再相加，有限求和可以交换次序，故 $Lx=\sum C_jLx_j=\sum C_jf_j$。
+
+\fi
+
+\parthead{常微分方程期末模拟卷（四）}
+姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
+
+\q{一}{求解下列方程（每小题 5 分，共 30 分）}
+求实通解，可用隐式或参数形式表示。注意可能遗漏的常值解。第（5）题用降阶法，第（6）题用算子法。
+\[
+\begin{array}{@{}ll@{}}
+\text{（1）}\;y'=(1+y)\sin x & \qquad\text{（2）}\;y'=(y-1)/(x+y-2)\\[7pt]\text{（3）}\;(3x^2+y^2)\,\mathrm dx+2xy\,\mathrm dy=0 & \qquad\text{（4）}\;y=y'+\ln y'\\[7pt]\text{（5）}\;yy''=(y')^2\quad(y>0) & \qquad\text{（6）}\;x''+x=\sin t
+\end{array}
+\]
+\q{二}{（10 分）}求 $y'=-y$ 的通解，画出过 $(0,-1),(0,0),(0,1)$ 的积分曲线，并说明当 $x\to+\infty$ 时的变化。
+
+\q{三}{（14 分）}已知方程 $x''-x'=1$ 对应齐次方程的基本解组为 $1,e^t$。化为二维一阶系统，推导常数变易法的特解公式，求原方程的一个特解及通解。
+
+\q{四}{（14 分）}求 $\vx'=A\vx$ 的实基本解组及通解。若有重根，写出广义特征子空间的基和向量多项式的系数计算过程。
+\[
+ A=\m{0&0&1\\0&0&0\\0&1&0}.
+\]
+\q{五}{（12 分）}设 $x'=t+\lvert x\rvert,\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Peano 定理保证的存在区间。将该区间左右两半各等分成 $n$ 段，写出 $n=1,2$ 时的 Euler 折线 $\varphi_1,\varphi_2$ 的分段表达式。
+
+\q{六}{（12 分）}求系统 $x'=-x-y,\ y'=x-y$ 的平衡点，判断类型及稳定性，画出带方向的相图。
+
+\q{七}{（8 分）}设 $a,b,c>0$，证明 $ax''+bx'+cx=0$ 的每个解在 $t\to+\infty$ 时趋于零。
+\ifanswers
+\parthead{模拟卷（四）\quad 参考解答}
+\q{一}{方程求解}以下 $C,C_1,C_2$ 为任意实常数，解取在原方程有意义的区间上。记 $D=\mathrm d/\mathrm dt$。
+\stepa{1}保留 $y=-1$。其他解满足 $\ln|1+y|=-\cos x+C$，合并得 $y=Ce^{-\cos x}-1$，其中 $C=0$ 即常值解。
+\stepa{2}令 $X=x-1,Y=y-1$。$Y\ne0$ 时交换自变量，得 $\mathrm dX/\mathrm dY=X/Y+1$。令 $X=uY$ 得 $\mathrm du/\mathrm dY=1/Y$，故 $x-1=(y-1)(\ln|y-1|+C)$。另有 $y=1$，均须避开原分母为零处。
+\stepa{3}交叉偏导均为 $2y$。由 $U_x=3x^2+y^2$ 得 $U=x^3+xy^2+g(y)$。比较 $U_y$ 得 $g'=0$，故 $x^3+xy^2=C$。
+\stepa{4}令 $p=y'>0$，则 $p\,\mathrm dx=(1+1/p)\,\mathrm dp$。积分得 $x=\ln p-1/p+C,\ y=p+\ln p$。
+\stepa{5}由 $(y'/y)'=[yy''-(y')^2]/y^2=0$ 得 $y'/y=C_1$。故 $y=C_2e^{C_1x}$，其中 $C_2>0$。
+\stepa{6}取复右端 $e^{\mathrm it}$。移位得 $z_p=e^{\mathrm it}[D(D+2\mathrm i)]^{-1}1=te^{\mathrm it}/(2\mathrm i)$。取虚部得 $x_p=-t\cos t/2$，故 $x=C_1\cos t+C_2\sin t-t\cos t/2$。
+
+\q{二}{积分曲线}非零解满足 $\ln|y|=-x+C$，加上零解，得 $y=Ce^{-x}$。三条曲线对应 $C=-1,0,1$。正解递减、负解递增，都趋向零，零解恒为零。\curveB
+\parthead{模拟卷（四）\quad 第三、四题}
+\q{三}{常数变易法}
+令 $\vx=(x,x')^T$，则
+\[
+ \vx'=\m{0&1\\0&1}\vx+\m{0\\1},\qquad X(t)=\m{1&e^t\\0&e^t}.
+\]
+这里把每个齐次解与它的导数依次排成一列。
+记系统为 $\vx'=A\vx+f$。设 $\vx_p=X(t)c(t)$，由 $X'=AX$ 得
+\begin{align*}
+ AXc+Xc'&=AXc+f,\\
+ c'&=X^{-1}f,\qquad
+ \vx_p(t)=X(t)\int_0^tX^{-1}(s)f(s)\,\mathrm ds.
+\end{align*}
+取积分常数为零即得一个特解。任意解与该特解之差满足齐次方程，故加上齐次通解即得到全部解。
+\[
+ X^{-1}(s)f(s)=\m{-1\\e^{-s}},\qquad
+ c(t)=\int_0^tX^{-1}(s)f(s)\,\mathrm ds=\m{-t\\1-e^{-t}}.
+\]
+取 $X(t)c(t)$ 的第一分量，有
+\[
+ x_p(t)=-t+e^t(1-e^{-t})=e^t-1-t.
+\]
+所以 $x=C_1+C_2e^t+e^t-1-t$。
+
+\q{四}{常系数线性方程组}记 $e_j$ 为第 $j$ 个标准列向量。沿第二行展开 $\det(\lambda I-A)=\lambda^3$。$A(a,b,c)^T=(c,0,b)^T$，$A^2(a,b,c)^T=(b,0,0)^T$，$A^3=0$。取 $\ker A^3$ 的标准基，一次项为 $0,e_3,e_1$，二次项所用的 $A^2e_j$ 为 $0,e_1,0$。
+因此通解为
+\[
+ \vx=C_1e_1+C_2(e_2+te_3+t^2e_1/2)+C_3(e_3+te_1).
+\]
+三个常数各自的系数向量函数即所求基本解组。它们在 $t=0$ 的取值线性无关，故能唯一配出任意初值。
+
+\parthead{模拟卷（四）\quad 第五至七题}
+\q{五}{Peano 逼近}右端在矩形上连续，由 $|t+\lvert x\rvert|\le2$，在 $(1,1)$ 处取等号。故
+\[
+ M=2,\quad h=\min\{1,1/M\}=1/2,\qquad I=[-1/2,1/2].
+\]
+从零点向左右分别作折线，每段斜率取出发点处的 $f$ 值。初始斜率为 $0$，故 $\varphi_1(t)=0$。当 $n=2$ 时，步长为 $1/4$，内侧两段仍为 $0$。在 $t=\pm1/4$ 处函数值为 $0$，左右外段斜率依次为 $-1/4,1/4$。故
+\[
+ \varphi_2(t)=\begin{cases}
+ -(t+1/4)/4,&-1/2\le t\le-1/4,\\
+ 0,&-1/4\le t\le1/4,\\
+ (t-1/4)/4,&1/4\le t\le1/2.
+ \end{cases}
+\]
+\q{六}{平衡点与相图}令两个右端同时为零，得平衡点 $(0,0)$。令 $u=x,v=y$，特征根 $-1\pm\mathrm i$。由 $uu'+vv'=-u^2-v^2,\ uv'-vu'=u^2+v^2$ 得 $r'=-r,\theta'=1$，故为逆时针向内的渐近稳定焦点。
+\phase{4}
+\q{七}{作业题 4.1.2}特征根之和为 $-b/a<0$，积为 $c/a>0$。若为实根则两根均负，重根时多出的 $te^{\lambda t}$ 也趋零。若为共轭复根，实部为 $-b/(2a)<0$，解为衰减指数乘有界三角函数的线性组合，也趋零。
+
+\fi
+
+\parthead{常微分方程期末模拟卷（五）}
+姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
+
+\q{一}{求解下列方程（每小题 5 分，共 30 分）}
+求实通解，可用隐式或参数形式表示。注意可能遗漏的常值解。第（5）题用降阶法，第（6）题用算子法。
+\[
+\begin{array}{@{}ll@{}}
+\text{（1）}\;y'=2x(1-y) & \qquad\text{（2）}\;y'-y/x=x^2\quad(x>0)\\[7pt]\text{（3）}\;(e^x+y)\,\mathrm dx+(x+1)\,\mathrm dy=0 & \qquad\text{（4）}\;x=1+(y')^2\quad(x>1)\\[7pt]\text{（5）}\;y''+2y'=0 & \qquad\text{（6）}\;x''-x'=te^t
+\end{array}
+\]
+\q{二}{（10 分）}求 $(y')^2+y^2=4$ 的非常值正弦解族和 $p$-判别曲线，判断各分支是否为奇解。
+
+\q{三}{（14 分）}给定 $\vx'=\m{0&-1\\1&0}\vx+\m{\cos t\\\sin t}$，对应齐次系统的两个解向量是 $X(t)=\m{\cos t&-\sin t\\\sin t&\cos t}$ 的两列。证明常数变易特解公式，并求一个特解及通解。
+
+\q{四}{（14 分）}求 $\vx'=A\vx$ 的实基本解组及通解。若有重根，写出广义特征子空间的基和向量多项式的系数计算过程。
+\[
+ A=\m{0&-1&0\\1&0&0\\0&0&-1}.
+\]
+\q{五}{（12 分）}设 $x'=tx,\ x(0)=1$，取矩形 $|t|\le1,\ |x-1|\le1$。求 Picard 定理保证的存在且唯一的区间，从 $\varphi_0(t)=1$ 出发，依次求 $\varphi_1,\varphi_2,\varphi_3$。
+
+\q{六}{（12 分）}求系统 $x'=x+1,\ y'=y-1$ 的平衡点，判断类型及稳定性，画出带方向的相图。
+
+\q{七}{（8 分）}设 $A,f_R,f_I$ 均为实值，$z=x+\mathrm i y$ 满足 $z'=A(t)z+f_R+\mathrm i f_I$。证明 $x,y$ 分别满足相应的实方程。
+\ifanswers
+\parthead{模拟卷（五）\quad 参考解答}
+\q{一}{方程求解}以下 $C,C_1,C_2$ 为任意实常数，解取在原方程有意义的区间上。记 $D=\mathrm d/\mathrm dt$。
+\stepa{1}常值解为 $1$。分离得 $-\ln|1-y|=x^2+C$，合并得 $y=1+Ce^{-x^2}$。
+\stepa{2}齐次解为 $Cx$。令 $y=C(x)x$，则 $xC'=x^2$，故 $y=Cx+x^3/2$。
+\stepa{3}交叉偏导均为 $1$。由 $U_x=e^x+y$ 得 $U=e^x+xy+g(y)$，再由 $g'=1$ 得 $e^x+xy+y=C$。
+\stepa{4}令 $p=y'$，则 $\mathrm dy=p\,\mathrm dx=2p^2\,\mathrm dp$，故 $y=C+\frac23p^3=C\pm\frac23(x-1)^{3/2}$。
+\stepa{5}令 $p=y'$，则 $p'=-2p$，故 $p=Ce^{-2x}$。积分得 $y=C_1+C_2e^{-2x}$。
+\stepa{6}移位得 $x_p=e^tD^{-1}(1+D)^{-1}t=e^tD^{-1}(t-1)=e^t(t^2/2-t)$。齐次根为 $0,1$，故 $x=C_1+C_2e^t+e^t(t^2/2-t)$。
+
+\q{二}{奇解}在 $|y|<2$ 时分离得 $\arcsin(y/2)=\pm x+C$，合并相位得 $y=2\sin(x+C)$。由 $F=p^2+y^2-4=0,\ F_p=2p=0$ 得 $y=\pm2$。两条常值曲线都满足原方程。在任意 $x_0$ 取 $C=\pm\pi/2-x_0$，对应正弦曲线在该点与常值曲线同值且斜率为零。两条直线均非固定相位的正弦曲线，故都是奇解。
+\parthead{模拟卷（五）\quad 第三、四题}
+\q{三}{常数变易法}
+两列都是齐次解，且 $\det X(t)=1$，故 $X$ 为基本解矩阵。
+记系统为 $\vx'=A\vx+f$。设 $\vx_p=X(t)c(t)$，由 $X'=AX$ 得
+\begin{align*}
+ AXc+Xc'&=AXc+f,\\
+ c'&=X^{-1}f,\qquad
+ \vx_p(t)=X(t)\int_0^tX^{-1}(s)f(s)\,\mathrm ds.
+\end{align*}
+取积分常数为零即得一个特解。任意解与该特解之差满足齐次方程，故加上齐次通解即得到全部解。
+\[
+ X^{-1}(s)f(s)=\m{\cos s&\sin s\\-\sin s&\cos s}\m{\cos s\\\sin s}=\m{1\\0},\qquad
+ c(t)=\int_0^tX^{-1}(s)f(s)\,\mathrm ds=\m{t\\0}.
+\]
+左乘 $X(t)$ 即得
+\[
+ \vx_p(t)=\m{t\cos t\\t\sin t},\qquad
+ \vx(t)=\m{\cos t&-\sin t\\\sin t&\cos t}\m{C_1\\C_2}+\vx_p(t).
+\]
+
+\q{四}{常系数线性方程组}记 $e_j$ 为第 $j$ 个标准列向量。特征多项式为 $(\lambda^2+1)(\lambda+1)$。根 $\mathrm i$ 对应 $(1,-\mathrm i,0)^T$，乘 $e^{\mathrm it}$ 后取实部和虚部。根 $-1$ 对应 $e_3$。
+因此通解为
+\[
+ \vx=C_1(\cos t,\sin t,0)^T+C_2(\sin t,-\cos t,0)^T+C_3e^{-t}e_3.
+\]
+三个常数各自的系数向量函数即所求基本解组。它们在 $t=0$ 的取值线性无关，故能唯一配出任意初值。
+
+\parthead{模拟卷（五）\quad 第五至七题}
+\q{五}{Picard 迭代}右端在矩形上连续，且 $|f_x|\le1$，满足关于 $x$ 的 Lipschitz 条件。由 $|tx|\le2$，在 $(1,2)$ 处取等号。故
+\[
+ M=2,\quad h=\min\{1,1/M\}=1/2,\qquad I=[-1/2,1/2].
+\]
+将上一次结果代入积分式 $\varphi_{k+1}(t)=1+\displaystyle\int_0^t s\varphi_k(s)\,\mathrm ds$，逐项积分得
+\begin{align*}
+ \varphi_1(t)&=1+t^2/2,\\
+ \varphi_2(t)&=1+t^2/2+t^4/8,\\
+ \varphi_3(t)&=1+t^2/2+t^4/8+t^6/48.
+\end{align*}
+\q{六}{平衡点与相图}令两个右端同时为零，得平衡点 $(-1,1)$。令 $u=x+1,v=y-1$，则 $u'=u,v'=v$，系数矩阵为 $I$。解为 $e^t(C_1,C_2)^T$，故为不稳定的星形结点，轨线沿射线向外。
+\phase{5}
+\q{七}{作业题 3.5.4}代入得 $x'+\mathrm i y'=(Ax+f_R)+\mathrm i(Ay+f_I)$。因括号内各量均为实值，逐分量比较实部与虚部，得 $x'=Ax+f_R,\ y'=Ay+f_I$。
+
+\fi
+\end{document}
