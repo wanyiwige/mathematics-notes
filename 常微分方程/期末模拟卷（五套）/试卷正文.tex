@@ -10,25 +10,8 @@
 \newcommand{\q}[2]{\par\medskip{\color{ink}\bfseries #1、#2}\quad}
 \newcommand{\parthead}[1]{\clearpage\begin{center}{\Large\bfseries\color{ink} #1}\end{center}}
 \newcommand{\stepa}[1]{\par\smallskip\textbf{（#1）}\enspace}
-\newcommand{\axes}[2]{\draw[->](-2.4,0)--(2.45,0)node[right]{$#1$};\draw[->](0,-2.1)--(0,2.2)node[above]{$#2$};}
-\tikzset{flow/.style={ink,thick,postaction={decorate},decoration={markings,mark=at position .54 with {\arrow{Stealth}}}}}
-\newcommand{\phase}[1]{\begin{center}\begin{tikzpicture}[scale=.78]\axes{u}{v}
-\ifcase#1\or
-\foreach \a in {-1,1}{\draw[flow](0,1.9*\a)--(0,0);\draw[flow](0,0)--(2.1*\a,0);
-\foreach \b in {-1,1}{\foreach \k in {.35,1.2}{\draw[flow,domain={\k/1.9}:2.1,samples=55]plot({\a*\x},{\b*\k/\x});}}}
-\or
-\foreach \r in {.55,1.12,1.8}{\draw[flow] (\r,0) arc (0:360:\r);}
-\or
-\foreach \a in {-1,1}{\draw[flow](0,1.95*\a)--(0,0);\draw[flow](2.15*\a,0)--(0,0);
-\foreach \b in {-1,1}{\foreach \k in {.35,1.2}{\draw[flow,domain={sqrt(1.65/\k)}:0,samples=40]plot({\a*\x},{\b*\k*\x*\x});}}}
-\or
-\foreach \a in {0,60,...,300}{\draw[flow,domain=0:7,samples=80]plot({2*exp(-\x/sqrt(7))*cos(\a+deg(\x))},{2*exp(-\x/sqrt(7))*sin(\a+deg(\x))});}
-\or
-\begin{scope}\clip(-2.2,-2)rectangle(2.2,2);
-\foreach \a in {-1,1}{\draw[flow](0,0)--({2.1*\a},0);
-\foreach \k in {-1.3,-.4,.5,1.3}{\draw[flow,domain=-5:.68,samples=85]plot({\a*exp(\x)*(\k+\x)},{\a*exp(\x)});}}\end{scope}
-\fi
-\fill(0,0)circle(1.7pt);\end{tikzpicture}\end{center}}
+\tikzset{flow/.style={line width=.7pt,postaction={decorate},decoration={markings,mark=at position .52 with {\arrow{Stealth[length=2mm]}}}}}
+\newcommand{\phase}[1]{\begin{center}\input{phase-xy-#1.tex}\end{center}}
 \begin{document}
 \parthead{常微分方程期末模拟卷（一）}
 姓名\ \underline{\hspace{3cm}}\hfill 学号\ \underline{\hspace{4cm}}\hfill 满分 100 分
@@ -56,7 +39,7 @@
 \]
 \q{五}{（12 分）}设 $x'=t+x^2,\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Picard 定理保证存在唯一解的区间，给出一个 Lipschitz 常数，并从常值初函数算到 $\varphi_3$，写出各次迭代。
 
-\q{六}{（12 分）}求系统 $x'=y+1,\ y'=x-1$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(3,0)$ 的解，并在所选标准坐标中画带方向的相图。
+\q{六}{（12 分）}求系统 $x'=y+1,\ y'=x-1$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(3,0)$ 的解，并在原 $xy$ 平面内画带方向的相图。
 
 \q{七}{（8 分）}设 $A(t)$ 是以 $\omega>0$ 为周期的连续矩阵，$X(t)$ 是 $\vx'=A(t)\vx$ 的基本解矩阵。证明 $X(t+\omega)$ 也是基本解矩阵，且存在可逆常矩阵 $C$ 使 $X(t+\omega)=X(t)C$。
 \endgroup
@@ -144,7 +127,7 @@ $3p^2+1>0$，参数可在整个实轴上取值。
 \end{align*}
 
 \parthead{模拟卷（一）\quad 第六、七题}
-\q{六}{平衡点与相图}令右端为零得 $(1,-1)$。特征方程为 $\lambda^2-1=0$。令 $u=x+y,\ v=x-y-2$，则 $u'=u,\ v'=-v$，故 $u=u_0e^t,v=v_0e^{-t}$。原点是不稳定鞍点，$uv=C$。直线 $x+y=0$ 流入，$x-y=2$ 流出。
+\q{六}{平衡点与相图}令右端为零得 $(1,-1)$。特征方程为 $\lambda^2-1=0$。令 $u=x+y,\ v=x-y-2$，则 $u'=u,\ v'=-v$，故 $u=u_0e^t,v=v_0e^{-t}$。$ (1,-1)$ 是不稳定鞍点，$uv=C$。直线 $x+y=0$ 流入，$x-y=2$ 流出。
 
 把初值代入变换得 $(u_0,v_0)=(3,1)$。积分 $u'=u,\ v'=-v$，得
 \[
@@ -187,7 +170,7 @@ $3p^2+1>0$，参数可在整个实轴上取值。
 \]
 \q{五}{（12 分）}设 $x'=1+\sqrt{|x|},\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Peano 定理保证的存在区间。将左右两个半区间各等分为 $n$ 段，写出 $n=1,2,3$ 时的 Euler 折线分段式。
 
-\q{六}{（12 分）}求系统 $x'=x-2y-3,\ y'=x-y-2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(2,0)$ 的解，并在所选标准坐标中画带方向的相图。
+\q{六}{（12 分）}求系统 $x'=x-2y-3,\ y'=x-y-2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(2,0)$ 的解，并在原 $xy$ 平面内画带方向的相图。
 
 \q{七}{（8 分）}用存在唯一性定理证明，连续系数齐次线性系统的 $n$ 个解线性无关，当且仅当它们的 Wronski 行列式在某一点非零。
 \endgroup
@@ -320,7 +303,7 @@ $2+p^{-2}>0$，故每个 $p>0$ 都给出正则参数点。
 \]
 \q{五}{（12 分）}设 $x'=1+tx,\ x(0)=1$，取矩形 $|t|\le1,\ |x-1|\le1$。求 Picard 定理保证存在唯一解的区间，给出一个 Lipschitz 常数，并从常值初函数算到 $\varphi_3$，写出各次迭代。
 
-\q{六}{（12 分）}求系统 $x'=-3x+y+3,\ y'=-2x+2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(3,3)$ 的解，并在所选标准坐标中画带方向的相图。
+\q{六}{（12 分）}求系统 $x'=-3x+y+3,\ y'=-2x+2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(3,3)$ 的解，并在原 $xy$ 平面内画带方向的相图。
 
 \q{七}{（8 分）}证明当 $t>0$ 时，$a_2t^2x''+a_1tx'+a_0x=f(t)$（$a_j$ 为常数，$a_2\ne0$）可化为常系数方程。再用此法解 $t^2x''-tx'+x=t$。
 \endgroup
@@ -446,7 +429,7 @@ $2+p^{-2}>0$，故每个 $p>0$ 都给出正则参数点。
 \]
 \q{五}{（12 分）}设 $x'=t+|x|,\ x(0)=0$，取矩形 $|t|\le1,\ |x|\le1$。求 Peano 定理保证的存在区间。将左右两个半区间各等分为 $n$ 段，写出 $n=1,2,3$ 时的 Euler 折线分段式。
 
-\q{六}{（12 分）}求系统 $x'=-x-2y+1,\ y'=x-1$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(2,-1/4)$ 的解，并在所选标准坐标中画带方向的相图。
+\q{六}{（12 分）}求系统 $x'=-x-2y+1,\ y'=x-1$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(2,-1/4)$ 的解，并在原 $xy$ 平面内画带方向的相图。
 
 \q{七}{（8 分）}设 $x,f$ 在 $[t_0,t_1]$ 连续，$f\ge0$，$g$ 为实常数。若 $x(t)\le g+\displaystyle\int_{t_0}^tf(s)x(s)\,\mathrm ds$，证明 $x(t)\le g\exp\!\left(\displaystyle\int_{t_0}^tf(s)\,\mathrm ds\right)$。
 \endgroup
@@ -594,7 +577,7 @@ $C=0$ 包含 $-1$，再补 $y=-2$。
 \]
 \q{五}{（12 分）}设 $x'=t^2-x,\ x(0)=1$，取矩形 $|t|\le1,\ |x-1|\le1$。求 Picard 定理保证存在唯一解的区间，给出一个 Lipschitz 常数，并从常值初函数算到 $\varphi_3$，写出各次迭代。
 
-\q{六}{（12 分）}求系统 $x'=2x-y-3,\ y'=x-2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(4,2)$ 的解，并在所选标准坐标中画带方向的相图。
+\q{六}{（12 分）}求系统 $x'=2x-y-3,\ y'=x-2$ 的平衡点，判断类型与稳定性，求过 $(x(0),y(0))=(4,2)$ 的解，并在原 $xy$ 平面内画带方向的相图。
 
 \q{七}{（8 分）}设 $A,f$ 连续，$f$ 不恒为零。证明 $n$ 维非齐次线性系统 $\vx'=A(t)\vx+f(t)$ 至多有 $n+1$ 个线性无关的解，并构造这样一组解。
 \endgroup
@@ -674,7 +657,7 @@ $C=0$ 包含 $-1$，再补 $y=-2$。
 \end{align*}
 
 \parthead{模拟卷（五）\quad 第六、七题}
-\q{六}{平衡点与相图}平衡点为 $(2,1)$。特征方程为 $(\lambda-1)^2=0$，$A-I$ 的秩为 $1$。取 $u=y-1,\ v=x-y-1$，则 $u'=u+v,\ v'=v$。故 $v=v_0e^t,\ u=e^t(u_0+tv_0)$。原点为不稳定单向结点，仅 $v=0$ 是特征直线。$v\ne0$ 时 $u/v-\ln|v|=C$。
+\q{六}{平衡点与相图}平衡点为 $(2,1)$。特征方程为 $(\lambda-1)^2=0$，$A-I$ 的秩为 $1$。取 $u=y-1,\ v=x-y-1$，则 $u'=u+v,\ v'=v$。故 $v=v_0e^t,\ u=e^t(u_0+tv_0)$。$ (2,1)$ 为不稳定单向结点，仅 $x-y=1$ 是特征直线。$v\ne0$ 时 $u/v-\ln|v|=C$。
 
 把初值代入变换得 $(u_0,v_0)=(1,1)$。将初值代入上式得
 \[
