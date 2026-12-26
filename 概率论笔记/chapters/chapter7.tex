@@ -1,0 +1,480 @@
+\chapter{极限定理}
+
+\section{弱大数定律}
+
+记 $S_n=\sum_{j=1}^nX_j$，$\overline X_n=S_n/n$。用重复试验中事件发生的频率估计概率，用多次测量的平均值估计真值，都需要说明当 $n$ 增大时，样本平均值偏离其期望的可能性有多大。
+
+\subsection*{相关不等式}
+
+\begin{mytheorem}{Markov 不等式}{lln-markov-bound}
+设 $p>0$，$E|X|^p<\infty$。对任意 $\varepsilon>0$，有
+\[
+P(|X|>\varepsilon)\leq\frac{E|X|^p}{\varepsilon^p}.
+\]
+\end{mytheorem}
+\begin{proof}
+在 $\{|X|>\varepsilon\}$ 上，$(|X|/\varepsilon)^p>1$，在其余各点该式非负。因此
+\[
+\mathbf1_{\{|X|>\varepsilon\}}\leq\left(\frac{|X|}{\varepsilon}\right)^p.
+\]
+两端取期望即得结论。将事件中的 $>$ 换成 $\geq$，上述估计仍成立。
+\end{proof}
+
+\begin{mycorollary}{切比雪夫不等式}{lln-chebyshev-bound}
+若 $EX^2<\infty$，则对每个 $\varepsilon>0$，
+\[
+P(|X-EX|>\varepsilon)\leq\frac{\operatorname{Var}(X)}{\varepsilon^2}.
+\]
+\end{mycorollary}
+\begin{proof}
+对 $X-EX$ 使用 $p=2$ 的 Markov 不等式，并代入 $E|X-EX|^2=\operatorname{Var}(X)$ 即得。
+\end{proof}
+
+\subsection*{弱大数定律}
+
+\begin{mytheorem}{Markov 大数定律}{lln-markov}
+设 $X_1,X_2,\ldots$ 为同一概率空间上的随机变量，$ES_n^2<\infty$。若
+\[
+\frac{\operatorname{Var}(S_n)}{n^2}\longrightarrow0,
+\]
+则 $\overline X_n-E\overline X_n\xrightarrow{P}0$。
+\end{mytheorem}
+\begin{proof}
+对任意 $\varepsilon>0$，由切比雪夫不等式，
+\[
+P(|\overline X_n-E\overline X_n|>\varepsilon)
+\leq\frac{\operatorname{Var}(\overline X_n)}{\varepsilon^2}
+=\frac{\operatorname{Var}(S_n)}{n^2\varepsilon^2}\longrightarrow0.
+\]
+\end{proof}
+
+\begin{mycorollary}{独立同分布且方差有限的情形}{lln-iid-variance}
+设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$\operatorname{Var}(X_1)=\sigma^2<\infty$，则 $\overline X_n\xrightarrow{P}\mu$。
+\end{mycorollary}
+\begin{proof}
+由期望的线性性，$E\overline X_n=\mu$。由独立性，
+\[
+\frac{\operatorname{Var}(S_n)}{n^2}
+=\frac1{n^2}\sum_{j=1}^n\operatorname{Var}(X_j)
+=\frac{\sigma^2}{n}\longrightarrow0.
+\]
+应用 Markov 大数定律即得结论。
+\end{proof}
+
+\textbf{注}\quad 若每次测量值的期望都是真值 $\mu$，且满足上述条件，则
+\[
+P(|\overline X_n-\mu|\geq\varepsilon)\leq\frac{\sigma^2}{n\varepsilon^2}.
+\]
+给定任意精度 $\varepsilon>0$，平均值落在 $(\mu-\varepsilon,\mu+\varepsilon)$ 内的概率趋于一。证明依概率收敛时，常用 Markov 不等式或切比雪夫不等式将偏差概率的估计化为矩的估计。
+
+\begin{mycorollary}{伯努利大数定律}{lln-bernoulli}
+在重复独立试验中，设每次试验事件 $A$ 发生的概率均为 $p$，则前 $n$ 次试验中 $A$ 发生的频率 $f_n(A)\xrightarrow{P}p$。
+\end{mycorollary}
+\begin{proof}
+令 $X_j$ 为第 $j$ 次试验中 $A$ 发生的指标变量，则各 $X_j$ 独立同分布于 $B(1,p)$，期望为 $p$，方差为 $p(1-p)$。因此
+\[
+f_n(A)=\frac{X_1+\cdots+X_n}{n}\xrightarrow{P}p.
+\]
+这说明在大量重复独立试验中，可用频率近似估计概率。
+\end{proof}
+
+\begin{mycorollary}{切比雪夫大数定律}{lln-chebyshev}
+若 $X_1,X_2,\ldots$ 两两不相关，且存在常数 $C>0$ 使每个 $\operatorname{Var}(X_j)\leq C$，则
+\[
+\overline X_n-\frac1n\sum_{j=1}^nEX_j\xrightarrow{P}0.
+\]
+\end{mycorollary}
+\begin{proof}
+由于 $i\ne j$ 时 $\operatorname{Cov}(X_i,X_j)=0$，
+\begin{align*}
+\operatorname{Var}(S_n)
+&=\sum_{j=1}^n\operatorname{Var}(X_j)
++2\sum_{1\leq i<j\leq n}\operatorname{Cov}(X_i,X_j)\\
+&=\sum_{j=1}^n\operatorname{Var}(X_j)\leq nC.
+\end{align*}
+故 $\operatorname{Var}(S_n)/n^2\leq C/n\to0$，由 Markov 大数定律得证。
+\end{proof}
+
+\begin{mytheorem}{Khintchine 大数定律}{lln-khintchine}
+若 $X_1,X_2,\ldots$ 独立同分布，$E|X_1|<\infty$，记 $\mu=EX_1$，则
+\[
+\overline X_n\xrightarrow{P}\mu.
+\]
+\end{mytheorem}
+\begin{proof}
+记共同的特征函数为 $\varphi$。由可积性，$\varphi(0)=1$，$\varphi'(0)=i\mu$。对每个固定的 $t\in\mathbb R$，由独立性及零点处的一阶展开，
+\begin{align*}
+\varphi_{\overline X_n}(t)
+&=\prod_{j=1}^n\varphi_{X_j}(t/n)
+=\left[\varphi(t/n)\right]^n\\
+&=\left[1+\frac{i\mu t}{n}+o(1/n)\right]^n
+\longrightarrow e^{i\mu t}.
+\end{align*}
+这里用到若复数列 $nz_n\to z$，则 $(1+z_n)^n\to e^z$。事实上，$z_n\to0$，在 $1$ 的邻域取满足 $\log 1=0$ 的对数分支，有
+\[
+n\log(1+z_n)=nz_n+O(n|z_n|^2)\longrightarrow z.
+\]
+取指数即得上述极限。
+
+由于 $e^{i\mu t}$ 是常数 $\mu$ 的特征函数，故 $\overline X_n\xrightarrow{d}\mu$。极限为常数时，依分布收敛与依概率收敛等价，结论成立。
+\end{proof}
+
+\textbf{注}\quad 若 $g$ 为博雷尔函数且 $E|g(X_1)|<\infty$，则 $g(X_j)$ 仍独立同分布，从而
+\[
+\frac1n\sum_{j=1}^ng(X_j)\xrightarrow{P}Eg(X_1).
+\]
+
+\begin{example}[连续函数的伯恩斯坦多项式逼近]
+设 $f$ 在 $[0,1]$ 上连续，定义其伯恩斯坦多项式
+\[
+f_n(x)=\sum_{m=0}^n\binom nm x^m(1-x)^{n-m}f(m/n).
+\]
+证明 $\displaystyle\sup_{0\leq x\leq1}|f_n(x)-f(x)|\to0$。
+\begin{proof}
+在端点有 $f_n(0)=f(0)$，$f_n(1)=f(1)$。固定 $0<x<1$，取独立同分布于 $B(1,x)$ 的 $X_1,\ldots,X_n$。由 $S_n\sim B(n,x)$，
+\[
+Ef(S_n/n)=\sum_{m=0}^nf(m/n)P(S_n=m)=f_n(x).
+\]
+又 $E(S_n/n)=x$，$\operatorname{Var}(S_n/n)=x(1-x)/n$。
+
+记 $M=\max_{[0,1]}|f|$。由一致连续性，给定 $\varepsilon>0$，可取与 $x$ 无关的 $\delta>0$，使 $|u-v|\leq\delta$ 时 $|f(u)-f(v)|<\varepsilon$，其中 $u,v\in[0,1]$。令 $A=\{|S_n/n-x|>\delta\}$，则
+\[
+P(A)\leq\frac{x(1-x)}{n\delta^2}\leq\frac1{4n\delta^2}.
+\]
+在 $A^c$ 上用一致连续性，在 $A$ 上用函数的界，得到
+\begin{align*}
+|f_n(x)-f(x)|
+&\leq E|f(S_n/n)-f(x)|\\
+&\leq\varepsilon P(A^c)+2MP(A)
+\leq\varepsilon+\frac{M}{2n\delta^2}.
+\end{align*}
+右端与 $x$ 无关，且端点处误差为零。因此
+\[
+0\leq\limsup_{n\to\infty}\sup_{x\in[0,1]}|f_n(x)-f(x)|\leq\varepsilon.
+\]
+由 $\varepsilon$ 的任意性得证。
+\end{proof}
+\end{example}
+
+\section{强大数定律}
+
+设 $A_1,A_2,\ldots$ 为一列事件。事件
+\[
+\limsup_{n\to\infty}A_n
+=\bigcap_{n=1}^\infty\bigcup_{j=n}^\infty A_j
+\]
+表示无论从哪一项开始，后面总有事件发生，即有无穷多个 $A_n$ 发生。
+
+\begin{mylemma}{博雷尔--坎泰利引理}{lln-borel-cantelli}
+\begin{enumerate}
+\item 若 $\sum_{n=1}^\infty P(A_n)<\infty$，则 $P(\limsup_{n\to\infty}A_n)=0$。
+\item 若各 $A_n$ 相互独立且 $\sum_{n=1}^\infty P(A_n)=\infty$，则 $P(\limsup_{n\to\infty}A_n)=1$。
+\end{enumerate}
+\end{mylemma}
+\begin{proof}
+\begin{enumerate}
+\item 令 $B_n=\bigcup\limits_{j=n}^\infty A_j$，则 $B_n$ 递减到 $\limsup_{n\to\infty}A_n$。由概率的上连续性及次可列可加性，
+\[
+P(\limsup_{n\to\infty}A_n)=\lim_{n\to\infty}P(B_n)
+\leq\lim_{n\to\infty}\sum_{j=n}^\infty P(A_j)=0.
+\]
+\item 固定 $n$，令 $C_m=\bigcap\limits_{j=n}^m A_j^c$，其中 $m\geq n$。由独立性及 $1-x\leq e^{-x}$，
+\[
+P(C_m)=\prod_{j=n}^m[1-P(A_j)]
+\leq\exp\left(-\sum_{j=n}^mP(A_j)\right)\longrightarrow0.
+\]
+由于 $C_m$ 递减，$P(\bigcap\limits_{j=n}^\infty A_j^c)=0$。又只有有限多个事件发生等价于从某一项开始所有事件都不发生，故
+\[
+P\left((\limsup_{n\to\infty}A_n)^c\right)
+=P\left(\bigcup_{n=1}^\infty\bigcap_{j=n}^\infty A_j^c\right)
+\leq\sum_{n=1}^\infty P\left(\bigcap_{j=n}^\infty A_j^c\right)=0.
+\]
+\end{enumerate}
+\end{proof}
+
+\begin{mytheorem}{柯尔莫哥洛夫强大数定律}{lln-kolmogorov}
+若 $X_1,X_2,\ldots$ 独立同分布，$E|X_1|<\infty$，$\mu=EX_1$，则
+\[
+\overline X_n=\frac{X_1+\cdots+X_n}{n}\xrightarrow{\mathrm{a.s.}}\mu.
+\]
+\end{mytheorem}
+
+\textbf{注}\quad 弱大数定律说明对每个固定的 $\varepsilon>0$，第 $n$ 次平均值偏离 $\mu$ 超过 $\varepsilon$ 的概率趋于零。强大数定律说明在概率为一的集合上，对每个 $\varepsilon>0$ 都存在 $N=N(\omega,\varepsilon)$，使此后所有 $n\geq N$ 均有 $|\overline X_n(\omega)-\mu|<\varepsilon$。
+
+\begin{proof}
+\textbf{四阶矩有限的情形}\quad 先设 $E|X_1|^4<\infty$。令 $Y_j=X_j-\mu$，$T_n=\sum_{j=1}^nY_j$，则 $EY_j=0$，且 $EY_j^4<\infty$。展开得
+\[
+ET_n^4=\sum_{i,j,k,l=1}^n E(Y_iY_jY_kY_l).
+\]
+按下标的重复次数分为 $4$、$3+1$、$2+2$、$2+1+1$ 和 $1+1+1+1$ 五种。只要有一个下标恰好出现一次，由独立性便可提出一个期望为零的因子。因此只有以下两类项有贡献。
+
+四个下标相同的项共 $n$ 项，每项为 $EY_1^4$。两个下标各出现两次时，先选出两个不同的下标，再从四个位置中选两个放较小的下标，共有 $\binom n2\binom42$ 项，每项为 $(EY_1^2)^2$。由 $(EY_1^2)^2\leq EY_1^4$，
+\begin{align*}
+ET_n^4
+&=nEY_1^4+3n(n-1)(EY_1^2)^2\\
+&\leq 3n^2EY_1^4.
+\end{align*}
+对任意 $\varepsilon>0$，由 Markov 不等式，
+\[
+\sum_{n=1}^\infty P(|T_n/n|>\varepsilon)
+\leq\sum_{n=1}^\infty\frac{ET_n^4}{n^4\varepsilon^4}
+\leq\frac{3EY_1^4}{\varepsilon^4}\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\]
+对每个正整数 $m$，取 $\varepsilon=1/m$。由博雷尔--坎泰利第一引理，
+\[
+\Omega_m=\bigcup_{k=1}^\infty\bigcap_{n=k}^\infty
+\{|T_n/n|\leq 1/m\}
+\]
+的概率为一。于是 $\bigcap\limits_{m=1}^\infty\Omega_m$ 也有概率一。在此交集上，给定任意 $\varepsilon>0$，取 $1/m<\varepsilon$，则最终有 $|T_n/n|\leq1/m<\varepsilon$。故 $T_n/n\to0$，即 $\overline X_n\to\mu$ 几乎必然成立。
+
+% 补证，仅假设一阶绝对矩有限时使用截断和几何子列。
+\medskip
+\textbf{一般可积的情形}\quad 先设 $X_j\geq0$。令 $Y_j=X_j\mathbf1_{\{X_j\leq j\}}$，$T_n=\sum_{j=1}^nY_j$。由于对 $x\geq0$ 有 $\sum_{j\geq1}\mathbf1_{\{x>j\}}\leq x$，由同分布和非负项求和，
+\[
+\sum_{j=1}^\infty P(X_j\ne Y_j)=\sum_{j=1}^\infty P(X_1>j)\leq EX_1<\infty.
+\]
+由第一引理，几乎必然只有有限项被改变，故 $(S_n-T_n)/n\to0$ 几乎必然成立。又由单调收敛定理，
+\[
+EY_j=E[X_1\mathbf1_{\{X_1\leq j\}}]\longrightarrow\mu,
+\qquad \frac{ET_n}{n}=\frac1n\sum_{j=1}^nEY_j\longrightarrow\mu.
+\]
+
+为控制截断后的方差，对 $x>0$ 令 $r=\lceil x\rceil$。由积分比较，
+\[
+x^2\sum_{j\geq r}\frac1{j^2}
+\leq x^2\left(\frac1{r^2}+\frac1r\right)\leq 2x.
+\]
+在 $x=0$ 时相应各项均为零。因而
+\[
+\sum_{j=1}^\infty\frac{\operatorname{Var}(Y_j)}{j^2}
+\leq E\left[\sum_{j=1}^\infty\frac{X_1^2\mathbf1_{\{X_1\leq j\}}}{j^2}\right]
+\leq 2EX_1<\infty.
+\]
+
+固定 $q>1$，取 $n_k=\lfloor q^k\rfloor$，$k\geq1$。由 $n_k\geq q^k/2$，对每个 $j$，从满足 $q^k\geq j$ 的最小正整数 $k$ 开始求几何级数，得
+\[
+\sum_{k:n_k\geq j}\frac1{n_k^2}
+\leq4\sum_{k:q^k\geq j}q^{-2k}
+\leq\frac{4}{(1-q^{-2})j^2}.
+\]
+各 $Y_j$ 独立，故交换非负项求和次序得
+\[
+\sum_{k=1}^\infty\frac{\operatorname{Var}(T_{n_k})}{n_k^2}
+=\sum_{j=1}^\infty\operatorname{Var}(Y_j)
+\sum_{k:n_k\geq j}\frac1{n_k^2}<\infty.
+\]
+对每个 $m\geq1$，切比雪夫不等式给出
+\[
+\sum_k P\left(\frac{|T_{n_k}-ET_{n_k}|}{n_k}>\frac1m\right)
+\leq m^2\sum_k\frac{\operatorname{Var}(T_{n_k})}{n_k^2}<\infty.
+\]
+再由第一引理并对 $m$ 取可数交，得 $(T_{n_k}-ET_{n_k})/n_k\to0$ 几乎必然成立。结合截断误差和期望的极限，有 $S_{n_k}/n_k\to\mu$ 几乎必然成立。
+
+由于 $X_j\geq0$，当 $n_k\leq n<n_{k+1}$ 时，
+\[
+\frac{S_{n_k}}{n_k}\frac{n_k}{n_{k+1}}
+\leq\frac{S_n}{n}
+\leq\frac{S_{n_{k+1}}}{n_{k+1}}\frac{n_{k+1}}{n_k}.
+\]
+由 $n_{k+1}/n_k\to q$，几乎必然有
+\[
+\frac{\mu}{q}\leq\liminf_n\frac{S_n}{n}
+\leq\limsup_n\frac{S_n}{n}\leq q\mu.
+\]
+分别取 $q=1+1/l$，$l=1,2,\ldots$，在这些概率为一的事件的交集上令 $l\to\infty$，即得 $S_n/n\to\mu$。
+
+最后，对一般的 $X_j$，令 $X_j^+=\max\{X_j,0\}$，$X_j^-=\max\{-X_j,0\}$。两列各自独立同分布且非负可积，故在概率为一的集合上，
+\[
+\frac{S_n}{n}
+=\frac1n\sum_{j=1}^nX_j^+-\frac1n\sum_{j=1}^nX_j^-
+\longrightarrow EX_1^+-EX_1^-=\mu.
+\]
+\end{proof}
+
+\section{中心极限定理}
+
+\subsection*{Lindeberg--Lévy 中心极限定理}
+
+伽尔顿板上，小球每经过一层钉子就向左或向右偏移。小球最终的水平位置是各层位移之和。层数很多时，落点为何集中在中间、向两边逐渐减少，可以从独立随机变量之和的分布来解释。
+
+\begin{mytheorem}{Lindeberg--Lévy 中心极限定理}{clt-iid}
+设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$，则
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+\]
+即对任意 $x\in\mathbb R$，
+\[
+P\left(\frac{S_n-n\mu}{\sigma\sqrt n}\leq x\right)\longrightarrow\Phi(x),
+\]
+其中 $\Phi$ 为标准正态分布函数。
+\end{mytheorem}
+
+\textbf{注}\quad 由独立性及同分布性，
+\[
+ES_n=n\mu,\qquad \operatorname{Var}(S_n)=n\sigma^2,\qquad
+E\overline X_n=\mu,\qquad \operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}.
+\]
+因此，和与平均值的标准化结果相同，
+\[
+\frac{S_n-ES_n}{\sqrt{\operatorname{Var}(S_n)}}
+=\frac{S_n-n\mu}{\sigma\sqrt n}
+=\frac{\overline X_n-E\overline X_n}{\sqrt{\operatorname{Var}(\overline X_n)}}.
+\]
+当 $n$ 较大时，可分别用 $N(n\mu,n\sigma^2)$ 和 $N(\mu,\sigma^2/n)$ 近似 $S_n$ 和 $\overline X_n$ 的分布。这解释了大量相互独立、作用大小相近的随机因素叠加或取平均后常出现近似正态分布的现象。
+
+\begin{proof}
+先设 $\mu=0$，$\sigma^2=1$。记 $X_1$ 的特征函数为 $\varphi$。由二阶矩有限，
+\[
+\varphi(0)=1,\qquad \varphi'(0)=iEX_1=0,\qquad
+\varphi''(0)=-EX_1^2=-1.
+\]
+所以当 $u\to0$ 时，$\varphi(u)=1-u^2/2+o(u^2)$。对每个固定的 $t$，由独立性和同分布性，
+\begin{align*}
+\varphi_{S_n/\sqrt n}(t)
+&=\prod_{j=1}^n\varphi_{X_j}(t/\sqrt n)
+=\left[\varphi(t/\sqrt n)\right]^n\\
+&=\left[1-\frac{t^2}{2n}+o(1/n)\right]^n
+\longrightarrow e^{-t^2/2}.
+\end{align*}
+右端为标准正态分布的特征函数，由特征函数判据得 $S_n/\sqrt n\xrightarrow{d}N(0,1)$。
+
+一般情形令 $Y_j=(X_j-\mu)/\sigma$，则各 $Y_j$ 独立同分布，$EY_j=0$，$\operatorname{Var}(Y_j)=1$。应用刚证得的结论，
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}
+=\frac{Y_1+\cdots+Y_n}{\sqrt n}\xrightarrow{d}N(0,1).
+\]
+\end{proof}
+
+\begin{example}[伽尔顿板上的落点]
+设小球在各层的偏移相互独立，每层以概率 $p$ 向右移动一格，以概率 $1-p$ 向左移动一格，$0<p<1$。求经过 $n$ 层后水平位置的近似分布。
+\begin{proof}
+以出发点为原点，向右为正，记第 $j$ 层位移为 $X_j$。则
+\[
+P(X_j=1)=p,\; P(X_j=-1)=1-p,\quad
+EX_j=2p-1,\quad \operatorname{Var}(X_j)=1-(2p-1)^2=4p(1-p).
+\]
+水平位置为 $S_n$。当层数较多时，可用
+\[
+N\bigl(n(2p-1),\,4np(1-p)\bigr)
+\]
+近似其分布。特别地，左右等可能时，落点以原点为中心，标准差为 $\sqrt n$。
+\end{proof}
+\end{example}
+
+\begin{example}[恒星距离测量的次数]
+设各次测量值独立同分布，期望为真实距离 $d$，方差为 $4$，距离单位为光年。用样本均值估计 $d$，要求误差不超过 $0.5$ 光年的概率至少为 $0.95$。用正态近似估计测量次数。
+\begin{proof}
+由中心极限定理，可用 $N(d,4/n)$ 近似 $\overline X_n$ 的分布，故
+\begin{align*}
+P(|\overline X_n-d|\leq0.5)
+&=P\left(-\frac{\sqrt n}{4}\leq
+\frac{\overline X_n-d}{2/\sqrt n}\leq\frac{\sqrt n}{4}\right)\\
+&\approx 2\Phi(\sqrt n/4)-1.
+\end{align*}
+令右端至少为 $0.95$，得 $\Phi(\sqrt n/4)\geq0.975$。查表得 $\Phi^{-1}(0.975)\approx1.96$，故
+\[
+n\geq(4\times1.96)^2=61.4656.
+\]
+按正态近似取 $62$ 次。
+\end{proof}
+
+\textbf{注}\quad 仅由给定的期望、方差和独立同分布条件，中心极限定理不能保证 $62$ 次时的实际概率达到 $0.95$。若要求严格的充分条件，切比雪夫不等式给出
+\[
+P(|\overline X_n-d|>0.5)\leq \frac{4/n}{0.5^2}=\frac{16}{n}.
+\]
+因此 $n\geq320$ 足以保证要求成立，这个上界可能偏保守。
+\end{example}
+
+\begin{example}[数值计算中的舍入误差]
+将 $n$ 个实数 $X_j$ 分别四舍五入到小数点后 $k$ 位，所得近似值为 $X'_j$。假定误差 $\varepsilon_j=X_j-X'_j$ 相互独立且均服从 $U(-0.5\times10^{-k},0.5\times10^{-k})$。估计使总误差的绝对值以约 $99\%$ 的概率不超过 $z$ 的界 $z$。
+\begin{proof}
+由均匀分布的期望、方差公式，
+\[
+E\varepsilon_j=0,\qquad \operatorname{Var}(\varepsilon_j)=\frac{10^{-2k}}{12}.
+\]
+记 $R_n=\sum_{j=1}^n\varepsilon_j$，其标准差为 $\tau_n=10^{-k}\sqrt{n/12}$。当 $n$ 较大时，
+\[
+P(|R_n|\leq z)\approx 2\Phi(z/\tau_n)-1.
+\]
+令右端等于 $0.99$，由 $\Phi^{-1}(0.995)\approx2.58$，取
+\[
+z\approx2.58\tau_n\approx0.7448\times10^{-k}\sqrt n.
+\]
+当 $k=5$，$n=10^4$ 时，得到 $z\approx0.0007448$。若只利用每次舍入误差的绝对值上界，则
+\[
+|R_n|\leq\sum_{j=1}^{10^4}|\varepsilon_j|
+\leq10^4\times0.5\times10^{-5}=0.05.
+\]
+前一个估计利用了独立均匀误差模型，后一个界在所有误差同向时也成立。
+\end{proof}
+\end{example}
+
+\textbf{注}\quad \textbf{连续性修正}\quad 若各 $X_j$ 为整数值随机变量且满足上述中心极限定理的条件，对整数 $a\leq b$，令
+\[
+G_n(x)=\Phi\left(\frac{x-n\mu}{\sigma\sqrt n}\right).
+\]
+直接使用正态近似可得 $P(a\leq S_n\leq b)\approx G_n(b)-G_n(a)$。由于 $S_n$ 只取整数，同一事件又可写为 $\{a-1<S_n<b+1\}$，此时近似值为 $G_n(b+1)-G_n(a-1)$。
+
+当按单位间距将整数 $j$ 对应到以它为中心、宽度为一的区间时，取相邻整数的中点作边界，得到
+\begin{align*}
+P(a\leq S_n\leq b)
+&=P(a-0.5<S_n<b+0.5)\\
+&\approx\Phi\left(\frac{b+0.5-n\mu}{\sigma\sqrt n}\right)
+-\Phi\left(\frac{a-0.5-n\mu}{\sigma\sqrt n}\right).
+\end{align*}
+
+\begin{example}[用泊松分布计算指数级数的极限]
+证明
+\[
+\lim_{n\to\infty}e^{-n}\left(1+n+\frac{n^2}{2!}+\cdots+\frac{n^n}{n!}\right)=\frac12.
+\]
+\begin{proof}
+取独立同分布于 $P(1)$ 的 $X_1,X_2,\ldots$。由泊松分布的可加性，$S_n\sim P(n)$，故 $ES_n=\operatorname{Var}(S_n)=n$。于是
+\begin{align*}
+e^{-n}\sum_{j=0}^n\frac{n^j}{j!}
+&=\sum_{j=0}^nP(S_n=j)=P(S_n\leq n)\\
+&=P\left(\frac{S_n-n}{\sqrt n}\leq0\right)
+\longrightarrow\Phi(0)=\frac12.
+\end{align*}
+最后一步用到中心极限定理以及 $\Phi$ 在零点连续。
+\end{proof}
+\end{example}
+
+\subsection*{二项分布的正态近似}
+
+\begin{mycorollary}{de Moivre--Laplace 中心极限定理}{clt-binomial}
+固定 $0<p<1$，若 $S_n\sim B(n,p)$，则
+\[
+\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).
+\]
+\end{mycorollary}
+\begin{proof}
+取独立同分布于 $B(1,p)$ 的 $X_1,X_2,\ldots$，则 $X_1+\cdots+X_n$ 与 $S_n$ 同分布。由 $EX_1=p$，$\operatorname{Var}(X_1)=p(1-p)>0$，对这一和应用 Lindeberg--Lévy 中心极限定理即得结论。
+\end{proof}
+
+\textbf{注}\quad $n$ 较大时，可用 $N(np,np(1-p))$ 近似 $B(n,p)$。实际计算中，$n\geq50$ 且 $p\leq0.1$ 时常考虑泊松近似 $P(np)$。正态近似不要求 $p$ 很小，$n\geq50$ 且 $np(1-p)\geq10$ 时通常效果较好。这些数值是经验准则，具体精度还与所求区间有关。
+
+\begin{example}[对称随机游走的位置]
+一人从酒吧出发，每 $10$ 秒向北或向南走 $1$ 米，两方向等可能，各步相互独立。以出发点为原点，向北为正，记一小时后的位置为 $X$。用中心极限定理估计 $P(X>36)$。
+\begin{proof}
+一小时共走 $3600/10=360$ 步。以下两种算法均不作连续性修正。
+
+\textbf{方法一}\quad 设第 $j$ 步的位移为 $X_j$，则 $P(X_j=1)=P(X_j=-1)=1/2$，从而 $EX_j=0$，$\operatorname{Var}(X_j)=1$。由独立性，
+\[
+X=\sum_{j=1}^{360}X_j,\qquad EX=0,\qquad \operatorname{Var}(X)=360.
+\]
+用 $N(0,360)$ 近似 $X$ 的分布，得
+\[
+P(X>36)\approx1-\Phi\left(\frac{36}{\sqrt{360}}\right)
+\approx1-\Phi(1.90)\approx0.0287.
+\]
+
+\textbf{方法二}\quad 记向北的步数为 $Y$，则 $Y\sim B(360,0.5)$，$EY=180$，$\operatorname{Var}(Y)=90$。由于 $X=Y-(360-Y)=2Y-360$，
+\begin{align*}
+P(X>36)&=P(Y>198)\\
+&\approx1-\Phi\left(\frac{198-180}{\sqrt{90}}\right)
+\approx1-\Phi(1.90)\approx0.0287.
+\end{align*}
+两种算法的标准化界点相同。上面将界点取到小数点后两位查表，若保留原值计算，则正态近似值约为 $0.0289$。
+\end{proof}
+\end{example}
