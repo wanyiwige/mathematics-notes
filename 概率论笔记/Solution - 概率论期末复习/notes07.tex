@@ -1,37 +1,3 @@
-\section{第六章　收敛性质}
-\subsection{三种收敛与特征函数判据}
-记 $F_n,F$ 分别为 $X_n,X$ 的分布函数，$\varphi_n,\varphi$ 为相应的特征函数。几乎必然收敛与依概率收敛要求随机变量定义在同一概率空间上。
-\begin{enumerate}
-\item 几乎必然收敛（几乎处处收敛）指
-\[
-P\bigl(\{\omega:X_n(\omega)\to X(\omega)\}\bigr)=1.
-\]
-\item 依概率收敛指对每个 $\varepsilon>0$，都有 $P(|X_n-X|>\varepsilon)\to0$。
-\item 依分布收敛指在 $F$ 的每个连续点 $x$ 都有 $F_n(x)\to F(x)$。不要求在跳跃点也成立。
-\end{enumerate}
-三者满足
-\[
-X_n\xrightarrow{\mathrm{a.s.}} X
-\ \Longrightarrow\ X_n\xrightarrow{P} X
-\ \Longrightarrow\ X_n\xrightarrow{d} X.
-\]
-两个逆命题一般都不成立。若极限为常数 $c$，则 $X_n\xrightarrow{d}c$ 等价于 $X_n\xrightarrow{P}c$。
-
-\paragraph{特征函数判据}
-\[
-X_n\xrightarrow{d}X
-\quad\Longleftrightarrow\quad
-\text{对每个固定的 }t\in\mathbb R,\quad \varphi_n(t)\to\varphi(t).
-\]
-应用时先求 $\varphi_n(t)=E e^{itX_n}$ 的逐点极限，再认出它是哪一个分布的特征函数。
-
-\paragraph{四则运算}
-设 $X_n\to X$，$Y_n\to Y$ 均为几乎必然收敛，或均为依概率收敛。对常数 $a,b$，下列极限按同一种方式成立：
-\[
-aX_n\pm bY_n\to aX\pm bY,\qquad X_nY_n\to XY.
-\]
-若 $P(X=0)=0$，还有 $Y_n/X_n\to Y/X$，分母为零时可约定商为零。仅知各列分别依分布收敛，一般不能直接作上述运算。
-
 \section{第七章　极限定理}
 记 $S_n=\sum_{j=1}^nX_j$，$\overline X_n=S_n/n$。以下六个标有“简证”的结论对应考纲要求掌握的证明。
 
@@ -184,3 +150,129 @@ P(a\leq S_n\leq b)
 \approx\Phi\left(\frac{b+0.5-np}{s}\right)
 -\Phi\left(\frac{a-0.5-np}{s}\right).
 \]
+\clearpage\section{第七章课堂例题}
+\subsection{连续函数的伯恩斯坦多项式逼近}
+\paragraph{题目}设 $f$ 在 $[0,1]$ 上连续，定义其伯恩斯坦多项式
+\[
+f_n(x)=\sum_{m=0}^n\binom nm x^m(1-x)^{n-m}f(m/n).
+\]
+证明 $\displaystyle\sup_{0\leq x\leq1}|f_n(x)-f(x)|\to0$。
+\begin{proof}
+在端点有 $f_n(0)=f(0)$，$f_n(1)=f(1)$。固定 $0<x<1$，取独立同分布于 $B(1,x)$ 的 $X_1,\ldots,X_n$。由 $S_n\sim B(n,x)$，
+\[
+Ef(S_n/n)=\sum_{m=0}^nf(m/n)P(S_n=m)=f_n(x).
+\]
+又 $E(S_n/n)=x$，$\operatorname{Var}(S_n/n)=x(1-x)/n$。
+
+记 $M=\max_{[0,1]}|f|$。由一致连续性，给定 $\varepsilon>0$，可取与 $x$ 无关的 $\delta>0$，使 $|u-v|\leq\delta$ 时 $|f(u)-f(v)|<\varepsilon$，其中 $u,v\in[0,1]$。令 $A=\{|S_n/n-x|>\delta\}$，则
+\[
+P(A)\leq\frac{x(1-x)}{n\delta^2}\leq\frac1{4n\delta^2}.
+\]
+在 $A^c$ 上用一致连续性，在 $A$ 上用函数的界，得到
+\begin{align*}
+|f_n(x)-f(x)|
+&\leq E|f(S_n/n)-f(x)|\\
+&\leq\varepsilon P(A^c)+2MP(A)
+\leq\varepsilon+\frac{M}{2n\delta^2}.
+\end{align*}
+右端与 $x$ 无关，且端点处误差为零。因此
+\[
+0\leq\limsup_{n\to\infty}\sup_{x\in[0,1]}|f_n(x)-f(x)|\leq\varepsilon.
+\]
+由 $\varepsilon$ 的任意性得证。
+\end{proof}
+
+\subsection{伽尔顿板上的落点}
+\paragraph{题目}设小球在各层的偏移相互独立，每层以概率 $p$ 向右移动一格，以概率 $1-p$ 向左移动一格，$0<p<1$。求经过 $n$ 层后水平位置的近似分布。
+\begin{proof}[解]
+以出发点为原点，向右为正，记第 $j$ 层位移为 $X_j$。则
+\[
+P(X_j=1)=p,\; P(X_j=-1)=1-p,\quad
+EX_j=2p-1,\quad \operatorname{Var}(X_j)=1-(2p-1)^2=4p(1-p).
+\]
+水平位置为 $S_n$。当层数较多时，可用
+\[
+N\bigl(n(2p-1),\,4np(1-p)\bigr)
+\]
+近似其分布。特别地，左右等可能时，落点以原点为中心，标准差为 $\sqrt n$。
+\end{proof}
+
+\subsection{恒星距离测量的次数}
+\paragraph{题目}设各次测量值独立同分布，期望为真实距离 $d$，方差为 $4$，距离单位为光年。用样本均值估计 $d$，要求误差不超过 $0.5$ 光年的概率至少为 $0.95$。用正态近似估计测量次数。
+\begin{proof}[解]
+由中心极限定理，可用 $N(d,4/n)$ 近似 $\overline X_n$ 的分布，故
+\begin{align*}
+P(|\overline X_n-d|\leq0.5)
+&=P\left(-\frac{\sqrt n}{4}\leq
+\frac{\overline X_n-d}{2/\sqrt n}\leq\frac{\sqrt n}{4}\right)\\
+&\approx 2\Phi(\sqrt n/4)-1.
+\end{align*}
+令右端至少为 $0.95$，得 $\Phi(\sqrt n/4)\geq0.975$。查表得 $\Phi^{-1}(0.975)\approx1.96$，故
+\[
+n\geq(4\times1.96)^2=61.4656.
+\]
+按正态近似取 $62$ 次。
+\end{proof}
+
+\subsection{数值计算中的舍入误差}
+\paragraph{题目}将 $n$ 个实数 $X_j$ 分别四舍五入到小数点后 $k$ 位，所得近似值为 $X'_j$。假定误差 $\varepsilon_j=X_j-X'_j$ 相互独立且均服从 $U(-0.5\times10^{-k},0.5\times10^{-k})$。估计使总误差的绝对值以约 $99\%$ 的概率不超过 $z$ 的界 $z$。
+\begin{proof}[解]
+由均匀分布的期望、方差公式，
+\[
+E\varepsilon_j=0,\qquad \operatorname{Var}(\varepsilon_j)=\frac{10^{-2k}}{12}.
+\]
+记 $R_n=\sum_{j=1}^n\varepsilon_j$，其标准差为 $\tau_n=10^{-k}\sqrt{n/12}$。当 $n$ 较大时，
+\[
+P(|R_n|\leq z)\approx 2\Phi(z/\tau_n)-1.
+\]
+令右端等于 $0.99$，由 $\Phi^{-1}(0.995)\approx2.58$，取
+\[
+z\approx2.58\tau_n\approx0.7448\times10^{-k}\sqrt n.
+\]
+当 $k=5$，$n=10^4$ 时，得到 $z\approx0.0007448$。若只利用每次舍入误差的绝对值上界，则
+\[
+|R_n|\leq\sum_{j=1}^{10^4}|\varepsilon_j|
+\leq10^4\times0.5\times10^{-5}=0.05.
+\]
+前一个估计利用了独立均匀误差模型，后一个界在所有误差同向时也成立。
+\end{proof}
+
+\subsection{用泊松分布计算指数级数的极限}
+\paragraph{题目}证明
+\[
+\lim_{n\to\infty}e^{-n}\left(1+n+\frac{n^2}{2!}+\cdots+\frac{n^n}{n!}\right)=\frac12.
+\]
+\begin{proof}
+取独立同分布于 $P(1)$ 的 $X_1,X_2,\ldots$。由泊松分布的可加性，$S_n\sim P(n)$，故 $ES_n=\operatorname{Var}(S_n)=n$。于是
+\begin{align*}
+e^{-n}\sum_{j=0}^n\frac{n^j}{j!}
+&=\sum_{j=0}^nP(S_n=j)=P(S_n\leq n)\\
+&=P\left(\frac{S_n-n}{\sqrt n}\leq0\right)
+\longrightarrow\Phi(0)=\frac12.
+\end{align*}
+最后一步用到中心极限定理以及 $\Phi$ 在零点连续。
+\end{proof}
+
+\subsection{对称随机游走的位置}
+\paragraph{题目}一人从酒吧出发，每 $10$ 秒向北或向南走 $1$ 米，两方向等可能，各步相互独立。以出发点为原点，向北为正，记一小时后的位置为 $X$。用中心极限定理估计 $P(X>36)$。
+\begin{proof}[解]
+一小时共走 $3600/10=360$ 步。以下两种算法均不作连续性修正。
+
+\textbf{方法一}\quad 设第 $j$ 步的位移为 $X_j$，则 $P(X_j=1)=P(X_j=-1)=1/2$，从而 $EX_j=0$，$\operatorname{Var}(X_j)=1$。由独立性，
+\[
+X=\sum_{j=1}^{360}X_j,\qquad EX=0,\qquad \operatorname{Var}(X)=360.
+\]
+用 $N(0,360)$ 近似 $X$ 的分布，得
+\[
+P(X>36)\approx1-\Phi\left(\frac{36}{\sqrt{360}}\right)
+\approx1-\Phi(1.90)\approx0.0287.
+\]
+
+\textbf{方法二}\quad 记向北的步数为 $Y$，则 $Y\sim B(360,0.5)$，$EY=180$，$\operatorname{Var}(Y)=90$。由于 $X=Y-(360-Y)=2Y-360$，
+\begin{align*}
+P(X>36)&=P(Y>198)\\
+&\approx1-\Phi\left(\frac{198-180}{\sqrt{90}}\right)
+\approx1-\Phi(1.90)\approx0.0287.
+\end{align*}
+两种算法的标准化界点相同。上面将界点取到小数点后两位查表，若保留原值计算，则正态近似值约为 $0.0289$。
+\end{proof}

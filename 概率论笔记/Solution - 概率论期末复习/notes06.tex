@@ -1,0 +1,56 @@
+\section{第六章　收敛性质}
+\subsection{三种收敛与特征函数判据}
+记 $F_n,F$ 分别为 $X_n,X$ 的分布函数，$\varphi_n,\varphi$ 为相应的特征函数。几乎必然收敛与依概率收敛要求随机变量定义在同一概率空间上。
+\begin{enumerate}
+\item 几乎必然收敛（几乎处处收敛）指
+\[
+P\bigl(\{\omega:X_n(\omega)\to X(\omega)\}\bigr)=1.
+\]
+\item 依概率收敛指对每个 $\varepsilon>0$，都有 $P(|X_n-X|>\varepsilon)\to0$。
+\item 依分布收敛指在 $F$ 的每个连续点 $x$ 都有 $F_n(x)\to F(x)$。不要求在跳跃点也成立。
+\end{enumerate}
+三者满足
+\[
+X_n\xrightarrow{\mathrm{a.s.}} X
+\ \Longrightarrow\ X_n\xrightarrow{P} X
+\ \Longrightarrow\ X_n\xrightarrow{d} X.
+\]
+两个逆命题一般都不成立。若极限为常数 $c$，则 $X_n\xrightarrow{d}c$ 等价于 $X_n\xrightarrow{P}c$。
+
+\paragraph{特征函数判据}
+\[
+X_n\xrightarrow{d}X
+\quad\Longleftrightarrow\quad
+\text{对每个固定的 }t\in\mathbb R,\quad \varphi_n(t)\to\varphi(t).
+\]
+应用时先求 $\varphi_n(t)=E e^{itX_n}$ 的逐点极限，再认出它是哪一个分布的特征函数。
+
+\paragraph{四则运算}
+设 $X_n\to X$，$Y_n\to Y$ 均为几乎必然收敛，或均为依概率收敛。对常数 $a,b$，下列极限按同一种方式成立：
+\[
+aX_n\pm bY_n\to aX\pm bY,\qquad X_nY_n\to XY.
+\]
+若 $P(X=0)=0$，还有 $Y_n/X_n\to Y/X$，分母为零时可约定商为零。仅知各列分别依分布收敛，一般不能直接作上述运算。
+\clearpage\section{第六章课堂例题}
+\subsection{依概率收敛而不几乎必然收敛}
+\paragraph{题目}在 $[0,1]$ 上取长度为概率测度。将正整数依次分成长度为 $1,2,3,\ldots$ 的各组。第 $k$ 组的第 $i$ 项为
+\[
+n=\frac{(k-1)k}{2}+i,\qquad
+X_n(\omega)=\mathbf1_{((i-1)/k,\,i/k]}(\omega),\quad 1\leq i\leq k.
+\]
+证明 $X_n\xrightarrow{P}0$，但 $X_n$ 不几乎必然收敛于零。
+\begin{proof}
+当 $0<\varepsilon<1$ 时，$P(|X_n|>\varepsilon)=1/k$，随 $n\to\infty$，组号 $k\to\infty$，故该概率趋于零。当 $\varepsilon\geq1$ 时，该概率恒为零。
+
+对每个 $\omega\in(0,1]$，第 $k$ 组的 $k$ 个区间恰好将 $(0,1]$ 分割。因此每组恰有一项取值为 $1$，其余 $k-1$ 项取值为 $0$。这两个值都出现无穷多次，故数列不收敛。只有在 $\omega=0$ 时各项恒为零，而此单点的概率为零。
+\end{proof}
+
+\subsection{同分布而不依概率收敛于给定变量}
+\paragraph{题目}设 $P(X=1)=P(X=-1)=1/2$，令 $X_n=-X$。判断其是否依分布、依概率收敛到 $X$。
+\begin{proof}[解]
+由于 $-X$ 与 $X$ 同分布，$F_n=F$，故 $X_n\xrightarrow{d}X$。但当 $0<\varepsilon<2$ 时，
+\[
+P(|X_n-X|>\varepsilon)=P(2|X|>\varepsilon)=1,
+\]
+故 $X_n$ 不依概率收敛于 $X$。
+\end{proof}

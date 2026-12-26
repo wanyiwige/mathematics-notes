@@ -1,3 +1,37 @@
+\section{第四章　期望}
+\subsection{函数期望、矩与方差}
+可积指 $E|X|<\infty$。期望是按概率加权的平均。对可积的 $g(X)$，佚名统计学家公式（推论 4.33、4.35）为
+\[
+Eg(X)=\sum_x g(x)p_X(x)\quad\text{或}\quad Eg(X)=\int_{\R}g(x)f_X(x)\,dx.
+\]
+取 $g(x)=x$ 得期望，取 $x^k$ 或 $(x-EX)^k$ 分别得 $k$ 阶原点矩或中心矩。多维时换成联合分布列或联合密度。期望线性、保序，$|EX|\le E|X|$；独立可积变量满足 $E(XY)=EX\,EY$。对 $p,q>1$ 且 $1/p+1/q=1$，Hölder 不等式为
+\[
+E|XY|\le(E|X|^p)^{1/p}(E|Y|^q)^{1/q}.
+\]
+设二阶矩有限，则
+\begin{align*}
+\Var X&=E(X-EX)^2=EX^2-(EX)^2,\qquad \Var(aX+b)=a^2\Var X,\\
+\Cov(X,Y)&=E[(X-EX)(Y-EY)]=E(XY)-EX\,EY,\\
+\Var\Big(\sum_i a_iX_i\Big)&=\sum_i a_i^2\Var X_i+2\sum_{i<j}a_i a_j\Cov(X_i,X_j).
+\end{align*}
+方差为零等价于几乎处处为常数。协方差对称、双线性，加常数不变。两方差均为正时，相关系数满足
+\[
+\rho=\frac{\Cov(X,Y)}{\sqrt{\Var X\Var Y}},\qquad |\rho|\le1,
+\]
+等号对应几乎必然的线性关系。独立推出不相关，反之一般不成立。例如 $X\sim U(-1,1)$ 与 $X^2$ 的协方差为零，但后者由前者确定且非常量。
+
+协方差矩阵 $\Sigma=(\Cov(X_i,X_j))$ 对称半正定，$a^{\mathsf T}\Sigma a=\Var(a^{\mathsf T}X)$，$\Cov(AX+b)=A\Sigma A^{\mathsf T}$。
+\subsection{条件期望与重期望}
+给定 $Y=y$，以条件分布代替原分布，计算
+\[
+m(y)=\sum_x x p_{X|Y}(x|y)\quad\text{或}\quad
+m(y)=\int_{\R} x f_{X|Y}(x|y)\,dx.
+\]
+$E(X\mid Y)=m(Y)$ 是随机变量。条件期望线性、保序，已知因子可提出，即在相应乘积可积时 $E[h(Y)X\mid Y]=h(Y)E(X\mid Y)$。独立时 $E(X\mid Y)=EX$。定理 4.89 与推论 4.93 给出
+\[
+EX=E[E(X\mid Y)],\qquad P(A)=E[P(A\mid Y)].
+\]
+取 $X^2$ 再用方差公式，得 $\Var X=E[\Var(X\mid Y)]+\Var[E(X\mid Y)]$。
 \clearpage\section{第四章课堂例题}
 \subsection{示性函数的期望}
 \paragraph{题目}设 $A$ 是事件，求其示性函数 $I_A$ 的期望。
@@ -603,366 +637,3 @@ P(X=n)
 \end{align*}
 其中第三步令 $u=2y$，最后用 $\Gamma(n+2)=(n+1)!$。
 \end{proof}
-
-\clearpage\section{第五章课堂例题}
-\subsection{泊松分布的特征函数与矩}
-\paragraph{题目}设 $X\sim P(\lambda)$，$\lambda>0$。求其特征函数，并计算期望和方差。
-\begin{proof}[解]
-由指数函数的幂级数，
-\begin{align*}
-\varphi(t)
-&=\sum_{k=0}^{\infty}e^{itk}\frac{\lambda^k}{k!}e^{-\lambda}\\
-&=e^{-\lambda}\exp(\lambda e^{it})
-=\exp\{\lambda(e^{it}-1)\}.
-\end{align*}
-泊松分布的任意阶绝对矩有限：对固定正整数 $r$，级数 $\sum_{k\geq1}k^r\lambda^k/k!$ 的相邻项之比趋于零。于是可以利用导数求矩：
-\begin{align*}
-\varphi'(t)&=i\lambda e^{it}\exp\{\lambda(e^{it}-1)\},\\
-\varphi''(t)&=-\lambda e^{it}(1+\lambda e^{it})\exp\{\lambda(e^{it}-1)\}.
-\end{align*}
-因而 $EX=\varphi'(0)/i=\lambda$，$EX^2=-\varphi''(0)=\lambda+\lambda^2$，故
-\[
-\operatorname{Var}(X)=\lambda.
-\]
-\end{proof}
-
-\subsection{正态分布的特征函数}
-\paragraph{题目}若 $X\sim N(\mu,\sigma^2)$，$\sigma>0$，求其特征函数。
-\begin{proof}[解]
-先设 $X\sim N(0,1)$。正态密度乘以任意次幂的绝对值均可积，因而可以对特征函数求导。由正弦的奇性，
-\[
-\varphi(t)=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx.
-\]
-分部积分时边界项为零，故
-\begin{align*}
-\varphi'(t)
-&=-\frac1{\sqrt{2\pi}}\int_{\mathbb R}x\sin(tx)e^{-x^2/2}\,\mathrm dx\\
-&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\sin(tx)\,\mathrm d(e^{-x^2/2})\\
-&=-\frac t{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx
-=-t\varphi(t).
-\end{align*}
-因此 $(e^{t^2/2}\varphi(t))'=0$，结合 $\varphi(0)=1$，得 $\varphi(t)=e^{-t^2/2}$。
-
-一般情形中，$Y=(X-\mu)/\sigma\sim N(0,1)$，所以
-\[
-\varphi_X(t)=e^{i\mu t}\varphi_Y(\sigma t)
-=\exp\left(i\mu t-\frac{\sigma^2t^2}{2}\right).
-\]
-\end{proof}
-
-\subsection{独立泊松随机变量的可加性}
-\paragraph{题目}若 $X_1,\ldots,X_n$ 相互独立，$X_j\sim P(\lambda_j)$，证明
-\[
-X_1+\cdots+X_n\sim P(\lambda_1+\cdots+\lambda_n).
-\]
-\begin{proof}
-由独立性和泊松分布的特征函数，
-\begin{align*}
-\varphi_{X_1+\cdots+X_n}(t)
-&=\prod_{j=1}^n\exp\{\lambda_j(e^{it}-1)\}\\
-&=\exp\left\{\left(\sum_{j=1}^n\lambda_j\right)(e^{it}-1)\right\}.
-\end{align*}
-右端是所述泊松分布的特征函数，由唯一性定理得证。
-\end{proof}
-
-\subsection{正态边缘不能保证联合正态}\label{ex:normal-marginals-sign}
-\paragraph{题目}设 $X,Y$ 独立且均服从 $N(0,1)$，令
-\[
-Z=\begin{cases}
-|Y|,&X\geq0,\\
--|Y|,&X<0.
-\end{cases}
-\]
-证明 $Z\sim N(0,1)$，但 $(Y,Z)$ 不服从二维正态分布。
-\begin{proof}
-\begin{enumerate}
-\item 记 $\Phi$ 为标准正态分布函数。由 $X,Y$ 独立，且 $P(X\geq0)=P(X<0)=1/2$，
-\[
-P(Z\leq t)=\frac12P(|Y|\leq t)+\frac12P(-|Y|\leq t).
-\]
-当 $t\geq0$ 时，
-\[
-P(Z\leq t)=\frac12[\Phi(t)-\Phi(-t)+1]=\Phi(t).
-\]
-当 $t<0$ 时，第一项为零，且
-\[
-P(Z\leq t)=\frac12[P(Y\leq t)+P(Y\geq-t)]
-=\Phi(t).
-\]
-故 $Z\sim N(0,1)$。
-\item 如果 $(Y,Z)$ 联合正态，则 $Y+Z$ 也应服从一维正态分布。但
-\begin{align*}
-P(Y+Z=0)
-&=P(X\geq0,Y\leq0)+P(X<0,Y\geq0)\\
-&=\frac14+\frac14=\frac12.
-\end{align*}
-非退化正态变量在单点的概率为零；退化正态变量在任一单点的概率只能为零或一。因此 $Y+Z$ 不可能服从任何一维正态分布，产生矛盾。
-\end{enumerate}
-\end{proof}
-
-\subsection{多元正态向量的仿射变换}
-\paragraph{题目}设 $X\sim N(\mu,\Sigma)$ 为 $m$ 维向量，$B$ 是 $s\times m$ 实矩阵，$\beta\in\mathbb R^s$ 为常向量，求$BX+\beta$ 的分布。
-\begin{proof}[解]
-由 $X=AZ+\mu$，
-\[
-BX+\beta=(BA)Z+(B\mu+\beta).
-\]
-这仍是独立标准正态变量的仿射组合，其协方差矩阵为
-\[
-(BA)(BA)^{\mathsf T}=B(AA^{\mathsf T})B^{\mathsf T}=B\Sigma B^{\mathsf T}.
-\]
-由定义得到结论。
-因此
-\[
-BX+\beta\sim N(B\mu+\beta,B\Sigma B^{\mathsf T}).
-\]
-
-\end{proof}
-
-\subsection{独立同方差正态变量的和与差}
-\paragraph{题目}若 $X,Y$ 独立且均服从 $N(0,\sigma^2)$，证明 $X+Y$ 与 $X-Y$ 相互独立。
-\begin{proof}
-对任意不全为零的实数 $a,b$，
-\[
-a(X+Y)+b(X-Y)=(a+b)X+(a-b)Y
-\]
-服从一维正态分布。因此由线性组合判据，$(X+Y,X-Y)$ 联合正态。又由独立性，
-\begin{align*}
-\operatorname{Cov}(X+Y,X-Y)
-&=\operatorname{Var}(X)-\operatorname{Cov}(X,Y)
-+\operatorname{Cov}(Y,X)-\operatorname{Var}(Y)\\
-&=\sigma^2-\sigma^2=0.
-\end{align*}
-由联合正态变量的不相关与独立等价，得到结论。
-\end{proof}
-
-\subsection{多元正态向量的标准化}
-\paragraph{题目}设 $X\sim N(\mu,\Sigma)$，$\Sigma$ 正定。取可逆矩阵 $B$ 使 $\Sigma=BB^{\mathsf T}$，求$Y=B^{-1}(X-\mu)$ 的分布并判断各分量是否独立。
-\begin{proof}[解]
-由仿射变换公式，$EY=0$，且
-\[
-\operatorname{Cov}(Y)
-=B^{-1}\Sigma(B^{-1})^{\mathsf T}
-=B^{-1}BB^{\mathsf T}(B^{-1})^{\mathsf T}=I_m.
-\]
-各边缘分布为标准正态分布；协方差矩阵的非对角元为零，故各分量相互独立。
-因此
-\[
-Y=B^{-1}(X-\mu)\sim N(0,I_m),
-\]
-其中 $I_m$ 为 $m$ 阶单位矩阵；$Y$ 的各分量独立且均服从 $N(0,1)$。
-
-\end{proof}
-
-\subsection{正态边缘下不相关但不独立的变量}
-\paragraph{题目}设 $X,Y$ 独立且均服从 $N(0,1)$，令
-\[
-Z=\begin{cases}
-|Y|,&X\geq0,\\
--|Y|,&X<0.
-\end{cases}
-\]
-证明 $Y,Z$ 不相关但不独立。
-\begin{proof}
-先证明不独立。由前面的计算，$P(Y+Z=0)=1/2$。若 $Y,Z$ 独立，由两者的标准正态边缘分布，应有 $Y+Z\sim N(0,2)$，从而 $P(Y+Z=0)=0$，矛盾。
-
-也可以利用 $|Y|=|Z|$ 直接证明：若 $Y,Z$ 独立，则 $|Y|,|Z|$ 独立。记 $p=P(|Y|\leq1)$，由标准正态分布知 $0<p<1$，但独立性给出
-\[
-p=P(|Y|\leq1,|Z|\leq1)=p^2,
-\]
-不可能成立。
-
-再计算协方差。因为 $E|YZ|=EY^2=1$，乘积可积；又 $EY=EZ=0$，所以
-\begin{align*}
-\operatorname{Cov}(Y,Z)
-&=E(YZ)\\
-&=E\left[Y|Y|\mathbf1_{\{X\geq0\}}
--Y|Y|\mathbf1_{\{X<0\}}\right]\\
-&=E(Y|Y|)\,[P(X\geq0)-P(X<0)]=0.
-\end{align*}
-最后一步用到 $X,Y$ 独立以及两个事件的概率均为 $1/2$。
-\end{proof}
-
-\subsection{两个相关标准正态变量较大值的期望}
-\paragraph{题目}设 $(X,Y)\sim N(0,0;1,1;\rho)$，$|\rho|<1$，求 $E\max\{X,Y\}$。
-\begin{proof}[解]
-由于 $|\max\{X,Y\}|\leq|X|+|Y|$，所求期望存在。利用恒等式
-\[
-\max\{X,Y\}=\frac{X+Y+|X-Y|}{2}
-\]
-及 $EX=EY=0$，得
-\[
-E\max\{X,Y\}=\frac12E|X-Y|.
-\]
-由联合正态性，$X-Y$ 服从一维正态分布，其期望为零，方差为
-\begin{align*}
-\operatorname{Var}(X-Y)
-&=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y)\\
-&=2(1-\rho).
-\end{align*}
-所以 $X-Y\sim N(0,2(1-\rho))$，从而
-\begin{align*}
-E|X-Y|
-&=\frac1{\sqrt{\pi(1-\rho)}}\int_0^\infty
-z\exp\left[-\frac{z^2}{4(1-\rho)}\right]\,\mathrm dz\\
-&=\frac{2(1-\rho)}{\sqrt{\pi(1-\rho)}}\int_0^\infty e^{-u}\,\mathrm du\\
-&=2\sqrt{\frac{1-\rho}{\pi}},
-\end{align*}
-其中第二步令 $u=z^2/[4(1-\rho)]$。因此
-\[
-E\max\{X,Y\}=\sqrt{\frac{1-\rho}{\pi}}.
-\]
-\end{proof}
-
-\clearpage\section{第六章课堂例题}
-\subsection{依概率收敛而不几乎必然收敛}
-\paragraph{题目}在 $[0,1]$ 上取长度为概率测度。将正整数依次分成长度为 $1,2,3,\ldots$ 的各组。第 $k$ 组的第 $i$ 项为
-\[
-n=\frac{(k-1)k}{2}+i,\qquad
-X_n(\omega)=\mathbf1_{((i-1)/k,\,i/k]}(\omega),\quad 1\leq i\leq k.
-\]
-证明 $X_n\xrightarrow{P}0$，但 $X_n$ 不几乎必然收敛于零。
-\begin{proof}
-当 $0<\varepsilon<1$ 时，$P(|X_n|>\varepsilon)=1/k$，随 $n\to\infty$，组号 $k\to\infty$，故该概率趋于零。当 $\varepsilon\geq1$ 时，该概率恒为零。
-
-对每个 $\omega\in(0,1]$，第 $k$ 组的 $k$ 个区间恰好将 $(0,1]$ 分割。因此每组恰有一项取值为 $1$，其余 $k-1$ 项取值为 $0$。这两个值都出现无穷多次，故数列不收敛。只有在 $\omega=0$ 时各项恒为零，而此单点的概率为零。
-\end{proof}
-
-\subsection{同分布而不依概率收敛于给定变量}
-\paragraph{题目}设 $P(X=1)=P(X=-1)=1/2$，令 $X_n=-X$。判断其是否依分布、依概率收敛到 $X$。
-\begin{proof}[解]
-由于 $-X$ 与 $X$ 同分布，$F_n=F$，故 $X_n\xrightarrow{d}X$。但当 $0<\varepsilon<2$ 时，
-\[
-P(|X_n-X|>\varepsilon)=P(2|X|>\varepsilon)=1,
-\]
-故 $X_n$ 不依概率收敛于 $X$。
-\end{proof}
-
-\clearpage\section{第七章课堂例题}
-\subsection{连续函数的伯恩斯坦多项式逼近}
-\paragraph{题目}设 $f$ 在 $[0,1]$ 上连续，定义其伯恩斯坦多项式
-\[
-f_n(x)=\sum_{m=0}^n\binom nm x^m(1-x)^{n-m}f(m/n).
-\]
-证明 $\displaystyle\sup_{0\leq x\leq1}|f_n(x)-f(x)|\to0$。
-\begin{proof}
-在端点有 $f_n(0)=f(0)$，$f_n(1)=f(1)$。固定 $0<x<1$，取独立同分布于 $B(1,x)$ 的 $X_1,\ldots,X_n$。由 $S_n\sim B(n,x)$，
-\[
-Ef(S_n/n)=\sum_{m=0}^nf(m/n)P(S_n=m)=f_n(x).
-\]
-又 $E(S_n/n)=x$，$\operatorname{Var}(S_n/n)=x(1-x)/n$。
-
-记 $M=\max_{[0,1]}|f|$。由一致连续性，给定 $\varepsilon>0$，可取与 $x$ 无关的 $\delta>0$，使 $|u-v|\leq\delta$ 时 $|f(u)-f(v)|<\varepsilon$，其中 $u,v\in[0,1]$。令 $A=\{|S_n/n-x|>\delta\}$，则
-\[
-P(A)\leq\frac{x(1-x)}{n\delta^2}\leq\frac1{4n\delta^2}.
-\]
-在 $A^c$ 上用一致连续性，在 $A$ 上用函数的界，得到
-\begin{align*}
-|f_n(x)-f(x)|
-&\leq E|f(S_n/n)-f(x)|\\
-&\leq\varepsilon P(A^c)+2MP(A)
-\leq\varepsilon+\frac{M}{2n\delta^2}.
-\end{align*}
-右端与 $x$ 无关，且端点处误差为零。因此
-\[
-0\leq\limsup_{n\to\infty}\sup_{x\in[0,1]}|f_n(x)-f(x)|\leq\varepsilon.
-\]
-由 $\varepsilon$ 的任意性得证。
-\end{proof}
-
-\subsection{伽尔顿板上的落点}
-\paragraph{题目}设小球在各层的偏移相互独立，每层以概率 $p$ 向右移动一格，以概率 $1-p$ 向左移动一格，$0<p<1$。求经过 $n$ 层后水平位置的近似分布。
-\begin{proof}[解]
-以出发点为原点，向右为正，记第 $j$ 层位移为 $X_j$。则
-\[
-P(X_j=1)=p,\; P(X_j=-1)=1-p,\quad
-EX_j=2p-1,\quad \operatorname{Var}(X_j)=1-(2p-1)^2=4p(1-p).
-\]
-水平位置为 $S_n$。当层数较多时，可用
-\[
-N\bigl(n(2p-1),\,4np(1-p)\bigr)
-\]
-近似其分布。特别地，左右等可能时，落点以原点为中心，标准差为 $\sqrt n$。
-\end{proof}
-
-\subsection{恒星距离测量的次数}
-\paragraph{题目}设各次测量值独立同分布，期望为真实距离 $d$，方差为 $4$，距离单位为光年。用样本均值估计 $d$，要求误差不超过 $0.5$ 光年的概率至少为 $0.95$。用正态近似估计测量次数。
-\begin{proof}[解]
-由中心极限定理，可用 $N(d,4/n)$ 近似 $\overline X_n$ 的分布，故
-\begin{align*}
-P(|\overline X_n-d|\leq0.5)
-&=P\left(-\frac{\sqrt n}{4}\leq
-\frac{\overline X_n-d}{2/\sqrt n}\leq\frac{\sqrt n}{4}\right)\\
-&\approx 2\Phi(\sqrt n/4)-1.
-\end{align*}
-令右端至少为 $0.95$，得 $\Phi(\sqrt n/4)\geq0.975$。查表得 $\Phi^{-1}(0.975)\approx1.96$，故
-\[
-n\geq(4\times1.96)^2=61.4656.
-\]
-按正态近似取 $62$ 次。
-\end{proof}
-
-\subsection{数值计算中的舍入误差}
-\paragraph{题目}将 $n$ 个实数 $X_j$ 分别四舍五入到小数点后 $k$ 位，所得近似值为 $X'_j$。假定误差 $\varepsilon_j=X_j-X'_j$ 相互独立且均服从 $U(-0.5\times10^{-k},0.5\times10^{-k})$。估计使总误差的绝对值以约 $99\%$ 的概率不超过 $z$ 的界 $z$。
-\begin{proof}[解]
-由均匀分布的期望、方差公式，
-\[
-E\varepsilon_j=0,\qquad \operatorname{Var}(\varepsilon_j)=\frac{10^{-2k}}{12}.
-\]
-记 $R_n=\sum_{j=1}^n\varepsilon_j$，其标准差为 $\tau_n=10^{-k}\sqrt{n/12}$。当 $n$ 较大时，
-\[
-P(|R_n|\leq z)\approx 2\Phi(z/\tau_n)-1.
-\]
-令右端等于 $0.99$，由 $\Phi^{-1}(0.995)\approx2.58$，取
-\[
-z\approx2.58\tau_n\approx0.7448\times10^{-k}\sqrt n.
-\]
-当 $k=5$，$n=10^4$ 时，得到 $z\approx0.0007448$。若只利用每次舍入误差的绝对值上界，则
-\[
-|R_n|\leq\sum_{j=1}^{10^4}|\varepsilon_j|
-\leq10^4\times0.5\times10^{-5}=0.05.
-\]
-前一个估计利用了独立均匀误差模型，后一个界在所有误差同向时也成立。
-\end{proof}
-
-\subsection{用泊松分布计算指数级数的极限}
-\paragraph{题目}证明
-\[
-\lim_{n\to\infty}e^{-n}\left(1+n+\frac{n^2}{2!}+\cdots+\frac{n^n}{n!}\right)=\frac12.
-\]
-\begin{proof}
-取独立同分布于 $P(1)$ 的 $X_1,X_2,\ldots$。由泊松分布的可加性，$S_n\sim P(n)$，故 $ES_n=\operatorname{Var}(S_n)=n$。于是
-\begin{align*}
-e^{-n}\sum_{j=0}^n\frac{n^j}{j!}
-&=\sum_{j=0}^nP(S_n=j)=P(S_n\leq n)\\
-&=P\left(\frac{S_n-n}{\sqrt n}\leq0\right)
-\longrightarrow\Phi(0)=\frac12.
-\end{align*}
-最后一步用到中心极限定理以及 $\Phi$ 在零点连续。
-\end{proof}
-
-\subsection{对称随机游走的位置}
-\paragraph{题目}一人从酒吧出发，每 $10$ 秒向北或向南走 $1$ 米，两方向等可能，各步相互独立。以出发点为原点，向北为正，记一小时后的位置为 $X$。用中心极限定理估计 $P(X>36)$。
-\begin{proof}[解]
-一小时共走 $3600/10=360$ 步。以下两种算法均不作连续性修正。
-
-\textbf{方法一}\quad 设第 $j$ 步的位移为 $X_j$，则 $P(X_j=1)=P(X_j=-1)=1/2$，从而 $EX_j=0$，$\operatorname{Var}(X_j)=1$。由独立性，
-\[
-X=\sum_{j=1}^{360}X_j,\qquad EX=0,\qquad \operatorname{Var}(X)=360.
-\]
-用 $N(0,360)$ 近似 $X$ 的分布，得
-\[
-P(X>36)\approx1-\Phi\left(\frac{36}{\sqrt{360}}\right)
-\approx1-\Phi(1.90)\approx0.0287.
-\]
-
-\textbf{方法二}\quad 记向北的步数为 $Y$，则 $Y\sim B(360,0.5)$，$EY=180$，$\operatorname{Var}(Y)=90$。由于 $X=Y-(360-Y)=2Y-360$，
-\begin{align*}
-P(X>36)&=P(Y>198)\\
-&\approx1-\Phi\left(\frac{198-180}{\sqrt{90}}\right)
-\approx1-\Phi(1.90)\approx0.0287.
-\end{align*}
-两种算法的标准化界点相同。上面将界点取到小数点后两位查表，若保留原值计算，则正态近似值约为 $0.0289$。
-\end{proof}
-
-

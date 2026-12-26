@@ -1,0 +1,237 @@
+\section{第五章　特征函数和多元正态分布}
+\subsection{特征函数}
+$\varphi_X(t)=Ee^{itX}$ 对所有实数存在，一致连续，$\varphi_X(0)=1$，模不超过一，$\varphi_X(-t)=\overline{\varphi_X(t)}$。仿射变换给出 $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$。独立和的特征函数是各特征函数之积。同一维数下特征函数相同等价于同分布。常用识别式为
+\[
+\varphi_{B(n,p)}(t)=(1-p+pe^{it})^n,\quad
+\varphi_{P(\lambda)}(t)=e^{\lambda(e^{it}-1)},\quad
+\varphi_{\Exp(\lambda)}(t)=\frac{\lambda}{\lambda-it}.
+\]
+若 $E|X|^k<\infty$，则 $\varphi_X^{(k)}(t)=E[(iX)^ke^{itX}]$，所以在相应矩存在时
+\[
+EX^k=i^{-k}\varphi_X^{(k)}(0),\qquad EX=-i\varphi_X'(0),\qquad
+\Var X=-\varphi_X''(0)+[\varphi_X'(0)]^2.
+\]
+向量情形 $\varphi_X(t)=E\exp(it^{\mathsf T}X)$，同样满足上述有界性、连续性和唯一性。$\varphi_{AX+b}(t)=e^{it^{\mathsf T}b}\varphi_X(A^{\mathsf T}t)$。分量独立当且仅当对所有 $t$，$\varphi_X(t)=\prod_j\varphi_{X_j}(t_j)$。
+
+\subsection{多元正态的判别与必记公式}
+令 $Z$ 的分量独立且均为标准正态。$X=AZ+\mu$ 服从 $N(\mu,\Sigma)$，$EX=\mu$，$\Sigma=AA^{\mathsf T}$。等价判据是所有线性组合均为正态，允许常量。只有各边缘正态不能推出联合正态。
+\[
+\varphi_X(t)=\exp\left(it^{\mathsf T}\mu-\tfrac12 t^{\mathsf T}\Sigma t\right).
+\]
+$n$ 维情形当 $\Sigma$ 正定时，
+\[
+f_X(x)=\frac{\exp[-\tfrac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)]}
+{(2\pi)^{n/2}\sqrt{\det\Sigma}},\qquad x\in\R^n.
+\]
+若 $\Sigma$ 奇异，则无全维密度。$BX+b\sim N(B\mu+b,B\Sigma B^{\mathsf T})$。联合正态的两个子向量独立当且仅当交叉协方差矩阵为零。
+
+$N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$ 依次给出两个均值、两个方差和相关系数，协方差为 $\rho\sigma_1\sigma_2$。非退化时给定一个分量，另一个分量的条件分布为一维正态。无需背诵二维展开密度和条件分布参数。
+\clearpage\section{第五章课堂例题}
+\subsection{泊松分布的特征函数与矩}
+\paragraph{题目}设 $X\sim P(\lambda)$，$\lambda>0$。求其特征函数，并计算期望和方差。
+\begin{proof}[解]
+由指数函数的幂级数，
+\begin{align*}
+\varphi(t)
+&=\sum_{k=0}^{\infty}e^{itk}\frac{\lambda^k}{k!}e^{-\lambda}\\
+&=e^{-\lambda}\exp(\lambda e^{it})
+=\exp\{\lambda(e^{it}-1)\}.
+\end{align*}
+泊松分布的任意阶绝对矩有限：对固定正整数 $r$，级数 $\sum_{k\geq1}k^r\lambda^k/k!$ 的相邻项之比趋于零。于是可以利用导数求矩：
+\begin{align*}
+\varphi'(t)&=i\lambda e^{it}\exp\{\lambda(e^{it}-1)\},\\
+\varphi''(t)&=-\lambda e^{it}(1+\lambda e^{it})\exp\{\lambda(e^{it}-1)\}.
+\end{align*}
+因而 $EX=\varphi'(0)/i=\lambda$，$EX^2=-\varphi''(0)=\lambda+\lambda^2$，故
+\[
+\operatorname{Var}(X)=\lambda.
+\]
+\end{proof}
+
+\subsection{正态分布的特征函数}
+\paragraph{题目}若 $X\sim N(\mu,\sigma^2)$，$\sigma>0$，求其特征函数。
+\begin{proof}[解]
+先设 $X\sim N(0,1)$。正态密度乘以任意次幂的绝对值均可积，因而可以对特征函数求导。由正弦的奇性，
+\[
+\varphi(t)=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx.
+\]
+分部积分时边界项为零，故
+\begin{align*}
+\varphi'(t)
+&=-\frac1{\sqrt{2\pi}}\int_{\mathbb R}x\sin(tx)e^{-x^2/2}\,\mathrm dx\\
+&=\frac1{\sqrt{2\pi}}\int_{\mathbb R}\sin(tx)\,\mathrm d(e^{-x^2/2})\\
+&=-\frac t{\sqrt{2\pi}}\int_{\mathbb R}\cos(tx)e^{-x^2/2}\,\mathrm dx
+=-t\varphi(t).
+\end{align*}
+因此 $(e^{t^2/2}\varphi(t))'=0$，结合 $\varphi(0)=1$，得 $\varphi(t)=e^{-t^2/2}$。
+
+一般情形中，$Y=(X-\mu)/\sigma\sim N(0,1)$，所以
+\[
+\varphi_X(t)=e^{i\mu t}\varphi_Y(\sigma t)
+=\exp\left(i\mu t-\frac{\sigma^2t^2}{2}\right).
+\]
+\end{proof}
+
+\subsection{独立泊松随机变量的可加性}
+\paragraph{题目}若 $X_1,\ldots,X_n$ 相互独立，$X_j\sim P(\lambda_j)$，证明
+\[
+X_1+\cdots+X_n\sim P(\lambda_1+\cdots+\lambda_n).
+\]
+\begin{proof}
+由独立性和泊松分布的特征函数，
+\begin{align*}
+\varphi_{X_1+\cdots+X_n}(t)
+&=\prod_{j=1}^n\exp\{\lambda_j(e^{it}-1)\}\\
+&=\exp\left\{\left(\sum_{j=1}^n\lambda_j\right)(e^{it}-1)\right\}.
+\end{align*}
+右端是所述泊松分布的特征函数，由唯一性定理得证。
+\end{proof}
+
+\subsection{正态边缘不能保证联合正态}\label{ex:normal-marginals-sign}
+\paragraph{题目}设 $X,Y$ 独立且均服从 $N(0,1)$，令
+\[
+Z=\begin{cases}
+|Y|,&X\geq0,\\
+-|Y|,&X<0.
+\end{cases}
+\]
+证明 $Z\sim N(0,1)$，但 $(Y,Z)$ 不服从二维正态分布。
+\begin{proof}
+\begin{enumerate}
+\item 记 $\Phi$ 为标准正态分布函数。由 $X,Y$ 独立，且 $P(X\geq0)=P(X<0)=1/2$，
+\[
+P(Z\leq t)=\frac12P(|Y|\leq t)+\frac12P(-|Y|\leq t).
+\]
+当 $t\geq0$ 时，
+\[
+P(Z\leq t)=\frac12[\Phi(t)-\Phi(-t)+1]=\Phi(t).
+\]
+当 $t<0$ 时，第一项为零，且
+\[
+P(Z\leq t)=\frac12[P(Y\leq t)+P(Y\geq-t)]
+=\Phi(t).
+\]
+故 $Z\sim N(0,1)$。
+\item 如果 $(Y,Z)$ 联合正态，则 $Y+Z$ 也应服从一维正态分布。但
+\begin{align*}
+P(Y+Z=0)
+&=P(X\geq0,Y\leq0)+P(X<0,Y\geq0)\\
+&=\frac14+\frac14=\frac12.
+\end{align*}
+非退化正态变量在单点的概率为零；退化正态变量在任一单点的概率只能为零或一。因此 $Y+Z$ 不可能服从任何一维正态分布，产生矛盾。
+\end{enumerate}
+\end{proof}
+
+\subsection{多元正态向量的仿射变换}
+\paragraph{题目}设 $X\sim N(\mu,\Sigma)$ 为 $m$ 维向量，$B$ 是 $s\times m$ 实矩阵，$\beta\in\mathbb R^s$ 为常向量，求$BX+\beta$ 的分布。
+\begin{proof}[解]
+由 $X=AZ+\mu$，
+\[
+BX+\beta=(BA)Z+(B\mu+\beta).
+\]
+这仍是独立标准正态变量的仿射组合，其协方差矩阵为
+\[
+(BA)(BA)^{\mathsf T}=B(AA^{\mathsf T})B^{\mathsf T}=B\Sigma B^{\mathsf T}.
+\]
+由定义得到结论。
+因此
+\[
+BX+\beta\sim N(B\mu+\beta,B\Sigma B^{\mathsf T}).
+\]
+
+\end{proof}
+
+\subsection{独立同方差正态变量的和与差}
+\paragraph{题目}若 $X,Y$ 独立且均服从 $N(0,\sigma^2)$，证明 $X+Y$ 与 $X-Y$ 相互独立。
+\begin{proof}
+对任意不全为零的实数 $a,b$，
+\[
+a(X+Y)+b(X-Y)=(a+b)X+(a-b)Y
+\]
+服从一维正态分布。因此由线性组合判据，$(X+Y,X-Y)$ 联合正态。又由独立性，
+\begin{align*}
+\operatorname{Cov}(X+Y,X-Y)
+&=\operatorname{Var}(X)-\operatorname{Cov}(X,Y)
++\operatorname{Cov}(Y,X)-\operatorname{Var}(Y)\\
+&=\sigma^2-\sigma^2=0.
+\end{align*}
+由联合正态变量的不相关与独立等价，得到结论。
+\end{proof}
+
+\subsection{多元正态向量的标准化}
+\paragraph{题目}设 $X\sim N(\mu,\Sigma)$，$\Sigma$ 正定。取可逆矩阵 $B$ 使 $\Sigma=BB^{\mathsf T}$，求$Y=B^{-1}(X-\mu)$ 的分布并判断各分量是否独立。
+\begin{proof}[解]
+由仿射变换公式，$EY=0$，且
+\[
+\operatorname{Cov}(Y)
+=B^{-1}\Sigma(B^{-1})^{\mathsf T}
+=B^{-1}BB^{\mathsf T}(B^{-1})^{\mathsf T}=I_m.
+\]
+各边缘分布为标准正态分布；协方差矩阵的非对角元为零，故各分量相互独立。
+因此
+\[
+Y=B^{-1}(X-\mu)\sim N(0,I_m),
+\]
+其中 $I_m$ 为 $m$ 阶单位矩阵；$Y$ 的各分量独立且均服从 $N(0,1)$。
+
+\end{proof}
+
+\subsection{正态边缘下不相关但不独立的变量}
+\paragraph{题目}设 $X,Y$ 独立且均服从 $N(0,1)$，令
+\[
+Z=\begin{cases}
+|Y|,&X\geq0,\\
+-|Y|,&X<0.
+\end{cases}
+\]
+证明 $Y,Z$ 不相关但不独立。
+\begin{proof}
+先证明不独立。由前面的计算，$P(Y+Z=0)=1/2$。若 $Y,Z$ 独立，由两者的标准正态边缘分布，应有 $Y+Z\sim N(0,2)$，从而 $P(Y+Z=0)=0$，矛盾。
+
+也可以利用 $|Y|=|Z|$ 直接证明：若 $Y,Z$ 独立，则 $|Y|,|Z|$ 独立。记 $p=P(|Y|\leq1)$，由标准正态分布知 $0<p<1$，但独立性给出
+\[
+p=P(|Y|\leq1,|Z|\leq1)=p^2,
+\]
+不可能成立。
+
+再计算协方差。因为 $E|YZ|=EY^2=1$，乘积可积；又 $EY=EZ=0$，所以
+\begin{align*}
+\operatorname{Cov}(Y,Z)
+&=E(YZ)\\
+&=E\left[Y|Y|\mathbf1_{\{X\geq0\}}
+-Y|Y|\mathbf1_{\{X<0\}}\right]\\
+&=E(Y|Y|)\,[P(X\geq0)-P(X<0)]=0.
+\end{align*}
+最后一步用到 $X,Y$ 独立以及两个事件的概率均为 $1/2$。
+\end{proof}
+
+\subsection{两个相关标准正态变量较大值的期望}
+\paragraph{题目}设 $(X,Y)\sim N(0,0;1,1;\rho)$，$|\rho|<1$，求 $E\max\{X,Y\}$。
+\begin{proof}[解]
+由于 $|\max\{X,Y\}|\leq|X|+|Y|$，所求期望存在。利用恒等式
+\[
+\max\{X,Y\}=\frac{X+Y+|X-Y|}{2}
+\]
+及 $EX=EY=0$，得
+\[
+E\max\{X,Y\}=\frac12E|X-Y|.
+\]
+由联合正态性，$X-Y$ 服从一维正态分布，其期望为零，方差为
+\begin{align*}
+\operatorname{Var}(X-Y)
+&=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y)\\
+&=2(1-\rho).
+\end{align*}
+所以 $X-Y\sim N(0,2(1-\rho))$，从而
+\begin{align*}
+E|X-Y|
+&=\frac1{\sqrt{\pi(1-\rho)}}\int_0^\infty
+z\exp\left[-\frac{z^2}{4(1-\rho)}\right]\,\mathrm dz\\
+&=\frac{2(1-\rho)}{\sqrt{\pi(1-\rho)}}\int_0^\infty e^{-u}\,\mathrm du\\
+&=2\sqrt{\frac{1-\rho}{\pi}},
+\end{align*}
+其中第二步令 $u=z^2/[4(1-\rho)]$。因此
+\[
+E\max\{X,Y\}=\sqrt{\frac{1-\rho}{\pi}}.
+\]
+\end{proof}
