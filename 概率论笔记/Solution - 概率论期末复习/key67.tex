@@ -1,0 +1,186 @@
+\section{第六章　收敛性质}
+\subsection{三种收敛与特征函数判据}
+记 $F_n,F$ 分别为 $X_n,X$ 的分布函数，$\varphi_n,\varphi$ 为相应的特征函数。几乎必然收敛与依概率收敛要求随机变量定义在同一概率空间上。
+\begin{enumerate}
+\item 几乎必然收敛（几乎处处收敛）指
+\[
+P\bigl(\{\omega:X_n(\omega)\to X(\omega)\}\bigr)=1.
+\]
+\item 依概率收敛指对每个 $\varepsilon>0$，都有 $P(|X_n-X|>\varepsilon)\to0$。
+\item 依分布收敛指在 $F$ 的每个连续点 $x$ 都有 $F_n(x)\to F(x)$。不要求在跳跃点也成立。
+\end{enumerate}
+三者满足
+\[
+X_n\xrightarrow{\mathrm{a.s.}} X
+\ \Longrightarrow\ X_n\xrightarrow{P} X
+\ \Longrightarrow\ X_n\xrightarrow{d} X.
+\]
+两个逆命题一般都不成立。若极限为常数 $c$，则 $X_n\xrightarrow{d}c$ 等价于 $X_n\xrightarrow{P}c$。
+
+\paragraph{特征函数判据}
+\[
+X_n\xrightarrow{d}X
+\quad\Longleftrightarrow\quad
+\text{对每个固定的 }t\in\mathbb R,\quad \varphi_n(t)\to\varphi(t).
+\]
+应用时先求 $\varphi_n(t)=E e^{itX_n}$ 的逐点极限，再认出它是哪一个分布的特征函数。
+
+\paragraph{四则运算}
+设 $X_n\to X$，$Y_n\to Y$ 均为几乎必然收敛，或均为依概率收敛。对常数 $a,b$，下列极限按同一种方式成立：
+\[
+aX_n\pm bY_n\to aX\pm bY,\qquad X_nY_n\to XY.
+\]
+若 $P(X=0)=0$，还有 $Y_n/X_n\to Y/X$，分母为零时可约定商为零。仅知各列分别依分布收敛，一般不能直接作上述运算。
+
+\section{第七章　极限定理}
+记 $S_n=\sum_{j=1}^nX_j$，$\overline X_n=S_n/n$。以下六个标有“简证”的结论对应考纲要求掌握的证明。
+
+\subsection{概率估计与弱大数定律}
+\paragraph{Markov 不等式与切比雪夫不等式}
+若 $p>0$ 且 $E|X|^p<\infty$，则对每个 $\varepsilon>0$，
+\[
+P(|X|\geq\varepsilon)\leq\frac{E|X|^p}{\varepsilon^p}.
+\]
+若 $EX^2<\infty$，则 $P(|X-EX|\geq\varepsilon)\leq\operatorname{Var}(X)/\varepsilon^2$。
+例如，若 $E|X_n-X|^p\to0$，则对每个固定的 $\varepsilon>0$，
+\[
+P(|X_n-X|>\varepsilon)\leq\varepsilon^{-p}E|X_n-X|^p\to0,
+\]
+故 $X_n\xrightarrow{P}X$。
+
+\paragraph{Markov 大数定律（讲义定理 7.3）}
+设 $X_1,X_2,\ldots$ 为同一概率空间上的随机变量，$ES_n^2<\infty$。若
+\[
+\frac{\operatorname{Var}(S_n)}{n^2}\longrightarrow0,
+\]
+则 $\overline X_n-E\overline X_n\xrightarrow{P}0$。
+\begin{proof}[简证]
+对任意 $\varepsilon>0$，由切比雪夫不等式，
+\[
+P(|\overline X_n-E\overline X_n|>\varepsilon)
+\leq\frac{\operatorname{Var}(\overline X_n)}{\varepsilon^2}
+=\frac{\operatorname{Var}(S_n)}{n^2\varepsilon^2}\longrightarrow0.
+\]
+\end{proof}
+
+\paragraph{独立同分布且方差有限的情形（讲义推论 7.4）}
+设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$\operatorname{Var}(X_1)=\sigma^2<\infty$，则 $\overline X_n\xrightarrow{P}\mu$。
+\begin{proof}[简证]
+由期望的线性性，$E\overline X_n=\mu$。由独立性，
+\[
+\frac{\operatorname{Var}(S_n)}{n^2}
+=\frac1{n^2}\sum_{j=1}^n\operatorname{Var}(X_j)
+=\frac{\sigma^2}{n}\longrightarrow0.
+\]
+应用 Markov 大数定律即得结论。
+\end{proof}
+
+\paragraph{伯努利大数定律（讲义推论 7.6）}
+在重复独立试验中，设每次试验事件 $A$ 发生的概率均为 $p$，则前 $n$ 次试验中 $A$ 发生的频率 $f_n(A)\xrightarrow{P}p$。
+\begin{proof}[简证]
+令 $X_j$ 为第 $j$ 次试验中 $A$ 发生的指标变量，则各 $X_j$ 独立同分布于 $B(1,p)$，期望为 $p$，方差为 $p(1-p)$。由推论 7.4，
+\[
+f_n(A)=\frac{X_1+\cdots+X_n}{n}\xrightarrow{P}p.
+\]
+\end{proof}
+
+\paragraph{Khintchine 大数定律（讲义定理 7.9）}
+若 $X_1,X_2,\ldots$ 独立同分布，$E|X_1|<\infty$，记 $\mu=EX_1$，则
+\[
+\overline X_n\xrightarrow{P}\mu.
+\]
+\begin{proof}[简证]
+记共同的特征函数为 $\varphi$。由可积性，$\varphi(0)=1$，$\varphi'(0)=i\mu$。对每个固定的 $t\in\mathbb R$，由独立性及零点处的一阶展开，
+\begin{align*}
+\varphi_{\overline X_n}(t)
+&=\prod_{j=1}^n\varphi_{X_j}(t/n)
+=\left[\varphi(t/n)\right]^n\\
+&=\left[1+\frac{i\mu t}{n}+o(1/n)\right]^n
+\longrightarrow e^{i\mu t}.
+\end{align*}
+这里用到复数极限公式 $nz_n\to z\Rightarrow(1+z_n)^n\to e^z$。
+由于 $e^{i\mu t}$ 是常数 $\mu$ 的特征函数，故 $\overline X_n\xrightarrow{d}\mu$。极限为常数，因而也有 $\overline X_n\xrightarrow{P}\mu$。
+\end{proof}
+
+\subsection{Borel--Cantelli 引理与强大数定律}
+\paragraph{Borel--Cantelli 引理}
+事件 $\limsup_n A_n=\bigcap\limits_{k=1}^\infty\bigcup\limits_{n=k}^\infty A_n$ 表示有无穷多个 $A_n$ 发生。
+\begin{enumerate}
+\item 若 $\sum_n P(A_n)<\infty$，则 $P(\limsup_n A_n)=0$，不要求独立。
+\item 若 $A_n$ 相互独立且 $\sum_n P(A_n)=\infty$，则 $P(\limsup_n A_n)=1$。
+\end{enumerate}
+
+\paragraph{柯尔莫哥洛夫强大数定律}
+若 $X_j$ 独立同分布，$E|X_1|<\infty$，$\mu=EX_1$，则 $\overline X_n\xrightarrow{\mathrm{a.s.}}\mu$。
+
+\paragraph{如何用引理得到几乎必然收敛}
+若另有 $E|X_1|^4<\infty$，令 $Y_j=X_j-\mu$，$T_n=\sum_{j=1}^nY_j$。展开 $ET_n^4$ 时，某个下标若只出现一次，由独立性和 $EY_j=0$，该项为零。只剩四个下标相同或两两成对的项，故
+\begin{align*}
+ET_n^4
+&=nEY_1^4+6\binom n2(EY_1^2)^2\\
+&\leq 3n^2EY_1^4.
+\end{align*}
+固定正整数 $m$，令 $A_{n,m}=\{|\overline X_n-\mu|>1/m\}$。由 Markov 不等式，
+\[
+\sum_{n=1}^\infty P(A_{n,m})
+\leq \sum_{n=1}^\infty \frac{m^4 ET_n^4}{n^4}
+\leq 3m^4 EY_1^4\sum_{n=1}^\infty n^{-2}<\infty.
+\]
+由第一条引理，几乎必然只有有限多个 $A_{n,m}$ 发生。对所有正整数 $m$ 取这些概率为一的事件的可数交，所得事件的概率仍为一。在此交集上，任给 $\varepsilon>0$，取 $1/m<\varepsilon$，最终就有 $|\overline X_n-\mu|\leq 1/m<\varepsilon$。
+
+一般可积时，原笔记先对非负变量作截断 $Y_j=X_j\mathbf1_{\{X_j\leq j\}}$。由同分布性及尾概率求和，
+\[
+\sum_{j=1}^\infty P(X_j\ne Y_j)=\sum_{j=1}^\infty P(X_1>j)\leq EX_1<\infty.
+\]
+第一条引理保证几乎必然只改变有限项，故截断对平均值的影响趋于零。对截断和的几何子列，笔记再用切比雪夫不等式得到偏差概率可求和，仍按上面的 $1/m$ 和可数交步骤推出子列几乎必然收敛。
+
+\subsection{中心极限定理与正态近似}
+\paragraph{Lindeberg--Lévy 中心极限定理}
+设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$，则
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+\]
+即对任意 $x\in\mathbb R$，
+\[
+P\left(\frac{S_n-n\mu}{\sigma\sqrt n}\leq x\right)\longrightarrow\Phi(x),
+\]
+其中 $\Phi$ 为标准正态分布函数。
+\begin{proof}[简证]
+先设 $\mu=0$，$\sigma^2=1$。记 $X_1$ 的特征函数为 $\varphi$。由二阶矩有限，
+\[
+\varphi(0)=1,\qquad \varphi'(0)=iEX_1=0,\qquad
+\varphi''(0)=-EX_1^2=-1.
+\]
+所以当 $u\to0$ 时，$\varphi(u)=1-u^2/2+o(u^2)$。对每个固定的 $t$，由独立性和同分布性，
+\begin{align*}
+\varphi_{S_n/\sqrt n}(t)
+&=\prod_{j=1}^n\varphi_{X_j}(t/\sqrt n)
+=\left[\varphi(t/\sqrt n)\right]^n\\
+&=\left[1-\frac{t^2}{2n}+o(1/n)\right]^n
+\longrightarrow e^{-t^2/2}.
+\end{align*}
+右端为标准正态分布的特征函数，由特征函数判据得 $S_n/\sqrt n\xrightarrow{d}N(0,1)$。
+
+一般情形令 $Y_j=(X_j-\mu)/\sigma$，则各 $Y_j$ 独立同分布，$EY_j=0$，$\operatorname{Var}(Y_j)=1$。应用刚证得的结论，
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}
+=\frac{Y_1+\cdots+Y_n}{\sqrt n}\xrightarrow{d}N(0,1).
+\]
+\end{proof}
+
+\paragraph{de Moivre--Laplace 中心极限定理}
+固定 $0<p<1$，若 $S_n\sim B(n,p)$，则
+\[
+\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).
+\]
+\begin{proof}[简证]
+取独立同分布于 $B(1,p)$ 的 $X_1,X_2,\ldots$，则 $X_1+\cdots+X_n$ 与 $S_n$ 同分布。由 $EX_1=p$，$\operatorname{Var}(X_1)=p(1-p)>0$，对这一和应用 Lindeberg--Lévy 中心极限定理即得结论。
+\end{proof}
+
+\paragraph{计算时的标准化}
+当 $n$ 较大时，在第一个定理的条件下，$S_n$ 和 $\overline X_n$ 可分别用 $N(n\mu,n\sigma^2)$ 和 $N(\mu,\sigma^2/n)$ 近似。若 $S_n\sim B(n,p)$，令 $s=\sqrt{np(1-p)}$。对整数 $a\leq b$，把每个整数的概率分配到以它为中心的单位区间，作连续性修正得
+\[
+P(a\leq S_n\leq b)
+\approx\Phi\left(\frac{b+0.5-np}{s}\right)
+-\Phi\left(\frac{a-0.5-np}{s}\right).
+\]

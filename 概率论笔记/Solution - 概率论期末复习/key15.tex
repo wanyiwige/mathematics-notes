@@ -1,0 +1,168 @@
+\section{第一章　概率空间与随机事件}
+\subsection{事件、测度和概率}
+样本空间 $\Omega\ne\varnothing$ 列出全部可能结果。$\sigma$ 域 $\mathcal F$ 含 $\Omega$，对补集和可数并封闭。事件是 $\mathcal F$ 的元素。$\mathcal B(\R^d)$ 由所有开集生成，$d=1$ 时也由所有半直线 $(-\infty,x]$ 生成。
+
+$A\subseteq B$ 表示 $A$ 发生必导致 $B$ 发生，$A\cap B=\varnothing$ 表示互斥。并、交各满足交换律和结合律，且彼此分配。德摩根律为
+\[
+(\cup_i A_i)^c=\cap_i A_i^c,\qquad(\cap_i A_i)^c=\cup_i A_i^c.
+\]
+$\limsup A_n=\bigcap_m\bigcup_{n\ge m}A_n$ 表示无穷多次发生，$\liminf A_n=\bigcup_m\bigcap_{n\ge m}A_n$ 表示从某项起一直发生。
+
+测度 $\mu$ 非负，空集测度为零，对两两互斥的事件可列可加。若 $\mu(\Omega)=1$ 就是概率。测度具有单调性及次可列可加性 $\mu(\cup_n A_n)\le\sum_n\mu(A_n)$。若 $A_n\uparrow A$，则 $\mu(A_n)\uparrow\mu(A)$；若 $A_n\downarrow A$，还需 $\mu(A_1)<\infty$ 才能保证 $\mu(A_n)\downarrow\mu(A)$。有限测度的容斥公式为
+\[
+\mu\Big(\bigcup_{j=1}^n A_j\Big)=
+\sum_{\varnothing\ne J\subseteq\{1,\dots,n\}}(-1)^{|J|-1}
+\mu\Big(\bigcap_{j\in J} A_j\Big).
+\]
+\subsection{等可能模型、条件概率与独立性}
+有限等可能模型取有利结果数与总数之比。几何模型在 $0<|D|<\infty$ 的区域上均匀取点，$P(A)=|A\cap D|/|D|$，其中 $|\cdot|$ 为长度、面积或体积。
+
+固定 $P(B)>0$，$P(A\mid B)=P(AB)/P(B)$ 对 $A$ 是概率，这里 $AB=A\cap B$。逐次相乘得
+\[
+P(A_1\cdots A_n)=P(A_1)\prod_{j=2}^nP(A_j\mid A_1\cdots A_{j-1}).
+\]
+条件事件须有正概率。若 $B_i$ 是正概率的可数划分，则
+\[
+P(A)=\sum_iP(B_i)P(A\mid B_i),\qquad
+P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{P(A)}\quad(P(A)>0).
+\]
+相互独立要求每个有限子族的交概率等于各自概率的乘积。只检验两个事件得到两两独立。例取两枚独立公平硬币，分别考察第一枚正面、第二枚正面、两枚同面。任意两事件交概率均为 $1/4$，三者交概率也是 $1/4\ne1/8$。独立试验中每次各取一个事件可相乘，独立重复 $n$ 次至少成功一次的概率为 $1-(1-p)^n$。
+
+\clearpage\section{第二章　随机变量}
+\subsection{分布函数与构造}
+随机变量 $X$ 是可测实函数，即对每个 $x$，$\{X\le x\}\in\mathcal F$。Borel 函数作用于有限个随机变量仍给出随机变量，故四则运算（分母非零）、最大值和最小值保持可测性。可数上下确界、上下极限也可测，允许取无穷值。
+
+$F(x)=P(X\le x)$ 单调不减、右连续，在 $-\infty,+\infty$ 处的极限分别为 $0,1$。
+\[
+P(a<X\le b)=F(b)-F(a),\qquad P(X=x)=F(x)-F(x-).
+\]
+给定这样的 $F$，取 $U\sim U(0,1)$，令 $X=\inf\{x:F(x)\ge U\}$。由单调性与右连续性，$\{X\le x\}=\{U\le F(x)\}$，所以 $X$ 的分布函数为 $F$。有跳跃或平台时也适用。
+
+\subsection{必记分布列、密度与第四章的期望方差}
+离散型变量集中在可数集合上，分布列非负且总和为一。设 $q=1-p$，几何与帕斯卡变量计入成功当次，分别等到首次与第 $r$ 次成功。
+\begin{center}
+\begin{tabular}{lllll}\toprule
+分布 & $k$ & $P(X=k)$ & $EX$ & $\Var X$\\\midrule
+$B(n,p)$ & $0,\dots,n$ & $\binom nk p^k q^{n-k}$ & $np$ & $npq$\\
+$P(\lambda)$ & $0,1,\dots$ & $e^{-\lambda}\lambda^k/k!$ & $\lambda$ & $\lambda$\\
+几何 & $1,2,\dots$ & $q^{k-1}p$ & $1/p$ & $q/p^2$\\
+$\mathrm{Pa}(r,p)$ & $r,r+1,\dots$ & $\binom{k-1}{r-1}p^rq^{k-r}$ & $r/p$ & $rq/p^2$\\\bottomrule
+\end{tabular}
+\end{center}
+连续型变量满足 $F(x)=\displaystyle\int_{-\infty}^x f(t)\,dt$，密度非负且积分为一。表外区域密度取零。$\lambda$ 是率，形状参数为正，$a<b$ 用于均匀分布，$\sigma>0$。Gamma 密度供查阅，不要求背诵。
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{lllll}\toprule
+分布 & 区间 & 密度 & $EX$ & $\Var X$\\\midrule
+$U(a,b)$ & $(a,b)$ & $1/(b-a)$ & $(a+b)/2$ & $(b-a)^2/12$\\
+$\Exp(\lambda)$ & $(0,\infty)$ & $\lambda e^{-\lambda x}$ & $1/\lambda$ & $1/\lambda^2$\\
+$\Gamma(\alpha,\lambda)$ & $(0,\infty)$ & $\dfrac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}$ & $\alpha/\lambda$ & $\alpha/\lambda^2$\\
+$\mathrm{Beta}(u,v)$ & $(0,1)$ & $\dfrac{x^{u-1}(1-x)^{v-1}}{B(u,v)}$ & $\dfrac u{u+v}$ & $\dfrac{uv}{(u+v)^2(u+v+1)}$\\
+$N(\mu,\sigma^2)$ & $\R$ & $\dfrac{e^{-(x-\mu)^2/(2\sigma^2)}}{\sqrt{2\pi}\sigma}$ & $\mu$ & $\sigma^2$\\\bottomrule
+\end{tabular}
+\end{center}
+$B(u,v)=\Gamma(u)\Gamma(v)/\Gamma(u+v)$。帕斯卡与贝塔的期望、方差供查阅。
+求 $Y=g(X)$ 的分布时，离散情形将所有满足 $g(x)=y$ 的概率相加。连续情形先求 $P(g(X)\le y)$；若各段有光滑反函数 $x_j(y)$ 且导数非零，则在有效分支上求和 $f_Y(y)=\sum_j f_X(x_j(y))|x_j'(y)|$。常值段可能产生点质量。
+
+\clearpage\section{第三章　随机向量与联合分布}
+\subsection{联合分布、边缘分布与独立性}
+同一概率空间上的 $n$ 个随机变量组成随机向量。其联合分布函数
+$F(x)=P(X_1\le x_1,\dots,X_n\le x_n)$ 逐坐标不减且右连续。任一坐标趋于负无穷时极限为零，所有坐标趋于正无穷时极限为一。令不需要的坐标趋于正无穷即得边缘分布函数。
+
+\paragraph{性质简证}
+增大坐标使对应事件扩大。各坐标从右下降到给定值时，事件递减到目标事件，故由概率上连续性得右连续。任一坐标趋于负无穷时用该分量的分布函数控制。其余坐标趋于正无穷时，事件递增到保留分量的事件，由下连续性得边缘公式。二维矩形用两次差分，
+\[
+P(a<X\le b,c<Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)\ge0.
+\]
+
+联合分布列 $p(x,y)=P(X=x,Y=y)$ 非负，所有取值事件互斥且并的概率为一，故总和为一。将区域内的点概率相加得区域概率。固定 $x$ 后对所有 $y$ 求和即得 $p_X(x)$。
+联合密度 $f$ 非负、全空间积分为一，区域概率为密度在该区域的积分。对不需要的坐标积分得边缘密度。区域 $D$ 上的均匀分布密度是 $I_D/|D|$，其中 $0<|D|<\infty$。
+
+相互独立即对任意 Borel 集 $A_i$，有 $P(\cap_i\{X_i\in A_i\})=\prod_i P(X_i\in A_i)$。再要求各自分布相同即独立同分布。独立性等价于联合分布函数分解为各边缘分布函数的乘积，离散时等价于分布列分解，有联合密度时等价于密度几乎处处分解。
+\paragraph{判别方法}
+独立时取单点集得到离散乘积式。反之对各 $A_i$ 中的取值求和，乘积的多重和分解为各边缘概率的乘积。独立分量分别作 Borel 变换仍独立，因为 $\{g_i(X_i)\in A_i\}=\{X_i\in g_i^{-1}(A_i)\}$。若全平面上 $f(x,y)=u(x)v(y)$ 且两因子非负，记其积分为 $U,V$，则 $UV=1$，边缘密度之积为 $u(x)Vv(y)U=f(x,y)$。判断时必须计入取值区域。
+
+\subsection{条件分布、卷积和变换}
+边缘分布列或密度为正处，条件分布等于联合分布除以相应边缘分布。反过来相乘即得联合分布。例如 $X$ 离散、$Y$ 连续时，
+\[
+f_Y(y)=\sum_x p_X(x)f_{Y|X}(y|x),\qquad
+P(X=x\mid Y=y)=\frac{p_X(x)f_{Y|X}(y|x)}{f_Y(y)}.
+\]
+独立时按 $X$ 的可能值分解事件 $X+Y=z$；连续时在半平面 $x+y\le z$ 内积分，再令 $s=x+y$ 得到和的密度，
+\[
+p_{X+Y}(z)=\sum_xp_X(x)p_Y(z-x),\qquad
+f_{X+Y}(z)=\int_{\R} f_X(x)f_Y(z-x)\,dx.
+\]
+独立和的可加性分别为同成功概率二项分布的次数相加、泊松参数相加、同率 Gamma 的形状参数相加、卡方自由度相加，其中 $\chi^2_n=\Gamma(n/2,1/2)$。独立正态变量的线性组合仍为正态（允许退化），均值为 $\sum_i a_i\mu_i$，方差为 $\sum_i a_i^2\sigma_i^2$。
+
+对独立同分布样本，最大值不超过 $x$ 等价于全部不超过 $x$，最小值超过 $x$ 等价于全部超过 $x$。由独立性并求导得
+\begin{align*}
+F_{\max}(x)&=F(x)^n,& f_{\max}(x)&=nF(x)^{n-1}f(x),\\
+F_{\min}(x)&=1-[1-F(x)]^n,& f_{\min}(x)&=n[1-F(x)]^{n-1}f(x).
+\end{align*}
+密度式要求共同密度存在。多维变换 $Y=T(X)$ 在各光滑可逆分支上，设逆为 $h_j$，雅可比行列式非零，则 $f_Y(y)=\sum_j f_X(h_j(y))|\det Dh_j(y)|$。只累加原区域内的原像。
+
+\clearpage\section{第四章　期望}
+\subsection{函数期望、矩与方差}
+可积指 $E|X|<\infty$。期望是按概率加权的平均。对可积的 $g(X)$，佚名统计学家公式（推论 4.33、4.35）为
+\[
+Eg(X)=\sum_x g(x)p_X(x)\quad\text{或}\quad Eg(X)=\int_{\R}g(x)f_X(x)\,dx.
+\]
+取 $g(x)=x$ 得期望，取 $x^k$ 或 $(x-EX)^k$ 分别得 $k$ 阶原点矩或中心矩。多维时换成联合分布列或联合密度。期望线性、保序，$|EX|\le E|X|$；独立可积变量满足 $E(XY)=EX\,EY$。对 $p,q>1$ 且 $1/p+1/q=1$，Hölder 不等式为
+\[
+E|XY|\le(E|X|^p)^{1/p}(E|Y|^q)^{1/q}.
+\]
+设二阶矩有限，则
+\begin{align*}
+\Var X&=E(X-EX)^2=EX^2-(EX)^2,\qquad \Var(aX+b)=a^2\Var X,\\
+\Cov(X,Y)&=E[(X-EX)(Y-EY)]=E(XY)-EX\,EY,\\
+\Var\Big(\sum_i a_iX_i\Big)&=\sum_i a_i^2\Var X_i+2\sum_{i<j}a_i a_j\Cov(X_i,X_j).
+\end{align*}
+方差为零等价于几乎处处为常数。协方差对称、双线性，加常数不变。两方差均为正时，相关系数满足
+\[
+\rho=\frac{\Cov(X,Y)}{\sqrt{\Var X\Var Y}},\qquad |\rho|\le1,
+\]
+等号对应几乎必然的线性关系。独立推出不相关，反之一般不成立。例如 $X\sim U(-1,1)$ 与 $X^2$ 的协方差为零，但后者由前者确定且非常量。
+
+协方差矩阵 $\Sigma=(\Cov(X_i,X_j))$ 对称半正定，$a^{\mathsf T}\Sigma a=\Var(a^{\mathsf T}X)$，$\Cov(AX+b)=A\Sigma A^{\mathsf T}$。
+\subsection{条件期望与重期望}
+给定 $Y=y$，以条件分布代替原分布，计算
+\[
+m(y)=\sum_x x p_{X|Y}(x|y)\quad\text{或}\quad
+m(y)=\int_{\R} x f_{X|Y}(x|y)\,dx.
+\]
+$E(X\mid Y)=m(Y)$ 是随机变量。条件期望线性、保序，已知因子可提出，即在相应乘积可积时 $E[h(Y)X\mid Y]=h(Y)E(X\mid Y)$。独立时 $E(X\mid Y)=EX$。定理 4.89 与推论 4.93 给出
+\[
+EX=E[E(X\mid Y)],\qquad P(A)=E[P(A\mid Y)].
+\]
+取 $X^2$ 再用方差公式，得 $\Var X=E[\Var(X\mid Y)]+\Var[E(X\mid Y)]$。
+
+\clearpage\section{第五章　特征函数和多元正态分布}
+\subsection{特征函数}
+$\varphi_X(t)=Ee^{itX}$ 对所有实数存在，一致连续，$\varphi_X(0)=1$，模不超过一，$\varphi_X(-t)=\overline{\varphi_X(t)}$。仿射变换给出 $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$。独立和的特征函数是各特征函数之积。同一维数下特征函数相同等价于同分布。常用识别式为
+\[
+\varphi_{B(n,p)}(t)=(1-p+pe^{it})^n,\quad
+\varphi_{P(\lambda)}(t)=e^{\lambda(e^{it}-1)},\quad
+\varphi_{\Exp(\lambda)}(t)=\frac{\lambda}{\lambda-it}.
+\]
+若 $E|X|^k<\infty$，则 $\varphi_X^{(k)}(t)=E[(iX)^ke^{itX}]$，所以在相应矩存在时
+\[
+EX^k=i^{-k}\varphi_X^{(k)}(0),\qquad EX=-i\varphi_X'(0),\qquad
+\Var X=-\varphi_X''(0)+[\varphi_X'(0)]^2.
+\]
+向量情形 $\varphi_X(t)=E\exp(it^{\mathsf T}X)$，同样满足上述有界性、连续性和唯一性。$\varphi_{AX+b}(t)=e^{it^{\mathsf T}b}\varphi_X(A^{\mathsf T}t)$。分量独立当且仅当对所有 $t$，$\varphi_X(t)=\prod_j\varphi_{X_j}(t_j)$。
+
+\subsection{多元正态的判别与必记公式}
+令 $Z$ 的分量独立且均为标准正态。$X=AZ+\mu$ 服从 $N(\mu,\Sigma)$，$EX=\mu$，$\Sigma=AA^{\mathsf T}$。等价判据是所有线性组合均为正态，允许常量。只有各边缘正态不能推出联合正态。
+\[
+\varphi_X(t)=\exp\left(it^{\mathsf T}\mu-\tfrac12 t^{\mathsf T}\Sigma t\right).
+\]
+$n$ 维情形当 $\Sigma$ 正定时，
+\[
+f_X(x)=\frac{\exp[-\tfrac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)]}
+{(2\pi)^{n/2}\sqrt{\det\Sigma}},\qquad x\in\R^n.
+\]
+若 $\Sigma$ 奇异，则无全维密度。$BX+b\sim N(B\mu+b,B\Sigma B^{\mathsf T})$。联合正态的两个子向量独立当且仅当交叉协方差矩阵为零。
+
+$N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$ 依次给出两个均值、两个方差和相关系数，协方差为 $\rho\sigma_1\sigma_2$。非退化时给定一个分量，另一个分量的条件分布为一维正态。无需背诵二维展开密度和条件分布参数。
+\clearpage

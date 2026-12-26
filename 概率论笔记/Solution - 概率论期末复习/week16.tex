@@ -1,0 +1,144 @@
+\section{第十六周作业}
+
+\subsection{第 1 题（教材第 127 页第 1 题）区域上的条件期望}
+\paragraph{题目}
+设随机向量 $(\xi,\eta)$ 服从区域
+\[
+G=\{(x,y):x>0,\ y>0,\ x+y^2<1\}
+\]
+上的均匀分布。求条件期望 $\E(\xi\mid\eta)$。
+\begin{proof}[解]
+固定 $0<y<1$，横截面为 $0<x<1-y^2$。区域的面积为
+\[
+|G|=\int_0^1(1-y^2)\,\dd y=\frac23.
+\]
+因此在 $G$ 内联合密度为 $3/2$，而 $f_\eta(y)=3(1-y^2)/2$。用联合密度除以边缘密度得
+\[
+f_{\xi\mid\eta}(x\mid y)=\frac{1}{1-y^2},\qquad 0<x<1-y^2,
+\]
+区间外为零。由均匀分布的期望公式，
+\[
+\E(\xi\mid\eta=y)=\frac{1-y^2}{2},\qquad
+\E(\xi\mid\eta)=\frac{1-\eta^2}{2}.
+\]
+\end{proof}
+
+\subsection{第 1 题（教材第 127 页第 3 题）随机区间上的均匀分布}
+\paragraph{题目}
+设 $\eta$ 服从泊松分布 $\mathcal P(\lambda)$。在 $\eta=n$，$n\geq0$ 的条件下，$\xi\sim U(0,n)$。求 $\E(\xi\mid\eta)$ 和 $\E\xi$。
+\begin{proof}[解]
+当 $n\geq1$ 时，给定 $\eta=n$ 后，均匀分布的期望为 $n/2$。
+原题在 $n=0$ 时的区间长度为零，约定此时 $\xi$ 以概率 $1$ 取 $0$，于是该式对 $n=0$ 仍成立。因此
+\[
+\E(\xi\mid\eta)=\frac{\eta}{2}.
+\]
+由重期望公式和泊松分布的均值，
+\[
+\E\xi=\E[\E(\xi\mid\eta)]=\frac{\E\eta}{2}=\frac{\lambda}{2}.
+\]
+\end{proof}
+
+\subsection{第 1 题（教材第 127 页第 4 题）随机项数之和的方差}
+\paragraph{题目}
+设 $\xi_i$，$i\geq1$ 为独立同分布的可积随机变量，$\eta$ 为与整个序列独立的非负整数值可积随机变量，且
+$\E\xi_i^2<+\infty$，$\E\eta^2<+\infty$。证明
+\[
+\Var\left(\sum_{k=1}^{\eta}\xi_k\right)
+=\E\eta\,\Var(\xi_1)+\Var(\eta)(\E\xi_1)^2.
+\]
+\begin{proof}
+记 $S=\sum_{k=1}^{\eta}\xi_k$，空和取零，令 $m=\E\xi_1$，$v=\Var(\xi_1)$。
+给定 $\eta=n$ 后，前 $n$ 项仍独立同分布，因此
+\[
+\E(S\mid\eta=n)=nm,\qquad \Var(S\mid\eta=n)=nv.
+\]
+由方差与二阶矩的关系及重期望公式，
+\begin{align*}
+\E S&=m\E\eta,\\
+\E S^2&=\E[\Var(S\mid\eta)+(\E(S\mid\eta))^2]\\
+&=v\E\eta+m^2\E\eta^2<\infty.
+\end{align*}
+故
+\[
+\Var(S)=\E S^2-(\E S)^2
+=v\E\eta+m^2\bigl[\E\eta^2-(\E\eta)^2\bigr]
+=v\E\eta+m^2\Var(\eta).
+\]
+\end{proof}
+
+\subsection{第 1 题（教材第 139 页第 2 题）拉普拉斯分布}
+\paragraph{题目}
+参数为 $a\in\R$，$\lambda>0$ 的拉普拉斯分布的密度为
+\[
+p(x)=\frac{1}{2\lambda}e^{-|x-a|/\lambda},\qquad x\in\R.
+\]
+按以下步骤计算。
+\begin{enumerate}[label=(\arabic*)]
+\item 令 $X$ 服从 $a=0$，$\lambda=1$ 的拉普拉斯分布，求 $X$ 的特征函数、期望和方差。
+\item 令 $Y=\lambda X+a$。证明 $Y$ 服从一般参数 $a\in\R$，$\lambda>0$ 的拉普拉斯分布。
+\item 求 $Y$ 的特征函数，并利用特征函数求 $\E Y$ 和 $\Var(Y)$。
+\end{enumerate}
+\begin{proof}[解]
+\begin{enumerate}[label=(\arabic*)]
+\item 在原点两侧分别积分，得
+\begin{align*}
+\varphi_X(t)
+&=\frac12\int_{-\infty}^0 e^{(1+it)x}\,\dd x
++\frac12\int_0^\infty e^{-(1-it)x}\,\dd x\\
+&=\frac12\left(\frac1{1+it}+\frac1{1-it}\right)=\frac1{1+t^2}.
+\end{align*}
+密度在两端按指数速度衰减，二阶矩有限。由
+$\varphi_X(t)=1-t^2+o(t^2)$ 和特征函数在零点的导数公式，
+\[
+\E X=\frac{\varphi_X'(0)}{i}=0,\qquad
+\Var(X)=-\varphi_X''(0)-(\E X)^2=2.
+\]
+\item 因 $\lambda>0$，逆变换为 $x=(y-a)/\lambda$，故
+\[
+f_Y(y)=\frac1\lambda f_X\left(\frac{y-a}{\lambda}\right)
+=\frac1{2\lambda}e^{-|y-a|/\lambda},\qquad y\in\R.
+\]
+这正是所给的密度。
+\item 利用线性变换的特征函数公式，在 $t=0$ 附近展开得
+\begin{align*}
+\varphi_Y(t)&=e^{iat}\varphi_X(\lambda t)=\frac{e^{iat}}{1+\lambda^2t^2}\\
+&=1+iat-\left(\frac{a^2}{2}+\lambda^2\right)t^2+o(t^2).
+\end{align*}
+比较一次项和二次项，得 $\E Y=a$，$\E Y^2=a^2+2\lambda^2$，从而
+\[
+\Var(Y)=\E Y^2-(\E Y)^2=2\lambda^2.
+\]
+\end{enumerate}
+\end{proof}
+
+\subsection{第 2 题　用特征函数证明伽马分布的可加性}
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 相互独立，且 $X_j\sim\Gamma(\alpha_j,\lambda)$，$1\leq j\leq n$。
+按讲义记号，$\alpha_j>0$ 为形状参数，$\lambda>0$ 为共同的率参数。用特征函数证明
+\[
+X_1+\cdots+X_n\sim\Gamma(\alpha_1+\cdots+\alpha_n,\lambda).
+\]
+\begin{proof}
+对 $X\sim\Gamma(\alpha,\lambda)$，其特征函数为
+\[
+\varphi_X(t)=\left(1-\frac{it}{\lambda}\right)^{-\alpha}.
+\]
+这里复幂取主值。为核对参数，记 $f$ 为 $X$ 的密度，则
+$(xf(x))'=(\alpha-\lambda x)f(x)$，且 $xf(x)$ 在零点右侧和正无穷处都趋于零。
+由 $\E X<\infty$ 可对特征函数求导，再分部积分得
+\begin{align*}
+\alpha\varphi_X(t)-\lambda\frac{\varphi_X'(t)}i
+&=\int_0^\infty e^{itx}(xf(x))'\,\dd x\\
+&=-it\int_0^\infty e^{itx}xf(x)\,\dd x=-t\varphi_X'(t).
+\end{align*}
+即 $(\lambda-it)\varphi_X'(t)=i\alpha\varphi_X(t)$。
+因此 $(1-it/\lambda)^\alpha\varphi_X(t)$ 的导数为零，在 $t=0$ 处取值为 $1$，验证了上式。
+
+由独立性，和的特征函数是各项特征函数的乘积，
+\[
+\varphi_{X_1+\cdots+X_n}(t)
+=\prod_{j=1}^n\left(1-\frac{it}{\lambda}\right)^{-\alpha_j}
+=\left(1-\frac{it}{\lambda}\right)^{-(\alpha_1+\cdots+\alpha_n)}.
+\]
+右端是 $\Gamma(\alpha_1+\cdots+\alpha_n,\lambda)$ 的特征函数，由唯一性定理即得结论。
+\end{proof}

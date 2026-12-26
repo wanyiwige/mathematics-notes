@@ -1,0 +1,68 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,enumitem,booktabs,longtable,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl,fancyhdr,microtype}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{概率论期末复习}\fancyhead[R]{考纲要点、课堂例题与习题}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=0.35em,topsep=0.4em}
+\setcounter{tocdepth}{2}
+\renewcommand{\proofname}{证明}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\renewcommand{\P}{P}\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathrm d}\newcommand{\dif}{\mathop{}\!\mathrm d}
+\newcommand{\PP}{P}\newcommand{\EE}{\mathbb E}\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\basis}[1]{\par\begingroup\small\raggedright\noindent\textbf{所用结论与原文依据}\quad #1\par\endgroup\smallskip}
+\newcommand{\origin}[1]{\par\noindent{\small #1}\par\medskip}
+\newcounter{statement}[section]\renewcommand{\thestatement}{\thesection.\arabic{statement}}
+\newcommand{\statementstart}[4]{\par\medskip\refstepcounter{statement}\label{#3:#4}\noindent\textbf{#1~\thestatement\quad #2}\par\smallskip}
+\newenvironment{mydefinition}[2]{\statementstart{定义}{#1}{def}{#2}}{\par\medskip}
+\newenvironment{mytheorem}[2]{\statementstart{定理}{#1}{th}{#2}}{\par\medskip}
+\newenvironment{proposition}[2]{\statementstart{命题}{#1}{prop}{#2}}{\par\medskip}
+\newenvironment{mycorollary}[2]{\statementstart{推论}{#1}{cor}{#2}}{\par\medskip}
+\newenvironment{mylemma}[2]{\statementstart{引理}{#1}{lem}{#2}}{\par\medskip}
+
+\title{概率论期末复习\\[4pt]\large 2026--2027 学年第一学期\quad 课序号 01、02}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent 根据《2026--2027 年概率论期末考试范围说明》，闭卷考试不使用计算器。题型为判断、解答和证明。12 道判断题只写对错，错不超过 2 道仍得满分，超过时按超出题数扣分。
+
+\noindent\textbf{复习顺序}\quad 前七节按考纲排列。第七章集中列出四个大数律结论和两个中心极限定理的简证。随后是第十四至十六周作业、第二次小测和第四至七章的 46 道例题。第一至十二周作业和前三章 78 道例题收在后半册。未提供第十三周作业。
+
+\noindent\textbf{选读范围}\quad 为方便查原题，保留期中册原有的第 1.5 节、一般次序统计量和作业中的超纲内容。复习次序统计量时只需掌握最大值和最小值。第四章测度积分的三个引例不列入本册。第一周的开放阅读及第四周缺少题面的讲义题沿用原说明。
+\tableofcontents
+\clearpage\part{考纲要点与指定证明}
+\input{key15}
+\input{key67}
+\clearpage\part{新增作业与第二次小测}
+\input{week14}
+\clearpage\input{week15}
+\clearpage\input{week16}
+\clearpage\input{quiz}
+\clearpage\part{第四至七章课堂例题}
+\input{examples}
+\clearpage
+\part{概率空间与随机事件}
+\input{../Solution - 概率论期中复习/notes01}
+\clearpage\section*{第一至第五周作业}\addcontentsline{toc}{section}{第一至第五周作业}
+\input{../Solution - 概率论期中复习/week01}\input{../Solution - 概率论期中复习/week02}\input{../Solution - 概率论期中复习/week03}\input{../Solution - 概率论期中复习/week04}\input{../Solution - 概率论期中复习/week05}
+\clearpage\part{一维随机变量及其分布}
+\input{../Solution - 概率论期中复习/notes02}
+\clearpage\section*{第六至第九周作业}\addcontentsline{toc}{section}{第六至第九周作业}
+\input{../Solution - 概率论期中复习/week06}\input{../Solution - 概率论期中复习/week07}\input{../Solution - 概率论期中复习/week08}\input{../Solution - 概率论期中复习/week09}
+\clearpage\part{随机向量、条件分布与变量变换}
+\input{../Solution - 概率论期中复习/notes03}
+\clearpage\section*{第十至第十二周作业}\addcontentsline{toc}{section}{第十至第十二周作业}
+\input{../Solution - 概率论期中复习/week10}\input{../Solution - 概率论期中复习/week11}\input{../Solution - 概率论期中复习/week12}
+\clearpage\part{第一至十二周答案速查}
+\input{../Solution - 概率论期中复习/answers}
+\end{document}
+

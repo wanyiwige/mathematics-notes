@@ -1,0 +1,225 @@
+\section{第十五周作业}
+
+\subsection{第1题（教材第112页第5题）两个独立指数变量之和的二阶矩}
+\paragraph{题目}
+设随机变量 $\xi,\eta$ 相互独立且均服从指数分布 $E(\lambda)$。求数学期望 $\E[(\xi+\eta)^2]$。
+\begin{proof}[解]
+指数分布以 $\lambda>0$ 为率参数。由均值为 $1/\lambda$、方差为 $1/\lambda^2$，得
+\[
+ \E\xi^2=\Var(\xi)+(\E\xi)^2=\frac{2}{\lambda^2}=\E\eta^2.
+\]
+由独立性，$\E(\xi\eta)=\E\xi\,\E\eta=1/\lambda^2$。故
+\[
+ \E[(\xi+\eta)^2]=\E\xi^2+2\E(\xi\eta)+\E\eta^2
+ =\frac6{\lambda^2}.
+\]
+\end{proof}
+
+\subsection{第1题（教材第119页第1题）抽取卡片的编号和}
+\paragraph{题目}
+袋子里有编号为 $1$ 至 $n$ 的卡片 $n$ 张。从中随机抽取 $k$ 张。针对以下两种情形求 $k$ 张卡片编号之和 $\xi$ 的期望和方差：
+（1）有放回抽取；（2）无放回抽取（按作业勘误，$k\le n$）。
+\begin{proof}[解]
+记第 $i$ 次抽到的编号为 $X_i$，则 $\xi=\sum_{i=1}^k X_i$。两种抽法下，由对称性，每个位置上的编号都在 $\{1,\ldots,n\}$ 上均匀分布。因此
+\begin{align*}
+ \E X_i&=\frac1n\sum_{j=1}^n j=\frac{n+1}{2},\\
+ \Var(X_i)&=\frac1n\sum_{j=1}^n j^2-\left(\frac{n+1}{2}\right)^2
+ =\frac{n^2-1}{12}.
+\end{align*}
+两种情形均有 $\E\xi=k(n+1)/2$。
+\begin{enumerate}[label=（\arabic*）]
+ \item 有放回时，各次抽取独立，故
+ \[
+ \Var(\xi)=\sum_{i=1}^k\Var(X_i)=\frac{k(n^2-1)}{12}.
+ \]
+ \item 无放回时，若 $n=1$，编号和为常数，方差为零。设 $n\ge2$，将抽取继续到全部卡片取完。任意两个不同位置的编号具有相同的联合分布，记它们的协方差为 $c$。
+
+ 全部编号之和恒为 $n(n+1)/2$，其方差为零，故
+ \[
+ 0=n\frac{n^2-1}{12}+n(n-1)c,\qquad c=-\frac{n+1}{12}.
+ \]
+ 对前 $k$ 个位置求和，得
+ \begin{align*}
+ \Var(\xi)&=k\frac{n^2-1}{12}+k(k-1)c\\
+ &=\frac{k(n-k)(n+1)}{12}.
+ \end{align*}
+ 此式对 $n=k=1$ 也成立。
+\end{enumerate}
+\end{proof}
+
+\subsection{第1题（教材第119至120页第3题）三角形上的协方差矩阵}
+\paragraph{题目}
+设 $(X,Y)$ 的密度函数为
+\[
+ p(x,y)=
+ \begin{cases}
+ 1,&0<x<1,\ |y|<x<1,\\
+ 0,&\text{其他}.
+ \end{cases}
+\]
+求 $(X,Y)$ 的协方差矩阵。
+\begin{proof}[解]
+对于固定的 $0<x<1$，$y$ 的积分区间为 $(-x,x)$。由于 $y$ 和 $xy$ 关于 $y$ 均为奇函数，$\E Y=\E(XY)=0$，因此 $\Cov(X,Y)=0$。
+
+边缘密度 $f_X(x)=2x$（$0<x<1$），故
+\begin{align*}
+ \E X&=\int_0^1 2x^2\,\dd x=\frac23,\qquad
+ \E X^2=\int_0^1 2x^3\,\dd x=\frac12,\\
+ \E Y^2&=\int_0^1\int_{-x}^x y^2\,\dd y\,\dd x
+ =\int_0^1\frac{2x^3}{3}\,\dd x=\frac16.
+\end{align*}
+于是 $\Var(X)=1/2-4/9=1/18$，$\Var(Y)=1/6$，协方差矩阵为
+\[
+ \begin{pmatrix}1/18&0\\0&1/6\end{pmatrix}.
+\]
+\end{proof}
+
+\subsection{第1题（教材第120页第4题）有公共项的两个和}
+\paragraph{题目}
+设 $\xi_1,\ldots,\xi_{m+n}$（$n\ge m\ge1$）是独立同分布的随机变量，具有有限方差。按作业说明，$\Var(\xi_1)=\cdots=\Var(\xi_{n+m})=\sigma^2$。求
+\[
+ X=\xi_1+\cdots+\xi_n,\qquad Y=\xi_{m+1}+\cdots+\xi_{m+n}
+\]
+的协方差和相关系数。
+\begin{proof}[解]
+由独立性，$i\ne j$ 时 $\Cov(\xi_i,\xi_j)=0$。展开两和的协方差后，只有下标相同的项可能非零，公共下标为 $m+1,\ldots,n$，共 $n-m$ 个。故
+\[
+ \Cov(X,Y)=\sum_{i=1}^n\sum_{j=m+1}^{m+n}\Cov(\xi_i,\xi_j)
+ =(n-m)\sigma^2.
+\]
+两个和各包含 $n$ 个独立项，所以 $\Var(X)=\Var(Y)=n\sigma^2$。当 $\sigma^2>0$ 时，
+\[
+ \rho(X,Y)=\frac{(n-m)\sigma^2}{n\sigma^2}=\frac{n-m}{n}.
+\]
+当 $\sigma^2=0$ 时，两和的方差均为零，相关系数无定义。
+\end{proof}
+
+\subsection{第1题（教材第120页第5题）指数分布的各阶矩}
+\paragraph{题目}
+设随机变量 $\xi$ 服从指数分布 $E(\lambda)$。证明对非负整数 $n$ 有 $\E(\xi^n)=n!/\lambda^n$。
+\begin{proof}
+记 $m_n=\E(\xi^n)$。当 $n=0$ 时 $m_0=1$。对 $n\ge1$，利用 $x^ne^{-\lambda x}$ 在 $x=0$ 处为零且当 $x\to\infty$ 时趋于零，分部积分得到
+\begin{align*}
+ m_n&=\int_0^\infty x^n\lambda e^{-\lambda x}\,\dd x\\
+ &=\bigl[-x^ne^{-\lambda x}\bigr]_0^\infty
+ +n\int_0^\infty x^{n-1}e^{-\lambda x}\,\dd x
+ =\frac n\lambda m_{n-1}.
+\end{align*}
+逐次递推至 $m_0$，得 $m_n=n!/\lambda^n$。
+\end{proof}
+
+\subsection{第2题　均匀样本最大值和最小值的期望与方差}
+\paragraph{题目}
+设 $X_1,\ldots,X_n$ 为独立同分布的 $(0,1)$ 上的均匀随机变量。
+\begin{enumerate}[label=(\alph*)]
+ \item 求 $\max(X_1,\ldots,X_n)$ 的期望和方差。
+ \item 求 $\min(X_1,\ldots,X_n)$ 的期望和方差。
+\end{enumerate}
+提示：先求最大值和最小值的密度。
+\begin{proof}[解]
+记 $M=\max_i X_i$，$L=\min_i X_i$。两者的密度在 $(0,1)$ 之外均可取为零。
+\begin{enumerate}[label=(\alph*)]
+ \item 对 $0<x<1$，由独立性，$P(M\le x)=x^n$，故 $f_M(x)=nx^{n-1}$。对 $r=1,2$，
+ \[
+ \E M^r=\int_0^1 nx^{n+r-1}\,\dd x=\frac{n}{n+r}.
+ \]
+ 因此
+ \[
+ \E M=\frac{n}{n+1},\qquad
+ \Var(M)=\frac{n}{n+2}-\frac{n^2}{(n+1)^2}
+ =\frac{n}{(n+1)^2(n+2)}.
+ \]
+ \item 对 $0<x<1$，由 $P(L>x)=(1-x)^n$ 得 $f_L(x)=n(1-x)^{n-1}$。由于 $1-X_i$ 仍独立且均服从 $U(0,1)$，$1-L=\max_i(1-X_i)$ 与 $M$ 同分布。因此
+ \[
+ \E L=1-\E M=\frac1{n+1},\qquad
+ \Var(L)=\Var(M)=\frac{n}{(n+1)^2(n+2)}.
+ \]
+\end{enumerate}
+\end{proof}
+
+\subsection{第3题　两种点数出现次数的协方差}
+\paragraph{题目}
+掷一枚均匀骰子 $n$ 次，记 $X$ 为出现 $1$ 点的次数，$Y$ 为出现 $2$ 点的次数，计算 $\Cov(X,Y)$。
+提示：令 $X_k$ 和 $Y_k$ 分别为第 $k$ 次投掷出现 $1$ 点和 $2$ 点的示性变量，$1\le k\le n$。
+\begin{proof}[解]
+由计数的含义，$X=\sum_{k=1}^n X_k$，$Y=\sum_{k=1}^n Y_k$。各次投掷独立，故 $i\ne j$ 时 $\Cov(X_i,Y_j)=0$。
+
+同一次投掷不能同时出现 $1$ 点和 $2$ 点，故 $X_kY_k=0$。于是
+\begin{align*}
+ \Cov(X_k,Y_k)&=\E(X_kY_k)-\E X_k\,\E Y_k
+ =0-\frac16\cdot\frac16=-\frac1{36},\\
+ \Cov(X,Y)&=\sum_{i=1}^n\sum_{j=1}^n\Cov(X_i,Y_j)
+ =\sum_{k=1}^n\Cov(X_k,Y_k)=-\frac n{36}.
+\end{align*}
+\end{proof}
+
+\subsection{第4题　由联合密度求协方差}
+\paragraph{题目}
+设 $X$ 和 $Y$ 具有联合密度
+\[
+ f(x,y)=
+ \begin{cases}
+ \dfrac{2e^{-2x}}{x},&0\le x<\infty,\ 0\le y\le x,\\
+ 0,&\text{其他}.
+ \end{cases}
+\]
+求 $\Cov(X,Y)$。
+\begin{proof}[解]
+原式在原点无定义，令该点密度为零不影响概率。对 $x>0$，
+\[
+ f_X(x)=\int_0^x\frac{2e^{-2x}}{x}\,\dd y=2e^{-2x}.
+\]
+因此 $X\sim\Exp(2)$，$\E X=1/2$，$\Var(X)=1/4$。将联合密度除以 $f_X(x)$ 得到 $Y$ 在给定 $X=x$ 时服从 $U(0,x)$，故 $\E(Y\mid X)=X/2$。
+
+由重期望公式，$\E Y=\E X/2$，$\E(XY)=\E[X\E(Y\mid X)]=\E X^2/2$。从而
+\[
+ \Cov(X,Y)=\frac12\bigl[\E X^2-(\E X)^2\bigr]
+ =\frac12\Var(X)=\frac18.
+\]
+\end{proof}
+
+\subsection{第5题　随机图中两个顶点的度}
+\paragraph{题目}
+考虑有 $n$ 个顶点的图，标记为 $1,2,\ldots,n$。假设 $\binom n2$ 对顶点中的每一对顶点独立地以概率 $p$ 由一条边连接。对于每一个顶点 $i$，以它为顶点的边的条数记为 $D_i$。
+\begin{enumerate}[label=(\alph*)]
+ \item 求 $D_i$ 的分布。
+ \item 计算相关系数 $\rho(D_i,D_j)$，$i\ne j$。
+\end{enumerate}
+提示：若顶点 $i$ 与 $k$ 之间有边，则令 $I_{ik}=1$，否则令 $I_{ik}=0$。
+\begin{proof}[解]
+\begin{enumerate}[label=(\alph*)]
+ \item 与 $i$ 相连的候选边有 $n-1$ 条，出现与否相互独立，每条出现的概率均为 $p$。因此
+ \[
+ D_i=\sum_{k\ne i}I_{ik}\sim B(n-1,p),\qquad
+ \Var(D_i)=(n-1)p(1-p).
+ \]
+ \item 两个度的和式中只有连接 $i,j$ 的边被共同计入，且 $I_{ij}=I_{ji}$。不同边的示性变量独立，所以
+ \[
+ \Cov(D_i,D_j)=\Var(I_{ij})=p(1-p).
+ \]
+ 当 $n\ge2$ 且 $0<p<1$ 时，
+ \[
+ \rho(D_i,D_j)=\frac{p(1-p)}{(n-1)p(1-p)}=\frac1{n-1}.
+ \]
+ 若 $p=0$ 或 $1$，各顶点的度为常数，相关系数无定义。
+\end{enumerate}
+\end{proof}
+
+\subsection{第6题　由条件密度求三阶条件矩}
+\paragraph{题目}
+设 $X$ 和 $Y$ 的联合密度为
+\[
+ f(x,y)=\frac{e^{-y}}{y},\qquad 0<x<y,\quad 0<y<\infty,
+\]
+其余处为零。求 $\E(X^3\mid Y)$。
+\begin{proof}[解]
+先固定 $y>0$，对 $x$ 积分得到
+\[
+ f_Y(y)=\int_0^y\frac{e^{-y}}{y}\,\dd x=e^{-y}.
+\]
+因此给定 $Y=y$ 时，$X$ 的条件密度在 $(0,y)$ 上为 $1/y$，其余处为零。于是
+\[
+ \E(X^3\mid Y=y)=\frac1y\int_0^y x^3\,\dd x=\frac{y^3}{4}.
+\]
+代回随机变量 $Y$，得 $\E(X^3\mid Y)=Y^3/4$，几乎必然成立。
+\end{proof}
