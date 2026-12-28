@@ -1,0 +1,72 @@
+\section{第三次小测}
+\noindent 2026 年概率论第三次小测，共 3 大题，满分 30 分。
+
+\subsection{第 1 题　切尔诺夫界（10 分）}\label{quiz3:chernoff}
+\paragraph{题目}
+设 $X$ 的矩母函数为 $M(t)=E(e^{tX})$，$t\in\R$。证明对任意 $a\in\R$，
+\begin{align*}
+P(X\ge a)&\le e^{-ta}M(t),\qquad t>0,\\
+P(X\le a)&\le e^{-ta}M(t),\qquad t<0.
+\end{align*}
+\begin{proof}
+取定 $t\ne0$。由于 $e^{tX}$ 非负，且 $e^{ta}>0$，由 Markov 不等式，
+\[
+P(e^{tX}\ge e^{ta})\le\frac{E(e^{tX})}{e^{ta}}=e^{-ta}M(t).
+\]
+当 $t>0$ 时，$x\mapsto e^{tx}$ 严格递增，左端是 $P(X\ge a)$。
+
+当 $t<0$ 时，该函数严格递减，故 $e^{tX}\ge e^{ta}$ 等价于 $X\le a$，左端是 $P(X\le a)$。
+若某个 $t$ 对应的期望为 $+\infty$，该处的不等式仍成立，但不能给出有限的上界。
+\end{proof}
+
+\subsection{第 2 题　标准正态分布的矩母函数与尾概率（10 分）}\label{quiz3:normal}
+\paragraph{题目}
+设 $X\sim N(0,1)$。
+\begin{enumerate}[label=(\arabic*)]
+\item （5 分）按第 1 题的定义，求 $X$ 的矩母函数 $M(t)$。
+\item （5 分）证明对任意 $a>0$，有 $P(|X|\ge a)\le 2e^{-a^2/2}$。
+\end{enumerate}
+提示：可用第 1 题的结论。
+\begin{proof}[解]
+\begin{enumerate}[label=(\arabic*)]
+\item 将指数配方，得到
+\begin{align*}
+M(t)&=\frac1{\sqrt{2\pi}}\int_{\R}e^{tx-x^2/2}\,dx\\
+&=e^{t^2/2}\frac1{\sqrt{2\pi}}\int_{\R}e^{-(x-t)^2/2}\,dx
+=e^{t^2/2}.
+\end{align*}
+最后一步用到 $N(t,1)$ 的密度在实轴上的积分为 $1$。
+\item 由第 1 题，对任意 $t>0$，
+\[
+P(X\ge a)\le e^{-ta+t^2/2}
+=\exp\left(\frac{(t-a)^2}{2}-\frac{a^2}{2}\right).
+\]
+因 $a>0$，取 $t=a$ 即得最小上界 $e^{-a^2/2}$。标准正态分布关于零对称，且两侧尾事件互斥，故
+\[
+P(|X|\ge a)=P(X\ge a)+P(X\le-a)=2P(X\ge a)\le2e^{-a^2/2}.
+\]
+\end{enumerate}
+\end{proof}
+
+\subsection{第 3 题　标准正态变量部分和的几乎必然收敛（10 分）}
+\paragraph{题目}
+设 $X_n$，$n\ge1$，独立同分布于 $N(0,1)$，令 $S_n=X_1+\cdots+X_n$。
+证明当 $\alpha>\frac12$ 时，
+\[
+\frac{S_n}{n^\alpha}\xrightarrow{\mathrm{a.s.}}0,\qquad n\to\infty.
+\]
+提示：用 Borel--Cantelli 引理和第 2 题的结论。
+\begin{proof}
+由独立正态变量的可加性，$S_n\sim N(0,n)$，故 $S_n/\sqrt n\sim N(0,1)$。固定 $\varepsilon>0$，第 2 题给出
+\begin{align*}
+P\left(\frac{|S_n|}{n^\alpha}>\varepsilon\right)
+&=P\left(\frac{|S_n|}{\sqrt n}>\varepsilon n^{\alpha-1/2}\right)\\
+&\le 2\exp\left(-\frac{\varepsilon^2}{2}n^{2\alpha-1}\right).
+\end{align*}
+因为 $2\alpha-1>0$，有 $\log n/n^{2\alpha-1}\to0$。故当 $n$ 充分大时，
+$\frac{\varepsilon^2}{2}n^{2\alpha-1}\ge2\log n$，上界不超过 $2/n^2$。因此
+\[
+\sum_{n=1}^{\infty}P\left(\frac{|S_n|}{n^\alpha}>\varepsilon\right)<\infty.
+\]
+对每个正整数 $m$ 取 $\varepsilon=1/m$。由第一 Borel--Cantelli 引理，以概率一，$|S_n|/n^\alpha>1/m$ 仅发生有限次。对这些概率为一的事件取可数交，仍有概率一。在交集上，对每个 $m$，最终都有 $|S_n|/n^\alpha\le1/m$，故 $S_n/n^\alpha\to0$。
+\end{proof}

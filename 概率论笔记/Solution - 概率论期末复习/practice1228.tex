@@ -1,0 +1,170 @@
+\section{12 月 28 日习题课}
+\subsection{第 1 题　分段定义的随机变量的条件期望与协方差}
+\paragraph{题目}
+设 $X$ 与 $Y$ 独立同分布于期望为 $\frac12$ 的指数分布。令
+\[
+Z=\begin{cases}
+Y,&Y\le X,\\
+2Y,&Y>X.
+\end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求条件期望 $E(Z\mid X)$。
+\item 求协方差 $\Cov(X,Z)$。
+\end{enumerate}
+\begin{proof}[解]
+指数分布的期望为率参数的倒数，故 $X,Y$ 均服从 $\Exp(2)$。
+\begin{enumerate}[label=(\arabic*)]
+\item 给定 $X=x>0$，$Z$ 在 $Y>x$ 时比 $Y$ 多出一个 $Y$。由独立性，给定 $X=x$ 后 $Y$ 的密度仍为 $2e^{-2y}$，$y>0$。因此
+\begin{align*}
+E(Z\mid X=x)
+&=\int_0^x y\cdot 2e^{-2y}\,dy+\int_x^\infty 2y\cdot 2e^{-2y}\,dy\\
+&=EY+\int_x^\infty 2ye^{-2y}\,dy\\
+&=\frac12+\left[-\left(y+\frac12\right)e^{-2y}\right]_{x}^{\infty}
+=\frac12+\left(x+\frac12\right)e^{-2x}.
+\end{align*}
+将 $x$ 换成 $X$，得
+\[
+E(Z\mid X)=\frac12+\left(X+\frac12\right)e^{-2X}.
+\]
+\item 由重期望公式及 $X$ 的密度，
+\begin{align*}
+EZ&=E[E(Z\mid X)]\\
+&=\frac12+2\int_0^\infty xe^{-4x}\,dx+\int_0^\infty e^{-4x}\,dx\\
+&=\frac12+\frac{2}{4^2}+\frac14=\frac78.
+\end{align*}
+给定 $X$ 后可把因子 $X$ 提出。利用 $\displaystyle\int_0^\infty x^k e^{-cx}\,dx=k!/c^{k+1}$（$c>0$，$k$ 为非负整数），得
+\begin{align*}
+E(XZ)&=E[XE(Z\mid X)]\\
+&=2\int_0^\infty x^2e^{-4x}\,dx+\int_0^\infty xe^{-4x}\,dx
++\int_0^\infty xe^{-2x}\,dx\\
+&=\frac{2\cdot2!}{4^3}+\frac1{4^2}+\frac1{2^2}=\frac38.
+\end{align*}
+所以
+\[
+\Cov(X,Z)=E(XZ)-EX\,EZ=\frac38-\frac12\cdot\frac78=-\frac1{16}.
+\]
+\end{enumerate}
+\end{proof}
+
+\subsection{第 2 题　含常量分量的正态向量}
+\paragraph{题目}
+设 $X,Y$ 相互独立，且都服从标准正态分布。令 $\xi=(X,Y,1)^{\mathsf T}$。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 $\xi$ 的三个分量相互独立。
+\item 求 $\xi$ 的特征函数。
+\end{enumerate}
+\begin{proof}[解]
+\begin{enumerate}[label=(\arabic*)]
+\item $\xi$ 是独立标准正态向量 $(X,Y)^{\mathsf T}$ 的仿射变换，故为三元正态向量。第三个分量恒为 $1$，方差为零，所以这里允许退化。由 $X,Y$ 独立及常量与随机变量的协方差为零，
+\[
+\Cov(X,Y)=\Cov(X,1)=\Cov(Y,1)=0.
+\]
+联合正态向量的协方差矩阵为对角阵，因此三个分量相互独立。
+\item 对任意 $t=(t_1,t_2,t_3)^{\mathsf T}\in\R^3$，由正态变量线性组合的分布，
+\[
+t^{\mathsf T}\xi=t_1X+t_2Y+t_3\sim N(t_3,t_1^2+t_2^2).
+\]
+在自变量为 $1$ 处取这一维变量的特征函数，得到
+\[
+\varphi_\xi(t)=E[e^{i(t_1X+t_2Y+t_3)}]
+=\exp\left(it_3-\frac{t_1^2+t_2^2}{2}\right).
+\]
+\end{enumerate}
+\end{proof}
+
+\subsection{第 3 题　四元正态分布的四阶混合矩}
+\paragraph{题目}
+设 $(X_1,X_2,X_3,X_4)^{\mathsf T}\sim N(0,\Sigma)$，其中 $\Sigma=(\sigma_{ij})_{4\times4}$。证明
+\[
+E(X_1X_2X_3X_4)
+=E(X_1X_2)E(X_3X_4)+E(X_1X_3)E(X_2X_4)+E(X_1X_4)E(X_2X_3).
+\]
+\begin{proof}
+记联合特征函数为 $\varphi(t)$，其中 $t=(t_1,t_2,t_3,t_4)^{\mathsf T}$。正态变量各阶绝对矩有限，由 Hölder 不等式，$E|X_1X_2X_3X_4|<\infty$。由特征函数求矩公式，
+\[
+\frac{\partial^4\varphi}{\partial t_1\partial t_2\partial t_3\partial t_4}(0)
+=i^4 E(X_1X_2X_3X_4)=E(X_1X_2X_3X_4).
+\]
+四个变量的次数都是 $1$，所以这个偏导数恰是 $\varphi$ 在原点的 Taylor 展开中 $t_1t_2t_3t_4$ 的系数。
+
+另一方面，令
+\[
+Q(t)=t^{\mathsf T}\Sigma t
+=\sum_{j=1}^4\sigma_{jj}t_j^2+2\sum_{1\le j<k\le4}\sigma_{jk}t_jt_k.
+\]
+由四元正态分布的特征函数，
+\[
+\varphi(t)=e^{-Q(t)/2}
+=1-\frac12Q(t)+\frac18 Q(t)^2+\sum_{r=3}^\infty\frac{[-Q(t)/2]^r}{r!}.
+\]
+$Q$ 是二次齐次多项式，所以只有 $Q^2/8$ 能产生所求的四次项。每个下标须恰好出现一次，故不能取含 $t_j^2$ 的项。把四个下标分成两对，只有
+\[
+(12)(34),\qquad(13)(24),\qquad(14)(23)
+\]
+三种方式。以第一种为例，两因子可以交换次序，故贡献为
+$\frac18\cdot2\cdot(2\sigma_{12})(2\sigma_{34})=\sigma_{12}\sigma_{34}$。
+合并三种配对的贡献即得
+\[
+E(X_1X_2X_3X_4)=\sigma_{12}\sigma_{34}+\sigma_{13}\sigma_{24}+\sigma_{14}\sigma_{23}.
+\]
+因各分量均值为零，$\sigma_{ij}=E(X_iX_j)$，代入即得所证等式。
+\end{proof}
+
+\subsection{第 4 题　由偏差概率可求和推出几乎必然收敛}
+\paragraph{题目}
+设随机变量 $X_n$，$n\ge1$，和 $X$ 满足对任意 $\varepsilon>0$，
+\[
+\sum_{n=1}^{\infty}P(|X_n-X|>\varepsilon)<\infty.
+\]
+证明 $X_n\xrightarrow{\mathrm{a.s.}}X$。
+\begin{proof}
+对每个正整数 $m$，取 $\varepsilon_m=1/m$，记 $A_{n,m}=\{|X_n-X|>1/m\}$。
+固定 $m$ 时，$\sum_{n=1}^\infty P(A_{n,m})<\infty$。由第一 Borel--Cantelli 引理，
+\[
+P\left(\bigcap_{k=1}^\infty\bigcup_{n=k}^\infty A_{n,m}\right)=0.
+\]
+取补集，得到概率为一的事件
+\[
+\Omega_m=\bigcup_{k=1}^\infty\bigcap_{n=k}^\infty\{|X_n-X|\le1/m\}.
+\]
+为使所有精度同时适用，令 $\widetilde\Omega=\bigcap_{m=1}^\infty\Omega_m$。
+由 $P(\widetilde\Omega^c)\le\sum_{m=1}^\infty P(\Omega_m^c)=0$，有 $P(\widetilde\Omega)=1$。
+
+任取 $\omega\in\widetilde\Omega$ 和 $\varepsilon>0$，选正整数 $M$ 使 $1/M<\varepsilon$。
+由于 $\omega\in\Omega_M$，存在 $k$，使得当 $n\ge k$ 时，
+\[
+|X_n(\omega)-X(\omega)|\le 1/M<\varepsilon.
+\]
+故在 $\widetilde\Omega$ 上 $X_n(\omega)\to X(\omega)$，即 $X_n$ 几乎必然收敛到 $X$。
+\end{proof}
+
+\subsection{第 5 题　指数分布列的分布极限}
+\paragraph{题目}
+设 $X_n\sim\Exp(\lambda_n)$，$\lambda_n>0$，且 $X_n\xrightarrow{d}X$。
+已知 $X$ 的特征函数 $\varphi(t)$ 的模不恒为 $1$。证明 $\lambda=\lim_{n\to\infty}\lambda_n$ 存在且为正，并且 $X\sim\Exp(\lambda)$。
+\begin{proof}
+由指数分布的特征函数和依分布收敛的性质，对每个 $t\in\R$，
+\[
+\varphi_n(t)=\frac{\lambda_n}{\lambda_n-it}\longrightarrow\varphi(t).
+\]
+因 $|\varphi(t)|$ 不恒为 $1$，可取 $t_0$ 使 $|\varphi(t_0)|\ne1$。
+由 $\varphi(0)=1$ 知 $t_0\ne0$，且 $\varphi(t_0)-1\ne0$。在 $t_0$ 处反解率参数，
+\[
+\lambda_n=\frac{it_0\varphi_n(t_0)}{\varphi_n(t_0)-1}
+\longrightarrow\frac{it_0\varphi(t_0)}{\varphi(t_0)-1}=:\lambda.
+\]
+这是正实数列的有限极限，故 $\lambda\ge0$。
+
+若 $\lambda=0$，则对每个固定的 $t\ne0$，
+\[
+\varphi(t)=\lim_{n\to\infty}\frac{\lambda_n}{\lambda_n-it}=0.
+\]
+这与 $\varphi(0)=1$ 及特征函数在零点连续矛盾。因此 $\lambda>0$。
+
+此时对所有 $t\in\R$，分母的极限都不为零，故
+\[
+\varphi(t)=\frac{\lambda}{\lambda-it}.
+\]
+这是 $\Exp(\lambda)$ 的特征函数，由唯一性定理得 $X\sim\Exp(\lambda)$。
+\end{proof}
