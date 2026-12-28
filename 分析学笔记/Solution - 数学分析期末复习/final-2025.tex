@@ -1,0 +1,200 @@
+\examhead{2025 年期末试题详解}{\hyperref[exam25]{试题见第 \pageref{exam25} 页}}
+\exno{一、计算}
+\begin{enumerate}
+\item \basis{2.1.5（全微分）、2.2.1（复合函数求导）}
+在 $xy\ne1$ 时，令 $v=(x+y)/(1-xy)$。由商法则，
+\begin{align*}
+ \dd v&=\frac{(1-xy)(\dd x+\dd y)+(x+y)(y\dd x+x\dd y)}{(1-xy)^2}\\
+ &=\frac{(1+y^2)\dd x+(1+x^2)\dd y}{(1-xy)^2}.
+\end{align*}
+又 $(1-xy)^2+(x+y)^2=(1+x^2)(1+y^2)$，故
+\[
+ \boxed{\dd u=\frac{\dd v}{1+v^2}=\frac{\dd x}{1+x^2}+\frac{\dd y}{1+y^2}} .
+\]
+\item \basis{2.1.9（梯度与等值面）、2.1.13（Jacobi 矩阵）}
+两个曲面在 $M$ 处的法向量分别为 $\vect n_1=(2,-4,2)$ 和 $\vect n_2=(1,1,1)$。二者不平行，交线的切向量同时垂直于它们，可取
+\[
+ \vect n_1\times\vect n_2=(-6,0,6),\qquad \vect t=(1,0,-1).
+\]
+故切线为 $(x,y,z)=(1,-2,1)+t(1,0,-1)$，$t\in\R$。法平面过 $M$ 且以 $\vect t$ 为法向量，故方程为 $(x-1)-(z-1)=0$，即 $x=z$。
+\item \basis{3.3.9（球坐标）、3.4.2（非负积分截域）}
+先限于 $1\le r\le R$，因体积元为 $r^2\sin\theta\,\dd r\,\dd\theta\,\dd\varphi$，有
+\begin{align*}
+ I_R&=\int_0^{2\pi}\dd\varphi\int_0^\pi\sin\theta\dd\theta
+ \int_1^R r^{-6}r^2\dd r\\
+ &=4\pi\left[-\frac1{3r^3}\right]_1^R
+ =\frac{4\pi}3(1-R^{-3}).
+\end{align*}
+令 $R\to\infty$，得 $I=4\pi/3$。
+\item \basis{4.1.3（第一类曲线积分的参数计算）}
+配方得 $(x-a/2)^2+y^2=a^2/4$。取 $x=\tfrac a2(1+\cos t),y=\tfrac a2\sin t$，$0\le t\le2\pi$，则
+\[
+ \dd s=\frac{|a|}2\dd t,\qquad
+ \sqrt{x^2+y^2}=|a|\sqrt{\frac{1+\cos t}2}=|a|\,|\cos(t/2)|.
+\]
+余弦在 $t=\pi$ 处变号，故
+\[
+ I=\frac{a^2}2\left(\int_0^\pi\cos(t/2)\dd t-\int_\pi^{2\pi}\cos(t/2)\dd t\right)
+ =\boxed{2a^2}.
+\]
+\item \basis{4.3.15（Gauss 公式）}
+原题未指定取向。先取有限锥面的外侧，补上 $z=h$ 的底盘 $B$。因 $\vect F=(y-z,z-x,x-y)$ 的散度为零，且锥面分片光滑，由 Gauss 公式，
+\[
+ I+\iint_B\vect F\cdot\vect n\dd S=0.
+\]
+当 $h>0$ 时底盘外法向为 $(0,0,1)$，通量为 $\iint_{x^2+y^2\le h^2}(x-y)\dd x\,\dd y=0$，因为两项各自关于相应坐标为奇函数。$h<0$ 时底盘法向反向，结果仍为零。所以 $\boxed{I=0}$，锥面改取内侧也相同。
+\end{enumerate}
+
+\exno{二、紧集的定义与性质}
+\basis{1.3.1（开覆盖与紧集）、1.3.2（Heine--Borel 定理的必要性）}
+\begin{enumerate}
+\item 设 $K\subset\R^n$。若任意满足 $K\subset\bigcup_{\lambda\in\Lambda}U_\lambda$ 的开集族，都存在有限个成员 $U_{\lambda_1},\ldots,U_{\lambda_m}$ 仍覆盖 $K$，则称 $K$ 为紧集。
+\item \begin{proof}
+空集有界且闭。设 $K\ne\varnothing$。以原点为中心、正整数为半径的开球 $B(0,k)$ 覆盖全空间，因而覆盖 $K$。从中取有限子覆盖，其中半径最大的球包含其余各球，故 $K$ 有界。
+
+任取 $x\notin K$。对每个 $y\in K$ 令 $r_y=\|x-y\|/2>0$。由紧性，可从 $\{B(y,r_y):y\in K\}$ 中选出有限个球 $B(y_i,r_{y_i})$ 覆盖 $K$。令 $\delta=\min_i r_{y_i}>0$。任取 $z\in K$，选一个包含它的球，则
+\[
+ \|x-z\|\ge\|x-y_i\|-\|z-y_i\|>2r_{y_i}-r_{y_i}\ge\delta .
+\]
+故 $B(x,\delta)$ 与 $K$ 不交。补集为开集，所以 $K$ 为闭集。
+\end{proof}
+\end{enumerate}
+
+\exno{三、三角形旋转所得体积的最大值}
+\basis{3.3 节截面法、2.5 节极值与最值}
+记轴边为 $c$，其余两边为 $a,b$，对 $c$ 的高为 $H$，面积为 $S$。若垂足在轴边上，旋转体由两个同底圆锥拼成，两高之和为 $c$。若垂足在延长线上，则由大圆锥挖去同底小圆锥，两高之差为 $c$。垂足在端点时只剩一个圆锥。因此总有
+\[
+ V=\frac{\pi cH^2}3=\frac{4\pi S^2}{3c}.
+\]
+由海伦公式 $S^2=p(p-a)(p-b)(p-c)$。因 $a+b+c=2p$，有 $(p-a)+(p-b)=c$，且两项均为正。于是
+\begin{align*}
+ (p-a)(p-b)&\le c^2/4,\\
+ V&\le\frac{\pi p}3c(p-c)
+ =\frac{\pi p}3\left[\frac{p^2}4-\left(c-\frac p2\right)^2\right]\le\frac{\pi p^3}{12}.
+\end{align*}
+第一步等号要求 $a=b$，第二步要求 $c=p/2$。联立周长条件得
+\[
+ \boxed{a=b=3p/4,\quad c=p/2,\quad V_{\max}=\pi p^3/12}.
+\]
+三边满足严格三角不等式，故上界可达。应绕最短的底边旋转。
+
+\exno{四、圆柱体对轴上质点的引力}
+\basis{3.3 节柱坐标与累次积分、3.4 节奇点附近的反常积分}
+按均匀实心圆柱解释，密度为 $\rho=M/(\pi a^2h)$。若质量分布任意，仅知总质量不能确定引力。体元 $(r\cos\varphi,r\sin\varphi,z)$ 对质点的引力为
+\[
+ \dd\vect F=Gm\rho\,\frac{(r\cos\varphi,r\sin\varphi,z-b)}
+ {[r^2+(b-z)^2]^{3/2}}\,r\,\dd r\,\dd\varphi\,\dd z.
+\]
+对 $\varphi$ 从 $0$ 到 $2\pi$ 积分，两水平分量为零。对 $z<b$，置 $t=b-z>0$，径向积分为
+\[
+ \int_0^a\frac{tr}{(r^2+t^2)^{3/2}}\dd r
+ =\left[-\frac t{\sqrt{r^2+t^2}}\right]_0^a
+ =1-\frac t{\sqrt{a^2+t^2}} .
+\]
+因此引力朝向 $z$ 轴负向，令 $\vec k$ 为正向单位向量，
+\begin{align*}
+ \vect F&=-2\pi Gm\rho\,\vec k\int_{b-h}^b
+ \left(1-\frac t{\sqrt{a^2+t^2}}\right)\dd t\\
+ &=-\frac{2GMm}{a^2h}
+ \left[h+\sqrt{a^2+(b-h)^2}-\sqrt{a^2+b^2}\right]\vec k .
+\end{align*}
+当 $b=h$ 时，距质点 $s$ 处的力密度大小为 $Gm\rho/s^2$，半径 $\eps$ 的小球内绝对积分不超过 $4\pi Gm\rho\eps$。故奇点可积，上式下限取零仍成立。
+
+\exno{五、含参积分的一致收敛性}
+\basis{5.2.5、5.2.6（Cauchy 收敛原理及其否定）}
+题中 $I(a)$ 按所给参变量写为 $I(\alpha)$。$\alpha>0$ 时由原函数 $-\e^{-\alpha x}$ 得积分为 $1$，而 $\alpha=0$ 时被积函数恒为零，积分为 $0$。
+\begin{enumerate}
+\item 对任意 $\alpha\in[a,b]$，有
+\[
+ 0\le\int_A^\infty\alpha\e^{-\alpha x}\dd x=\e^{-\alpha A}\le\e^{-aA}\to0 .
+\]
+上界与 $\alpha$ 无关，故一致收敛。
+\item 任给 $A_0>0$，取 $A>\max(A_0,1/b)$，令 $\alpha=1/A\in[0,b]$，则
+\[
+ \int_A^{2A}\alpha\e^{-\alpha x}\dd x=\e^{-1}-\e^{-2}>0 .
+\]
+取 $\eps_0=(\e^{-1}-\e^{-2})/2$，无论 $A_0$ 多大，都有上述尾段积分超过 $\eps_0$。故在 $[0,b]$ 上不一致收敛。
+\end{enumerate}
+
+\exno{六、指数函数的 Fourier 展开与和函数}
+按 $2\pi$ 周期延拓。常数系数 $a_0=(\e^\pi-\e^{-\pi})/\pi$，对 $n\ge1$ 有
+\begin{align*}
+ a_n&=\frac1\pi\left[\frac{\e^x(\cos nx+n\sin nx)}{1+n^2}\right]_{-\pi}^\pi
+ =\frac{(-1)^n(\e^\pi-\e^{-\pi})}{\pi(1+n^2)},\\
+ b_n&=\frac1\pi\left[\frac{\e^x(\sin nx-n\cos nx)}{1+n^2}\right]_{-\pi}^\pi
+ =-\frac{n(-1)^n(\e^\pi-\e^{-\pi})}{\pi(1+n^2)} .
+\end{align*}
+故
+\[
+ \e^x\sim\frac{\e^\pi-\e^{-\pi}}\pi
+ \left[\frac12+\sum_{n=1}^\infty\frac{(-1)^n}{1+n^2}(\cos nx-n\sin nx)\right].
+\]
+周期延拓后分段单调有界，开区间内连续，接缝处的左右极限为 $\e^\pi,\e^{-\pi}$。由 Dirichlet--Jordan 判别法，
+\[
+ S(x)=\begin{cases}\e^x,&-\pi<x<\pi,\\
+ (\e^\pi+\e^{-\pi})/2,&x=\pm\pi.\end{cases}
+\]
+
+\exno{七、引力势与球坐标下的 Laplace 算子}
+\basis{4.3.15（Gauss 公式）、4.5.7（Laplace 算子）、3.3.9（球坐标）}
+\begin{enumerate}
+\item 真空区域内质量密度恒为零，故 $\operatorname{div}\vect F=\Delta\psi=0$。取外法向，若势在区域及边界附近二阶连续可微，由 Gauss 公式，
+\[
+ \iint_{\partial D}\vect F\cdot\vect n\dd S
+ =\iiint_D\operatorname{div}\vect F\dd V
+ =-4\pi\iiint_D f\dd V=0 .
+\]
+\item 取 $x=r\sin\theta\cos\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\theta$。在 $r>0,\ 0<\theta<\pi$ 处，位置向量对三个坐标的偏导分别为 $\vect e_r,r\vect e_\theta,r\sin\theta\,\vect e_\varphi$，其中
+\begin{align*}
+ \vect e_r&=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta),\\
+ \vect e_\theta&=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta),\\
+ \vect e_\varphi&=(-\sin\varphi,\cos\varphi,0).
+\end{align*}
+三者两两正交且为单位向量。由 $\dd\psi=\nabla\psi\cdot\dd\vect r$ 比较微分系数，得
+\[
+ \nabla\psi=\psi_r\vect e_r+\frac{\psi_\theta}r\vect e_\theta
+ +\frac{\psi_\varphi}{r\sin\theta}\vect e_\varphi .
+\]
+为求散度，取球坐标小长方体，坐标增量为 $\Delta r,\Delta\theta,\Delta\varphi$。由上述偏导的长度，固定 $r,\theta,\varphi$ 的三类面上，面积元依次为
+\[
+ r^2\sin\theta\,\dd\theta\,\dd\varphi,\qquad
+ r\sin\theta\,\dd r\,\dd\varphi,\qquad r\,\dd r\,\dd\theta .
+\]
+相对两面外法向分别沿坐标正、负方向，故每对面的净通量为上端的通量减下端的通量。以径向为例，该差为
+\[
+ \int_\theta^{\theta+\Delta\theta}\int_\varphi^{\varphi+\Delta\varphi}
+ [s^2\sin u\,\psi_r(s,u,v)]_{s=r}^{r+\Delta r}\dd v\,\dd u .
+\]
+由微积分基本定理，该差等于 $\partial_r(r^2\sin\theta\,\psi_r)$ 对三个坐标的累次积分。另两对面的通量密度分别为 $\sin\theta\,\psi_\theta$ 和 $\psi_\varphi/\sin\theta$，作差后分别对 $\theta,\varphi$ 求导。由 Gauss 公式，净通量除以体积并令小区域缩至该点，得到
+\begin{align*}
+ \Delta\psi
+ &=\frac{\partial_r(r^2\sin\theta\,\psi_r)+\partial_\theta(\sin\theta\,\psi_\theta)
+ +\partial_\varphi(\psi_\varphi/\sin\theta)}{r^2\sin\theta}\\
+ &=\frac1{r^2}\partial_r(r^2\psi_r)
+ +\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\psi_\theta)
+ +\frac{\psi_{\varphi\varphi}}{r^2\sin^2\theta}.
+\end{align*}
+\newpage\item 回忆版题意按以原点为球心、球内密度恒为 $1$、球外密度为零解释。若只给原点的密度，无法确定整个引力势。以下按卷面方程 $\Delta\psi=-4\pi f$ 计算，假定球心无点质量、球面无额外面质量。
+
+由球对称性，势只依赖 $r$。上问公式化为
+\[
+ (r^2\psi')'=\begin{cases}-4\pi r^2,&0<r<1,\\0,&r>1.\end{cases}
+\]
+积分得球内 $r^2\psi'=-4\pi r^3/3+C_1$，球外 $r^2\psi'=C_2$。若 $C_1\ne0$，势含 $-C_1/r$，与球心势有限矛盾，故 $C_1=0$。
+
+在 $1-\eps<r<1+\eps$ 的球壳上用通量公式，外、内两球面的通量之差等于 $-4\pi$ 乘壳内质量，随 $\eps\downarrow0$ 趋零。因此 $r^2\psi'$ 在 $1$ 处两侧相接，得 $C_2=-4\pi/3$。
+
+由 $\psi(\infty)=0$ 得球外 $\psi(r)=4\pi/(3r)$。球内从 $1$ 积到 $r$，利用势的连续性，
+\[
+ \psi(r)=\frac{4\pi}3-\frac{4\pi}3\int_1^r s\dd s
+ =2\pi\left(1-\frac{r^2}3\right).
+\]
+所以
+\[
+ \boxed{\psi(r)=\begin{cases}
+ 2\pi(1-r^2/3),&0\le r\le1,\\
+ 4\pi/(3r),&r>1 .
+ \end{cases}}
+\]
+若采用含万有引力常数的方程 $\Delta\psi=-4\pi Gf$，则上述势整体乘以 $G$。
+\end{enumerate}

@@ -1,0 +1,192 @@
+% 两卷先集中列题，详解按年份排列。
+\clearpage
+\newcommand{\examhead}[2]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}
+\fancyhead[R]{#1}\begin{center}{\Large\bfseries #1}\par #2\end{center}}
+\newcommand{\exno}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\examhead{2024 年期末试题}{数学分析-3 \quad 2024—2025 学年第 1 学期 \quad A 卷（闭卷）}
+\label{exam24}
+\exno{一、（10 分）}证明下列二元函数在 $(0,0)$ 处连续且可偏导，并讨论它在 $(0,0)$ 的可微性：
+\[
+ f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\[4pt]0,&x^2+y^2=0.\end{cases}
+\]
+\exno{二、（15 分）}设 $a>0,\ \alpha>0,\ \beta>0,\ \gamma>0$ 均为常数，$x>0,\ y>0,\ z>0$ 满足 $x+y+z=a$，求 $x,y,z$ 使下列函数取最大值：
+\[f(x,y,z)=x^\alpha y^\beta z^\gamma.\]
+\exno{三、（15 分）}给定含参变量反常积分
+\[ I(s)=\int_0^{+\infty}x^{s-1}\e^{-x}\ln x\,\dd x,\]
+讨论它的收敛域和连续性。
+
+\exno{四、（15 分）}求下列周期为 $4$ 的周期函数 $f(x)$ 在 $[-2,2]$ 上的 Fourier 级数，并求该 Fourier 级数在 $[-2,2]$ 上的和函数：
+\[f(x)=\begin{cases}0,&x\in[-2,0),\\1,&x\in[0,2).\end{cases}\]
+\exno{五、（15 分）}求下列第二类曲面积分：
+\[
+ I=\iint_\Sigma\big[(3x+1)\dd y\,\dd z+(4y+1)\dd z\,\dd x+(5z+1)\dd x\,\dd y\big].
+\]
+其中 $\Sigma$ 为闭曲面 $|x-y+z|+|y-z+x|+|z-x+y|=1$，方向为取外侧。
+
+\exno{六、（15 分）}给定向量场
+\[
+ \vec v=(y^2-z^2)\vec i+(z^2-x^2)\vec j+(x^2-y^2)\vec k,
+\]
+计算 $\operatorname{rot}(\vec v)$。设 $L$ 为平面 $x+y+z=1$ 被三个坐标面所截三角形 $\Sigma$ 的边界，若从 $x$ 轴正向看去，定向为逆时针方向，求 $\vec v$ 沿 $L$ 的环量。
+
+\exno{七、（15 分）}计算
+\[
+ I=\oint_L(y-z)\dd x+(z-x)\dd y+(x-y)\dd z,
+\]
+其中 $L$ 为圆柱面 $x^2+y^2=a^2$ 和平面 $\dfrac xa+\dfrac zh=1$（$a>0,h>0$）的交线，从 $x$ 轴正向看去为逆时针方向。
+
+\examhead{2025 年期末试题}{数学分析 3 \quad 2025—2026 年试题回忆版}
+\label{exam25}
+\exno{一、计算}
+\begin{enumerate}
+\item 求 $u(x,y)=\arctan\dfrac{x+y}{1-xy}$ 的全微分。
+\item 求曲面 $x^2+y^2+z^2=6$ 和 $x+y+z=0$ 的交线在点 $M(1,-2,1)$ 处的切线与法平面。
+\item 计算三重积分 $\displaystyle\iiint_{x^2+y^2+z^2\ge1}\frac{\dd x\,\dd y\,\dd z}{(x^2+y^2+z^2)^3}$。
+\item 设 $C$ 为圆周 $x^2+y^2=ax$，计算曲线积分 $\displaystyle\int_C\sqrt{x^2+y^2}\,\dd s$。
+\item 计算曲面积分 $\displaystyle\iint_\Sigma (y-z)\dd y\,\dd z+(z-x)\dd z\,\dd x+(x-y)\dd x\,\dd y$。其中 $\Sigma$ 为圆锥面 $z^2=x^2+y^2$ 由平面 $z=h$ 截得的部分。
+\end{enumerate}
+\exno{二、}（1）叙述紧集的定义。\qquad（2）证明紧集是有界闭集。
+
+\exno{三、}三角形周长为 $2p$，以一边为轴旋转形成旋转体，求这个旋转体体积最大时的三边长度和哪一边作为旋转轴。
+
+\exno{四、}引力常数为 $G$，求质量为 $M$ 的圆柱体 $x^2+y^2\le a^2,\ 0\le z\le h$ 在 $(0,0,b)$，$b\ge h$ 的质量为 $m$ 的质点处产生的引力。
+
+\exno{五、}设 $I(\alpha)=\displaystyle\int_0^{+\infty}\alpha\e^{-\alpha x}\dd x$。
+\begin{enumerate}
+\item 当 $\alpha\in[a,b]$（$0<a<b$）时，证明 $I(a)$ 在该区间上一致收敛。
+\item 当 $\alpha\in[0,b]$ 时，证明 $I(a)$ 在该区间上非一致收敛。
+\end{enumerate}
+\exno{六、}将函数 $f(x)=\e^x$ 在区间 $[-\pi,\pi]$ 上展开 Fourier 级数，并求其和函数。
+
+\exno{七、}万有引力常数为 $G$，设 $\psi=\psi(x,y,z)$ 为 $\R^3$ 中的引力势，$\Delta\psi=\psi_{xx}+\psi_{yy}+\psi_{zz}$，并且有 $\vect F=\nabla\psi$，满足 $\Delta\psi=-4\pi f(x)$，其中 $f(x)$ 为质量密度。
+\begin{enumerate}
+\item 引力 $\vect F=(\psi_x,\psi_y,\psi_z)$。证明 $\displaystyle\int_{\partial D}\vect F\cdot\vect n\,\dd S=0$，其中 $\vect n$ 为边界上的法向量，$D$ 为真空中的连通光滑闭区域。
+\item 证明用球坐标表示的
+\[
+ \Delta\psi=\frac1{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\psi}{\partial r}\right)
+ +\frac1{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial\psi}{\partial\theta}\right)
+ +\frac1{r^2\sin^2\theta}\frac{\partial^2\psi}{\partial\varphi^2}.
+\]
+\item （回忆的不是很清楚）用球坐标求出原点密度为 $1$ 的单位球体的引力场的 $\psi$（无穷远点的势函数为 $0$，除了球面和圆心外的区域二阶导数连续）。
+\end{enumerate}
+
+\examhead{2024 年期末试题详解}{\hyperref[exam24]{试题见第 \pageref{exam24} 页}}
+\exno{一、连续性、偏导数与可微性}
+\basis{2.1.1（偏导数）、2.1.5、2.1.6（可微与偏导数）}
+\begin{proof}
+令 $r=\sqrt{x^2+y^2}$。当 $r>0$ 时，由 $2|xy|\le x^2+y^2$ 得
+\[
+ |f(x,y)-f(0,0)|=\frac{|xy|}r\le\frac r2\to0 .
+\]
+所以 $f$ 在原点连续。又因 $f(t,0)=f(0,t)=0$，故
+\[
+ f_x(0,0)=\lim_{t\to0}\frac{f(t,0)-f(0,0)}t=0,\qquad
+ f_y(0,0)=\lim_{t\to0}\frac{f(0,t)-f(0,0)}t=0 .
+\]
+若可微，由两偏导数决定的线性主部只能是零，因而必须有 $f(x,y)=o(r)$。但沿 $x=y=t\ne0$，
+\[
+ \frac{f(t,t)}{\sqrt{2t^2}}=\frac{t^2}{2t^2}=\frac12 .
+\]
+故 $f$ 在原点不可微。
+\end{proof}
+
+\exno{二、条件最大值}
+\basis{1.5.4（最值定理）、2.6.1（Lagrange 乘数法）}
+把 $f$ 连续延拓至 $x,y,z\ge0$ 且 $x+y+z=a$ 的闭三角形。该集紧，故最大值存在。边界上至少一个因子为零，内部函数值为正，所以最大值必在内部取得。
+
+对数严格递增，故可改求 $\ln f$ 的最大值。约束梯度 $(1,1,1)$ 非零，令
+\[
+ L=\alpha\ln x+\beta\ln y+\gamma\ln z-\lambda(x+y+z-a).
+\]
+由 $L_x=L_y=L_z=0$ 得 $\alpha/x=\beta/y=\gamma/z=\lambda$。令 $s=\alpha+\beta+\gamma$，则 $\lambda a=s$，所以唯一可能的最大值点为
+\[
+ (x,y,z)=\left(\frac{a\alpha}s,\frac{a\beta}s,\frac{a\gamma}s\right).
+\]
+此点满足约束。由前述存在性，最大值为
+\[
+ \boxed{f_{\max}=(a/s)^s\alpha^\alpha\beta^\beta\gamma^\gamma}.
+\]
+
+\exno{三、含参积分的收敛域与连续性}
+\basis{5.2.7、5.2.10（Weierstrass 判别法）、5.2.14（连续性）}
+先看零端。在 $(0,1)$ 上被积函数为负，且 $\e^{-1}\le\e^{-x}\le1$，故是否收敛取决于
+\[
+ \int_0^1x^{s-1}|\ln x|\dd x=\int_0^\infty t\e^{-st}\dd t\qquad(x=\e^{-t}).
+\]
+$s>0$ 时分部积分得 $1/s^2$，$s\le0$ 时被积函数不小于 $t$，积分发散。无穷端对任意固定实数 $s$，因 $x^{s-1}\ln x=o(\e^{x/2})$，尾段由 $\e^{-x/2}$ 控制。故收敛域为 $(0,\infty)$，且均绝对收敛。
+
+任取 $0<c<d$。在 $c\le s\le d$ 时，
+\[
+ |x^{s-1}\e^{-x}\ln x|\le
+ \begin{cases}x^{c-1}|\ln x|,&0<x\le1,\\
+ x^{d-1}\e^{-x}\ln x,&x\ge1 .
+ \end{cases}
+\]
+上下两段的控制函数均可积，所以积分在 $[c,d]$ 上一致收敛。截断后的积分连续，故 $I$ 在整个 $(0,\infty)$ 内连续。
+
+\exno{四、周期为 4 的阶跃函数}
+取半周期 $l=2$，正频率为 $n\pi/2$。只有 $[0,2)$ 对积分有贡献，故
+\begin{align*}
+ a_0&=\frac12\int_0^2\dd x=1,\\
+ a_n&=\frac12\int_0^2\cos\frac{n\pi x}2\dd x
+ =\left[\frac{\sin(n\pi x/2)}{n\pi}\right]_0^2=0,\\
+ b_n&=\frac12\int_0^2\sin\frac{n\pi x}2\dd x
+ =\frac{1-(-1)^n}{n\pi}.
+\end{align*}
+所以只有奇数次正弦项，
+\[
+ f(x)\sim\frac12+\frac2\pi\sum_{k=1}^\infty
+ \frac{\sin((2k-1)\pi x/2)}{2k-1}.
+\]
+周期延拓后分段常值，由 Dirichlet--Jordan 判别法，跳跃处取左右极限的平均。特别地，$2$ 的右极限等于 $-2$ 的右极限。故
+\[
+ S(x)=\begin{cases}0,&-2<x<0,\\1,&0<x<2,\\1/2,&x=-2,0,2.\end{cases}
+\]
+
+\exno{五、闭曲面的外向通量}
+\basis{4.3.15（Gauss 公式）、3.3.2（变量代换）}
+记闭曲面所围区域为 $\Omega$。向量场各分量为一次多项式，边界分片光滑且取外侧，故
+\[
+ I=\iiint_\Omega(3+4+5)\dd V=12V(\Omega).
+\]
+令 $u=x-y+z,\ v=x+y-z,\ w=-x+y+z$。此变换的行列式为
+\[
+ \frac{\partial(u,v,w)}{\partial(x,y,z)}
+ =\begin{vmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{vmatrix}=4 .
+\]
+新区域 $|u|+|v|+|w|\le1$ 在八个卦限内全等。第一卦限部分是三个截距均为 $1$ 的四面体，体积为 $1/6$。因此
+\[
+ V(\Omega)=\frac14\cdot8\cdot\frac16=\frac13,\qquad \boxed{I=4}.
+\]
+
+\newpage\exno{六、旋度与三角形边界上的环量}
+\basis{4.5 节旋度、4.3.17、4.3.18（Stokes 公式与定向）}
+记 $\vec v=(P,Q,R)$，依次作差，
+\begin{align*}
+ \operatorname{rot}\vec v
+ &=(R_y-Q_z,P_z-R_x,Q_x-P_y)\\
+ &=(-2y-2z,-2z-2x,-2x-2y).
+\end{align*}
+从 $x$ 轴正向看为逆时针，故相容法向量的 $x$ 分量为正。将三角形写成 $x=1-y-z$，由参数向量 $(1-y-z,y,z)$ 对 $y,z$ 的偏导依次叉乘，得有向面积元 $(1,1,1)\dd y\,\dd z$。
+
+向量场在三角形附近连续可微。设 $D=\{y,z\ge0,\ y+z\le1\}$，由 Stokes 公式，
+\begin{align*}
+ \oint_L\vec v\cdot\dd\vec r
+ &=\iint_D[-4(x+y+z)]\dd y\,\dd z\\
+ &=-4\int_0^1(1-y)\dd y=\boxed{-2}.
+\end{align*}
+
+\exno{七、圆柱与斜平面的交线积分}
+\basis{4.3.17、4.3.18（Stokes 公式与定向）}
+令 $\vect F=(y-z,z-x,x-y)$。三分量的相应偏导之差均为 $-1-1=-2$，故 $\operatorname{rot}\vect F=(-2,-2,-2)$。
+
+取斜平面被圆柱截出的面片。令 $D=\{x^2+y^2\le a^2\}$，参数化为
+\[
+ \vect r(x,y)=(x,y,h-hx/a),\qquad
+ \vect r_x\times\vect r_y=(h/a,0,1).
+\]
+因 $h/a>0$，从 $x$ 轴正向看去的边界方向为逆时针，正合题意。场在面片附近光滑，由 Stokes 公式，
+\[
+ I=\iint_D(-2,-2,-2)\cdot(h/a,0,1)\dd x\,\dd y
+ =-2(1+h/a)\pi a^2=\boxed{-2\pi a(a+h)}.
+\]
