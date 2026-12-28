@@ -1,5 +1,5 @@
 \section{第五章　特征函数和多元正态分布}
-\subsection{特征函数}
+\subsection{特征函数}\label{book:characteristic-function}
 $\varphi_X(t)=Ee^{itX}$ 对所有实数存在，一致连续，$\varphi_X(0)=1$，模不超过一，$\varphi_X(-t)=\overline{\varphi_X(t)}$。仿射变换给出 $\varphi_{aX+b}(t)=e^{itb}\varphi_X(at)$。独立和的特征函数是各特征函数之积。同一维数下特征函数相同等价于同分布。常用识别式为
 \[
 \varphi_{B(n,p)}(t)=(1-p+pe^{it})^n,\quad
@@ -13,7 +13,7 @@ EX^k=i^{-k}\varphi_X^{(k)}(0),\qquad EX=-i\varphi_X'(0),\qquad
 \]
 向量情形 $\varphi_X(t)=E\exp(it^{\mathsf T}X)$，同样满足上述有界性、连续性和唯一性。$\varphi_{AX+b}(t)=e^{it^{\mathsf T}b}\varphi_X(A^{\mathsf T}t)$。分量独立当且仅当对所有 $t$，$\varphi_X(t)=\prod_j\varphi_{X_j}(t_j)$。
 
-\subsection{多元正态的判别与必记公式}
+\subsection{多元正态的判别与必记公式}\label{book:multivariate-normal}
 令 $Z$ 的分量独立且均为标准正态。$X=AZ+\mu$ 服从 $N(\mu,\Sigma)$，$EX=\mu$，$\Sigma=AA^{\mathsf T}$。等价判据是所有线性组合均为正态，允许常量。只有各边缘正态不能推出联合正态。
 \[
 \varphi_X(t)=\exp\left(it^{\mathsf T}\mu-\tfrac12 t^{\mathsf T}\Sigma t\right).
@@ -27,7 +27,7 @@ f_X(x)=\frac{\exp[-\tfrac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)]}
 
 $N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$ 依次给出两个均值、两个方差和相关系数，协方差为 $\rho\sigma_1\sigma_2$。非退化时给定一个分量，另一个分量的条件分布为一维正态。无需背诵二维展开密度和条件分布参数。
 \clearpage\section{第五章课堂例题}
-\subsection{泊松分布的特征函数与矩}
+\subsection{泊松分布的特征函数与矩}\label{book:characteristic-moments}
 \paragraph{题目}设 $X\sim P(\lambda)$，$\lambda>0$。求其特征函数，并计算期望和方差。
 \begin{proof}[解]
 由指数函数的幂级数，

@@ -1,0 +1,280 @@
+% !TEX root = 概率论期末复习.tex
+\begingroup
+\definecolor{qsBlue}{HTML}{163953}
+\definecolor{qsGreen}{HTML}{006960}
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.33}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\qsPage}[3]{%
+  \clearpage\thispagestyle{empty}\phantomsection
+  \addcontentsline{toc}{section}{速查 #1　 #2}%
+  {\color{qsBlue}\large\bfseries 概率论公式速查\hfill #1\,/\,05}\par
+  {\color{qsBlue}\rule{\linewidth}{1.1pt}}\par
+  {\LARGE\bfseries #2}\hfill{\color{qsGreen}#3}\par}
+\newcommand{\qsHead}[1]{\par\medskip{\color{qsGreen}\large\bfseries #1}}
+\newcommand{\qsTag}[1]{\textcolor{qsBlue}{\textbf{#1}}\quad}
+\newcommand{\qsJump}[2]{\hyperref[#1]{\small\color{qsBlue}#2\,·\,第\pageref*{#1}页}}
+\newcommand{\qsRef}[3]{\hfill\hyperref[loc:#1]{\small\color{qsGreen}#2}\quad\qsJump{#3}{本册}}
+\qsPage{01}{事件与常用分布}{第一、二、四章}
+\qsHead{概率空间与事件}\qsRef{probability-space}{定义1.2.10}{def:probability-space}\par\nobreak
+$\Omega$ 是非空样本空间。$\sigma$ 域 $\mathcal F$ 含 $\Omega$，对补集、可数并封闭。事件 $A\in\mathcal F$。
+概率 $P$ 非负，$P(\Omega)=1$，对两两互斥事件可列可加。等可能时取计数比，均匀取点时取体积比。
+\[
+P(A\cup B)=P(A)+P(B)-P(AB),\qquad P\Big(\bigcup_j A_j\Big)\le\sum_jP(A_j).
+\]
+$AB=A\cap B$。若 $A_n\uparrow A$ 或 $A_n\downarrow A$，则 $P(A_n)\to P(A)$。
+\[
+\limsup A_n=\bigcap_m\bigcup_{n\ge m}A_n\ \text{（无穷多次发生）},\quad
+\liminf A_n=\bigcup_m\bigcap_{n\ge m}A_n\ \text{（最终一直发生）}.
+\]
+\qsHead{条件概率、全概率与贝叶斯公式}\qsRef{bayes-formula}{定理1.3.9}{th:bayes-formula}\par\nobreak
+设 $\{B_j\}$ 是样本空间的可数划分。下式各条件事件的概率须为正。
+\begin{align*}
+P(A\mid B)&=\frac{P(AB)}{P(B)},&
+P(A_1\cdots A_n)&=P(A_1)\prod_{j=2}^n P(A_j\mid A_1\cdots A_{j-1}),\\
+P(A)&=\sum_jP(B_j)P(A\mid B_j),&
+P(B_i\mid A)&=\frac{P(B_i)P(A\mid B_i)}{\sum_jP(B_j)P(A\mid B_j)}.
+\end{align*}
+\qsTag{相互独立}每个非空有限子族均满足 $P(\bigcap_{j\in J}A_j)=\prod_{j\in J}P(A_j)$。只验两两不够。
+
+\qsHead{分布函数与概率}\qsRef{distribution-function}{定义2.1.4}{def:distribution-function}\par\nobreak
+随机变量 $X$ 满足 $\{X\le x\}\in\mathcal F$（每个 $x\in\R$）。$F(x)=P(X\le x)$ 右连续、单调不减，$F(-\infty)=0$，$F(+\infty)=1$。
+\[
+P(a<X\le b)=F(b)-F(a),\quad P(X=x)=F(x)-F(x-),\quad
+F(x)=\int_{-\infty}^x f(u)\,du\ \text{（有密度时）}.
+\]
+\qsHead{分布列、密度与数字特征}\qsRef{discrete-random-variable-pmf}{定义2.2.1}{def:discrete-random-variable-pmf}\par\nobreak
+记 $q=1-p$。几何与帕斯卡分布均计入成功当次。$\lambda>0$ 是率参数，形状参数均为正。表外取零。\qsRef{continuous-random-variable-density}{定义2.3.1}{def:continuous-random-variable-density}
+\par\smallskip
+{\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+分布 & 取值范围 & 分布列或密度 & $EX$ & $\Var X$\\\midrule
+二项 $B(n,p)$ & $k=0,\ldots,n$ & $\binom nk p^k q^{n-k}$ & $np$ & $npq$\\
+泊松 $P(\lambda)$ & $k=0,1,\ldots$ & $e^{-\lambda}\lambda^k/k!$ & $\lambda$ & $\lambda$\\
+几何 & $k=1,2,\ldots$ & $q^{k-1}p$ & $1/p$ & $q/p^2$\\
+帕斯卡 $\mathrm{Pa}(r,p)$ & $k=r,r+1,\ldots$ & $\binom{k-1}{r-1}p^rq^{k-r}$ & $r/p$ & $rq/p^2$\\\midrule
+均匀 $U(a,b)$ & $a<x<b$ & $1/(b-a)$ & $(a+b)/2$ & $(b-a)^2/12$\\
+指数 $\Exp(\lambda)$ & $x>0$ & $\lambda e^{-\lambda x}$ & $1/\lambda$ & $1/\lambda^2$\\
+$\Gamma(\alpha,\lambda)$ & $x>0$ & $\dfrac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}$ & $\alpha/\lambda$ & $\alpha/\lambda^2$\\
+$\mathrm{Beta}(u,v)$ & $0<x<1$ & $\dfrac{x^{u-1}(1-x)^{v-1}}{B(u,v)}$ & $\dfrac u{u+v}$ & $\dfrac{uv}{(u+v)^2(u+v+1)}$\\
+正态 $N(\mu,\sigma^2)$ & $x\in\R$ & $\dfrac{e^{-(x-\mu)^2/(2\sigma^2)}}{\sqrt{2\pi}\sigma}$ & $\mu$ & $\sigma^2$\\\bottomrule
+\end{tabular*}}
+\[
+\Gamma(a)=\int_0^\infty x^{a-1}e^{-x}\,dx\ (a>0),\qquad
+\Gamma(a+1)=a\Gamma(a),\qquad B(u,v)=\frac{\Gamma(u)\Gamma(v)}{\Gamma(u+v)}.
+\]
+
+\qsPage{02}{联合分布、变量变换与次序统计量}{第二、三章}
+\qsHead{联合与边缘}\qsRef{joint-distribution-function}{定义3.1.2}{def:joint-distribution-function}\par\nobreak
+随机向量由同一概率空间上的随机变量组成。二维联合分布函数 $F(x,y)=P(X\le x,Y\le y)$，边缘 $F_X(x)=F(x,+\infty)$，$F_Y(y)=F(+\infty,y)$。
+\[
+P(a<X\le b,c<Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).
+\]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+ & 离散型 $p(x,y)=P(X=x,Y=y)$ & 连续型，联合密度为 $f$\\\midrule
+区域 $D$ 的概率 & $\displaystyle\sum_{(x,y)\in D}p(x,y)$ & $\displaystyle\iint_D f(x,y)\,dx\,dy$\\
+$X$ 的边缘 & $p_X(x)=\sum_y p(x,y)$ & $f_X(x)=\displaystyle\int_{\R} f(x,y)\,dy$\\
+给定 $X=x$ & $p_{Y|X}(y|x)=p(x,y)/p_X(x)$ & $f_{Y|X}(y|x)=f(x,y)/f_X(x)$\\\bottomrule
+\end{tabular*}
+分母须为正。反过来，边缘乘条件即为联合。若 $X$ 离散、$Y$ 连续，\qsRef{mixed-conditional-bayes}{命题3.3.10}{prop:mixed-conditional-bayes}
+\[
+f_Y(y)=\sum_xp_X(x)f_{Y|X}(y|x),\qquad P(X=x\mid Y=y)=\frac{p_X(x)f_{Y|X}(y|x)}{f_Y(y)}.
+\]
+\qsHead{独立性与卷积}\qsRef{sum-convolution}{定理3.2.10}{th:sum-convolution}\par\nobreak
+$X,Y$ 独立当且仅当 $F(x,y)=F_X(x)F_Y(y)$ 对所有 $x,y$ 成立。等价地，联合分布列为边缘之积，或联合密度几乎处处为边缘之积。检验分解时须计入取值区域。独立时
+\[
+p_{X+Y}(z)=\sum_x p_X(x)p_Y(z-x),\qquad
+f_{X+Y}(z)=\int_{\R}f_X(x)f_Y(z-x)\,dx.
+\]
+\qsTag{独立和}二项同 $p$ 加次数；泊松加参数；Gamma 同率加形状；$\chi_n^2=\Gamma(n/2,1/2)$ 加自由度。独立 $X_j\sim N(\mu_j,\sigma_j^2)$ 时，$\sum a_jX_j\sim N(\sum a_j\mu_j,\sum a_j^2\sigma_j^2)$。
+
+\qsHead{变量变换}\qsRef{bivariate-density-transformation}{定理3.5.1}{th:bivariate-density-transformation}\par\nobreak
+\qsTag{分布函数法}$F_{g(X)}(y)=P(g(X)\le y)$。离散时 $P(g(X)=y)=\sum_{x:g(x)=y}p_X(x)$。
+若 $U\sim U(0,1)$，则 $\inf\{x:F(x)\ge U\}$ 的分布函数为 $F$。
+
+\qsTag{反函数法}各分支光滑可逆且雅可比不为零时，逐支求和，只取落在原区域内的原像。记一维反函数为 $x_j$，二维逆变换为 $(x_j,y_j)$。
+\[
+f_{g(X)}(u)=\sum_j f_X(x_j(u))|x'_j(u)|,\qquad
+f_{U,V}(u,v)=\sum_j f_{X,Y}(x_j,y_j)
+\left|\frac{\partial(x_j,y_j)}{\partial(u,v)}\right|.
+\]
+
+\qsHead{次序统计量}\qsRef{minimum-maximum-cdf}{命题3.4.3}{prop:minimum-maximum-cdf}\par\nobreak
+将独立同分布样本从小到大排列为 $X_{(1)}\le\cdots\le X_{(n)}$。记共同分布函数为 $F$。考纲只要求最小值与最大值，密度一栏假定共同密度 $f$ 存在。
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule 统计量 & 分布函数 & 密度\\\midrule
+最小值 $X_{(1)}$ & $1-[1-F(x)]^n$ & $n[1-F(x)]^{n-1}f(x)$\\
+最大值 $X_{(n)}$ & $F(x)^n$ & $nF(x)^{n-1}f(x)$\\\bottomrule
+\end{tabular*}
+\end{center}
+\qsTag{一般情形（选查）}第 $k$ 小的数不超过 $x$，即至少有 $k$ 个观测值不超过 $x$。\qsRef{single-order-density}{定理3.4.7}{th:single-order-density}
+\[
+F_{(k)}(x)=\sum_{j=k}^{n}\binom nj F(x)^j[1-F(x)]^{n-j},\quad
+f_{(k)}(x)=\frac{n!F(x)^{k-1}[1-F(x)]^{n-k}f(x)}{(k-1)!(n-k)!}.
+\]
+
+\qsPage{03}{期望、方差与条件期望}{第四章}
+\qsHead{期望与函数期望}\qsRef{expectation-distribution-formula}{定理4.2.2}{book:expectation-distribution-formula}\par\nobreak
+$E|X|<\infty$ 时称 $X$ 可积，数学期望为 $EX=\displaystyle\int_\Omega X\,dP$。在相应期望存在时，直接对原分布求和或积分。取 $g(x)=x$ 即得 $EX$。
+\[
+Eg(X)=\sum_x g(x)p_X(x)\quad\text{或}\quad Eg(X)=\int_{\R}g(x)f_X(x)\,dx.
+\]
+\qsTag{常用性质}$E(aX+bY)=aEX+bEY$，无需独立。$X\le Y$ 时 $EX\le EY$。
+$E I_A=P(A)$，$E\sum_{j=1}^n I_{A_j}=\sum_{j=1}^n P(A_j)$。独立可积时 $E(XY)=EX\,EY$。
+
+\qsTag{尾概率}非负变量用积分，非负整数值变量还可用求和。\qsRef{tail-expectation}{定理4.2.17}{book:tail-expectation}
+\[
+EX=\int_0^\infty P(X>t)\,dt,\qquad
+EN=\sum_{k=0}^\infty P(N>k)=\sum_{k=1}^\infty P(N\ge k).
+\]
+\qsHead{方差、矩与不等式}\qsRef{variance}{定义4.3.1}{book:variance}\par\nobreak
+方差衡量偏离均值的平方的平均值，标准差为 $\sqrt{\Var X}$。下列二阶公式假设二阶矩有限。
+\[
+\Var X=E[(X-EX)^2]=E(X^2)-(EX)^2,\qquad \Var(aX+b)=a^2\Var X.
+\]
+$k$ 阶原点矩为 $E(X^k)$，中心矩为 $E[(X-EX)^k]$。$\Var X=0$ 等价于 $X$ 几乎必然为常量。
+
+\qsTag{Hölder 不等式}$p,q>1$，$1/p+1/q=1$。取 $p=q=2$ 即得柯西不等式。\qsRef{holder-inequality}{定理4.3.24}{book:holder-inequality}
+\[
+E|XY|\le (E|X|^p)^{1/p}(E|Y|^q)^{1/q}.
+\]
+\qsHead{协方差与相关系数}\qsRef{covariance}{定义4.3.11}{book:covariance}\par\nobreak
+\begin{align*}
+\Cov(X,Y)&=E[(X-EX)(Y-EY)]=E(XY)-EX\,EY,\\
+\Cov(aX+b,cY+d)&=ac\Cov(X,Y),\\
+\Var\Big(\sum_j a_j X_j\Big)&=\sum_j a_j^2\Var X_j+2\sum_{j<k}a_ja_k\Cov(X_j,X_k).
+\end{align*}
+$\Cov(X,Y)=0$ 称为不相关。独立推出不相关，反向一般不成立。若两方差均正，$|\rho|\le1$。\qsRef{correlation-coefficient}{定义4.3.19}{book:correlation-coefficient}
+\[
+\rho(X,Y)=\frac{\Cov(X,Y)}{\sqrt{\Var X\Var Y}},\qquad
+|\rho|=1\ \Longleftrightarrow\ Y=aX+b\ \text{几乎必然成立，且 }a\ne0.
+\]
+\qsHead{条件期望、重期望与全方差}\qsRef{conditional-expectation-random-variable}{定义4.4.4}{book:conditional-expectation-random-variable}\par\nobreak
+设 $m(y)=E(X\mid Y=y)$。给定数值时按条件分布计算，给定随机变量时写成 $E(X\mid Y)=m(Y)$。
+\[
+m(y)=\sum_x x p_{X|Y}(x|y)\quad\text{或}\quad m(y)=\int_{\R}x f_{X|Y}(x|y)\,dx.
+\]
+在相应乘积可积时 $E[h(Y)X\mid Y]=h(Y)E(X\mid Y)$。若 $X,Y$ 独立，$E(X\mid Y)=EX$。
+\begin{align*}
+EX&=E[E(X\mid Y)],& P(A)&=E[P(A\mid Y)],\\
+\Var(X\mid Y)&=E(X^2\mid Y)-[E(X\mid Y)]^2,&
+\Var X&=E[\Var(X\mid Y)]+\Var[E(X\mid Y)].
+\end{align*}
+\qsTag{随机项数和}若非负整数 $N$ 与独立同分布的 $X_j$ 序列独立，且二阶矩均有限，令 $S=\sum_{j=1}^N X_j$，空和为零。先给定 $N$，再取期望。\qsRef{law-of-total-expectation}{定理4.4.7}{book:law-of-total-expectation}
+\[
+ES=EN\,EX_1,\qquad \Var S=EN\,\Var X_1+\Var N\,(EX_1)^2.
+\]
+
+\qsPage{04}{特征函数与多元正态分布}{第五章与小测}
+\qsHead{特征函数与唯一性}\qsRef{characteristic-function}{定义5.1.2}{book:characteristic-function}\par\nobreak
+对任意实随机变量 $X$，特征函数 $\varphi_X(t)=E(e^{itX})$ 对所有实数 $t$ 存在。它一致连续，且
+\[
+\varphi_X(0)=1,\qquad |\varphi_X(t)|\le1,\qquad
+\varphi_X(-t)=\overline{\varphi_X(t)},\qquad \varphi_{aX+b}(t)=e^{itb}\varphi_X(at).
+\]
+两个随机变量同分布当且仅当其特征函数处处相同。独立变量之和的特征函数为各自特征函数的乘积。记 $q=1-p$。
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule 分布 & 特征函数 & 分布 & 特征函数\\\midrule
+$B(n,p)$ & $(q+pe^{it})^n$ & $P(\lambda)$ & $\exp\{\lambda(e^{it}-1)\}$\\
+$\Exp(\lambda)$ & $\lambda/(\lambda-it)$ & $N(\mu,\sigma^2)$ & $\exp(i\mu t-\sigma^2t^2/2)$\\
+几何（从 $1$ 起） & $pe^{it}/(1-qe^{it})$ & $U(0,1)$ & $(e^{it}-1)/(it)$，$t\ne0$\\\bottomrule
+\end{tabular*}
+\end{center}
+\qsHead{由导数求矩}\qsRef{characteristic-moments}{命题5.1.5}{book:characteristic-moments}\par\nobreak
+若 $E|X|^k<\infty$，则 $\varphi_X^{(k)}(t)=E[(iX)^k e^{itX}]$。在对应阶矩存在时，
+\[
+E(X^k)=i^{-k}\varphi_X^{(k)}(0),\qquad
+EX=-i\varphi_X'(0),\qquad \Var X=-\varphi_X''(0)+[\varphi_X'(0)]^2.
+\]
+
+\qsHead{联合特征函数与独立性}\qsRef{characteristic-independence}{定理5.1.18}{book:characteristic-function}\par\nobreak
+设 $X=(X_1,\dots,X_n)^{\mathsf T}$，$t\in\R^n$。令其余参数为零即可取出单个分量的特征函数。
+\begin{align*}
+\varphi_X(t)&=E\exp(it^{\mathsf T}X),\qquad
+\varphi_{AX+b}(t)=e^{it^{\mathsf T}b}\varphi_X(A^{\mathsf T}t),\\
+X_1,\ldots,X_n\ \text{相互独立}
+&\ \Longleftrightarrow\ \varphi_X(t)=\prod_{j=1}^n\varphi_{X_j}(t_j)\quad\text{对每个 }t\in\R^n.
+\end{align*}
+
+\qsHead{多元正态分布}\qsRef{multivariate-normal}{定义5.2.1}{book:multivariate-normal}\par\nobreak
+若 $X=AZ+\mu$，其中 $Z$ 的分量相互独立且均为标准正态，则 $X\sim N(\mu,\Sigma)$，
+$EX=\mu$，$\Sigma=(\Cov(X_j,X_k))=AA^{\mathsf T}$。等价条件是所有线性组合都正态（允许退化）。仅各分量正态不够。
+\[
+\varphi_X(t)=\exp\left(it^{\mathsf T}\mu-\frac12t^{\mathsf T}\Sigma t\right),\quad
+BX+b\sim N(B\mu+b,B\Sigma B^{\mathsf T}).
+\]
+\qsTag{矩阵密度}$\Sigma$ 对称半正定。正定时有下式，奇异时没有全维密度。\qsRef{multivariate-normal-density}{定理5.2.7}{book:multivariate-normal}
+\[
+f_X(x)=\frac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}}
+\exp\left[-\frac12(x-\mu)^{\mathsf T}\Sigma^{-1}(x-\mu)\right].
+\]
+\qsTag{二维情形}$N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)$ 中 $\Cov(X_1,X_2)=\rho\sigma_1\sigma_2$。
+联合正态时不相关与独立等价。非退化时给定一个分量，另一个的条件分布仍为正态。
+
+\qsHead{矩母函数与切尔诺夫界}\hfill\qsJump{quiz3:chernoff}{第三次小测第 1 题}\par\nobreak
+矩母函数 $M_X(t)=E(e^{tX})$ 可能无穷。在其有限处，
+\[
+P(X\ge a)\le e^{-ta}M_X(t)\ (t>0),\qquad
+P(X\le a)\le e^{-ta}M_X(t)\ (t<0).
+\]
+若 $Z\sim N(0,1)$，$M_Z(t)=e^{t^2/2}$。取 $t=a>0$ 并用对称性得 $P(|Z|\ge a)\le 2e^{-a^2/2}$。
+
+\qsPage{05}{收敛、大数定律与中心极限定理}{第六、七章}
+\qsHead{三种收敛}\qsRef{conv-as}{定义6.1.1}{book:conv-as}\par\nobreak
+记 $F_n,F$ 和 $\varphi_n,\varphi$ 分别为 $X_n,X$ 的分布函数和特征函数。前两种收敛在同一概率空间上讨论。
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule 收敛方式 & 记号 & 定义\\\midrule
+几乎必然 & $X_n\xrightarrow{\mathrm{a.s.}}X$ & $P(\{\omega:X_n(\omega)\to X(\omega)\})=1$\\
+依概率 & $X_n\xrightarrow{P}X$ & 对每个 $\varepsilon>0$，$P(|X_n-X|>\varepsilon)\to0$\\
+依分布 & $X_n\xrightarrow{d}X$ & 对 $F$ 的每个连续点 $x$，$F_n(x)\to F(x)$\\\bottomrule
+\end{tabular*}
+\end{center}
+几乎必然收敛 $\Rightarrow$ 依概率收敛 $\Rightarrow$ 依分布收敛，反向一般不成立。极限是常数时后两者等价。前两种收敛各自保持加、减、乘、除，作商须保证极限分母几乎必然非零。
+\[
+X_n\xrightarrow{d}X\quad\Longleftrightarrow\quad
+\forall t\in\R,\quad \varphi_n(t)\longrightarrow\varphi_X(t).
+\]
+\qsHead{偏差估计与几乎必然收敛}\qsRef{lln-borel-cantelli}{引理7.2.1}{book:lln-borel-cantelli}\par\nobreak
+对 $\varepsilon,p>0$，相应矩有限时，Markov 不等式和切比雪夫不等式依次给出
+\[
+P(|X|\ge\varepsilon)\le\frac{E|X|^p}{\varepsilon^p},\qquad
+P(|X-EX|\ge\varepsilon)\le\frac{\Var X}{\varepsilon^2}.
+\]
+\qsTag{Borel--Cantelli}若 $\sum_nP(A_n)<\infty$，则 $P(\limsup A_n)=0$，无需独立。若各事件相互独立且概率和发散，则 $P(\limsup A_n)=1$。
+
+\qsTag{证明几乎必然收敛}对每个正整数 $m$，若 $\sum_nP(|X_n-X|>1/m)<\infty$，则每种精度下偏差超限仅发生有限次。对所有 $m$ 取可数交即得 $X_n\xrightarrow{\mathrm{a.s.}}X$。
+
+\qsHead{大数定律}\qsRef{lln-markov}{定理7.1.3}{book:lln-markov}\par\nobreak
+记 $S_n=\sum_{j=1}^n X_j$，$\overline X_n=S_n/n$，$\mu=EX_1$，$\sigma^2=\Var X_1$（相应矩存在时）。
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule 结论 & 条件 & 极限\\\midrule
+Markov & $ES_n^2<\infty$，$\Var(S_n)/n^2\to0$ & $\overline X_n-E\overline X_n\xrightarrow P0$\\
+有限方差推论 \hyperref[loc:lln-iid-variance]{\textcolor{qsGreen}{\small 推论7.1.4}} & 独立同分布，$\sigma^2<\infty$ & $\overline X_n\xrightarrow P\mu$\\
+伯努利 \hyperref[loc:lln-bernoulli]{\textcolor{qsGreen}{\small 推论7.1.5}} & 独立重复试验，成功概率为 $p$ & 成功频率 $\xrightarrow P p$\\
+Khintchine \hyperref[loc:lln-khintchine]{\textcolor{qsGreen}{\small 定理7.1.7}} & 独立同分布，$E|X_1|<\infty$ & $\overline X_n\xrightarrow P\mu$\\
+柯尔莫哥洛夫 \hyperref[loc:lln-kolmogorov]{\textcolor{qsGreen}{\small 定理7.2.2}} & 独立同分布，$E|X_1|<\infty$ & $\overline X_n\xrightarrow{\mathrm{a.s.}}\mu$\\\bottomrule
+\end{tabular*}
+\end{center}
+\qsHead{中心极限定理与正态近似}\qsRef{clt-iid}{定理7.3.1}{book:clt-iid}\par\nobreak
+\qsTag{Lindeberg--Lévy}独立同分布，$0<\sigma^2<\infty$ 时，
+\[
+\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\sqrt n(\overline X_n-\mu)}{\sigma}\xrightarrow{d}N(0,1).
+\]
+\qsTag{de Moivre--Laplace}若 $Y_n\sim B(n,p)$，固定 $0<p<1$，令 $s=\sqrt{np(1-p)}$，则 $(Y_n-np)/s\xrightarrow{d}N(0,1)$。记 $\Phi$ 为标准正态分布函数，对整数 $a\le b$ 作连续性修正。\qsRef{clt-binomial}{推论7.3.6}{book:clt-binomial}
+\[
+P(a\le Y_n\le b)\approx\Phi\left(\frac{b+1/2-np}{s}\right)-\Phi\left(\frac{a-1/2-np}{s}\right).
+\]
+\endgroup
+\clearpage

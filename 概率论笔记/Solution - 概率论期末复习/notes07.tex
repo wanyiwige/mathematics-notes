@@ -14,7 +14,7 @@ P(|X_n-X|>\varepsilon)\leq\varepsilon^{-p}E|X_n-X|^p\to0,
 \]
 故 $X_n\xrightarrow{P}X$。
 
-\paragraph{Markov 大数定律（讲义定理 7.3）}
+\paragraph{Markov 大数定律（讲义定理 7.3）}\label{book:lln-markov}
 设 $X_1,X_2,\ldots$ 为同一概率空间上的随机变量，$ES_n^2<\infty$。若
 \[
 \frac{\operatorname{Var}(S_n)}{n^2}\longrightarrow0,
@@ -29,7 +29,7 @@ P(|\overline X_n-E\overline X_n|>\varepsilon)
 \]
 \end{proof}
 
-\paragraph{独立同分布且方差有限的情形（讲义推论 7.4）}
+\paragraph{独立同分布且方差有限的情形（讲义推论 7.4）}\label{book:lln-iid-variance}
 设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$\operatorname{Var}(X_1)=\sigma^2<\infty$，则 $\overline X_n\xrightarrow{P}\mu$。
 \begin{proof}[简证]
 由期望的线性性，$E\overline X_n=\mu$。由独立性，
@@ -41,7 +41,7 @@ P(|\overline X_n-E\overline X_n|>\varepsilon)
 应用 Markov 大数定律即得结论。
 \end{proof}
 
-\paragraph{伯努利大数定律（讲义推论 7.6）}
+\paragraph{伯努利大数定律（讲义推论 7.6）}\label{book:lln-bernoulli}
 在重复独立试验中，设每次试验事件 $A$ 发生的概率均为 $p$，则前 $n$ 次试验中 $A$ 发生的频率 $f_n(A)\xrightarrow{P}p$。
 \begin{proof}[简证]
 令 $X_j$ 为第 $j$ 次试验中 $A$ 发生的指标变量，则各 $X_j$ 独立同分布于 $B(1,p)$，期望为 $p$，方差为 $p(1-p)$。由推论 7.4，
@@ -50,7 +50,7 @@ f_n(A)=\frac{X_1+\cdots+X_n}{n}\xrightarrow{P}p.
 \]
 \end{proof}
 
-\paragraph{Khintchine 大数定律（讲义定理 7.9）}
+\paragraph{Khintchine 大数定律（讲义定理 7.9）}\label{book:lln-khintchine}
 若 $X_1,X_2,\ldots$ 独立同分布，$E|X_1|<\infty$，记 $\mu=EX_1$，则
 \[
 \overline X_n\xrightarrow{P}\mu.
@@ -68,7 +68,7 @@ f_n(A)=\frac{X_1+\cdots+X_n}{n}\xrightarrow{P}p.
 由于 $e^{i\mu t}$ 是常数 $\mu$ 的特征函数，故 $\overline X_n\xrightarrow{d}\mu$。极限为常数，因而也有 $\overline X_n\xrightarrow{P}\mu$。
 \end{proof}
 
-\subsection{Borel--Cantelli 引理与强大数定律}
+\subsection{Borel--Cantelli 引理与强大数定律}\label{book:lln-borel-cantelli}
 \paragraph{Borel--Cantelli 引理}
 事件 $\limsup_n A_n=\bigcap\limits_{k=1}^\infty\bigcup\limits_{n=k}^\infty A_n$ 表示有无穷多个 $A_n$ 发生。
 \begin{enumerate}
@@ -76,7 +76,7 @@ f_n(A)=\frac{X_1+\cdots+X_n}{n}\xrightarrow{P}p.
 \item 若 $A_n$ 相互独立且 $\sum_n P(A_n)=\infty$，则 $P(\limsup_n A_n)=1$。
 \end{enumerate}
 
-\paragraph{柯尔莫哥洛夫强大数定律}
+\paragraph{柯尔莫哥洛夫强大数定律}\label{book:lln-kolmogorov}
 若 $X_j$ 独立同分布，$E|X_1|<\infty$，$\mu=EX_1$，则 $\overline X_n\xrightarrow{\mathrm{a.s.}}\mu$。
 
 \paragraph{如何用引理得到几乎必然收敛}
@@ -101,7 +101,7 @@ ET_n^4
 第一条引理保证几乎必然只改变有限项，故截断对平均值的影响趋于零。对截断和的几何子列，笔记再用切比雪夫不等式得到偏差概率可求和，仍按上面的 $1/m$ 和可数交步骤推出子列几乎必然收敛。
 
 \subsection{中心极限定理与正态近似}
-\paragraph{Lindeberg--Lévy 中心极限定理}
+\paragraph{Lindeberg--Lévy 中心极限定理}\label{book:clt-iid}
 设 $X_1,X_2,\ldots$ 独立同分布，$EX_1=\mu$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$，则
 \[
 \frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
@@ -134,7 +134,7 @@ P\left(\frac{S_n-n\mu}{\sigma\sqrt n}\leq x\right)\longrightarrow\Phi(x),
 \]
 \end{proof}
 
-\paragraph{de Moivre--Laplace 中心极限定理}
+\paragraph{de Moivre--Laplace 中心极限定理}\label{book:clt-binomial}
 固定 $0<p<1$，若 $S_n\sim B(n,p)$，则
 \[
 \frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).
