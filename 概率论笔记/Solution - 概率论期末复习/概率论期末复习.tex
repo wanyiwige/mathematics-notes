@@ -36,7 +36,7 @@
 \maketitle
 \noindent 根据《2026--2027 年概率论期末考试范围说明》，闭卷考试不使用计算器。题型为判断、解答和证明。12 道判断题只写对错，错不超过 2 道仍得满分，超过时按超出题数扣分。
 
-\noindent 前三章、第一至十二周作业及答案速查沿用期中册顺序。第四章起接续课堂例题及作业。第十六周作业涉及条件期望和特征函数，放在第五章之后。卷末依次收录第二次小测、第三次小测、12 月 28 日习题课和前三章考纲速查。
+\noindent 前三章、第一至十二周作业及答案速查沿用期中册顺序。第四章起接续课堂例题及作业。第十六周作业涉及条件期望和特征函数，放在第五章之后。小测、习题课和考纲速查之后，卷末收录 2024--2025 学年期末考试\hyperref[past:qa]{ A 卷}和\hyperref[past:qb]{ B 卷}。两卷题目在前，参考答案集中放在两卷之后。
 
 \noindent\textbf{选读范围}\quad 为方便查原题，保留期中册原有的第 1.5 节、一般次序统计量和作业中的超纲内容。复习次序统计量时只需掌握最大值和最小值。第四章测度积分的三个引例不列入本册。第一周的开放阅读及第四周缺少题面的讲义题沿用原说明。
 \noindent\textbf{速查表引用}\quad 点击绿色编号查看原笔记条目、页码和源码位置，点击蓝色页码跳至本册对应讲解或例题。
@@ -74,4 +74,18 @@
 \clearpage\input{practice1228}
 \clearpage\input{key15}
 \input{locations}
+\clearpage
+\part{2024--2025 学年第一学期期末考试}
+\begingroup
+\newenvironment{pastParts}{\begin{enumerate}[label=(\alph*),leftmargin=2.4em]}{\end{enumerate}}
+\newcommand{\pastQ}[3]{\par\medskip\phantomsection\label{past:q:#1:#2}%
+  \noindent\textbf{第 #2 题（#3 分）}\hfill
+  \hyperref[past:s:#1:#2]{\small\textcolor{blue!45!black}{查看答案\quad 第\pageref*{past:s:#1:#2}页}}\par\nobreak}
+\newcommand{\pastS}[3]{\par\medskip\phantomsection\label{past:s:#1:#2}%
+  \noindent\textbf{第 #2 题\quad #3}\hfill
+  \hyperref[past:q:#1:#2]{\small\textcolor{blue!45!black}{返回 #1 卷\quad 第\pageref*{past:q:#1:#2}页}}\par\nobreak}
+\input{final2024-questions}
+\clearpage\input{final2024-A}
+\clearpage\input{final2024-B}
+\endgroup
 \end{document}

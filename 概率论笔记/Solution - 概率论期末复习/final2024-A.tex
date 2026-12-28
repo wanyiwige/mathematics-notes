@@ -1,0 +1,161 @@
+% !TEX root = 概率论期末复习.tex
+\section{A 卷参考答案}\label{past:sa}
+\pastS{A}{1}{骰子点数与事件独立性}
+\begin{proof}[解]
+\begin{pastParts}
+\item 给定第 $i$ 次的点数后，第 $j$ 次有且仅有一个点数与它相同。由独立性及等可能性，
+\[
+P(A_{ij})=\frac16,\qquad 1\le i<j\le4.
+\]
+\item 三个事件中任取两个同时发生，都等价于前三次点数全相同。第一次任意，第二、三次分别以概率 $1/6$ 与第一次相同，第四次不受限制。因此
+\[
+P(A_{12}A_{23})=P(A_{12}A_{13})=P(A_{23}A_{13})
+=P(A_{12}A_{23}A_{13})=\frac1{36}.
+\]
+每个两两交的概率都等于 $(1/6)^2$，所以三者两两独立。但三者同时发生的概率为 $1/36\ne(1/6)^3$，故不相互独立。
+\end{pastParts}
+\end{proof}
+
+\pastS{A}{2}{单选题得分与条件概率}
+\begin{proof}[解]
+按各题等分、会做的题答对、不同题独立猜答计算。于是 $X\sim B(3,1/4)$，$Y\sim B(2,1/4)$，且 $X,Y$ 独立。记 $D$ 为甲得分严格高于乙的事件。
+\begin{pastParts}
+\item 甲、乙分别答对 $2+X$ 和 $3+Y$ 道。由于 $X,Y$ 为整数，
+\[
+D=\{X\ge Y+2\}=\{X=2,Y=0\}\cup\{X=3,Y\le1\}.
+\]
+第二个等号用到 $X\le3$，且右端两事件互斥。由独立性，
+\begin{align*}
+P(D)&=P(X=2)P(Y=0)+P(X=3)P(Y\le1)\\
+&=\binom32\left(\frac14\right)^2\frac34\left(\frac34\right)^2
++\left(\frac14\right)^3\left[1-\left(\frac14\right)^2\right]\\
+&=\frac{81+15}{1024}=\frac3{32}.
+\end{align*}
+\item 甲满分即 $X=3$，此时乙若也满分则只是平局。因此
+\[
+P(X=3\mid D)=\frac{P(X=3,Y\le1)}{P(D)}
+=\frac{15/1024}{96/1024}=\frac5{32}.
+\]
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{A}{3}{三角形区域上的条件密度与二项混合}
+\begin{proof}[解]
+\begin{pastParts}
+\item 固定 $0<y<1$ 后，联合密度非零的区间为 $y<x<1$。因此
+\[
+f_Y(y)=\int_y^1 3x\,dx=\frac32(1-y^2),\qquad
+f_{X\mid Y}(x\mid y)=
+\begin{cases}
+\dfrac{2x}{1-y^2},&y<x<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+给定 $Y=1/2$ 后，$X$ 只能落在 $(1/2,1)$ 内，与题给区间取交得
+\[
+P\left(\frac14<X<\frac34\ \middle|\ Y=\frac12\right)
+=\int_{1/2}^{3/4}\frac{2x}{1-1/4}\,dx
+=\frac{(3/4)^2-(1/2)^2}{3/4}=\frac5{12}.
+\]
+\item 固定 $0<x<1$，对 $0<y<x$ 积分得 $f_X(x)=3x^2$。将给定 $X=x$ 时的二项概率按 $X$ 的密度加权，
+\begin{align*}
+P(Z=k)&=\int_0^1\binom nk x^k(1-x)^{n-k}\,3x^2\,dx\\
+&=3\binom nk B(k+3,n-k+1)\\
+&=3\frac{n!}{k!(n-k)!}\frac{(k+2)!(n-k)!}{(n+3)!}\\
+&=\frac{3(k+1)(k+2)}{(n+1)(n+2)(n+3)},\qquad k=0,1,\ldots,n.
+\end{align*}
+\end{pastParts}
+\end{proof}
+
+\pastS{A}{4}{成功概率不相同的独立试验}
+\begin{proof}
+令 $I_i$ 为第 $i$ 次试验成功的示性变量，则 $S_n=\sum_{i=1}^n I_i$。由 $EI_i=p_i$ 和各次试验独立，
+\[
+ES_n=\sum_{i=1}^n p_i,\qquad
+\Var S_n=\sum_{i=1}^n p_i(1-p_i)\le\frac n4.
+\]
+最后一步利用 $p_i(1-p_i)=1/4-(p_i-1/2)^2$。任取 $\varepsilon>0$，由切比雪夫不等式，
+\[
+P\left(\left|\frac{S_n}n-\frac1n\sum_{i=1}^n p_i\right|>\varepsilon\right)
+\le\frac{\Var S_n}{n^2\varepsilon^2}
+\le\frac1{4n\varepsilon^2}\longrightarrow0.
+\]
+这正是所求的依概率收敛。
+\end{proof}
+
+\clearpage
+\pastS{A}{5}{用中心极限定理计算积分极限}
+\begin{proof}
+取独立同分布的 $X_j\sim\Exp(1)$，令 $S_{2n}=\sum_{j=1}^{2n}X_j$。
+由于 $\Exp(1)=\Gamma(1,1)$，由\hyperref[th:gamma-additivity]{同率 Gamma 分布的可加性}，
+$S_{2n}\sim\Gamma(2n,1)$。又 $\Gamma(2n)=(2n-1)!$，所以
+\begin{align*}
+\frac1{(2n-1)!}\int_0^{2n}x^{2n-1}e^{-x}\,dx
+&=P(S_{2n}\le2n)\\
+&=P\left(\frac{S_{2n}-2n}{\sqrt{2n}}\le0\right).
+\end{align*}
+每个 $X_j$ 的期望和方差均为 $1$。由\hyperref[book:clt-iid]{独立同分布中心极限定理}，
+$(S_{2n}-2n)/\sqrt{2n}\xrightarrow d N(0,1)$。标准正态分布函数 $\Phi$ 在 $0$ 处连续，故所求极限为 $\Phi(0)=1/2$。
+\end{proof}
+
+\pastS{A}{6}{独立正态增量与协方差矩阵}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由 $Z_0=0$ 和增量分布，当 $n>0$ 时 $Z_n\sim N(0,n)$。当 $n=0$ 时 $Z_n$ 为常数，所以对所有 $n\ge0$ 都有 $\Var Z_n=n$。由性质 (3)，$Z_m-Z_n$ 与 $Z_n$ 独立，故
+\[
+\Cov(Z_m,Z_n)=\Cov(Z_m-Z_n,Z_n)+\Var Z_n=0+n=n.
+\]
+\item 令 $D_1=Z_2$，$D_2=Z_4-Z_2$，$D_3=Z_6-Z_4$。由性质 (2)、(3)，三者独立且均服从 $N(0,2)$。于是
+\[
+\begin{pmatrix}X\\Y\end{pmatrix}
+=\underbrace{\begin{pmatrix}2&1&0\\2&1&1\end{pmatrix}}_{A}
+\begin{pmatrix}D_1\\D_2\\D_3\end{pmatrix}.
+\]
+这是独立正态向量的线性变换，因此 $(X,Y)$ 服从二维正态分布。由增量向量均值为零、协方差矩阵为 $2I_3$，
+\[
+\mu=\begin{pmatrix}0\\0\end{pmatrix},\qquad
+\Sigma=A(2I_3)A^{\mathsf T}
+=2\begin{pmatrix}5&5\\5&6\end{pmatrix}
+=\begin{pmatrix}10&10\\10&12\end{pmatrix}.
+\]
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{A}{7}{标准柯西分布的密度、特征函数与样本均值}
+\begin{proof}[解]
+\begin{pastParts}
+\item 令 $R=U/V$。因 $P(V=0)=0$，只需在 $v\ne0$ 时作逆变换 $(r,v)\mapsto(rv,v)$，其雅可比行列式的绝对值为 $|v|$。由独立性，
+\begin{align*}
+f_R(r)&=\int_{\R}\frac{|v|}{2\pi}\exp\left(-\frac{(1+r^2)v^2}{2}\right)\,dv\\
+&=\frac1\pi\int_0^\infty v e^{-(1+r^2)v^2/2}\,dv
+=\frac1{\pi(1+r^2)},\qquad r\in\R.
+\end{align*}
+这就是标准柯西分布的密度。
+\item 记题中第一个积分为 $I(t)$。令 $u=1/y$，利用 $(1/u-u)^2=(u-1/u)^2$，得
+\[
+I(t)=\int_0^\infty e^{-t(u-1/u)^2/2}\frac{du}{u^2}
+=\int_0^\infty e^{-t(u-1/u)^2/2}\,d(-1/u).
+\]
+把这两个形式相加。$z=y-1/y$ 在 $(0,\infty)$ 上严格递增，值域为 $\R$，且 $dz=(1+y^{-2})\,dy$，故
+\[
+2I(t)=\int_0^\infty e^{-t(y-1/y)^2/2}(1+y^{-2})\,dy
+=\int_{\R}e^{-tz^2/2}\,dz=\sqrt{\frac{2\pi}{t}}.
+\]
+因此两积分均等于 $\sqrt{\pi/(2t)}$。
+\item 给定 $V=v\ne0$ 后，$U$ 仍服从标准正态分布。在 $t/v$ 处取其特征函数，得
+\[
+E(e^{itU/V}\mid V)=\exp\left(-\frac{t^2}{2V^2}\right)\quad\text{几乎必然成立}.
+\]
+\item 由 (a)、(c) 和重期望公式，当 $t\ne0$ 时，令 $a=|t|$，作换元 $v=\sqrt a\,y$。利用 $y^2+y^{-2}=(y-1/y)^2+2$ 和 (b)，
+\begin{align*}
+\varphi(t)&=E\left[e^{-t^2/(2V^2)}\right]
+=\sqrt{\frac2\pi}\int_0^\infty e^{-(v^2+t^2/v^2)/2}\,dv\\
+&=\sqrt{\frac{2a}{\pi}}e^{-a}\int_0^\infty e^{-a(y-1/y)^2/2}\,dy
+=\sqrt{\frac{2a}{\pi}}e^{-a}\sqrt{\frac{\pi}{2a}}=e^{-|t|}.
+\end{align*}
+$t=0$ 时 $\varphi(0)=1$，公式仍成立。
+\item 由独立性，$\varphi_{Z_n}(t)=[\varphi(t/n)]^n=(e^{-|t|/n})^n=e^{-|t|}$。由唯一性定理，每个 $Z_n$ 都服从标准柯西分布，故也依分布收敛到这一分布。
+\end{pastParts}
+\end{proof}
