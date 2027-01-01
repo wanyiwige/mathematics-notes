@@ -1,0 +1,179 @@
+% !TEX root = 概率论期末复习.tex
+\pastS{2025A}{1}{至少两个事件发生的概率}
+\begin{proof}
+记 $D=AB$，$E=AC$，$H=BC$。任取两个事件相交都要求 $A,B,C$ 同时发生，故
+$DE=DH=EH=DEH=ABC$。由容斥公式，
+\begin{align*}
+P(D\cup E\cup H)
+&=P(D)+P(E)+P(H)-P(DE)-P(DH)-P(EH)+P(DEH)\\
+&=P(AB)+P(AC)+P(BC)-2P(ABC).
+\end{align*}
+\end{proof}
+
+\pastS{2025A}{2}{指数变量的和与比例、混合泊松分布}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由独立性，$f_{X,Y}(x,y)=2e^{-x-2y}$，$x,y>0$，其他处为零。逆变换为 $x=uv$，$y=u(1-v)$，相应的取值区域为 $u>0$，$0<v<1$。雅可比行列式为
+\[
+\frac{\partial(x,y)}{\partial(u,v)}
+=\begin{vmatrix}v&u\\1-v&-u\end{vmatrix}=-u.
+\]
+由\hyperref[th:bivariate-density-transformation]{二维密度变换公式}，乘以行列式的绝对值得
+\[
+f_{U,V}(u,v)=\begin{cases}
+2u e^{-(2-v)u},& u>0,\ 0<v<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+当 $0<v<1$ 时，$2-v>0$，对 $u$ 积分得
+\[
+f_V(v)=\int_0^\infty 2u e^{-(2-v)u}\,du=\frac{2\Gamma(2)}{(2-v)^2}=\frac2{(2-v)^2}.
+\]
+其余位置 $f_V(v)=0$。
+\item 由 $UV=X$，有 $E(UV)=1$，$EU=EX+EY=3/2$。令 $s=2-v$，得
+\[
+EV=\int_0^1\frac{2v}{(2-v)^2}\,dv
+=\int_1^2\left(\frac4{s^2}-\frac2s\right)ds=2(1-\ln2).
+\]
+所以 $\Cov(U,V)=E(UV)-EU\,EV=1-3(1-\ln2)=3\ln2-2$。
+\item 对非负整数 $k$，将条件概率按 $X$ 的密度加权，作换元 $s=2x$，得
+\begin{align*}
+P(W=k)&=\int_0^\infty \frac{x^k}{k!}e^{-x}e^{-x}\,dx\\
+&=\frac1{2^{k+1}k!}\int_0^\infty s^ke^{-s}\,ds
+=\frac{\Gamma(k+1)}{2^{k+1}k!}=\frac1{2^{k+1}}.
+\end{align*}
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025A}{3}{正态变量的和、差与比值}
+\begin{proof}
+\begin{pastParts}
+\item 设 $D=X_1-X_2$，$S=X_1+X_2$。对任意不全为零的 $a,b$，
+\[
+aD+bS=(a+b)X_1+(b-a)X_2
+\]
+服从一维正态分布，故 $(D,S)$ 联合正态。又由协方差的对称性，
+\[
+\Cov(D,S)=\Var X_1-\Var X_2=1-1=0.
+\]
+联合正态时不相关推出独立，故 $D,S$ 相互独立。
+\item 由独立正态变量的线性组合公式，$D,S$ 均服从 $N(0,2)$。标准化得
+\[
+Z_1=\frac{D}{\sqrt2},\qquad Z_2=\frac{S}{\sqrt2}.
+\]
+由 (a)，两者独立且均为标准正态变量。因 $P(S=0)=0$，几乎必然有
+\[
+T=\frac{D}{|S|}=\frac{Z_1}{|Z_2|}.
+\]
+由题给定义，$T$ 服从自由度为 $1$ 的 $t$ 分布。
+\end{pastParts}
+\end{proof}
+
+\pastS{2025A}{4}{均匀变量的对数与中心极限定理}
+\begin{proof}[解]
+\begin{pastParts}
+\item 设 $L=-\ln U$。由于 $0<U<1$，所以 $L>0$。在 $x>0$ 上，逆变换 $u=e^{-x}$ 单调递减，故
+\[
+f_L(x)=f_U(e^{-x})\left|\frac{d}{dx}e^{-x}\right|
+=\begin{cases}e^{-x},&x>0,\\0,&x\le0.\end{cases}
+\]
+因此 $L\sim\Exp(1)$，率参数为 $1$。
+\item 由 (a)，$E(\ln U_i)=-1$，$\Var(\ln U_i)=1$。由于各 $U_i$ 独立同分布，对其分别取对数后仍独立同分布。故由\hyperref[book:clt-iid]{Lindeberg--Lévy 中心极限定理}，
+\[
+Y_n=\frac{\sum_{i=1}^n\ln U_i-n(-1)}{\sqrt{n\cdot1}}
+\xrightarrow{d}N(0,1).
+\]
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025A}{5}{给定最大值时的条件期望与方差}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由共同密度，
+\[
+EX_1=\int_0^1 2x^2\,dx=\frac23,\qquad
+EX_1^2=\int_0^1 2x^3\,dx=\frac12.
+\]
+故 $\Var X_1=1/2-(2/3)^2=1/18$。由独立同分布性，
+\[
+\Var(\overline X)=\frac14(\Var X_1+\Var X_2)=\frac1{36}.
+\]
+\item 在 $0<x_1<x_2<1$ 时，两个次序统计量的取值对应原样本的两种排列，所以
+\[
+f_{X_{(1)},X_{(2)}}(x_1,x_2)=2!\cdot2x_1\cdot2x_2=8x_1x_2.
+\]
+其他处联合密度为零。当 $0<x_2<1$ 时，
+\[
+f_{X_{(2)}}(x_2)=\int_0^{x_2}8x_1x_2\,dx_1=4x_2^3.
+\]
+将联合密度除以最大值的边缘密度，得
+\[
+f_{X_{(1)}\mid X_{(2)}}(x_1\mid x_2)
+=\begin{cases}
+2x_1/x_2^2,&0<x_1<x_2,\\
+0,&\text{其他}.
+\end{cases}
+\]
+\item 对 $0<x_2<1$，由 (b) 的条件密度，
+\[
+E(X_{(1)}\mid X_{(2)}=x_2)
+=\int_0^{x_2}x_1\frac{2x_1}{x_2^2}\,dx_1
+=\frac23x_2.
+\]
+两数排序不改变总和，故
+\begin{align*}
+W&=\frac12\big[E(X_{(1)}\mid X_{(2)})+X_{(2)}\big]
+=\frac56X_{(2)},\\
+EW&=E[E(\overline X\mid X_{(2)})]=E\overline X=\frac23,\\
+EW^2&=\frac{25}{36}E(X_{(2)}^2)
+=\frac{25}{36}\int_0^1x_2^2\cdot4x_2^3\,dx_2=\frac{25}{54}.
+\end{align*}
+所以
+\[
+\Var W=EW^2-(EW)^2=\frac{25}{54}-\frac49=\frac1{54}.
+\]
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025A}{6}{非中心卡方分布的矩母函数}
+\begin{proof}[解]
+\begin{pastParts}
+\item 令 $a=1-2t$。由 $t<1/2$，有 $a>0$。将指数配方得
+\begin{align*}
+t(x+\mu_1)^2-\frac{x^2}{2}
+&=-\frac a2x^2+2t\mu_1x+t\mu_1^2\\
+&=-\frac a2\left(x-\frac{2t\mu_1}{a}\right)^2+\frac{t\mu_1^2}{a}.
+\end{align*}
+由标准正态密度，作换元 $z=\sqrt a(x-2t\mu_1/a)$，得
+\begin{align*}
+E[e^{t(X_1+\mu_1)^2}]
+&=\frac1{\sqrt{2\pi}}\int_{\R}e^{t(x+\mu_1)^2-x^2/2}\,dx\\
+&=\frac{e^{t\mu_1^2/a}}{\sqrt a}\cdot
+\frac1{\sqrt{2\pi}}\int_{\R}e^{-z^2/2}\,dz\\
+&=\frac1{\sqrt{1-2t}}\exp\left(\frac{t\mu_1^2}{1-2t}\right).
+\end{align*}
+\item 由于各 $X_i$ 相互独立，分别对它们取函数后仍相互独立。因此
+\begin{align*}
+M_{\chi^2}(t)
+&=E\left[\prod_{i=1}^ne^{t(X_i+\mu_i)^2}\right]
+=\prod_{i=1}^n E[e^{t(X_i+\mu_i)^2}]\\
+&=(1-2t)^{-n/2}\exp\left(\frac{t}{1-2t}\sum_{i=1}^n\mu_i^2\right)\\
+&=(1-2t)^{-n/2}\exp\left(\frac{\lambda t}{1-2t}\right),\qquad t<\frac12.
+\end{align*}
+\end{pastParts}
+\end{proof}
+
+\pastS{2025A}{7}{依概率收敛的夹逼}
+\begin{proof}
+固定 $\varepsilon>0$。若 $Y_n>Y+\varepsilon$，则 $Z_n>Y+\varepsilon$；若 $Y_n<Y-\varepsilon$，则 $X_n<Y-\varepsilon$。所以
+\begin{align*}
+P(|Y_n-Y|>\varepsilon)
+&=P(Y_n>Y+\varepsilon)+P(Y_n<Y-\varepsilon)\\
+&\le P(Z_n>Y+\varepsilon)+P(X_n<Y-\varepsilon)\\
+&\le P(|Z_n-Y|>\varepsilon)+P(|X_n-Y|>\varepsilon).
+\end{align*}
+右端两项由题设均趋于零，故 $Y_n\xrightarrow P Y$。
+\end{proof}

@@ -1,0 +1,169 @@
+% !TEX root = 概率论期末复习.tex
+\pastS{2023B}{1}{用泊松分布比较乘积与部分和}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由于各 $X_k$ 相互独立，且 $X_k\le2$ 时只有 $0,1,2$ 三种可能，
+\begin{align*}
+P(X_1\le2,\ldots,X_n\le2)
+&=\prod_{k=1}^n P(X_k\le2)\\
+&=\prod_{k=1}^n\left[e^{-a_k}\left(1+a_k+\frac{a_k^2}{2}\right)\right]\\
+&=e^{-s_n}\prod_{k=1}^n\left(1+a_k+\frac{a_k^2}{2}\right).
+\end{align*}
+\item 由独立泊松变量的可加性，$X_1+\cdots+X_n$ 服从参数为 $s_n$ 的泊松分布。因此
+\[
+P(X_1+\cdots+X_n\le2n)
+=\sum_{k=0}^{2n}P(X_1+\cdots+X_n=k)
+=e^{-s_n}\sum_{k=0}^{2n}\frac{s_n^k}{k!}.
+\]
+\item 每个分量都不超过 $2$ 时，总和不超过 $2n$，所以 (a) 中的事件包含于 (b) 中的事件。比较概率并约去正因子 $e^{-s_n}$，得
+\[
+\prod_{k=1}^n\left(1+a_k+\frac{a_k^2}{2}\right)
+\le\sum_{k=0}^{2n}\frac{s_n^k}{k!}.
+\]
+当 $n=1$ 时等号成立。当 $n\ge2$ 时，$X_1=3$ 且其余变量全为零的事件概率为 $e^{-s_n}a_1^3/3!>0$，它满足 (b) 但不满足 (a)，故此时为严格不等式。
+\end{pastParts}
+\end{proof}
+
+\pastS{2023B}{2}{泊松分布的移位公式与三次矩}
+\begin{proof}[解]
+按泊松分布列求和。由于各项非负，可去掉 $k=0$ 的零项，再令 $\ell=k-1$，得
+\begin{align*}
+E[Xf(X)]&=\sum_{k=1}^\infty kf(k)\frac{\lambda^k}{k!}e^{-\lambda}\\
+&=\lambda\sum_{\ell=0}^\infty f(\ell+1)\frac{\lambda^\ell}{\ell!}e^{-\lambda}
+=\lambda E[f(X+1)].
+\end{align*}
+学生版第 2 页该推导末行漏写了因子 $\lambda$。取 $f(x)=(x-1)^2$，得 $E[X(X-1)^2]=\lambda E(X^2)$。又 $EX=\Var X=\lambda$，所以 $E(X^2)=\lambda+\lambda^2$。于是
+\begin{align*}
+E[(X-1)^3]&=E[X(X-1)^2]-E[(X-1)^2]\\
+&=(\lambda-1)E(X^2)+2EX-1\\
+&=(\lambda-1)(\lambda+\lambda^2)+2\lambda-1=\lambda^3+\lambda-1.
+\end{align*}
+\end{proof}
+
+\clearpage
+\pastS{2023B}{3}{指数变量的最大值与加权和}
+\begin{proof}[解]
+\begin{pastParts}
+\item 因为 $c>0$，由 $x_2=y/c$ 得
+\[
+f_Y(y)=\frac1c f_{X_2}(y/c)=
+\begin{cases}
+\dfrac{\lambda}{c}e^{-\lambda y/c},&y>0,\\
+0,&y\le0.
+\end{cases}
+\]
+所以 $Y\sim\Exp(\lambda/c)$。
+\item 对 $u>0$，由独立性，
+\[
+F_U(u)=P(X_1\le u,X_2\le u)=(1-e^{-\lambda u})^2,\qquad
+f_U(u)=2\lambda e^{-\lambda u}(1-e^{-\lambda u}).
+\]
+$X_1$ 与 $Y=cX_2$ 独立，故 $V=X_1+Y$ 的密度由这两个变量的密度卷积得到。学生版第 3 页卷积式中的 $f_{X_2}$ 应写作 $f_{X_1}$，二者同分布，密度值相同。对 $v>0$，
+\begin{align*}
+f_V(v)&=\int_0^v \lambda e^{-\lambda x}\frac{\lambda}{c}e^{-\lambda(v-x)/c}\,dx\\
+&=\frac{\lambda^2}c e^{-\lambda v/c}
+\int_0^v e^{\lambda(1/c-1)x}\,dx\\
+&=\begin{cases}
+\dfrac{\lambda}{1-c}(e^{-\lambda v}-e^{-\lambda v/c}),&c\ne1,\\
+\lambda^2v e^{-\lambda v},&c=1.
+\end{cases}
+\end{align*}
+两密度在非正半轴都为零。取 $c=1/2$ 时，$f_V(v)=2\lambda(e^{-\lambda v}-e^{-2\lambda v})=f_U(v)$，故该值可行。
+
+为说明唯一性，若二者同分布，则期望相等。由上面的分布函数和期望的线性性，
+\[
+EU=\int_0^\infty (2e^{-\lambda u}-e^{-2\lambda u})\,du=\frac3{2\lambda},
+\qquad EV=\frac{1+c}{\lambda}.
+\]
+令二者相等，得唯一解 $c=1/2$。
+\end{pastParts}
+\end{proof}
+
+\pastS{2023B}{4}{独立指数变量中第一个最小的概率}
+\begin{proof}[解]
+所求事件等价于 $X_i\ge X_1$ 对所有 $i=2,\ldots,n$ 成立。由独立性，联合密度为各密度之积。固定 $X_1=x$ 后，其余变量的积分下限均为 $x$，故
+\begin{align*}
+P(X_1=\min_i X_i)
+&=\int_0^\infty\lambda_1 e^{-\lambda_1 x}
+\prod_{i=2}^n\left(\int_x^\infty\lambda_i e^{-\lambda_i u}\,du\right)\,dx\\
+&=\int_0^\infty\lambda_1 e^{-(\lambda_1+\cdots+\lambda_n)x}\,dx
+=\frac{\lambda_1}{\lambda_1+\cdots+\lambda_n}.
+\end{align*}
+\end{proof}
+
+\clearpage
+\pastS{2023B}{5}{放回摸球的平均总分}
+\begin{proof}[解]
+设 $X$ 为总分，$Y$ 为第一次取到的球号，$T$ 为取到 $1$ 号球所需的摸球次数。每次摸到 $1$ 号球的概率为 $1/n$，故 $T$ 服从参数为 $1/n$ 的几何分布，$ET=n$。由于 $0\le X\le nT$，$EX$ 有限。
+
+若 $Y=1$，则本次得 $1$ 分并结束。若 $Y=i\ge2$，则先得 $i$ 分，放回后袋内情形与开始时相同，后续所得分数与原总分同分布。因此
+\[
+E(X\mid Y=i)=\begin{cases}
+1,&i=1,\\
+i+EX,&2\le i\le n.
+\end{cases}
+\]
+按第一次摸球的结果取重期望，
+\begin{align*}
+EX&=\sum_{i=1}^n E(X\mid Y=i)P(Y=i)\\
+&=\frac1n\left[1+\sum_{i=2}^n(i+EX)\right]\\
+&=\frac{n+1}2+\frac{n-1}n EX.
+\end{align*}
+移项得 $\displaystyle EX=\frac{n(n+1)}2$。
+\end{proof}
+
+\pastS{2023B}{6}{独立同分布变量之差能否服从均匀分布}
+\begin{proof}[解]
+这样的随机向量不存在。若存在，记 $X,Y$ 的共同特征函数为 $\varphi$。由于 $X,Y$ 独立且 $\varphi(-t)=\overline{\varphi(t)}$，
+\[
+\varphi_{X-Y}(t)=E(e^{itX})E(e^{-itY})
+=\varphi(t)\overline{\varphi(t)}=|\varphi(t)|^2\ge0.
+\]
+若 $X-Y\sim U(-1,1)$，则对 $t\ne0$ 有
+\[
+\varphi_{X-Y}(t)=\frac12\int_{-1}^1 e^{itx}\,dx
+=\frac{e^{it}-e^{-it}}{2it}=\frac{\sin t}{t}.
+\]
+取 $t=3\pi/2$，上式为 $-2/(3\pi)<0$，与特征函数处处非负矛盾。
+\end{proof}
+
+\clearpage
+\pastS{2023B}{7}{由下界与期望极限证明依概率收敛}
+\begin{proof}
+因 $X_n\ge1$，有 $|X_n-1|=X_n-1$。任取 $\varepsilon>0$，由 Markov 不等式，
+\[
+P(|X_n-1|>\varepsilon)
+\le\frac{E|X_n-1|}{\varepsilon}
+=\frac{EX_n-1}{\varepsilon}\longrightarrow0.
+\]
+由依概率收敛的定义得 $X_n\xrightarrow{P}1$。
+\end{proof}
+
+\pastS{2023B}{8}{用随机点估计圆周率}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由 $X_1,X_2$ 独立且都在 $(0,1)$ 上均匀分布，$(X_1,X_2)$ 在单位正方形中均匀分布。事件 $X_1^2+X_2^2<1$ 对应第一象限内的四分之一单位圆盘，因此
+\[
+EY_1=P(Y_1=1)=P(X_1^2+X_2^2<1)=\frac\pi4.
+\]
+\item 各 $Y_i$ 由互不重叠的独立变量对 $(X_{2i-1},X_{2i})$ 按同一规则构成，故独立同分布。它们只取 $0,1$，从而可积。由强大数定律，
+\[
+\frac{N_n}{n}=\frac1n\sum_{i=1}^n Y_i\xrightarrow{\mathrm{a.s.}}\frac\pi4,
+\qquad
+\frac{4N_n}{n}\xrightarrow{\mathrm{a.s.}}\pi.
+\]
+所以 $n$ 很大时，可用 $4N_n/n$ 近似计算圆周率。
+\item $N_{100}\sim B(100,\pi/4)$，故
+\[
+EN_{100}=25\pi,\qquad
+\Var N_{100}=25\pi(1-\pi/4).
+\]
+记 $\sigma=\sqrt{25\pi(1-\pi/4)}$。按题给数值直接在阈值 $80$ 处使用中心极限定理作正态近似，
+\begin{align*}
+P\left(\frac{N_{100}}{100}>\frac45\right)
+&=P\left(\frac{N_{100}-25\pi}{\sigma}>\frac{80-25\pi}{\sigma}\right)\\
+&\approx1-\Phi\left(\frac{80-25\pi}{\sigma}\right)\\
+&\approx1-0.6390=0.3610.
+\end{align*}
+\end{pastParts}
+\end{proof}

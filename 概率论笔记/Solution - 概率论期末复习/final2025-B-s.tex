@@ -1,0 +1,203 @@
+% !TEX root = 概率论期末复习.tex
+\pastS{2025B}{1}{泊松变量的和与差}
+\begin{proof}
+\begin{pastParts}
+\item 由协方差的双线性、对称性，以及参数为 $1$ 的泊松变量的方差为 $1$，
+\begin{align*}
+\Cov(X+Y,X-Y)
+&=\Var(X)-\Cov(X,Y)+\Cov(Y,X)-\Var(Y)\\
+&=1-1=0.
+\end{align*}
+所以 $X+Y$ 与 $X-Y$ 不相关。
+\item 令 $A=\{X+Y=1\}$，$B=\{X-Y=0\}$。在 $B$ 上，$X+Y=2X$ 是偶数，故 $P(AB)=0$。另一方面，由独立性，
+\[
+P(A)=P(X=1,Y=0)+P(X=0,Y=1)=2e^{-2},\qquad
+P(B)\ge P(X=0,Y=0)=e^{-2}.
+\]
+所以 $P(AB)\ne P(A)P(B)$，从而 $X+Y$ 与 $X-Y$ 不独立。
+\end{pastParts}
+\end{proof}
+
+\pastS{2025B}{2}{两个伯努利变量的最大值和最小值}
+\begin{proof}[解]
+\begin{pastParts}
+\item 因 $Z\ge W$，二者均只取 $0,1$，故 $(Z,W)$ 只能取 $(0,0),(1,0),(1,1)$。最大值为 $0$ 时两者同为 $0$，最小值为 $1$ 时两者同为 $1$。由独立性，
+\begin{align*}
+P(Z=0,W=0)&=P(X=0,Y=0)=(1-p)^2,\\
+P(Z=1,W=1)&=P(X=1,Y=1)=p^2,\\
+P(Z=1,W=0)&=1-(1-p)^2-p^2=2p(1-p).
+\end{align*}
+其余取值的概率为零。
+\item 对联合分布列分别按 $W$ 和 $Z$ 求和，得到
+\[
+\begin{array}{c|cc}
+k&0&1\\ \hline
+P(Z=k)&(1-p)^2&1-(1-p)^2\\
+P(W=k)&1-p^2&p^2
+\end{array}
+\]
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025B}{3}{二维正态变量的独立分解与四阶混合矩}
+\begin{proof}[解]
+\begin{pastParts}
+\item 任取不全为零的实数 $a,b$，有
+\[
+aX+bZ=aX+b(Y-\rho X)=(a-b\rho)X+bY.
+\]
+右端是联合正态变量的线性组合，故服从一维正态分布。由线性组合判据，$(X,Z)$ 联合正态。又因 $\Cov(X,Y)=\rho$，
+\[
+\Cov(X,Z)=\Cov(X,Y)-\rho\Var(X)=\rho-\rho=0.
+\]
+联合正态变量不相关即独立，因此 $X,Z$ 独立。
+\item $Z$ 为正态变量，且
+\[
+EZ=EY-\rho EX=0,\qquad
+\Var(Z)=\Var(Y)-2\rho\Cov(Y,X)+\rho^2\Var(X)=1-\rho^2.
+\]
+所以 $Z\sim N(0,1-\rho^2)$。若允许 $|\rho|=1$，此时 $Z=0$ 几乎必然成立，按退化正态理解。
+\item 由 $Y=Z+\rho X$ 以及 $X,Z$ 独立，
+\begin{align*}
+E[X^2Y^2]
+&=E[X^2Z^2]+2\rho E[X^3Z]+\rho^2 E[X^4]\\
+&=E[X^2]E[Z^2]+2\rho E[X^3]E[Z]+\rho^2 E[X^4].
+\end{align*}
+已知 $E[X^2]=1$，$E[Z^2]=1-\rho^2$，$E[Z]=0$。由正态密度的对称性，令 $u=x^2/2$，得
+\[
+E[X^4]=\frac2{\sqrt{2\pi}}\int_0^\infty x^4e^{-x^2/2}\,dx
+=\frac4{\sqrt\pi}\int_0^\infty u^{3/2}e^{-u}\,du
+=\frac4{\sqrt\pi}\Gamma(5/2)=3.
+\]
+代入即得 $E[X^2Y^2]=1-\rho^2+3\rho^2=1+2\rho^2$。
+\end{pastParts}
+\end{proof}
+\noindent{\small 学生版答案中，(a) 的 $X$ 项系数漏乘了 $b$，(c) 的 Gamma 积分结果漏写了因子 $1/\sqrt\pi$。以上两式已订正。}
+
+\pastS{2025B}{4}{离散均匀分布的极限}
+\begin{proof}
+记 $F$ 为 $U(0,1)$ 的分布函数，$F_n$ 为 $X_n/n$ 的分布函数。当 $0<t<1$ 时，从 $1$ 到 $n$ 中恰有 $\lfloor nt\rfloor$ 个整数不超过 $nt$，故
+\[
+F(t)=\begin{cases}0,&t\le0,\\ t,&0<t<1,\\1,&t\ge1,\end{cases}
+\qquad
+F_n(t)=P(X_n\le nt)=\begin{cases}0,&t\le0,\\ \lfloor nt\rfloor/n,&0<t<1,\\1,&t\ge1.\end{cases}
+\]
+在 $(0,1)$ 内，$t-1/n\le F_n(t)\le t$，故 $F_n(t)\to t$。其余各点 $F_n(t)=F(t)$。因此在 $F$ 的每个连续点都有 $F_n(t)\to F(t)$，即 $X_n/n$ 依分布收敛于 $U(0,1)$。
+\end{proof}
+
+\clearpage
+\pastS{2025B}{5}{Gamma 分布的平均绝对偏差与 Gamma 函数下界}
+\begin{proof}[解]
+\begin{pastParts}
+\item 形状参数为 $\alpha$，率参数为 $1$，故密度为
+\[
+f_X(x)=
+\begin{cases}
+\dfrac{x^{\alpha-1}e^{-x}}{\Gamma(\alpha)},&x>0,\\
+0,&x\le0.
+\end{cases}
+\]
+\item 在均值 $\alpha$ 处分开计算 $E[X-\alpha]=0$，得到
+\[
+\int_\alpha^\infty(x-\alpha)f_X(x)\,dx
+=\int_0^\alpha(\alpha-x)f_X(x)\,dx.
+\]
+所以 $E[|X-\alpha|]$ 等于右端的两倍。利用
+$(x^\alpha e^{-x})'=(\alpha-x)x^{\alpha-1}e^{-x}$，得
+\begin{align*}
+E[|X-\alpha|]
+&=2\int_0^\alpha(\alpha-x)f_X(x)\,dx\\
+&=\frac2{\Gamma(\alpha)}\int_0^\alpha(\alpha-x)x^{\alpha-1}e^{-x}\,dx\\
+&=\frac2{\Gamma(\alpha)}[x^\alpha e^{-x}]_0^\alpha
+=\frac{2\alpha^\alpha e^{-\alpha}}{\Gamma(\alpha)}.
+\end{align*}
+这里 $\alpha>0$ 保证 $x\downarrow0$ 时 $x^\alpha e^{-x}\to0$。又 $|X-\alpha|^2=(X-EX)^2$，故
+\begin{align*}
+\Var(|X-\alpha|)
+&=\Var(X)-\big(E[|X-\alpha|]\big)^2\\
+&=\alpha-\left(\frac{2\alpha^\alpha e^{-\alpha}}{\Gamma(\alpha)}\right)^2.
+\end{align*}
+\item 方差非负，且 $\Gamma(\alpha)>0$，故
+\[
+\frac{2\alpha^\alpha e^{-\alpha}}{\Gamma(\alpha)}\le \sqrt\alpha,
+\qquad
+\Gamma(\alpha)\ge 2\alpha^{\alpha-1/2}e^{-\alpha}.
+\]
+事实上 $|X-\alpha|$ 不是几乎处处为常数的变量。否则 $X$ 至多取两个值，这与它有密度矛盾。故方差严格为正，上式也可取严格不等号。
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025B}{6}{不放回抽样中最大值的分布与方差}
+\begin{proof}[解]
+\begin{pastParts}
+\item 不计顺序共有 $\binom Nn$ 个等可能的样本。若 $M=m$，必须抽到 $m$，且其余 $n-1$ 个数都从 $1,\ldots,m-1$ 中选取。因此
+\[
+P(M=m)=\frac{\binom{m-1}{n-1}}{\binom Nn},\qquad m=n,\ldots,N.
+\]
+\item 对 $k$ 归纳。$k=n$ 时，两边都等于 $1$。设 $k>n$，且结论对 $k-1$ 成立。由归纳假设及 Pascal 恒等式，
+\[
+\sum_{m=n}^k\binom mn
+=\sum_{m=n}^{k-1}\binom mn+\binom kn
+=\binom{k}{n+1}+\binom kn
+=\binom{k+1}{n+1}.
+\]
+\item 由题中提示及 (b)，
+\begin{align*}
+EM
+&=\frac1{\binom Nn}\sum_{m=n}^N m\binom{m-1}{n-1}\\
+&=\frac n{\binom Nn}\sum_{m=n}^N\binom mn
+=\frac{n\binom{N+1}{n+1}}{\binom Nn}
+=\frac{n(N+1)}{n+1}.
+\end{align*}
+\item 再用 $(m+1)\binom mn=(n+1)\binom{m+1}{n+1}$，并将 (b) 中的 $n,k$ 换为 $n+1,N+1$，得
+\begin{align*}
+E[M(M+1)]
+&=\frac1{\binom Nn}\sum_{m=n}^N m(m+1)\binom{m-1}{n-1}\\
+&=\frac n{\binom Nn}\sum_{m=n}^N(m+1)\binom mn\\
+&=\frac{n(n+1)}{\binom Nn}\sum_{m=n}^N\binom{m+1}{n+1}\\
+&=\frac{n(n+1)\binom{N+2}{n+2}}{\binom Nn}
+=\frac{n(N+1)(N+2)}{n+2}.
+\end{align*}
+由 $M^2=M(M+1)-M$，
+\begin{align*}
+\Var(M)
+&=E[M(M+1)]-EM-(EM)^2\\
+&=n(N+1)\left[\frac{N+2}{n+2}-\frac1{n+1}-\frac{n(N+1)}{(n+1)^2}\right]\\
+&=\frac{n(N-n)(N+1)}{(n+1)^2(n+2)}.
+\end{align*}
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2025B}{7}{独立非同分布样本的记录次数}
+\begin{proof}[解]
+\begin{pastParts}
+\item 对 $0<t<1$，由 $\displaystyle\int_0^t(i+1)x^i\,dx=t^{i+1}$，得
+\[
+F_{X_i}(t)=
+\begin{cases}
+0,&t\le0,\\
+t^{i+1},&0<t<1,\\
+1,&t\ge1.
+\end{cases}
+\]
+\item 令 $Y_j$ 为第 $j$ 个观测值打破记录的示性变量。第一次没有更早的观测值要比较，故 $Y_1=1$。由定义 $Y=\sum_{j=1}^nY_j$。
+
+当 $j\ge2$ 时，给定 $X_j=x$，前 $j-1$ 个变量仍相互独立，且各自分布不变。因为各变量有密度，严格小于和小于等于对应的概率相同。于是
+\begin{align*}
+P(Y_j=1)
+&=P(X_1<X_j,\ldots,X_{j-1}<X_j)\\
+&=\int_0^1 f_{X_j}(x)\prod_{i=1}^{j-1}F_{X_i}(x)\,dx\\
+&=(j+1)\int_0^1 x^{j+\sum_{i=1}^{j-1}(i+1)}\,dx\\
+&=\frac{j+1}{2+3+\cdots+j+(j+1)}
+=\frac{2(j+1)}{j(j+3)}.
+\end{align*}
+分母用到 $\sum_{k=2}^{j+1}k=(j+1)(j+2)/2-1=j(j+3)/2$。当 $j=1$ 时上述结果也等于 $1$，所以由期望的线性性，
+\[
+E[Y]=\sum_{j=1}^n E[Y_j]=\sum_{j=1}^n P(Y_j=1)
+=\sum_{j=1}^n\frac{2(j+1)}{j(j+3)}.
+\]
+\end{pastParts}
+\end{proof}

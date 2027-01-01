@@ -1,0 +1,59 @@
+% !TEX root = 概率论期末复习.tex
+\pastQ{2025A}{1}{10}
+假设 $A,B,C$ 是三个事件，证明
+\[
+P((AB)\cup(AC)\cup(BC))=P(AB)+P(AC)+P(BC)-2P(ABC).
+\]
+
+\pastQ{2025A}{2}{22}
+设 $X$ 与 $Y$ 相互独立，并且 $X$ 服从参数为 $1$ 的指数分布 $\Exp(1)$，$Y$ 服从参数为 $2$ 的指数分布 $\Exp(2)$。令 $U=X+Y$，$V=X/(X+Y)$。
+\begin{pastParts}
+\item （10 分）求 $(U,V)$ 的联合密度函数 $f_{(U,V)}(u,v)$ 和 $V$ 的边缘密度函数 $f_V(v)$。
+\item （6 分）求协方差 $\Cov(U,V)$。
+\item （6 分）已知 $X=x>0$ 的条件下，$W$ 服从参数为 $x$ 的泊松分布。求 $W$ 的概率分布列 $P(W=k)$，$k\ge0$。
+\end{pastParts}
+
+\pastQ{2025A}{3}{12}
+如果 $Z_1$ 和 $Z_2$ 独立同分布于标准正态 $N(0,1)$，那么称 $Z_1/|Z_2|$ 服从自由度为 $1$ 的 $t$ 分布。现已知 $X_1,X_2$ 独立同分布于标准正态分布 $N(0,1)$。
+\begin{pastParts}
+\item （6 分）求证 $X_1-X_2$ 和 $X_1+X_2$ 相互独立。
+\item （6 分）求证 $T=\dfrac{X_1-X_2}{|X_1+X_2|}$ 服从自由度为 $1$ 的 $t$ 分布。
+\end{pastParts}
+
+\pastQ{2025A}{4}{12}
+设 $U_i$，$i\ge1$，独立同分布于 $(0,1)$ 上的均匀分布。对任意 $n\ge1$，令
+\[
+Y_n=\frac{\sum_{i=1}^n(\ln U_i+1)}{\sqrt n}.
+\]
+\begin{pastParts}
+\item （6 分）设 $U$ 服从 $(0,1)$ 上的均匀分布。求 $-\ln U$ 的密度函数，并判断其服从什么常用分布，写出该分布的参数。
+\item （6 分）求当 $n\to\infty$ 时 $Y_n$ 依分布收敛于什么分布。
+\end{pastParts}
+
+\clearpage
+\noindent\textbf{2025--2026 学年 A 卷题目（续）}
+\pastQ{2025A}{5}{20}
+假设 $X_1,X_2$ 独立同分布，其共同的密度函数为 $f(x)=2x$，$0<x<1$。
+令 $\overline X=(X_1+X_2)/2$。另外，设 $X_{(1)},X_{(2)}$ 是 $X_1,X_2$ 的次序统计量。
+\begin{pastParts}
+\item （6 分）求方差 $\Var(\overline X)$。
+\item （7 分）求在 $X_{(2)}=x_2$，$0<x_2<1$ 的条件下，$X_{(1)}$ 的条件密度 $f_{X_{(1)}\mid X_{(2)}}(x_1\mid x_2)$。
+\item （7 分）令 $W=E[\overline X\mid X_{(2)}]$，求方差 $\Var(W)$。提示：
+\[
+\overline X=\frac{X_1+X_2}{2}=\frac{X_{(1)}+X_{(2)}}{2}.
+\]
+\end{pastParts}
+
+\pastQ{2025A}{6}{14}
+设 $X_1,X_2,\ldots,X_n$ 独立同分布于 $N(0,1)$，并且 $\mu_1,\mu_2,\ldots,\mu_n$ 是 $n$ 个实数。令
+\[
+\chi^2=\sum_{i=1}^n(X_i+\mu_i)^2,\qquad \lambda=\sum_{i=1}^n\mu_i^2.
+\]
+将 $\chi^2$ 的分布定义为非中心的卡方分布 $\chi^2(n,\lambda)$。
+\begin{pastParts}
+\item （8 分）求 $(X_1+\mu_1)^2$ 的矩母函数 $E[e^{t(X_1+\mu_1)^2}]$，$t<1/2$。
+\item （6 分）求非中心卡方分布 $\chi^2(n,\lambda)$ 的矩母函数 $M_{\chi^2}(t)$，$t<1/2$。
+\end{pastParts}
+
+\pastQ{2025A}{7}{10}
+对于任意 $n\ge1$，随机变量 $X_n\le Y_n\le Z_n$。当 $n\to\infty$ 时，$X_n$ 依概率收敛于 $Y$，$Z_n$ 也依概率收敛于 $Y$。证明当 $n\to\infty$ 时，$Y_n$ 依概率收敛于 $Y$。

@@ -1,5 +1,5 @@
 % !TEX root = 概率论期末复习.tex
-\section{A 卷参考答案}\label{past:sa}
+\section{2024--2025 学年 A 卷参考答案}\label{past:sa}
 \pastS{A}{1}{骰子点数与事件独立性}
 \begin{proof}[解]
 \begin{pastParts}
@@ -97,6 +97,11 @@ $S_{2n}\sim\Gamma(2n,1)$。又 $\Gamma(2n)=(2n-1)!$，所以
 \end{align*}
 每个 $X_j$ 的期望和方差均为 $1$。由\hyperref[book:clt-iid]{独立同分布中心极限定理}，
 $(S_{2n}-2n)/\sqrt{2n}\xrightarrow d N(0,1)$。标准正态分布函数 $\Phi$ 在 $0$ 处连续，故所求极限为 $\Phi(0)=1/2$。
+
+学生版将每两个指数变量分为一组。令 $D_j=X_{2j-1}+X_{2j}$，则各 $D_j$ 独立同分布于 $\Gamma(2,1)$，$ED_j=\Var D_j=2$。因此对 $n$ 组之和应用中心极限定理得到同一个标准化式，
+\[
+\frac{\sum_{j=1}^n D_j-2n}{\sqrt{2n}}=\frac{S_{2n}-2n}{\sqrt{2n}}.
+\]
 \end{proof}
 
 \pastS{A}{6}{独立正态增量与协方差矩阵}
@@ -112,7 +117,11 @@ $(S_{2n}-2n)/\sqrt{2n}\xrightarrow d N(0,1)$。标准正态分布函数 $\Phi$ �
 =\underbrace{\begin{pmatrix}2&1&0\\2&1&1\end{pmatrix}}_{A}
 \begin{pmatrix}D_1\\D_2\\D_3\end{pmatrix}.
 \]
-这是独立正态向量的线性变换，因此 $(X,Y)$ 服从二维正态分布。由增量向量均值为零、协方差矩阵为 $2I_3$，
+按学生版的线性组合判据，对任意不全为零的 $t_1,t_2$，
+\[
+t_1X+t_2Y=2(t_1+t_2)D_1+(t_1+t_2)D_2+t_2D_3
+\]
+服从一维正态分布，因此 $(X,Y)$ 服从二维正态分布。由增量向量均值为零、协方差矩阵为 $2I_3$，
 \[
 \mu=\begin{pmatrix}0\\0\end{pmatrix},\qquad
 \Sigma=A(2I_3)A^{\mathsf T}

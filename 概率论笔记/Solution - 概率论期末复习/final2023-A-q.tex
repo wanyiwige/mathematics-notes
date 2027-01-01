@@ -1,0 +1,58 @@
+% !TEX root = 概率论期末复习.tex
+\pastQ{2023A}{1}{10}
+设 $P(A)=1/2$，$P(B)=2/3$。求证 $\frac16\le P(AB)\le\frac12$。
+
+\pastQ{2023A}{2}{10}
+假设 $X$ 服从 $(0,1)$ 区间上的均匀分布，$Y$ 在数集 $\{0,1,2\}$ 上等可能取值，并且 $X$ 和 $Y$ 独立。求 $Z=X+Y$ 的密度函数，并判断 $Z$ 服从什么常用分布，且写出该常用分布的参数。
+
+\pastQ{2023A}{3}{20}
+假设 $X$ 服从参数为 $(2,1)$ 的 $\Gamma$ 分布。对于 $x>0$，给定 $X=x$ 的条件下，$Y$ 服从 $(0,x)$ 上的均匀分布。
+\begin{pastParts}
+\item （8 分）求 $Y$ 的密度函数 $f_Y(y)$，且判断 $Y$ 服从什么常用分布。
+\item （8 分）求条件期望 $E(X\mid Y)$。
+\item （4 分）求条件特征函数 $E[e^{itX}\mid Y]$ 或条件矩母函数 $E[e^{tX}\mid Y]$。提示：求条件特征函数或条件矩母函数之一即可。
+\end{pastParts}
+
+\pastQ{2023A}{4}{15}
+设 $X_n$，$n\ge1$，独立同分布于 $U(0,1)$。令 $Y_n=\max\{X_1,X_2,\ldots,X_n\}$。
+\begin{pastParts}
+\item （5 分）求 $Y_n$ 的分布函数 $F_n(y)$ 和密度函数 $f_{Y_n}(y)$。
+\item （5 分）求 $E[Y_n]$。
+\item （5 分）求证当 $n\to+\infty$ 时，$Y_n$ 依概率收敛于 $1$。
+\end{pastParts}
+
+\clearpage
+\noindent\textbf{2023--2024 学年 A 卷题目（续）}
+\pastQ{2023A}{5}{35}
+设随机变量 $X,Y,Z$ 相互独立，并且 $X\sim N(0,\frac12)$，$Y\sim N(0,\frac12)$，$Z\sim N(0,\frac14)$（正态分布）。令
+\[
+U=X+Y,\qquad W=(X-Y)^2+4Z^2,\qquad V=\sqrt W.
+\]
+\begin{pastParts}
+\item （5 分）判断 $U$ 服从什么常用分布，并写出 $U$ 的密度函数 $f_U(u)$。
+\item （5 分）判断 $W$ 服从什么常用分布，并写出 $W$ 的密度函数 $f_W(w)$。
+\item （5 分）求 $V$ 的密度函数 $f_V(v)$。
+\item （5 分）求证 $(X+Y,X-Y,Z)$ 服从三元正态分布。
+\item （5 分）求证 $X+Y,X-Y,Z$ 相互独立，并且 $U$ 和 $V$ 相互独立。
+\item （3 分）求 $(U,V)$ 的联合密度函数 $f_{U,V}(u,v)$。
+\item （7 分）令
+\[
+S=\begin{pmatrix}X&Z\\ Z&Y\end{pmatrix}.
+\]
+则 $S$ 是一个二阶实对称矩阵，有两个实特征值 $\Lambda_1$ 和 $\Lambda_2$。因为方阵 $S$ 的元素都是随机变量，所以特征值 $\Lambda_1$ 和 $\Lambda_2$ 分别是一维随机变量，且
+\[
+\Lambda_1+\Lambda_2=\operatorname{tr}(S)=X+Y,\qquad
+\Lambda_1\Lambda_2=\det(S).
+\]
+不妨设 $\Lambda_1\ge\Lambda_2$。请根据 (f) 中 $(U,V)$ 的联合密度函数，求 $(\Lambda_1,\Lambda_2)$ 的联合密度函数 $f_{\Lambda_1,\Lambda_2}(\lambda_1,\lambda_2)$。
+\end{pastParts}
+
+\pastQ{2023A}{6}{10}
+设 $Z_n$ 服从参数是 $n$ 的泊松分布，$n\ge1$。令 $Y_n=(Z_n-n)/\sqrt n$。
+\begin{pastParts}
+\item （6 分）证明当 $n\to+\infty$ 时，$Y_n$ 依分布收敛于标准正态随机变量 $Z$。
+\item （4 分）现已知结论：若 $Y_n$ 依分布收敛于标准正态随机变量 $Z$，$n\to+\infty$，则 $\lim_{n\to+\infty}E|Y_n|=E|Z|$。请据此结论证明 Stirling 公式
+\[
+\lim_{n\to+\infty}\frac{n!}{\sqrt{2\pi n}(n/e)^n}=1.
+\]
+\end{pastParts}

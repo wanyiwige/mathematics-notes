@@ -1,0 +1,174 @@
+% !TEX root = 概率论期末复习.tex
+\pastS{2023A}{1}{交事件概率的上下界}
+\begin{proof}
+由 $AB\subseteq A$，得 $P(AB)\le P(A)=1/2$。又由容斥公式和 $P(A\cup B)\le1$，
+\[
+P(AB)=P(A)+P(B)-P(A\cup B)\ge\frac12+\frac23-1=\frac16.
+\]
+合并即得 $\frac16\le P(AB)\le\frac12$。
+\end{proof}
+
+\pastS{2023A}{2}{均匀变量与离散变量之和}
+\begin{proof}[解]
+$X$ 几乎必然落在 $(0,1)$ 内，故 $Z=X+Y$ 几乎必然落在 $(0,3)$ 内。按 $Y$ 的取值分解，利用独立性得
+\begin{align*}
+F_Z(z)&=\sum_{j=0}^2P(X\le z-j,Y=j)\\
+&=\sum_{j=0}^2F_X(z-j)P(Y=j)
+=\frac13\big[F_X(z)+F_X(z-1)+F_X(z-2)\big].
+\end{align*}
+当 $j\le z\le j+1$，$j=0,1,2$ 时，括号内前 $j$ 项各为 $1$，第 $j+1$ 项为 $z-j$，其余项为零。因此 $F_Z(z)=z/3$，$0\le z\le3$。在该区间左、右两侧，分布函数分别为 $0,1$。故
+\[
+f_Z(z)=\frac13 I_{\{0<z<3\}},\qquad Z\sim U(0,3).
+\]
+\end{proof}
+
+\pastS{2023A}{3}{随机区间上的均匀分布与条件期望}
+\begin{proof}[解]
+\begin{pastParts}
+\item 在 $0<y<x$ 上，$f_X(x)=xe^{-x}$，$f_{Y\mid X}(y\mid x)=1/x$。由乘法公式，
+\[
+f_{X,Y}(x,y)=e^{-x}I_{\{0<y<x\}}.
+\]
+当 $y>0$ 时，$x$ 从 $y$ 取到正无穷，故
+\[
+f_Y(y)=\int_y^\infty e^{-x}\,dx=e^{-y}.
+\]
+当 $y\le0$ 时，$f_Y(y)=0$，所以 $Y\sim\Exp(1)$。
+\item 对 $y>0$，条件密度为
+\[
+f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}
+=e^{-(x-y)}I_{\{x>y\}}.
+\]
+由条件期望定义，令 $u=x-y$，得
+\[
+E(X\mid Y=y)=\int_y^\infty x e^{-(x-y)}\,dx
+=\int_0^\infty (u+y)e^{-u}\,du=1+y.
+\]
+所以 $E(X\mid Y)=1+Y$。
+\item 对实数 $t$，仍令 $u=x-y$，得
+\begin{align*}
+E(e^{itX}\mid Y=y)
+&=\int_y^\infty e^{itx}e^{-(x-y)}\,dx
+=e^{ity}\int_0^\infty e^{-(1-it)u}\,du
+=\frac{e^{ity}}{1-it}.
+\end{align*}
+因此 $E(e^{itX}\mid Y)=e^{itY}/(1-it)$。若求条件矩母函数，则
+\[
+E(e^{tX}\mid Y=y)=e^{ty}\int_0^\infty e^{-(1-t)u}\,du.
+\]
+该积分仅在 $t<1$ 时收敛，故 $E(e^{tX}\mid Y)=e^{tY}/(1-t)$，$t<1$。
+\end{pastParts}
+\end{proof}
+
+\pastS{2023A}{4}{均匀样本最大值的分布及收敛}
+\begin{proof}[解]
+\begin{pastParts}
+\item 最大值不超过 $y$ 当且仅当所有样本都不超过 $y$。由独立同分布性，
+\[
+F_n(y)=P(X_1\le y)^n
+=\begin{cases}
+0,&y\le0,\\
+y^n,&0<y<1,\\
+1,&y\ge1.
+\end{cases}
+\]
+对分布函数分段求导，得到 $f_{Y_n}(y)=ny^{n-1}$（$0<y<1$），其余处取零。
+\item 由密度公式，
+\[
+E[Y_n]=\int_0^1 y\cdot ny^{n-1}\,dy=\frac n{n+1}.
+\]
+\item 由于 $0<Y_n<1$ 几乎必然成立，且 $Y_n$ 无原子，当 $0<\varepsilon<1$ 时，
+\[
+P(|Y_n-1|>\varepsilon)=P(Y_n<1-\varepsilon)
+=F_n(1-\varepsilon)=(1-\varepsilon)^n\longrightarrow0.
+\]
+当 $\varepsilon\ge1$ 时，该概率恒为零。因此 $Y_n\xrightarrow{P}1$。
+\end{pastParts}
+\end{proof}
+
+\clearpage
+\pastS{2023A}{5}{独立正态变量的变换与随机矩阵的特征值}
+\begin{proof}[解]
+\begin{pastParts}
+\item 由独立正态变量的可加性，$U=X+Y$ 的均值为零，方差为 $1/2+1/2=1$，故
+\[
+U\sim N(0,1),\qquad f_U(u)=\frac1{\sqrt{2\pi}}e^{-u^2/2},\quad u\in\R.
+\]
+\item $X-Y\sim N(0,1)$，$2Z\sim N(0,1)$，且 $(X,Y)$ 与 $Z$ 独立，故 $X-Y$ 与 $2Z$ 独立。两个独立标准正态变量的平方和服从自由度为 $2$ 的卡方分布，因此
+\[
+W\sim\chi^2(2)=\Gamma(1,1/2)=\Exp(1/2),\qquad
+f_W(w)=\tfrac12 e^{-w/2}I_{\{w\ge0\}}.
+\]
+\item 对 $v\ge0$，$P(V\le v)=P(W\le v^2)$。由链式法则，
+\[
+f_V(v)=2v f_W(v^2)=ve^{-v^2/2},\qquad v\ge0.
+\]
+当 $v<0$ 时，$f_V(v)=0$。
+\item 任取 $t_1,t_2,t_3\in\R$，有
+\[
+t_1(X+Y)+t_2(X-Y)+t_3Z=(t_1+t_2)X+(t_1-t_2)Y+t_3Z.
+\]
+右端是独立正态变量的线性组合，故服从一维正态分布（允许退化）。由线性组合判据，$(X+Y,X-Y,Z)$ 服从三元正态分布。
+\item 由 $X,Y,Z$ 相互独立及 $X,Y$ 的方差相同，
+\begin{align*}
+\Cov(X+Y,X-Y)&=\Var X-\Var Y=0,\\
+\Cov(X+Y,Z)&=\Cov(X,Z)+\Cov(Y,Z)=0,\\
+\Cov(X-Y,Z)&=\Cov(X,Z)-\Cov(Y,Z)=0.
+\end{align*}
+结合 (d) 的联合正态性，三个分量相互独立。因此 $U=X+Y$ 与 $(X-Y,Z)$ 独立，而 $V$ 是后者的可测函数，故 $U,V$ 独立。
+\item 由 (a)、(c)、(e)，
+\[
+f_{U,V}(u,v)=f_U(u)f_V(v)
+=\frac v{\sqrt{2\pi}}e^{-(u^2+v^2)/2}I_{\{v\ge0\}},\quad u,v\in\R.
+\]
+\item 由迹与行列式，$\Lambda_1+\Lambda_2=U$，$\Lambda_1\Lambda_2=XY-Z^2$。于是
+\begin{align*}
+V^2&=(X-Y)^2+4Z^2=(X+Y)^2-4(XY-Z^2)\\
+&=(\Lambda_1+\Lambda_2)^2-4\Lambda_1\Lambda_2=(\Lambda_1-\Lambda_2)^2.
+\end{align*}
+由 $\Lambda_1\ge\Lambda_2$ 得 $V=\Lambda_1-\Lambda_2$。变换 $u=\lambda_1+\lambda_2$，$v=\lambda_1-\lambda_2$ 在 $\lambda_1\ge\lambda_2$ 上一一对应于 $u\in\R,v\ge0$，且
+\[
+\left|\frac{\partial(u,v)}{\partial(\lambda_1,\lambda_2)}\right|
+=\left|\det\begin{pmatrix}1&1\\1&-1\end{pmatrix}\right|=2.
+\]
+代入 (f) 并展开平方，得到
+\[
+f_{\Lambda_1,\Lambda_2}(\lambda_1,\lambda_2)=
+\begin{cases}
+\sqrt{2/\pi}\,(\lambda_1-\lambda_2)e^{-(\lambda_1^2+\lambda_2^2)},&\lambda_1\ge\lambda_2,\\
+0,&\lambda_1<\lambda_2.
+\end{cases}
+\]
+\end{pastParts}
+\end{proof}
+
+\pastS{2023A}{6}{泊松分布的正态极限与 Stirling 公式}
+\begin{proof}
+\begin{pastParts}
+\item 取独立同分布的 $X_j\sim P(1)$。由泊松分布的可加性，$Z_n$ 与 $\sum_{j=1}^n X_j$ 同分布。因 $EX_1=\Var X_1=1$，由中心极限定理，
+\[
+Y_n=\frac{Z_n-n}{\sqrt n}\ \overset{d}{=}\
+\frac{\sum_{j=1}^n X_j-nEX_1}{\sqrt{n\Var X_1}}
+\xrightarrow{d} Z\sim N(0,1).
+\]
+\item 由标准正态密度的对称性，
+\[
+E|Z|=\frac2{\sqrt{2\pi}}\int_0^\infty z e^{-z^2/2}\,dz=\sqrt{\frac2\pi}.
+\]
+令 $p_k=P(Z_n=k)=e^{-n}n^k/k!$。因 $E(Z_n-n)=0$，其正、负部分的期望相等。又 $kp_k=np_{k-1}$（$k\ge1$），所以
+\begin{align*}
+E|Y_n|
+&=\frac2{\sqrt n}\sum_{k=n+1}^\infty(k-n)p_k\\
+&=2\sqrt n\sum_{k=n+1}^\infty(p_{k-1}-p_k)
+=2\sqrt n\,p_n=\frac{2\sqrt n\,(n/e)^n}{n!}.
+\end{align*}
+题给的绝对一阶矩收敛须针对本题的序列使用。一般仅有依分布收敛并不足够；这里 $EY_n^2=1$，故对任意 $M>0$，
+\[
+E[|Y_n|I_{\{|Y_n|>M\}}]\le EY_n^2/M=1/M.
+\]
+$Z$ 也有相同的尾界。对有界连续函数 $\min\{|x|,M\}$ 用 (a)，再令 $M\to\infty$，即得题给的 $E|Y_n|\to E|Z|$。因此
+\[
+\frac{n!}{\sqrt{2\pi n}(n/e)^n}=\frac{\sqrt{2/\pi}}{E|Y_n|}\longrightarrow1.
+\]
+\end{pastParts}
+\end{proof}

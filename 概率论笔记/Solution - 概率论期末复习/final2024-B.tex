@@ -1,5 +1,5 @@
 % !TEX root = 概率论期末复习.tex
-\section{B 卷参考答案}\label{past:sb}
+\section{2024--2025 学年 B 卷参考答案}\label{past:sb}
 \pastS{B}{1}{两个泊松和的条件概率}
 \begin{proof}[解]
 设 $\lambda>0$。给定 $X+Y=1$ 时，$(X,Y)$ 只能为 $(1,0)$ 或 $(0,1)$。由于 $X,Y$ 独立同分布，这两种情形的概率均为 $\lambda e^{-2\lambda}$，条件概率各为 $1/2$。
@@ -155,6 +155,17 @@ P\left(\left|\frac{T_n}{n}-1\right|>\varepsilon\right)
 故 $T_n/n\xrightarrow{P}1$。
 \end{proof}
 
+\begin{proof}[学生版解法]
+令 $A_m=\sum_{k=1}^m U_{2k-1}U_{2k}$，$B_m=\sum_{k=1}^m U_{2k}U_{2k+1}$。每组内部的各乘积取自互不重叠的变量对，独立同分布，期望为 $1$。由大数定律，$A_m/m$ 与 $B_m/m$ 均依概率收敛于 $1$。
+取 $r=\lceil n/2\rceil$，$s=\lfloor n/2\rfloor$。当 $n\ge2$ 时，
+\[
+\frac{T_n}{n}=\frac rn\frac{A_r}{r}+\frac sn\frac{B_s}{s}
+\xrightarrow{P}\frac12+\frac12=1.
+\]
+这一步只用到依概率收敛的加法法则，无须两组相互独立。
+\end{proof}
+
+\clearpage
 \pastS{B}{8}{给定两个边缘分布时的最小均方差}
 \noindent 原题定义中 $X$ 取泊松分布，提示与 (b) 中改用 $Y$ 表示泊松变量。交换两变量不改变平方差。下文沿用 (b) 的记号，按题给定义直接取平方差期望的下确界，不开平方根。
 \begin{proof}[解]
@@ -167,7 +178,7 @@ P\left(\left|\frac{T_n}{n}-1\right|>\varepsilon\right)
 \[
 EZ=E[(Y-1)^2]-P(Y=0)=\Var Y-e^{-1}=1-e^{-1}.
 \]
-这个下界对所有允许的联合分布成立，取下确界得 $W_2(F,G)\ge1-e^{-1}$。
+学生版第 5 页的求和式应按 $Y$ 的各个取值加权，即 $EZ=\sum_{k=1}^\infty(k-1)^2P(Y=k)$。这个下界对所有允许的联合分布成立，取下确界得 $W_2(F,G)\ge1-e^{-1}$。
 \item 取 $X=I_{\{Y\ge1\}}$，则 $P(X=1)=1-e^{-1}$，符合二项分布的边缘要求。此时 $Y=0$ 时 $X=0$，$Y\ge1$ 时 $X=1$，故两种情形都有 $(X-Y)^2=Z$。于是
 \[
 E[(X-Y)^2]=EZ=1-e^{-1}.

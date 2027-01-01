@@ -1,0 +1,57 @@
+% !TEX root = 概率论期末复习.tex
+\pastQ{2025B}{1}{12}
+假设 $X$ 和 $Y$ 相互独立，同分布于参数为 $1$ 的泊松分布。
+\begin{pastParts}
+\item （6 分）证明 $X+Y$ 和 $X-Y$ 不相关。
+\item （6 分）证明 $X+Y$ 和 $X-Y$ 不相互独立。提示：考虑事件 $\{X+Y=1\}$ 和 $\{X-Y=0\}$。
+\end{pastParts}
+
+\pastQ{2025B}{2}{10}
+假设 $X,Y$ 独立同分布于 $B(1,p)$。定义 $Z=\max(X,Y)$，$W=\min(X,Y)$。
+\begin{pastParts}
+\item （5 分）计算 $(Z,W)$ 的联合分布列。
+\item （5 分）计算 $Z$ 和 $W$ 各自的边缘分布列。
+\end{pastParts}
+
+\pastQ{2025B}{3}{18}
+设随机变量 $(X,Y)\sim N(0,0;1,1;\rho)$（二维正态分布），其中 $E[X]=E[Y]=0$，$\Var(X)=\Var(Y)=1$，相关系数 $\rho(X,Y)=\rho$。令 $Z=Y-\rho X$。
+\begin{pastParts}
+\item （6 分）求证 $(X,Z)$ 服从二维正态分布，并且 $X$ 与 $Z$ 相互独立。
+\item （4 分）求证 $Z\sim N(0,1-\rho^2)$。
+\item （8 分）计算 $E[X^2Y^2]$。
+\end{pastParts}
+
+\pastQ{2025B}{4}{10}
+假设 $X_n$ 等可能地在 $\{1,2,\ldots,n\}$ 中取值，$n\ge1$。证明当 $n\to+\infty$ 时，$X_n/n$ 依分布收敛于 $(0,1)$ 上的均匀分布 $U(0,1)$。提示：可以按依分布收敛的定义证明。
+
+\clearpage
+\noindent\textbf{2025--2026 学年 B 卷题目（续）}
+\pastQ{2025B}{5}{15}
+假设 $X$ 服从参数为 $(\alpha,1)$ 的 Gamma 分布，$\alpha>0$。可知 $E[X]=\alpha$，即 $E[X-\alpha]=0$。以下研究 $X$ 的取值到它的期望 $\alpha$ 的距离 $|X-\alpha|$。
+\begin{pastParts}
+\item （4 分）写出 $X$ 的密度函数 $f_X(x)$。
+\item （8 分）利用 $E[X-\alpha]=0$ 计算 $E[|X-\alpha|]$ 和 $\Var(|X-\alpha|)$。
+\item （3 分）利用 (b) 求证，对任意的 $\alpha>0$，$\Gamma(\alpha)\ge2\alpha^{\alpha-1/2}e^{-\alpha}$。
+\end{pastParts}
+
+\pastQ{2025B}{6}{20}
+假设 $N\ge n$ 是两个正整数常数。从 $\{1,2,\ldots,N\}$ 中随机不放回地抽取 $n$ 个数，不按顺序放在一起。用 $M$ 表示抽出的这 $n$ 个数字的最大值。
+\begin{pastParts}
+\item （5 分）计算 $M$ 的概率分布列 $P(M=m)$，$m=n,\ldots,N$。
+\item （5 分）求证对任意整数 $k\ge n$，有
+\[
+\sum_{m=n}^{k}\binom mn=\binom{k+1}{n+1}.
+\]
+\item （5 分）计算 $E[M]$。提示：$m\binom{m-1}{n-1}=n\binom mn$。
+\item （5 分）计算 $E[M(M+1)]$ 和 $\Var(M)$。
+\end{pastParts}
+
+\pastQ{2025B}{7}{15}
+设 $X_1,X_2,\ldots,X_n$ 相互独立，且 $X_i$ 的密度函数为 $f_{X_i}(x)=(i+1)x^i$，$0<x<1$，$1\le i\le n$。如果对一切 $1\le i<j$ 都有 $X_i<X_j$，就称在 $j$（$1\le j\le n$）时打破记录。令 $Y$ 表示 $X_1,\ldots,X_n$ 中打破记录的总个数。
+\begin{pastParts}
+\item （5 分）求 $X_i$ 的分布函数 $F_{X_i}(t)$，$1\le i\le n$。
+\item （10 分）求证
+\[
+E[Y]=\sum_{j=1}^n\frac{2(j+1)}{j(j+3)}.
+\]
+\end{pastParts}
