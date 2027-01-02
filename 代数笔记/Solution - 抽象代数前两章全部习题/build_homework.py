@@ -23,12 +23,13 @@ BATCHES=[
  ('本次补入',{7:[10,12,13,14]}),
  ('2026.12.15',{7:[22,23,24]}),
  ('2026.12.17',{7:[32,33,43]}),
+ ('第八章作业',{8:[1,2,4,5,16,17]}),
 ]
 selected={}
 for _,chapters in BATCHES:
  for c,nums in chapters.items():selected.setdefault(c,set()).update(nums)
 bank={}
-for c in (1,2,3,4,7):
+for c in (1,2,3,4,7,8):
  source=(BASE/f'chapter{c}.tex').read_text(encoding='utf-8-sig')
  for block in re.split(r'(?=\\subsection\{习题\d+：)',source)[1:]:
   n=int(re.search(r'\\label\{ex:'+str(c)+r':(\d+)\}',block)[1]);bank[c,n]=block.rstrip()

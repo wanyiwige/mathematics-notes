@@ -1,0 +1,199 @@
+% !TEX root = 抽象代数作业习题详解.tex
+\clearpage\section{第8章：伽罗瓦理论}
+
+\subsection{习题1：域的自同态与自同构群}
+\label{ex:8:1}
+\paragraph{题目}证明：
+\begin{enumerate}[label=(\roman*)]
+\item 若$F$为一域，且$\eta:F\to F$是一个环同态，则$\eta=0$或$\eta$是一个单一同态而且$\eta(1)=1$。
+\item 域$F$到自身的环自同构全体$\Aut F$对映射的合成运算成一群。
+\item 设$K/F$为一域扩张，则$K$的$F$自同构全体$\operatorname{Gal}(K/F)$是$\Aut K$的一个子群。
+\end{enumerate}
+\paragraph{考点与思路}由核判定单射，再检验合成与取逆。
+\paragraph{所用结论与原文依据}\noteref{idealunit}，\noteref{c8basic}。教材第314页。
+\begin{proof}
+\begin{enumerate}[label=(\roman*)]
+\item 若$\eta\ne0$，则$\ker\eta$是域$F$的真理想，故$\ker\eta=(0)$，即$\eta$为单射。取$\eta(a)\ne0$，由$\eta(1)\eta(a)=\eta(a)$消去$\eta(a)$，得$\eta(1)=1$。
+\item 自同构的合成仍为自同构。若$\sigma\in\Aut F$，写$u=\sigma(a),v=\sigma(b)$，则
+\[
+\sigma^{-1}(u+v)=a+b,\qquad \sigma^{-1}(uv)=ab.
+\]
+故$\sigma^{-1}$也为自同构。映射合成满足结合律，恒等映射为单位元，因而$\Aut F$成群。
+\item 恒等映射固定$F$。若$\sigma,\tau$逐点固定$F$，则对每个$a\in F$有$\sigma\tau^{-1}(a)=\sigma(a)=a$。由子群判别法得结论。
+\end{enumerate}
+\end{proof}
+\paragraph{复习提示}单一同态即单射同态。
+
+\subsection{习题2：自同态在素域上的限制}
+\label{ex:8:2}
+\paragraph{题目}证明域$F$的每个非零自同态都保持$F$内素域的元素不动。设$P$为含于$F$内的素域，于是$\Aut F=\operatorname{Gal}(F/P)$。
+\paragraph{考点与思路}考察不动元素组成的子域。
+\paragraph{所用结论与原文依据}\exref{8}{1}，\noteref{c8basic}。教材第314页。
+\begin{proof}
+设$\eta$为非零自同态。由\exref{8}{1}，$\eta(1)=1$。若$\eta(a)=a,\eta(b)=b$，则$\eta(a-b)=a-b$，且当$b\ne0$时
+\[
+\eta(ab^{-1})=\eta(a)\eta(b)^{-1}=ab^{-1}.
+\]
+故全体不动元素构成$F$的子域。因素域$P$是$F$的最小子域，$\eta$逐点固定$P$。特别地，每个自同构都是$P$自同构，故$\Aut F=\operatorname{Gal}(F/P)$。
+\end{proof}
+\paragraph{复习提示}上述论证只用到自同态非零。
+
+\subsection{习题4：两个平方根生成的扩张}
+\label{ex:8:4}
+\paragraph{题目}决定$\operatorname{Gal}(K/\Q)$，其中$K=\Q(\sqrt2,\sqrt3)$。
+\paragraph{考点与思路}由扩张次数确定能实现的符号组合。
+\paragraph{所用结论与原文依据}\exref{7}{6}，\noteref{c8order}。教材第315页。
+\begin{proof}
+由\exref{7}{6}(i)，$[K:\Q]=4$。因$K$是可分多项式$(x^2-2)(x^2-3)$的分裂域，故伽罗瓦群的阶为$4$。
+
+每个自同构由$\sqrt2,\sqrt3$的像唯一确定，而这两个像只能分别为$\pm\sqrt2,\pm\sqrt3$。共四种取法，故每种都能实现。合成对应于两个符号分别相乘，因而
+\[
+\operatorname{Gal}(K/\Q)\cong C_2\times C_2.
+\]
+\end{proof}
+\paragraph{复习提示}仅由根的可能取值只能得到群阶的上界。
+
+\subsection{习题5：不同素数的平方根生成的扩张}
+\label{ex:8:5}
+\paragraph{题目}设$p_1,\ldots,p_r$为$r$个不同的有理素数，决定$\operatorname{Gal}(K/\Q)$，其中$K=\Q(\sqrt{p_1},\sqrt{p_2},\ldots,\sqrt{p_r})$。
+\paragraph{考点与思路}逐次添入平方根，利用已有的变号自同构证明每一步的次数均为$2$。
+\paragraph{所用结论与原文依据}\noteref{c7tower}，\noteref{c8order}，\noteref{c8fund}。教材第315页。
+\begin{proof}
+记$K_0=\Q$，$K_j=\Q(\sqrt{p_1},\ldots,\sqrt{p_j})$。各$K_j$均为可分多项式$\prod_{i=1}^j(x^2-p_i)$的分裂域。对$j$归纳证明$[K_j:\Q]=2^j$且各平方根可独立变号。因$p_1$不是有理数的平方，$j=1$时结论成立。
+
+设结论对$j-1$成立。若$a=\sqrt{p_j}\in K_{j-1}$，对$i<j$取仅改变$\sqrt{p_i}$符号的自同构$\sigma_i$。因$\sigma_i(a)^2=p_j$，故$\sigma_i(a)=\pm a$。令
+\[
+I=\{i<j:\sigma_i(a)=-a\},\qquad
+b=a\bigg/\prod_{i\in I}\sqrt{p_i}.
+\]
+对每个$\sigma_i$，分子、分母同时变号或同时不变，故$b$被全部$\sigma_i$固定。由归纳假设，这些自同构生成整个群，故由不动域定理得$b\in\Q$。然而
+\[
+b^2=p_j\bigg/\prod_{i\in I}p_i
+\]
+中$p_j$的指数为$1$，与有理数平方的素因子指数为偶数矛盾。
+
+故$\sqrt{p_j}\notin K_{j-1}$，从而$[K_j:K_{j-1}]=2$。由次数乘法公式及伽罗瓦群阶公式，群阶为$2^j$，恰等于全部符号组合的个数，故可独立变号。取$j=r$，得
+\[
+\operatorname{Gal}(K/\Q)\cong\prod_{i=1}^r C_2.
+\]
+\end{proof}
+\paragraph{复习提示}不同素数这一条件用在比较$p_j$的指数时。
+
+\subsection{习题16：有理数域上十个多项式的群}
+\label{ex:8:16}
+\paragraph{题目}试定出下列多项式在有理数域$\Q$上的群：
+\begin{enumerate}[label=(\roman*)]
+\item $x^3-2x+3$；
+\item $x^3-x-1$；
+\item $x^3-3x-1$；
+\item $x^4-11x^2+30$；
+\item $x^4-4x^2+5$；
+\item $x^4+2x^2+2x+2$；
+\item $x^4-10x^2+4$；
+\item $x^4+4x^2+2$；
+\item $x^4-8x+12$；
+\item $x^4+px+p$，$p$为素数。
+\end{enumerate}
+\paragraph{考点与思路}三次式用判别式。四次式可直接求根时写出分裂域，其余情形用三次预解式。
+\paragraph{所用结论与原文依据}\noteref{c8poly}，\noteref{c8quartic}，\noteref{c4eisenstein}，\exref{8}{5}。教材第316页。
+\begin{proof}
+以下$E$表示各式的分裂域，$G=\operatorname{Gal}(E/\Q)$，$V=C_2\times C_2$，$D_4$为八阶二面体群。按\proofref{c8quartic}{原笔记的记号}，对$f=x^4+ax^2+bx+c$取三次预解式
+\[
+g(y)=y^3-2ay^2+(a^2-4c)y+b^2.
+\]
+若四根分成两对，因四根之和为零，预解式的相应根为两对根之和的乘积，即$-(\alpha_1+\alpha_2)^2$。
+\begin{enumerate}[label=(\roman*)]
+\item 可能的有理根$\pm1,\pm3$均不满足方程，故三次式不可约。由$D=-4(-2)^3-27\cdot3^2=-211$不是平方，得$G=S_3$。
+\item 代入$\pm1$均不为零，故不可约。由$D=4-27=-23$得$G=S_3$。
+\item 同样排除$\pm1$即知不可约。由$D=108-27=81=9^2$得$G=A_3\cong C_3$。
+\item 由$f=(x^2-5)(x^2-6)$得$E=\Q(\sqrt5,\sqrt6)$。若$\sqrt6=u+v\sqrt5$，$u,v\in\Q$，平方得$uv=0$，从而$u^2=6$或$v^2=6/5$，均不可能。故$[E:\Q]=4$，两个平方根可独立变号，$G\cong V$。
+\item 取$\alpha^2=2+i$，$\beta^2=2-i$，使$\alpha\beta=\sqrt5$。四根为$\pm\alpha,\pm\beta$，故$E=\Q(i,\sqrt5,\alpha)$。令$L=\Q(i)$。若$2+i$或$(2+i)/5$在$L$中为平方，则其与复共轭的乘积应为有理数的平方，但这两个乘积分别为$5,1/5$。
+
+若$\alpha=u+v\sqrt5$，$u,v\in L$，因$\sqrt5\notin L$，平方比较系数得$uv=0$，这与上面的计算矛盾。故$[E:\Q]=2\cdot2\cdot2=8$。因$G$忠实地置换四根，它是$S_4$的西罗$2$子群，故$G\cong D_4$。
+\item 由素数$2$的艾森斯坦判别，$f$不可约。代入预解式及判别式公式得
+\[
+g=y^3-4y^2-4y+4,\qquad D(g)=2256=16\cdot141.
+\]
+逐一代入$\pm1,\pm2,\pm4$均不为零，故$g$不可约。因$D(g)$不是平方，由四次式判别表得$G=S_4$。
+\item 因$x^2=5\pm\sqrt{21}$，可取
+\[
+\alpha=\frac{\sqrt{14}+\sqrt6}{2},\qquad
+\beta=\frac{\sqrt{14}-\sqrt6}{2}.
+\]
+四根为$\pm\alpha,\pm\beta$。取和、差得$E=\Q(\sqrt{14},\sqrt6)$。由\exref{8}{5}，在$\Q(\sqrt2,\sqrt3,\sqrt7)$中可分别改变$\sqrt7,\sqrt3$的符号而固定$\sqrt2$。限制到$E$便得到两个平方根的独立变号，故$G\cong V$。
+\item 由素数$2$的艾森斯坦判别，$f$不可约。取$\alpha^2=-2+\sqrt2$，令$\beta=\sqrt2/\alpha$，则$\beta^2=-2-\sqrt2$。因$\sqrt2=\alpha^2+2$，四根$\pm\alpha,\pm\beta$均在$\Q(\alpha)$中，故$[E:\Q]=4$。
+
+由共轭根之间的同构，取$\sigma\in G$使$\sigma(\alpha)=\beta$。于是
+\[
+\sigma(\sqrt2)=\beta^2+2=-\sqrt2,\qquad
+\sigma(\beta)=-\sqrt2/\beta=-\alpha.
+\]
+故$\sigma$在四根上作四轮换，$G\cong C_4$。
+\item 由$f=(x^2-2)^2+4(x-1)^2+4$知$f$无实根。又
+\[
+g=y^3-48y+64,\qquad g(4t)=64(t^3-3t+1).
+\]
+三次式$t^3-3t+1$无有理根，故$g$不可约。若$f$可约，只能分为两个有理二次式，此分对的两个根和都在$\Q$中，故$g$有有理根，矛盾。由$D(g)=331776=576^2$，得$G=A_4$。
+\item 由素数$p$的艾森斯坦判别，$f$不可约。此时
+\[
+g=y^3-4py+p^2,\qquad D(g)=p^3(256-27p).
+\]
+当$p$为奇素数时，$p\nmid256$，故判别式中$p$的指数为$3$。当$p=2$时，$D(g)=16\cdot101$。因而判别式均非有理数的平方。
+
+若$g$有有理根，则由首一性它是整数。模$p$得$y^3\equiv0\pmod p$，置$y=pt$，得
+\[
+pt^3-4t+1=0,\qquad t(4-pt^2)=1.
+\]
+故$t=1$或$-1$，分别给出$p=3$或$5$。其余素数下$g$不可约，故$G=S_4$。
+
+记$L$为$g$的分裂域。两个例外情形中，$g$均有一个不可约二次因子，由\proofref{c8quartic}{四次式判别表}，$G$只能为$D_4$或$C_4$。
+\begin{itemize}
+\item 当$p=3$时，$g=(y-3)(y^2+3y-3)$，故$L=\Q(\sqrt{21})$。因$3=-(\alpha_1+\alpha_2)^2$，$E$还含有$\Q(\sqrt{-3})$。这两个二次子域不同，而$C_4$只有一个指数为$2$的子群，由伽罗瓦对应排除$C_4$，故$G\cong D_4$。
+\item 当$p=5$时，$g=(y+5)(y^2-5y+5)$，故$L=\Q(\sqrt5)$。由$-5=-(\alpha_1+\alpha_2)^2$知$s=\alpha_1+\alpha_2=\pm\sqrt5\in L$。写
+\[
+f=(x^2-sx+u)(x^2+sx+v).
+\]
+比较系数得$u+v=s^2$及$s(u-v)=5$，故$u,v\in L$。于是$f$在$L$上可约，由判别表得$G\cong C_4$。
+\end{itemize}
+\end{enumerate}
+\end{proof}
+\paragraph{复习提示}第(x)问中应先判定预解式何时有有理根，再对两个例外素数分别讨论。
+
+\subsection{习题17：扩大基域后多项式的群}
+\label{ex:8:17}
+\paragraph{题目}计算：
+\begin{enumerate}[label=(\roman*)]
+\item $x^3-x-1$在$\Q(\sqrt{-23})$上的群；
+\item 设$K/\Q$为二次扩张，$x^3-3x-1$在$K$上的群；
+\item $x^4-2$在$\Q(\sqrt{-1})$上的群；
+\item $x^4-4x+5$在$\Q(\sqrt5)$上的群；
+\item $x^4-8x+12$在$\Q$的任意二次扩张上的群。
+\end{enumerate}
+\paragraph{考点与思路}先求原分裂域与新基域的交，或直接在新基域上使用四次式判别表。
+\paragraph{所用结论与原文依据}\noteref{c8comp}，\noteref{c8fund}，\noteref{c8quartic}，\exref{8}{16}。教材第316--317页。
+\begin{proof}
+设$E$为各式在$\Q$上的分裂域，$K$为题给的二次域。由\proofref{c8comp}{复合域定理}，在$K$上的分裂域为$EK$，且
+\[
+\operatorname{Gal}(EK/K)\cong\operatorname{Gal}(E/E\cap K).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item 由\exref{8}{16}(ii)，原群为$S_3$，判别式为$-23$。根差之积的平方等于$-23$，故$K\subseteq E$。偶置换保持根差之积不变，奇置换使它变号，故所求群为$A_3\cong C_3$。
+\item 由\exref{8}{16}(iii)，原群为$A_3$，故$[E:\Q]=3$。因$[E\cap K:\Q]$同时整除$3$与$2$，故$E\cap K=\Q$，所求群仍为$A_3\cong C_3$。
+\item 记$i=\sqrt{-1}$，取$a=\sqrt[4]2>0$。由艾森斯坦判别，$[\Q(a):\Q]=4$。因$\Q(a)\subseteq\R$，添入$i$后次数加倍，故
+\[
+E=\Q(a,i),\qquad [E:\Q(i)]=8/2=4.
+\]
+因此$a$在$\Q(i)$上的极小多项式仍为$x^4-2$。取固定$i$、把$a$送到$ia$的自同构$\sigma$，则$\sigma^j(a)=i^ja$，故$\sigma$的阶为$4$，所求群为$C_4$。
+\item 令$K=\Q(\sqrt5)$。按\exref{8}{16}的记号，
+\[
+g(y)=y^3-20y+16=(y-4)(y^2+4y-4).
+\]
+后二次式的根为$-2\pm2\sqrt2$。若$\sqrt2=u+v\sqrt5$，$u,v\in\Q$，平方比较系数得$uv=0$，进而$u^2=2$或$v^2=2/5$，均不可能。故$g$在$K$中只有根$4$，分裂域为$L=K(\sqrt2)\subseteq\R$。
+
+因$f=(x^2-1)^2+2(x-1)^2+2$无实根，若它在$K$上可约，只能分成两个二次式。设一对根之和为$s\in K$，则$-s^2$为$g$在$K$中的根，故$-s^2=4$，与$K\subseteq\R$矛盾。因此$f$在$K$上不可约。
+
+又由预解式的根$4$可知，某一对根之和为$\pm2i$，故$i\in EK$。若所求群为$C_4$，由伽罗瓦对应，$EK/K$只有一个二次中间域。但$L$与$K(i)$是两个不同的二次中间域，故由四次式判别表，所求群为$D_4$。
+\item 由\exref{8}{16}(ix)，原群为$A_4$。若$K\subseteq E$，则$A_4$有指数为$2$的子群，故存在满同态$A_4\to C_2$。每个三轮换的像的阶同时整除$3$与$2$，只能为单位元。因三轮换生成$A_4$，该同态只能是平凡同态，矛盾。故$K\nsubseteq E$，从而$E\cap K=\Q$，所求群仍为$A_4$。
+\end{enumerate}
+\end{proof}
+\paragraph{复习提示}当$[K:\Q]=2$时，$E\cap K$只有$\Q$和$K$两种可能。

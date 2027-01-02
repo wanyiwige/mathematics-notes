@@ -1,5 +1,5 @@
 % !TEX program = xelatex
-% 主文件；作业选编各章通过 input 加载。
+% 主文件；第一至第四章、第七章与第八章习题分别通过 input 加载。
 \documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array}
@@ -224,6 +224,12 @@
 \registerref{c7norm}{原笔记“域的基本概念·迹与范数”（乘法映射、范数定义及乘法性）}
 \registerref{c7normconjugate}{原笔记“域的基本概念·迹与范数”（单扩张的共轭根乘积范数公式）}
 
+\registerref{c8basic}{原笔记“伽罗瓦理论”章（域的自同构群与不动域）}
+\registerref{c8order}{原笔记“伽罗瓦理论”章（伽罗瓦群的阶与可分分裂域判据）}
+\registerref{c8fund}{原笔记“伽罗瓦理论”章（伽罗瓦基本定理）}
+\registerref{c8comp}{原笔记“伽罗瓦理论”章（扩大基域与复合域的伽罗瓦群）}
+\registerref{c8poly}{原笔记“伽罗瓦理论”章（多项式的群与三次式判别式）}
+\registerref{c8quartic}{原笔记“伽罗瓦理论”章（四次式的三次预解式与群的判别表）}
 
 
 \expandafter\def\csname selected@1@1\endcsname{1}
@@ -398,6 +404,18 @@
 
 \expandafter\def\csname selected@7@43\endcsname{1}
 
+\expandafter\def\csname selected@8@1\endcsname{1}
+
+\expandafter\def\csname selected@8@2\endcsname{1}
+
+\expandafter\def\csname selected@8@4\endcsname{1}
+
+\expandafter\def\csname selected@8@5\endcsname{1}
+
+\expandafter\def\csname selected@8@16\endcsname{1}
+
+\expandafter\def\csname selected@8@17\endcsname{1}
+
 \expandafter\def\csname selected@1@20\endcsname{1}
 
 \expandafter\def\csname selected@1@25\endcsname{1}
@@ -420,7 +438,7 @@
 
 \begin{document}\maketitle
 
-本册作业正文收录已提供清单中的86题，按章及原题号排列，题目与详解摘自现有完整版。调休补课的39、43、44题按第一章收录。各题保留全部子问；引用到的未布置习题及其完整证明另列于“引用习题补充”，共8题。补充证明引用的习题亦一并收入，引用链接均指向本册。
+本册作业正文收录已提供清单中的92题，按章及原题号排列，题目与详解摘自现有完整版。调休补课的39、43、44题按第一章收录。各题保留全部子问；引用到的未布置习题及其完整证明另列于“引用习题补充”，共8题。补充证明引用的习题亦一并收入，引用链接均指向本册。
 
 \section*{作业清单}
 
@@ -462,6 +480,8 @@
 
 2026.12.17 & 第7章：32、33、43\\
 
+第八章作业 & 第8章：1、2、4、5、16、17\\
+
 \bottomrule\end{longtable}
 
 \tableofcontents\clearpage
@@ -475,6 +495,8 @@
 \input{chapter4}
 
 \input{chapter7}
+
+\input{chapter8}
 
 \input{supplementary}
 
@@ -667,6 +689,18 @@
 \phantomsection\label{note:c7cyclotomic}原笔记“域的基本概念”章，“分圆域”节 & 分圆多项式、默比乌斯乘积公式与分圆域次数。\newline\path{chapters/Part 2/chapter5.tex}，第837行起，分圆域次数见第857行，默比乌斯函数、约数和及乘积公式见第917--954行。\\
 
 \phantomsection\label{note:c7norm}原笔记“域的基本概念”章，“迹与范数”节 & 乘法映射、范数定义及乘法性。\newline\path{chapters/Part 2/chapter5.tex}，第1109行起。\\
+
+\phantomsection\label{note:c8basic}原笔记“伽罗瓦理论”章 & 域的自同构群与不动域。\newline\path{chapters/Part 2/chapter6.tex}，第7--52行。\\
+
+\phantomsection\label{note:c8order}原笔记“伽罗瓦理论”章 & 伽罗瓦群的阶与可分分裂域判据。\newline\path{chapters/Part 2/chapter6.tex}，第116、212行。\\
+
+\phantomsection\label{note:c8fund}原笔记“伽罗瓦理论”章 & 伽罗瓦基本定理。\newline\path{chapters/Part 2/chapter6.tex}，第158--196行。\\
+
+\phantomsection\label{note:c8comp}原笔记“伽罗瓦理论”章 & 扩大基域与复合域的伽罗瓦群。\newline\path{chapters/Part 2/chapter6.tex}，第237--255行。\\
+
+\phantomsection\label{note:c8poly}原笔记“伽罗瓦理论”章 & 多项式的群与三次式判别式。\newline\path{chapters/Part 2/chapter6.tex}，第256--318行。\\
+
+\phantomsection\label{note:c8quartic}原笔记“伽罗瓦理论”章 & 四次式的三次预解式与群的判别表。\newline\path{chapters/Part 2/chapter6.tex}，第319--365行。\\
 
 \bottomrule\end{longtable}\normalsize
 

@@ -1,5 +1,5 @@
 % !TEX program = xelatex
-% 主文件；第一至第四章与第七章习题分别通过 input 加载。
+% 主文件；第一至第四章、第七章与第八章习题分别通过 input 加载。
 \documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,longtable,array}
@@ -224,14 +224,20 @@
 \registerref{c7norm}{原笔记“域的基本概念·迹与范数”（乘法映射、范数定义及乘法性）}
 \registerref{c7normconjugate}{原笔记“域的基本概念·迹与范数”（单扩张的共轭根乘积范数公式）}
 
-\title{抽象代数习题详解\\\large 第一章1--45题\quad 第二章1--57题\quad 第三章1--68题\quad 第四章1--37题\quad 第七章1--43题}
+\registerref{c8basic}{原笔记“伽罗瓦理论”章（域的自同构群与不动域）}
+\registerref{c8order}{原笔记“伽罗瓦理论”章（伽罗瓦群的阶与可分分裂域判据）}
+\registerref{c8fund}{原笔记“伽罗瓦理论”章（伽罗瓦基本定理）}
+\registerref{c8comp}{原笔记“伽罗瓦理论”章（扩大基域与复合域的伽罗瓦群）}
+\registerref{c8poly}{原笔记“伽罗瓦理论”章（多项式的群与三次式判别式）}
+\registerref{c8quartic}{原笔记“伽罗瓦理论”章（四次式的三次预解式与群的判别表）}
+\title{抽象代数习题详解\\\large 第一章1--45题\quad 第二章1--57题\quad 第三章1--68题\quad 第四章1--37题\quad 第七章1--43题\\第八章选题1、2、4、5、16、17}
 \author{}\date{}
 \begin{document}\maketitle
-本册收录现有代数笔记抽象代数第一章45题、第二章57题、第三章68题、第四章37题、第七章43题，共250题，保留原题号。原来合写的第一章24--26题分别列出。第三、四、七章题面直接按原教材逐页核对；涉及原题的条件辨析、约定问题及可核实的错误，放在解答中说明，不改写题面。证明引用原笔记，在与原题一致的路线中补齐理由。前两章沿用已经整理的102题；第三章的68题按教材书页131--136核对，第四章的37题按书页157--161核对；第七章的43题按书页242--245核对，解答按原题展开。第五、六章习题尚未收入本册。
+本册收录现有代数笔记抽象代数第一章45题、第二章57题、第三章68题、第四章37题、第七章43题、第八章选题6题，共256题，保留原题号。原来合写的第一章24--26题分别列出。第三、四、七、八章题面直接按原教材逐页核对；涉及原题的条件辨析、约定问题及可核实的错误，放在解答中说明，不改写题面。证明引用原笔记，在与原题一致的路线中补齐理由。前两章沿用已经整理的102题；第三章的68题按教材书页131--136核对，第四章的37题按书页157--161核对；第七章的43题按书页242--245核对，解答按原题展开。第五、六章习题尚未收入本册。
 
 各题按题目、考点与思路、所用结论、证明、复习提示组织。普通证明标题统一为“证明”。题中引用的原笔记定义、定理、命题和证明，以原笔记第一、二章各自的章号、节号和现有统一计数器编号定位；点击引用可跳至文末原笔记定位表，表中列出源文件和源码行号。原笔记正文不在本册重排，也不另建K编号的定理目录。
 
-这里的第一至第四章及第七章均指教材抽象代数部分，与线性代数部分的章号无关。编号以本次读取的原章节源码顺序为准，不采用主PDF中因选编章节而产生的临时章号。源码行号仅供本次版本定位，后续手动增删会使其移动。
+这里的第一至第四章、第七章及第八章均指教材抽象代数部分，与线性代数部分的章号无关。编号以本次读取的原章节源码顺序为准，不采用主PDF中因选编章节而产生的临时章号。源码行号仅供本次版本定位，后续手动增删会使其移动。
 
 \paragraph{记号与约定}
 群的单位元记为$e$，元素阶记为$\ord(a)$；$H\leq G$表示子群，$N\trianglelefteq G$表示正规子群，$[G:H]$表示左陪集个数。置换乘积从右至左作用。$D_n$为$2n$阶二面体群。$C_m$表示$m$阶循环群，$V_4$表示克莱因四元群。有关定义的正式位置分别见\noteref{group}、\noteref{cosets}、\noteref{order}、\noteref{normal}、\noteref{dihedral}、\noteref{cyclic}。
@@ -254,6 +260,8 @@
 \input{chapter4}
 
 \input{chapter7}
+
+\input{chapter8}
 
 \clearpage\section*{原笔记引用定位}\addcontentsline{toc}{section}{原笔记引用定位}
 下表只记录原笔记条目的位置，不重抄定理和定义。原笔记未启用前两章时，可直接按源文件行号回查。正文引用链接指向本表；每项均保留原章节的实际编号或节内位置。
@@ -457,6 +465,12 @@
 \phantomsection\label{note:c7primitive}原笔记“域的基本概念”章，“本原元素”节 & 允许一个非可分生成元的本原元素定理及证明。\newline\path{chapters/Part 2/chapter5.tex}，第878行起；当前源码已注释，未在正文主PDF中启用。\\
 \phantomsection\label{note:c7norm}原笔记“域的基本概念”章，“迹与范数”节 & 乘法映射、范数定义及乘法性。\newline\path{chapters/Part 2/chapter5.tex}，第1109行起。\\
 \phantomsection\label{note:c7normconjugate}原笔记“域的基本概念”章，“迹与范数”节 & 单扩张的共轭根乘积范数公式。\newline\path{chapters/Part 2/chapter5.tex}，第1006行起；当前源码已注释，未在正文主PDF中启用。\\
+\phantomsection\label{note:c8basic}原笔记“伽罗瓦理论”章 & 域的自同构群与不动域。\newline\path{chapters/Part 2/chapter6.tex}，第7--52行。\\
+\phantomsection\label{note:c8order}原笔记“伽罗瓦理论”章 & 伽罗瓦群的阶与可分分裂域判据。\newline\path{chapters/Part 2/chapter6.tex}，第116、212行。\\
+\phantomsection\label{note:c8fund}原笔记“伽罗瓦理论”章 & 伽罗瓦基本定理。\newline\path{chapters/Part 2/chapter6.tex}，第158--196行。\\
+\phantomsection\label{note:c8comp}原笔记“伽罗瓦理论”章 & 扩大基域与复合域的伽罗瓦群。\newline\path{chapters/Part 2/chapter6.tex}，第237--255行。\\
+\phantomsection\label{note:c8poly}原笔记“伽罗瓦理论”章 & 多项式的群与三次式判别式。\newline\path{chapters/Part 2/chapter6.tex}，第256--318行。\\
+\phantomsection\label{note:c8quartic}原笔记“伽罗瓦理论”章 & 四次式的三次预解式与群的判别表。\newline\path{chapters/Part 2/chapter6.tex}，第319--365行。\\
 \bottomrule\end{longtable}\normalsize
 
 \clearpage\section*{题号与证明入口}\addcontentsline{toc}{section}{题号与证明入口}
@@ -815,4 +829,10 @@
 7 & \hyperref[ex:7:41]{41：有理高斯域的范数群}\\
 7 & \hyperref[ex:7:42]{42：有限域范数的满射性}\\
 7 & \hyperref[ex:7:43]{43：复数域到实数域的范数群}\\
+8 & \hyperref[ex:8:1]{1：域的自同态与自同构群}\\
+8 & \hyperref[ex:8:2]{2：自同态在素域上的限制}\\
+8 & \hyperref[ex:8:4]{4：两个平方根生成的扩张}\\
+8 & \hyperref[ex:8:5]{5：不同素数的平方根生成的扩张}\\
+8 & \hyperref[ex:8:16]{16：有理数域上十个多项式的群}\\
+8 & \hyperref[ex:8:17]{17：扩大基域后多项式的群}\\
 \bottomrule\end{longtable}\end{document}
